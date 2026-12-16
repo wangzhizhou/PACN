@@ -1,11 +1,11 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.9
+- Version: 0.1.10
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
-- Depends on: Design Foundation v1.0; Node Specification v0.1.12; Capability Specification v0.1.7
+- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Capability Specification v0.1.8
 - Related specifications: Security, Scheduling, Execution, Communication, Artifact, Observability
 
 > This document defines the portable task contract and externally observable lifecycle. It does not define a wire protocol, API, scheduler algorithm, executor implementation, sandbox mechanism, or artifact-transfer protocol. Normative requirements remain proposals until explicitly accepted by the project owner.
