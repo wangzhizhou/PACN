@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.3
+- Version: 0.1.4
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -27,11 +27,11 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 
 | Measure | Current evidence |
 |---|---:|
-| Normative requirements | 376 |
-| Specification conformance scenarios | 217 |
-| Human-readable semantic vectors | 193 |
-| Requirements with scenario references | 376 / 376 |
-| Requirements with vector references in the matrix | 376 / 376 |
+| Normative requirements | 377 |
+| Specification conformance scenarios | 218 |
+| Human-readable semantic vectors | 194 |
+| Requirements with scenario references | 377 / 377 |
+| Requirements with vector references in the matrix | 377 / 377 |
 | Machine-executable fixtures demonstrated by this review | 0 |
 | Runtime implementation conformance runs | 0 |
 | Independent implementation pairs tested | 0 |
@@ -140,6 +140,12 @@ Two concrete scenario-level ambiguities were found and corrected in the revised 
 The prior Task contract required append-only reconciliation records with revision/sequence and supersession references, but did not define a single effective-head rule for concurrent supersession, conflicting record-ID/sequence reuse, or late Worker evidence that contradicts an accepted reconciliation decision. Two independent implementations could therefore derive different effective outcomes.
 
 **Disposition:** Closed at the Task semantic-contract level in Task v0.1.11. The Task authority now assigns a strictly increasing per-Attempt accepted-record sequence; duplicate identity/content semantics are explicit; supersession must extend the current head as one linear chain; stale/forked successors are rejected; late Worker events are evidence only and require an authorized superseding record to change the conclusion. TASK-CONF-089–092 and TASK-V-057–060 provide exact cases. Security-owned authority authorization remains a cross-specification dependency and is not claimed closed.
+
+### 5.2 Task aggregate-state finding — CORE-L2-09
+
+A separate aggregate-state audit found that Task exposed an `assigned` state but Section 7.4 did not define when a current pre-execution Attempt (created, claimed, or preparing) produced that aggregate state. Independent implementations could leave such a Task queued or prematurely report running.
+
+**Disposition:** Closed at the Task semantic-contract level. Task v0.1.11 now defines the `assigned` aggregate condition and precedence, with TASK-REQ-151, TASK-CONF-093 and TASK-V-061. The Task state is assigned until an Attempt may be executing; unresolved Attempts and higher-precedence conditions retain their defined precedence.
 
 ## 6. Minimal closure plan
 
