@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.10
+- Version: 0.1.11
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -182,6 +182,10 @@ Unreferenced scenarios by specification:
 ### 5.7 Node scenario-to-vector classification — CORE-L2-14 partial closure
 
 The targeted review linked the previously unreferenced Node scenarios to existing or newly instantiated vectors where the behavior was already covered: inventory provenance, credential revocation, role eligibility, multi-role separation/removal, invalid lifecycle transition, endpoint continuity, co-resident Node boundaries, version negotiation, error mapping, privacy/audit, self-advertisement, scoped status, principal separation, domain-scoped identity, tombstones, role namespace and identifier syntax. Added NODE-V-060–062 for multi-role removal, terminal lifecycle rejection, and unauthorized administrative mutation. The Node scenarios that remain without a dedicated vector must still be assessed for direct executability; this does not complete the full scenario audit.
+
+### 5.8 Capability scenario-to-vector classification — CORE-L2-14 partial closure
+
+The nine Capability scenarios previously lacking explicit vector references are now linked to vectors whose semantic inputs already cover them: inventory provenance (CAP-CONF-002), unknown namespaced identifiers (005), scoped observations (015), conflicting provenance (016), publication vs permission (017), ineligible Node lifecycle (021), insufficient/conflicting evidence (023), private topology disclosure (025), and role/capability separation (026). No new vectors were added because the existing vector bodies already exercise these behaviors. The remaining Task scenario-only cases still require review; CORE-L2-14 remains open.
 
 ## 6. Minimal closure plan
 
