@@ -3,8 +3,8 @@
 - Document ID: PACN-CORE-VECTORS
 - Version: 1.4.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
-- Date: 2026-12-16
-- Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
+- Date: 2026-12-17
+- Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.9, Common Error Model v0.1.0
 
 ## 1. Purpose and execution model
 
