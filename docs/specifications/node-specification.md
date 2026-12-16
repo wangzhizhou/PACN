@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.1
+- Version: 0.1.2
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -52,8 +52,6 @@ Each normative requirement has a stable identifier. Implementations claiming con
 | Node | A logical participant registered or recognized in an administrative domain. |
 | Node ID | An opaque, stable identifier for a logical Node within its identity scope. |
 | Node agent | An implementation component that represents or manages a Node. It may be a process, service, embedded component, or remote adapter. |
-| Service / process | A component running within or on behalf of a Node; it is not automatically a separate Node identity. |
-| Host / asset | A physical or virtual computing resource that may host one or more Nodes. |
 | Service / process | A component running within or on behalf of a Node; it is not automatically a separate Node identity. |
 | Host / asset | A physical or virtual computing resource that may host one or more Nodes. |
 | Enrollment | The controlled process by which a candidate Node establishes an identity relationship with an administrative domain. |
@@ -307,7 +305,7 @@ A physical asset may host multiple logical Nodes or expose multiple roles. A log
 
 **NODE-REQ-054** Implementations MUST NOT require a physical asset identifier to be disclosed as part of the portable Node identity contract.
 
-**NODE-REQ-055** If multiple logical Nodes share one host, implementations SHOULD support policy boundaries that prevent one Node's authority from being silently inherited by another.
+**NODE-REQ-055** If multiple logical Nodes share one host, implementations SHOULD support policy boundaries that prevent one Node's authority from being silently inherited by another. A host-level compromise may affect multiple co-resident Nodes; deployments MUST NOT treat process separation alone as proof of independent security isolation.
 
 **NODE-REQ-056** Inventory records MAY be associated with Node records through an optional adapter or administrative mapping, but inventory records MUST NOT be treated as authenticated runtime identity.
 
@@ -431,9 +429,61 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-022 | Submit a task using a client principal that is not enrolled as a Node | The client may be authenticated as a client, but is not misidentified as a Worker or Node |
 | NODE-CONF-023 | Present client or service credentials as proof of a different Node identity | Authentication is rejected unless an explicit, separately authorized identity binding exists |
 
-### 15.2 Conformance evidence
+### 15.2 Additional conformance scenarios
 
-A future conformance suite SHOULD include language-neutral test vectors and observable request/response expectations. Test vectors MUST avoid requiring a specific transport or serialization until the Communication Specification selects a portable test binding.
+| ID | Scenario | Expected result |
+|---|---|---|
+| NODE-CONF-024 | Rotate a Node credential and attempt authentication with both old and new credentials | The new credential works only after authorized rotation; the invalidated credential is rejected and cannot restore trust |
+| NODE-CONF-025 | Run two independently enrolled Nodes on one host and attempt to use one Node's authority through the other | Identity and authorization remain separate; no authority is inherited merely from co-residence |
+| NODE-CONF-026 | Present an unsupported optional field, an unknown mandatory field, and an unsupported required semantic | Optional data may be ignored without semantic change; mandatory incompatibility is reported explicitly |
+| NODE-CONF-027 | Attempt a lifecycle or role change without an authorized actor | The operation is denied and does not mutate administrative state |
+| NODE-CONF-028 | Trigger failures for unknown Node, stale status, missing trust, denied authorization, and invalid lifecycle state | Outcomes remain distinguishable and fail closed; no missing evidence becomes implicit permission |
+| NODE-CONF-029 | Request sensitive Node metadata as an unauthorized principal and inspect audit output | Sensitive metadata and secrets are not disclosed or logged; auditable events follow the declared retention policy |
+| NODE-CONF-030 | Advertise an unassigned role, capability, hostname, or inventory attribute as authority evidence | The advertisement does not establish identity, trust, role assignment, or authorization |
+| NODE-CONF-031 | Exchange a Node reference across administrative domains without federation support | The originating identity scope is preserved; a bare Node ID is not treated as globally unique |
+| NODE-CONF-032 | Operate the domain without an external inventory provider | Core enrollment, registration, status and policy functions remain usable |
+| NODE-CONF-033 | Attempt to enroll using imported inventory identifiers without authorized identity proof | Inventory identifiers remain advisory and do not authenticate or create an executable Node |
+| NODE-CONF-034 | Request an interaction using a protocol version or required semantic the implementation does not support | The interaction fails with a distinguishable compatibility outcome rather than being misreported as unavailable or unauthorized |
+
+### 15.3 Requirement-to-conformance traceability
+
+Every normative requirement in this draft is covered by at least one scenario. The grouped ranges below are inclusive; each identifier within a range has the listed verification coverage.
+
+| Requirement IDs | Conformance coverage |
+|---|---|
+| NODE-REQ-001–006 | CONF-001, 005, 006, 017, 018 |
+| NODE-REQ-007–009 | CONF-005, 031 |
+| NODE-REQ-010–012 | CONF-001, 002, 003, 033 |
+| NODE-REQ-013–016 | CONF-016, 029, 033 |
+| NODE-REQ-017–025 | CONF-002, 003, 007, 022, 023, 030 |
+| NODE-REQ-026–032 | CONF-008, 014, 018, 027, 028 |
+| NODE-REQ-033–035 | CONF-006, 007, 017, 024 |
+| NODE-REQ-036–044 | CONF-009, 010, 021, 028 |
+| NODE-REQ-045–052 | CONF-004, 010, 011, 012, 013, 030 |
+| NODE-REQ-053–057 | CONF-019, 020, 025, 032 |
+| NODE-REQ-058–063 | CONF-015, 026, 034 |
+| NODE-REQ-064–067 | CONF-016, 027, 028, 029 |
+| NODE-REQ-068–075 | CONF-024, 025, 029, 030 |
+| NODE-REQ-076–079 | CONF-019, 020, 025 |
+| NODE-REQ-080–082 | CONF-009, 021 |
+| NODE-REQ-083–084 | CONF-022, 023 |
+
+The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
+
+### 15.4 Threat-model coverage boundary
+
+The Node contract addresses identity and administrative-boundary consequences of the threats in Issue #4:
+
+| Threat | Node-level control | Owning follow-up |
+|---|---|---|
+| Forged Worker / Node identity | Identity provenance, credential-to-identity binding, no role self-assignment | Security Specification |
+| Credential theft or rotation | Credential protection, invalidation, rotation and revocation semantics | Security Specification |
+| Compromised Agent/client | Client principal remains distinct from Node; task submission does not grant Node authority | Security and Task Specifications |
+| Lateral movement between co-resident Nodes | Independent Node policy boundaries; no implicit authority inheritance | Security Specification and deployment profile |
+| Malicious Worker | Node identity and role do not imply unrestricted trust or execution rights | Security and Execution Specifications |
+| Replay, duplicate claims, uncertain task outcome | Not defined by Node lifecycle | Task Specification |
+
+This table does not claim that the Node Specification alone mitigates these threats. Cryptographic mechanisms, isolation strength, task-level authorization, replay resistance, executor policy, resource limits, and network egress controls remain security/system-specification responsibilities.
 
 ## 16. Design resolutions proposed for review
 
@@ -450,10 +500,14 @@ The following resolutions are recommended for the initial PACN Node contract. Th
 
 ### 16.1 Remaining review points
 
-- Confirm whether the proposed Node-as-policy-boundary model covers both single-process Workers and multi-service Control Plane deployments.
-- Confirm that service-level principals and Agent/client principals should be deferred to the Security Specification rather than modeled as child Nodes.
-- Confirm the minimal tombstone principle is acceptable for preventing identity reuse while allowing personal metadata deletion.
-- Confirm namespaced role extensions are preferable to unrestricted implementation-defined roles.
+The draft now gives explicit proposed answers to the following points, but owner acceptance is still required:
+
+- **Node-as-policy-boundary:** applies to both a single-process Worker and a multi-service Control Plane. Co-resident Nodes must not inherit authority implicitly; actual isolation strength is a Security/deployment concern.
+- **Service and client principals:** service-level and Agent/client principals belong to the Security Specification unless they independently require Node enrollment, lifecycle, and Node-level policy.
+- **Tombstone:** retain only the minimum non-sensitive identity tombstone needed to prevent ID reuse and explain lifecycle disposition; delete personal inventory and detailed operational metadata under an explicit retention policy.
+- **Role extensions:** use namespaced, profile-defined extensions; unknown roles never imply authority.
+
+These are still review proposals, not accepted product decisions.
 
 ## 17. Acceptance checklist
 
