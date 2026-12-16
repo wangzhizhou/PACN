@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.9
+- Version: 0.1.10
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -49,6 +49,8 @@ Each normative requirement has a stable identifier. Implementations claiming con
 | Term | Definition |
 |---|---|
 | Administrative domain | A PACN deployment boundary within which Node identity, policy, and lifecycle are administered. |
+| Administrative Domain ID | A stable, opaque, non-reusable identifier for one administrative domain; unique within the PACN interoperability namespace. |
+| Node Reference (NodeRef) | The pair of Administrative Domain ID and Node ID that identifies one Node without relying on implicit domain context. |
 | Node | A logical participant registered or recognized in an administrative domain. |
 | Node ID | An opaque, stable identifier for a logical Node within its identity scope. |
 | Node agent | An implementation component that represents or manages a Node. It may be a process, service, embedded component, or remote adapter. |
@@ -116,6 +118,31 @@ Node IDs are scoped to an administrative domain. Cross-domain federation is expl
 **NODE-REQ-011** An implementation MUST retain sufficient provenance to explain how a Node identity was created or admitted, at least at the level of enrollment method or administrative action category and time.
 
 **NODE-REQ-012** Imported inventory identifiers MUST NOT automatically be treated as authenticated Node IDs.
+
+### 4.4 Domain-scoped Node reference
+
+A Node ID is unique only within its administrative domain. When a Node is referenced outside an unambiguous domain-local context, implementations MUST use a Node Reference (NodeRef), whose semantic components are:
+
+```text
+NodeRef = {
+  administrative_domain_id,
+  node_id
+}
+```
+
+The Administrative Domain ID identifies the domain that issued or recognizes the Node ID. Both components are opaque identifiers; this specification does not mandate their textual encoding, storage representation, or transport representation. The Administrative Domain ID MUST be stable and non-reusable and MUST be unique within the PACN interoperability namespace. A Node ID MUST be unique within its Administrative Domain ID.
+
+A NodeRef is compared as the exact pair of Administrative Domain ID and Node ID. Two references with the same Node ID but different Administrative Domain IDs identify different Nodes. A bare Node ID MAY be used only inside a context in which the administrative domain is already unambiguous; it MUST NOT be persisted, forwarded, or exchanged as a portable cross-component reference without its Administrative Domain ID.
+
+A NodeRef identifies a Node, not a principal, process, executor, device, or authorization grant. Subresources such as a GPU, storage volume, service, or interaction scope remain scopes within the referenced Node unless a separately accepted extension defines another subject identity model.
+
+**NODE-REQ-096** Every administrative domain MUST have a stable, opaque, non-reusable Administrative Domain ID that is unique within the PACN interoperability namespace; no particular identifier format is required.
+
+**NODE-REQ-097** A portable NodeRef MUST contain both the Administrative Domain ID and the Node ID; the pair MUST identify one Node unambiguously.
+
+**NODE-REQ-098** Implementations MUST compare NodeRefs using both components; the same bare Node ID under different Administrative Domain IDs MUST be treated as different identities.
+
+**NODE-REQ-099** A bare Node ID MUST NOT be persisted, forwarded, or exchanged as a portable reference outside a domain-unambiguous local context.
 
 ## 5. Node record boundaries
 
@@ -505,6 +532,10 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-045 | A Task attempt references a Worker and executor | Worker Node identity and executor identity remain separate and domain-scoped |
 | NODE-CONF-046 | A Node is suspended while an attempt may already be running | New assignment/launch is blocked; the existing attempt is not falsely reported as stopped and must follow Task reconciliation semantics |
 | NODE-CONF-047 | Exchange role identifiers with malformed syntax or case/normalization variants | Invalid identifiers are rejected; core identifiers are preserved exactly |
+| NODE-CONF-048 | Two administrative domains use the same bare Node ID | NodeRefs remain distinct because Administrative Domain IDs differ |
+| NODE-CONF-049 | A portable NodeRef omits Administrative Domain ID | Reference is rejected as incomplete; no implicit domain is guessed |
+| NODE-CONF-050 | A local API receives a bare Node ID while the domain context is explicit and unambiguous | Local lookup may resolve it only within that domain; exported references include both components |
+| NODE-CONF-051 | Two components exchange the same Administrative Domain ID and Node ID | Both resolve the same Node identity; no display label or endpoint participates in identity |
 
 ### 15.3 Requirement-to-conformance traceability
 
@@ -539,6 +570,7 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-093 | CONF-040, 042, 043 |
 | NODE-REQ-094 | CONF-046 |
 | NODE-REQ-095 | CONF-038, 047 |
+| NODE-REQ-096–099 | CONF-048–051 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
 
