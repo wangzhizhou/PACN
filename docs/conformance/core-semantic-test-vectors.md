@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.6.0
+- Version: 0.7.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
-- Applies to: Node v0.1.11, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
+- Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
 
 ## 1. Purpose and execution model
 
@@ -47,6 +47,12 @@ The same identifier grammar applies to Node roles, capability identifiers, task 
 | NODE-V-008 | Two logical Nodes share one physical host but have independent enrollment and policy boundaries | They remain separate Node identities and authorization boundaries | NODE-REQ-076–079 |
 | NODE-V-009 | One Node is assigned Gateway and Relay | Both roles remain separate exact identifiers and require separate assignment/authorization | NODE-REQ-045–048, 087 |
 | NODE-V-010 | Two domains use the same bare Node ID in a portable reference | NodeRefs remain distinct because the Administrative Domain IDs differ | NODE-REQ-096–099 |
+| NODE-V-011 | Lifecycle revision 3 arrives before revision 2 | Revision 3 is buffered until the missing predecessor is resolved | NODE-REQ-101 |
+| NODE-V-012 | Role removal revision 8 is accepted, then delayed assignment revision 7 arrives | Role remains removed; stale assignment cannot restore it | NODE-REQ-102 |
+| NODE-V-013 | Same role revision/event ID is reused with different content | state_conflict is surfaced | NODE-REQ-102, 106 |
+| NODE-V-014 | Status sequence 3 arrives before sequence 2 from the same source/scope | Sequence 3 is buffered; stale status cannot roll back current state | NODE-REQ-103, 106 |
+| NODE-V-015 | Two status sources disagree with no precedence rule | Effective status is Unknown for that scope | NODE-REQ-104 |
+| NODE-V-016 | Node is suspended/reactivated but only pre-transition Online status exists | Old lifecycle-revision observation is insufficient; fresh status is required | NODE-REQ-105 |
 
 ## 4. Capability matching and freshness vectors
 
