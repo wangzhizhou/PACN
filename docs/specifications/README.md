@@ -13,6 +13,12 @@ This directory contains the normative protocol contracts for independent PACN im
 | [Task](task-specification.md) | 0.1.8 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
 | [Common Error Model](common-error-model.md) | 0.1.0 | Draft | Shared error categories, validation phases, and primary/secondary cause semantics |
 
+## Conformance specifications
+
+| Specification | Version | Status | Responsibility |
+|---|---:|---|---|
+| [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
+
 ## Dependency and authority
 
 ```text
