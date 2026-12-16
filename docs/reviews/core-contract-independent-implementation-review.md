@@ -156,8 +156,7 @@ These are proposed normative semantics in a Draft revision. The owner must revie
 
 The following earlier findings remain open and should be addressed in this order:
 
-1. **MAJOR-10 — Common identity reference structure:** define domain/namespace, subject kind, and opaque identifier semantics across Node, Capability, and Task, without inventing Security principal classes.
-2. **MAJOR-11 — Cross-specification error cause model:** define stable semantic causes and primary/secondary cause precedence across Node, Capability, and Task.
+1. **MAJOR-11 — Cross-specification error cause model:** define stable semantic causes and primary/secondary cause precedence across Node, Capability, and Task.
 3. **MAJOR-12 — Capability definition version compatibility:** define exact version identity and compatibility declarations without lexical comparison.
 4. **MAJOR-13 — Node role/status event ordering:** define effective ordering and stale-update behavior for role assignment and scoped operational observations.
 5. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
@@ -175,7 +174,7 @@ Task v0.1.5 Draft closes BLOCKER-08 by replacing implementation-defined race pre
 - Superseded-claim events are evidence for reconciliation, not authority to mutate current state.
 - Added TASK-REQ-125–128, TASK-CONF-065–068, and TASK-V-019–022.
 
-Task v0.1.5 now has 130 normative requirements and 70 conformance scenarios. Worker Attempt event sequencing is explicitly separated from Task-authority event sequencing, and sequence continuity must survive Worker restart or fail closed. This closes the identified Task state/attempt blockers at the semantic-contract level, subject to review and conformance testing.
+Task v0.1.5 now has 130 normative requirements and 70 conformance scenarios. Worker Attempt event sequencing is explicitly separated from Task-authority event sequencing, and sequence continuity must survive Worker restart or fail closed. Added TASK-REQ-129–130 and TASK-CONF-069–070. This closes the identified Task state/attempt blockers at the semantic-contract level, subject to review and conformance testing.
 
 ## 3.5 Follow-up review — shared identity references
 
