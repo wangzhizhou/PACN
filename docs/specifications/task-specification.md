@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.3
+- Version: 0.1.4
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -213,8 +213,8 @@ Allowed logical transitions:
 - assigned → queued | running | cancel_requested | unknown
 - running → succeeded | failed | cancel_requested | timed_out | unknown
 - cancel_requested → cancelled | succeeded | failed | timed_out | unknown
-- unknown → succeeded | failed | cancelled | manual_review
-- manual_review → succeeded | failed | cancelled (only through an authorized, auditable resolution)
+- unknown → queued | succeeded | failed | cancelled | manual_review
+- manual_review → queued | succeeded | failed | cancelled (only through an authorized, auditable resolution)
 
 Terminal states MUST NOT transition to a different terminal state. A new execution after a terminal result requires a new Task, linked by an explicit relationship if needed.
 
@@ -275,6 +275,44 @@ preparing ──→ rejected | cancelled (confirmed no-start) | lost
 ```
 
 A Worker rejection is valid only before the executor starts. A claimed or preparing attempt MAY become cancelled only when the Worker provides authoritative evidence that execution did not start, such as an executor launch record proving no launch occurred; a mere timeout or lost connection is insufficient. Once execution may have started, loss of contact or lease expiry MUST be represented as `lost`/uncertain, not as a pre-execution rejection or confirmed cancellation. An attempt in `lost` requires reconciliation and MUST NOT be silently reset to `created`.
+
+### 7.4 Attempt concurrency and Task outcome aggregation
+
+The default execution model is sequential attempts: a Task MUST NOT have more than one active Attempt at a time. A Task class MAY explicitly permit concurrent attempts only when its versioned definition declares a bounded concurrency limit, the side-effect/concurrency safety conditions, and a deterministic result-aggregation rule. An implementation MUST NOT infer concurrency safety from idempotency alone.
+
+The logical Task state is an aggregate over its attempts and accepted reconciliation records:
+
+| Task state | Required aggregate condition |
+|---|---|
+| running | At least one Attempt may currently be executing and no accepted cancellation request is controlling the Task |
+| unknown | At least one Attempt has unresolved execution or side-effect uncertainty and no stronger safe aggregate outcome is established |
+| succeeded | A valid success satisfies the task-class result contract, and no other Attempt remains unresolved in a way that could invalidate the result or violate side-effect policy |
+| failed | No Attempt is active or unresolved, no retry remains authorized, and the Task has a definitive unsuccessful outcome |
+| cancelled | Cancellation is confirmed for every Attempt that could still execute; no unresolved Attempt may still produce effects |
+| queued | No Attempt is active or unresolved in a way that blocks retry, and another Attempt is permitted by the retry policy |
+| manual_review | Conflicting evidence or policy makes automated aggregation unsafe |
+
+For a Task with concurrent Attempts, a successful Attempt MUST NOT by itself make the Task succeeded while another Attempt remains unresolved, unless the task-class definition explicitly defines an aggregation rule that proves the unresolved Attempt cannot invalidate the Task outcome or violate its side-effect contract. A task class that permits concurrent attempts MUST define how partial success, duplicate effects, cancellation, and conflicting results are aggregated.
+
+A Task MUST NOT become cancelled merely because a cancellation request was accepted. All Attempts that could still execute MUST be confirmed stopped or otherwise safely reconciled. A Task MUST NOT become failed or succeeded while unresolved side effects could invalidate that outcome, except where an explicit task-class aggregation contract defines a safe result.
+
+### 7.5 Lost Attempt reconciliation
+
+An Attempt that enters `lost` remains in the `lost` state as an immutable historical execution state. Reconciliation does not rewrite the Attempt state; it appends a separate Reconciliation Record linked to the Task and Attempt.
+
+A Reconciliation Record MUST contain:
+- a stable record ID and revision/sequence within the Attempt;
+- the Task ID, Attempt ID, Worker Node reference, and relevant claim generation;
+- the reconciliation authority and decision time;
+- an outcome of `confirmed_succeeded`, `confirmed_failed`, `confirmed_cancelled`, `confirmed_not_started`, or `unresolved`;
+- side-effect certainty and evidence references;
+- the prior record reference when it supersedes an earlier reconciliation record.
+
+Only an authority permitted by the Security contract MAY issue or supersede a Reconciliation Record. Records are append-only. A later record MAY supersede an earlier decision only with an explicit reason and additional or corrected evidence; it MUST NOT erase the earlier record.
+
+A `confirmed_not_started` outcome requires authoritative evidence that the executor never started and no task side effect occurred. A `confirmed_succeeded`, `confirmed_failed`, or `confirmed_cancelled` outcome requires evidence sufficient for the task-class result contract. If evidence conflicts or is insufficient, the outcome MUST remain `unresolved` and the Task MUST remain `unknown` or enter `manual_review`.
+
+A reconciled Attempt remains `lost`; the effective outcome is obtained from its latest accepted Reconciliation Record. A Task MAY transition from `unknown` to `queued` only when reconciliation establishes that retry is safe and the current retry policy permits another Attempt. A Task MAY transition to a final state only when the aggregate conditions in Section 7.4 are satisfied.
 
 ## 8. Assignment, claim, and lease
 
@@ -474,6 +512,24 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-114** A Task class MUST either define default resource limits and retry behavior or explicitly require them in every submission; a Task MUST NOT be admitted with unbounded execution duration, resource consumption, or output solely because a field was omitted.
 
+**TASK-REQ-115** Unless the versioned Task class explicitly declares bounded concurrent execution, a Task MUST execute Attempts sequentially and MUST NOT have more than one active Attempt at a time.
+
+**TASK-REQ-116** A Task class that permits concurrent Attempts MUST declare its maximum concurrency, concurrency/side-effect safety conditions, and deterministic aggregation semantics for partial success, duplicate effects, cancellation, and conflicting outcomes.
+
+**TASK-REQ-117** A Task MUST derive its logical state from all Attempts and accepted Reconciliation Records; a successful Attempt MUST NOT hide another unresolved Attempt that could invalidate the result or violate the side-effect contract.
+
+**TASK-REQ-118** A Task MUST NOT become succeeded, failed, or cancelled while an Attempt remains active or unresolved in a way that could invalidate that outcome, except where the Task class explicitly defines a safe aggregation rule.
+
+**TASK-REQ-119** An Attempt that enters lost MUST remain lost as an immutable historical execution state; reconciliation MUST be represented by a separate linked Reconciliation Record and MUST NOT rewrite the Attempt state.
+
+**TASK-REQ-120** A Reconciliation Record MUST identify the Task, Attempt, Worker Node, claim generation, reconciliation authority, decision time, outcome, side-effect certainty, and supporting evidence references.
+
+**TASK-REQ-121** Reconciliation outcomes MUST use the defined values `confirmed_succeeded`, `confirmed_failed`, `confirmed_cancelled`, `confirmed_not_started`, or `unresolved`; `confirmed_not_started` MUST be supported by authoritative evidence that execution and task side effects did not start.
+
+**TASK-REQ-122** Reconciliation Records MUST be append-only; a superseding record MUST identify the prior record, issuing authority, reason, and additional or corrected evidence.
+
+**TASK-REQ-123** A Task MAY transition from unknown to queued only when an accepted Reconciliation Record establishes that retry is safe and the current retry policy permits another Attempt; unresolved or contradictory evidence MUST keep the Task unknown or require manual review.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
@@ -555,6 +611,15 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-053 | Cancel a claimed/preparing Attempt with authoritative proof that execution did not start | Attempt becomes cancelled; the same transition without no-start proof is rejected or remains uncertain |
 | TASK-CONF-054 | Use one task class with defaults and another requiring explicit per-submission limits/retry policy | Defaults are applied for the first; missing required fields reject the second |
 
+| TASK-CONF-055 | Run a second Attempt while the first Attempt is active and the Task class has no concurrency declaration | Second Attempt is not started; default is sequential |
+| TASK-CONF-056 | Task class declares bounded concurrency and complete safe aggregation semantics | Concurrent Attempts are limited and aggregate outcome follows the declared semantics |
+| TASK-CONF-057 | One concurrent Attempt succeeds while another remains unresolved with possible side effects | Task does not become succeeded unless the declared aggregation contract proves safety |
+| TASK-CONF-058 | A lost Attempt is reconciled as confirmed_not_started and retry remains authorized | Attempt remains lost; an append-only reconciliation record is added and Task may return to queued |
+| TASK-CONF-059 | A lost Attempt receives a late definitive result | Result is evaluated through reconciliation; original Attempt state remains lost |
+| TASK-CONF-060 | Two reconciliation records conflict or evidence is insufficient | Outcome is unresolved/manual_review; no silent last-write-wins |
+| TASK-CONF-061 | Same reconciliation record is delivered more than once | Duplicate is idempotent; no duplicate decision or Task transition |
+| TASK-CONF-062 | Retry is requested while an earlier Attempt remains unresolved and task class has no safe concurrency/aggregation declaration | Retry is blocked; Task remains unknown or enters manual_review |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -572,9 +637,12 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-080–083 | TASK-CONF-006, 010–013, 038 |
 | TASK-REQ-084–091 | TASK-CONF-005, 008, 012, 019, 021, 029, 032–034, 040 |
 | TASK-REQ-092–097 | TASK-CONF-004, 006, 007, 035 |
-| TASK-REQ-098–108 | TASK-CONF-041–047 |
-| TASK-REQ-109–114 | TASK-CONF-048–052 |
+| TASK-REQ-098–100 | TASK-CONF-041, 042, 044, 045 |
 | TASK-REQ-101 | TASK-CONF-043, 048, 053 |
+| TASK-REQ-102–108 | TASK-CONF-044–047, 051 |
+| TASK-REQ-109–114 | TASK-CONF-048–054 |
+| TASK-REQ-115–118 | TASK-CONF-055–057, 062 |
+| TASK-REQ-119–123 | TASK-CONF-058–061 |
 
 ## 16. Open decisions and acceptance checklist
 
