@@ -124,6 +124,7 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | TASK-V-030 | Task class version is omitted while multiple versions exist and no default is configured | Admission fails; no arbitrary version is selected | TASK-REQ-135, 138 |
 | TASK-V-031 | Task class version 1.2 is requested but only version 1.3 is supported | Admission returns unsupported_contract; no lexical fallback | TASK-REQ-137, 138 |
 | TASK-V-032 | Executor versions 1.10 and 1.9 are compared without a declared ordering scheme | No lexical ordering is inferred | TASK-REQ-139 |
+| TASK-V-033 | Task-class versions 1.10 and 1.9 are compared without a declared ordering scheme | No lexical or numeric ordering is inferred; exact identity applies | TASK-REQ-136, 138 |
 
 ## 6. Vector governance
 
