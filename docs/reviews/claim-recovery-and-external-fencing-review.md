@@ -4,7 +4,7 @@
 - Version: 0.1.0
 - Status: **Draft — adversarial design review**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Task v0.1.10, Common Error Model v0.1.1
+- Applies to: Node v0.1.13, Task v0.1.10, Common Error Model v0.1.2
 - Related: Scheduling, Security, Execution, Communication, Artifact, and future Federation / Resource Access contracts
 
 ## 1. Purpose
