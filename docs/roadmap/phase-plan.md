@@ -29,7 +29,7 @@ Exit status: **Accepted**. This does not accept ADRs or authorize runtime implem
 
 ## Phase 1 — Core Specifications
 
-**Current repository evidence (2026-12-16):** Node v0.1.12 Draft (106 requirements / 58 scenarios), Capability v0.1.7 Draft (98 requirements / 55 scenarios), and Task v0.1.8 Draft (140 requirements / 82 scenarios), Common Error Model v0.1.0 Draft, and Conformance Harness v0.1.0 Draft have been created. The semantic vector package v0.7.0 contains 104 vectors referencing 68/366 normative requirements (18.6%); full conformance remains incomplete. All remain subject to cross-specification review and explicit owner acceptance.
+**Current repository evidence (2026-12-16):** Node v0.1.12 Draft (106 requirements / 58 scenarios), Capability v0.1.7 Draft (98 requirements / 55 scenarios), and Task v0.1.8 Draft (140 requirements / 82 scenarios), Common Error Model v0.1.0 Draft, and Conformance Harness v0.1.0 Draft have been created. The semantic vector package v0.7.0 contains 104 vectors referencing 68/366 normative requirements (18.6%); the requirement coverage matrix confirms all 366 requirements have conformance scenarios, but full executable fixture coverage remains incomplete. All remain subject to cross-specification review and explicit owner acceptance.
 
 Design, review and publish the following normative specifications in dependency order:
 
