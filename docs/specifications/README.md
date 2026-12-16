@@ -10,7 +10,7 @@ This directory contains the normative protocol contracts for independent PACN im
 |---|---:|---|---|
 | [Node](node-specification.md) | 0.1.12 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
 | [Capability](capability-specification.md) | 0.1.7 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
-| [Task](task-specification.md) | 0.1.8 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
+| [Task](task-specification.md) | 0.1.9 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
 | [Common Error Model](common-error-model.md) | 0.1.0 | Draft | Shared error categories, validation phases, and primary/secondary cause semantics |
 
 ## Conformance specifications
@@ -18,7 +18,7 @@ This directory contains the normative protocol contracts for independent PACN im
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
-| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.1 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
+| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.10 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
 ## Dependency and authority
 
@@ -63,7 +63,11 @@ Independent implementations must demonstrate conformance through externally obse
 
 ## Initial semantic vectors
 
-[Core semantic conformance vectors v0.7.0](../conformance/core-semantic-test-vectors.md) provide language-neutral examples for shared identifiers, domain-scoped Node/Task/Attempt references, Node identity/lifecycle/roles, Capability predicate/freshness evaluation, and Task Attempt concurrency/reconciliation semantics. They are Draft fixtures, not yet the complete accepted conformance suite.
+[Core semantic conformance vectors v1.4.0](../conformance/core-semantic-test-vectors.md) provide 187 human-readable language-neutral cases across the current Node, Capability, Task, and Common Error Model drafts, including Claim/Lease expiry and renewal races. They are review vectors, not machine-executable fixtures or proof of implementation conformance. They are Draft fixtures, not yet the complete accepted conformance suite.
+
+## Active adversarial design review
+
+[Claim, Worker Recovery, and External Resource Fencing Review](../reviews/claim-recovery-and-external-fencing-review.md) records the current cross-domain authority, partition recovery, and downstream resource-fencing gaps. These are follow-up system-contract topics; they do not silently extend the current Task lease contract.
 
 ## Review status and acceptance
 
