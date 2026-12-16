@@ -48,7 +48,7 @@ Node metadata and the Threat Model input list still referred to Task v0.1.8 whil
 
 ### G1-F02 — Conformance status wording was stale
 
-The Conformance Harness draft still reported 104 vectors and 366 requirements. The current baseline is 187 human-readable vectors and 372 requirement references. The wording is updated to distinguish reference coverage from executable coverage.
+The Conformance Harness draft still reported 104 vectors and 366 requirements. The current baseline is 188 human-readable vectors and 372 requirement references. The wording is updated to distinguish reference coverage from executable coverage.
 
 ### G1-F03 — System-contract dependencies are intentional, not core blockers
 
@@ -89,7 +89,7 @@ G1 remains open until the four owner-acceptance items are completed.
 | Common Error Model | 0.1.0 | 22 | 12 |
 | **Total** | | **372** | **213** |
 
-The semantic vector package contains 187 human-readable vectors. All 372 requirements have scenario and vector references in the current matrix. This does not establish exhaustive testing, machine-executable fixture coverage, implementation conformance or interoperability.
+The semantic vector package contains 188 human-readable vectors. All 372 requirements have scenario and vector references in the current matrix. This does not establish exhaustive testing, machine-executable fixture coverage, implementation conformance or interoperability.
 
 ## 7. Next action
 
