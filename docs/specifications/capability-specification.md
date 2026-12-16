@@ -1,0 +1,391 @@
+# PACN Capability Specification
+
+- Specification ID: PACN-CAPABILITY
+- Version: 0.1.0
+- Status: **Draft — not accepted**
+- Document class: Normative draft
+- Date: 2026-12-16
+- Depends on: Design Foundation v1.0; Node Specification v0.1.x
+- Related specifications: Task, Scheduling, Security, Communication, Execution, Artifact
+
+> This document defines portable capability semantics, not a wire format or implementation. Normative requirements are proposed until the project owner accepts this specification. Implementations may use any language, database, schema language, transport, or collection mechanism if externally observable behavior conforms.
+
+## 1. Purpose and scope
+
+The Capability Specification defines how PACN describes, publishes, observes, queries, evaluates, and expires capabilities and resource observations associated with Nodes and other explicitly typed subjects.
+
+A capability is a machine-readable statement about a subject's supported function, resource, property, or constraint. Capability information is evidence for compatibility and placement decisions. It is not an authorization grant, a trust assertion, or a promise that a resource will remain available.
+
+### 1.1 In scope
+
+- Capability identifiers and namespace ownership.
+- Typed values, units, constraints, and extensibility.
+- Separation of inventory facts, runtime observations, and execution policy.
+- Provenance, authority, freshness, confidence, and observation scope.
+- Capability state distinctions and absence semantics.
+- Snapshot, update, withdrawal, conflict, and query behavior.
+- Requirements matching semantics consumed by the Task and Scheduling specifications.
+- Compatibility and conformance requirements.
+
+### 1.2 Out of scope
+
+- Node identity and administrative lifecycle (Node Specification).
+- Whether a principal may use a capability or submit a task (Security Specification).
+- Scheduling algorithms, scoring, placement fairness, and reservation strategy (Scheduling Specification).
+- How a capability is measured on a particular OS or hardware platform.
+- Transport, serialization, API routes, database layout, polling frequency, and telemetry vendor.
+- Executor implementation, sandboxing, and task launch mechanics (Execution Specification).
+
+## 2. Normative language and requirement identifiers
+
+MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT, and MAY are normative terms. Requirements use stable identifiers `CAP-REQ-nnn`. Conformance scenarios use `CAP-CONF-nnn`.
+
+An implementation claiming conformance MUST state the exact specification version and any optional profile or extension it supports. A claim of support for an extension MUST identify its namespace and version.
+
+## 3. Terminology
+
+| Term | Definition |
+|---|---|
+| Subject | A Node or another subject type explicitly defined by an extension/profile. |
+| Capability definition | The stable meaning and value contract associated with a capability identifier. |
+| Capability assertion | A statement that a subject supports, has, or exposes a capability. |
+| Observation | A time-bounded measurement or report about a dynamic property or resource. |
+| Inventory fact | Administrator-maintained or imported information about an asset; not proof of current runtime state. |
+| Policy | An authority-controlled decision about permitted use, quota, or exposure; not a capability assertion. |
+| Provenance | The source and method by which a fact or observation was obtained. |
+| Freshness | Whether an observation is recent enough for a declared purpose. |
+| Confidence | A source's stated confidence or measurement quality, not an authorization level. |
+| Capability requirement | A predicate a task or consumer needs a candidate subject to satisfy. |
+| Extension namespace | A namespace controlled by a named authority or explicitly delegated by it. |
+
+## 4. Capability model and separation of concerns
+
+PACN MUST preserve three distinct information classes:
+
+1. **Inventory facts** — relatively stable asset or administrator-maintained facts, such as a platform family, CPU architecture, installed device inventory, or an administrator label.
+2. **Observed capabilities and resources** — runtime-reported facts such as free memory, current disk space, accelerator availability, toolchain version, health, load, and observation time.
+3. **Execution policy** — authority-controlled decisions such as whether a principal may use a capability, allowed task classes, concurrency quotas, egress rules, and resource ceilings.
+
+These classes may be stored together or separately, but their authority and semantics MUST remain distinguishable.
+
+**CAP-REQ-001** An implementation MUST distinguish inventory facts, runtime observations, and execution policy.
+
+**CAP-REQ-002** A capability assertion MUST identify its subject; for Node-scoped assertions the subject MUST reference a Node identity defined by the Node Specification.
+
+**CAP-REQ-003** A capability assertion MUST NOT by itself establish trust, role assignment, authorization, or permission to execute a task.
+
+**CAP-REQ-004** Imported inventory data MUST be identified as imported or externally sourced and MUST NOT be silently promoted to an authenticated runtime observation.
+
+**CAP-REQ-005** A self-reported capability MUST be distinguishable from an administrator-authoritative policy decision.
+
+**CAP-REQ-006** An implementation MUST permit a subject to publish no capability data, partial capability data, or only the capabilities relevant to an authorized audience.
+
+**CAP-REQ-007** Capability publication MUST NOT require disclosure of unrelated personal inventory, private network topology, hardware serial numbers, or other sensitive identifiers.
+
+## 5. Capability identifiers and namespaces
+
+A capability identifier is a stable protocol key, not a display label. Identifiers are case-sensitive and MUST be compared exactly.
+
+The base namespace is `pacn:`. The namespace authority reserves and controls identifiers in that namespace. Extensions MUST use a namespace controlled by their defining authority or explicitly delegated to it. A bare word or vendor-specific label without a namespace is not a portable capability identifier.
+
+Examples (illustrative vocabulary; an identifier's presence does not mean every implementation supports it):
+
+- `pacn:compute.cpu.arch`
+- `pacn:compute.cpu.logical_count`
+- `pacn:compute.memory.total_bytes`
+- `pacn:compute.memory.available_bytes`
+- `pacn:compute.gpu.vendor`
+- `pacn:compute.gpu.vram_bytes`
+- `pacn:media.decode.hevc`
+- `pacn:media.encode.av1`
+- `pacn:toolchain.xcode`
+- `pacn:toolchain.python`
+- `pacn:storage.artifact.read`
+- `pacn:storage.artifact.write`
+
+**CAP-REQ-008** Every capability assertion and requirement MUST use a fully qualified, namespaced identifier.
+
+**CAP-REQ-009** Identifiers MUST be stable, case-sensitive, and independent of localized display names.
+
+**CAP-REQ-010** The base `pacn:` namespace MUST be controlled by the PACN specification authority; implementations MUST NOT invent new base-namespace meanings.
+
+**CAP-REQ-011** An extension capability MUST be defined by a versioned profile or extension specification that controls or is explicitly delegated the namespace.
+
+**CAP-REQ-012** An unknown identifier MUST be preserved when safe to do so but MUST NOT be interpreted as a known capability or permission.
+
+**CAP-REQ-013** A capability definition MUST specify its semantic type, value domain, unit where applicable, comparison behavior, and whether it represents a static fact, dynamic observation, or policy-controlled property.
+
+**CAP-REQ-014** Implementations MUST NOT infer capability equivalence from similar names, vendor labels, or display text.
+
+### 5.1 Identifier and definition stability
+
+A capability definition's meaning MUST NOT change incompatibly while retaining the same identifier and definition version. An incompatible meaning requires a new identifier or a new major definition version with an explicit compatibility rule. Display labels and descriptions MAY be localized without changing protocol identity.
+
+## 6. Value model
+
+The protocol defines semantic value types without requiring JSON, Protocol Buffers, CBOR, SQL, or another encoding.
+
+Supported conceptual types:
+
+| Type | Semantics | Example |
+|---|---|---|
+| Boolean | true/false property | hardware decode support |
+| Integer | exact whole number | logical CPU count |
+| Decimal | numeric quantity where fractional precision matters | utilization ratio |
+| String | defined textual value | architecture name |
+| Enumeration | one value from a declared set | OS family |
+| Byte quantity | non-negative integer number of bytes | memory capacity |
+| Version | structured version with declared comparison rules | toolchain version |
+| Set | unordered collection of distinct typed values | supported codec profiles |
+| Object | schema-defined structured value with named members | GPU device descriptor |
+| Range | lower/upper bound with explicit inclusivity | supported resolution |
+| Boolean feature | supported / not supported assertion with state semantics | media decoder feature |
+
+**CAP-REQ-015** A capability definition MUST declare its value type and validation constraints.
+
+**CAP-REQ-016** Quantities representing bytes MUST use bytes as the canonical semantic unit; display units MUST NOT alter the stored or compared value.
+
+**CAP-REQ-017** Time values MUST identify an unambiguous instant and MUST be comparable across implementations; implementations SHOULD use UTC-based timestamps.
+
+**CAP-REQ-018** Version comparisons MUST follow the version scheme declared by the capability definition; lexical string comparison MUST NOT be assumed.
+
+**CAP-REQ-019** A consumer MUST reject or mark invalid a value that violates the declared type or constraints; it MUST NOT silently coerce an invalid value into a different meaning.
+
+**CAP-REQ-020** An implementation MUST preserve the distinction between a missing field and an explicit zero, false, empty set, or null value where the encoding supports those distinctions.
+
+**CAP-REQ-021** A structured capability value MUST define the meaning of each member that participates in matching; unspecified members MUST NOT be assigned guessed semantics.
+
+## 7. Assertion and observation semantics
+
+A capability assertion SHOULD be modeled conceptually with the following information. Implementations may represent these fields differently while preserving the semantics.
+
+| Member | Required semantics |
+|---|---|
+| subject | Subject type and stable subject identifier |
+| capability_id | Fully qualified capability identifier |
+| definition_version | Version of the capability definition |
+| value | Typed value conforming to the definition |
+| information_class | inventory_fact, runtime_observation, or policy |
+| state | One of the defined assertion states |
+| source | Provenance category and source identity where disclosable |
+| observed_at | Time the value was observed or established |
+| valid_until / freshness | Explicit expiry or a declared freshness policy |
+| scope | Function, device, service, or interaction scope to which it applies |
+| confidence | Optional source quality indicator with defined semantics |
+| revision | Monotonic or otherwise unambiguous assertion revision within its subject/key scope |
+
+**CAP-REQ-022** A runtime observation MUST include an observation time and source or provenance reference.
+
+**CAP-REQ-023** An implementation MUST distinguish when a value was observed from when it was received, stored, or last synchronized.
+
+**CAP-REQ-024** A dynamic observation MUST have a freshness rule, explicit expiry, or an explicit declaration that freshness is implementation-defined and unsuitable for decisions requiring bounded freshness.
+
+**CAP-REQ-025** A consumer MUST NOT treat a stale observation as current evidence for a decision that requires fresh evidence.
+
+**CAP-REQ-026** A dynamic resource observation used for task placement MUST be revalidated by the Worker or execution authority before the task starts, unless a later accepted specification defines an equivalent reservation guarantee.
+
+**CAP-REQ-027** An observation MUST identify its scope when a capability can differ by device, process, service, role, executor, or interaction.
+
+**CAP-REQ-028** A consumer MUST NOT generalize a scoped observation to a broader scope without an explicit definition permitting that aggregation.
+
+**CAP-REQ-029** Confidence MUST NOT be interpreted as authorization, trust, or a probability unless the capability definition explicitly defines the scale and semantics.
+
+**CAP-REQ-030** Implementations MUST be able to identify the provenance class of inventory imports, administrator assertions, and subject-reported observations.
+
+## 8. Capability states and absence semantics
+
+The following states are distinct and MUST NOT be collapsed:
+
+| State | Meaning | Matching consequence |
+|---|---|---|
+| supported | Subject asserts the capability with a valid value | May match if value, freshness, scope, and policy checks pass |
+| unsupported | Subject explicitly reports that the capability is not supported | Does not match a positive requirement |
+| unavailable | Capability exists but cannot currently be used or observed for the stated scope | Does not match a current availability requirement |
+| unknown | No reliable conclusion is available | Does not satisfy a requirement that needs proof |
+| not-authorized | The capability may exist, but the requester is not permitted to learn or use it | Must not be exposed as unsupported; request is denied or redacted according to policy |
+| invalid | Assertion violates its definition or integrity/provenance requirements | Must not be used for matching |
+
+Absence of an assertion is not equivalent to unsupported. A consumer may have no data, insufficient permission to view it, or an implementation that does not collect it.
+
+**CAP-REQ-031** Implementations MUST preserve the six states above where applicable.
+
+**CAP-REQ-032** Missing capability data MUST be treated as unknown for matching unless an explicit definition specifies another safe interpretation.
+
+**CAP-REQ-033** Not-authorized MUST remain distinguishable from unsupported and unavailable to the authorized decision-maker, without leaking protected capability details to the requester.
+
+**CAP-REQ-034** Invalid assertions MUST NOT be used as positive matching evidence.
+
+**CAP-REQ-035** An implementation MUST NOT infer support from a Node role, hardware model, inventory label, operating-system family, or another capability unless an explicit capability definition establishes that implication.
+
+## 9. Capability inventory, updates, and withdrawal
+
+An implementation MAY publish complete snapshots, incremental updates, or both. The method is implementation- and communication-profile-specific, but observable merge and deletion semantics MUST be unambiguous.
+
+**CAP-REQ-036** A capability snapshot MUST identify the subject and the snapshot's revision or observation time.
+
+**CAP-REQ-037** A consumer MUST be able to distinguish a complete snapshot from a partial update.
+
+**CAP-REQ-038** Omission from a partial update MUST NOT be interpreted as withdrawal.
+
+**CAP-REQ-039** Withdrawal MUST be explicit or result from an explicitly defined expiry rule.
+
+**CAP-REQ-040** A newer accepted assertion MUST supersede an older assertion only within the same subject, capability identifier, definition version, and scope unless a definition specifies otherwise.
+
+**CAP-REQ-041** Implementations MUST detect or explicitly surface conflicting assertions from sources with different authority or provenance; they MUST NOT silently select a value using an undocumented precedence rule.
+
+**CAP-REQ-042** An implementation MUST retain enough revision or ordering information to prevent an older delayed update from silently overwriting a newer assertion.
+
+**CAP-REQ-043** Node suspension, revocation, or retirement MUST prevent the Node's assertions from being treated as current eligible Worker evidence; historical assertions MAY be retained under policy for audit.
+
+**CAP-REQ-044** Capability withdrawal or expiry MUST NOT be interpreted as Node identity deletion or Node lifecycle transition.
+
+## 10. Matching requirements
+
+A capability requirement is a typed predicate over one capability identifier and, where applicable, its value, scope, freshness, and provenance.
+
+The base matching outcomes are:
+
+- **match** — sufficient valid evidence satisfies the predicate.
+- **no_match** — valid evidence proves the predicate is false.
+- **indeterminate** — evidence is absent, stale, unknown, conflicting, or insufficient.
+- **not_authorized** — the requester or decision-maker lacks permission to inspect or use the relevant information.
+- **invalid_requirement** — the requirement is malformed, unsupported in a mandatory way, or internally contradictory.
+
+A Task Specification MAY define a higher-level expression that combines predicates, but it MUST preserve these distinctions.
+
+**CAP-REQ-045** A requirement MUST identify the capability identifier and a typed predicate supported by that capability definition.
+
+**CAP-REQ-046** A consumer MUST NOT treat indeterminate as match.
+
+**CAP-REQ-047** Numeric comparisons MUST use canonical units and the declared numeric domain.
+
+**CAP-REQ-048** Version, range, set, and structured-object comparisons MUST follow the capability definition rather than implementation-specific coercion.
+
+**CAP-REQ-049** A matching decision MUST consider the observation's state, freshness, provenance requirements, and scope in addition to its value.
+
+**CAP-REQ-050** Capability matching MUST NOT grant authorization to execute a task, access a resource, or use a credential.
+
+**CAP-REQ-051** A Worker MUST revalidate volatile requirements immediately before execution and MUST reject or return an explicit unsatisfied-requirement outcome if they no longer hold.
+
+**CAP-REQ-052** A scheduler or consumer MUST report whether a candidate was excluded because of no_match, indeterminate, not_authorized, invalid_requirement, or a separate Node/Task policy decision, subject to information-disclosure policy.
+
+## 11. Resource observations
+
+Resource values are observations, not reservations. CPU count, free memory, free disk, GPU memory, queue depth, thermal status, and current load can change between publication and task start.
+
+**CAP-REQ-053** Resource observations MUST identify the resource scope and measurement time.
+
+**CAP-REQ-054** A free/available resource value MUST NOT be interpreted as reserved capacity.
+
+**CAP-REQ-055** A consumer MUST account for the possibility that multiple tasks observe the same free capacity concurrently.
+
+**CAP-REQ-056** A Worker MUST perform a final resource check before launching a task when the task declares a minimum resource requirement or enforceable resource budget.
+
+**CAP-REQ-057** If a resource limit cannot be enforced, the Worker MUST NOT claim that the limit was enforced; it MUST reject the task or report a defined enforcement limitation.
+
+**CAP-REQ-058** Total capacity, currently available capacity, configured quota, and reserved capacity MUST be represented as different semantics.
+
+**CAP-REQ-059** A measurement failure MUST produce unknown or invalid evidence, not a fabricated zero or a stale value presented as current.
+
+## 12. Privacy, visibility, and authority
+
+**CAP-REQ-060** Capability visibility MUST be subject to authorization and data-minimization policy.
+
+**CAP-REQ-061** A requester MUST NOT receive protected capability values merely because those values influence an internal placement decision.
+
+**CAP-REQ-062** Implementations MUST avoid publishing precise device identifiers, personal inventory, private network topology, or detailed telemetry unless necessary and authorized.
+
+**CAP-REQ-063** Capability sources and authority MUST be explicit enough for a decision-maker to distinguish administrator policy from self-reported evidence.
+
+**CAP-REQ-064** A Worker or Node MUST NOT gain additional authority by publishing a capability, changing a reported value, or claiming a capability namespace.
+
+## 13. Compatibility and extension behavior
+
+**CAP-REQ-065** Implementations MUST identify the Capability Specification version and supported capability definition versions relevant to an interaction.
+
+**CAP-REQ-066** Unknown optional capability identifiers MAY be ignored for matching while being preserved for forwarding or diagnostics where safe.
+
+**CAP-REQ-067** An unknown mandatory capability requirement MUST produce an explicit unsupported/invalid-requirement outcome; it MUST NOT be silently ignored.
+
+**CAP-REQ-068** An implementation MUST NOT claim conformance to an extension it does not implement.
+
+**CAP-REQ-069** A change to the meaning, type, unit, or comparison behavior of an existing capability definition MUST follow the versioning rules in Section 5.1.
+
+## 14. Cross-specification contract
+
+| Concern | Authority | Capability contract |
+|---|---|---|
+| Subject identity, Node lifecycle and roles | Node | Reference stable subject identity; do not redefine it |
+| Capability names, values, provenance and freshness | Capability | Normative authority |
+| Task requirements | Task | Express predicates using Capability semantics |
+| Candidate ranking and placement | Scheduling | Consume match outcomes; do not reinterpret unknown as match |
+| Trust, visibility and permission | Security | Capability assertions never grant authority |
+| Measurement and enforcement | Execution / platform profile | Report what can actually be observed or enforced |
+| Encoding, exchange and version negotiation | Communication | Preserve the semantics defined here |
+
+Inventory facts, observed capabilities, and execution policy MUST remain separate even when exposed through a combined record. Node roles MUST NOT be encoded as capabilities, and capabilities MUST NOT be used as role assignments.
+
+## 15. Conformance requirements and scenarios
+
+A conforming implementation MUST implement all applicable normative requirements and demonstrate externally observable behavior. Tests MUST NOT depend on a particular programming language, database, schema language, transport, or hardware vendor.
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| CAP-CONF-001 | Publish a capability for an enrolled Node | Assertion is attributable to the exact Node identity and scope |
+| CAP-CONF-002 | Import inventory data for a device | Data remains marked as inventory provenance and does not become an authenticated observation |
+| CAP-CONF-003 | Publish a capability with an unqualified identifier | Assertion is rejected as non-portable |
+| CAP-CONF-004 | Publish an extension identifier in an unauthorized namespace | Extension is rejected or retained as unknown; no authority is inferred |
+| CAP-CONF-005 | Publish an unknown namespaced capability | Consumer does not guess its meaning or treat it as a known capability |
+| CAP-CONF-006 | Submit a value with the wrong declared type or unit | Value is rejected or marked invalid; no silent coercion occurs |
+| CAP-CONF-007 | Omit a capability from a partial update | Existing assertion is not withdrawn |
+| CAP-CONF-008 | Withdraw a capability explicitly | Consumers stop treating it as current positive evidence |
+| CAP-CONF-009 | Deliver an older update after a newer revision | Older data does not silently overwrite newer data |
+| CAP-CONF-010 | Publish stale free-memory data for a task requiring current memory | Evidence is indeterminate and does not satisfy the requirement |
+| CAP-CONF-011 | Report capability state unsupported | Positive requirement does not match |
+| CAP-CONF-012 | Report capability state unavailable | Current-use requirement does not match; capability is not mislabeled unsupported |
+| CAP-CONF-013 | Omit a capability assertion entirely | Consumer treats it as unknown, not unsupported or supported |
+| CAP-CONF-014 | Hide a capability from an unauthorized requester | Requester does not learn the protected value; authorized decision remains not-authorized |
+| CAP-CONF-015 | Publish a capability with a scoped observation for one device or service | It is not generalized to another scope |
+| CAP-CONF-016 | Publish a self-reported capability that conflicts with an administrator assertion | Conflict and provenance are surfaced; undocumented precedence is not applied |
+| CAP-CONF-017 | Publish a capability indicating a GPU or toolchain | Publication does not grant permission to use it |
+| CAP-CONF-018 | Report free memory and configured memory quota | Values remain distinct and are not treated as reservations |
+| CAP-CONF-019 | Resource changes between scheduling and launch | Worker revalidates and rejects or reports unsatisfied requirements |
+| CAP-CONF-020 | Measurement fails | Result is unknown/invalid rather than fabricated zero or current stale data |
+| CAP-CONF-021 | A Node is suspended or revoked while old capabilities remain stored | Old assertions are not used as current eligible Worker evidence |
+| CAP-CONF-022 | Evaluate numeric, version, set, and range predicates | Results follow declared type, unit, and comparison semantics |
+| CAP-CONF-023 | Evaluate a requirement with insufficient or conflicting evidence | Result is indeterminate, not match |
+| CAP-CONF-024 | Evaluate a requirement requiring an unsupported mandatory definition version | Explicit compatibility/unsupported outcome is returned |
+| CAP-CONF-025 | Publish private topology or hardware identifiers without authorization | Sensitive information is not exposed |
+| CAP-CONF-026 | Claim a role by publishing a similarly named capability | Capability does not create or modify Node role assignment |
+
+### 15.1 Requirement traceability
+
+| Requirement IDs | Conformance coverage |
+|---|---|
+| CAP-REQ-001–007 | CAP-CONF-001, 002, 014, 025 |
+| CAP-REQ-008–014 | CAP-CONF-003, 004, 005, 026 |
+| CAP-REQ-015–021 | CAP-CONF-006, 018, 022 |
+| CAP-REQ-022–030 | CAP-CONF-009, 010, 015, 016, 020 |
+| CAP-REQ-031–035 | CAP-CONF-011–014, 017, 023 |
+| CAP-REQ-036–044 | CAP-CONF-007–009, 021 |
+| CAP-REQ-045–052 | CAP-CONF-010, 011, 014, 019, 022–024 |
+| CAP-REQ-053–059 | CAP-CONF-018–020 |
+| CAP-REQ-060–064 | CAP-CONF-014, 017, 025, 026 |
+| CAP-REQ-065–069 | CAP-CONF-004, 005, 024 |
+
+## 16. Open decisions and acceptance checklist
+
+The following remain explicit review items, not implicit permissions to invent incompatible behavior:
+
+- The initial PACN-owned capability catalogue and its definition versions.
+- Whether a future common schema package will publish machine-readable definitions.
+- Standard freshness classes for common resource observations.
+- A canonical representation for compound device inventories and multi-device scopes.
+- Extension namespace registration and delegation governance.
+- Conformance harness bindings and cross-language test vectors.
+
+Acceptance requires review of identifier governance, value semantics, state distinctions, freshness, matching, privacy, requirement traceability, and cross-specification consistency. This document remains Draft until the project owner explicitly accepts it.
+
+## 17. Change control
+
+Changes to accepted capability semantics MUST update the relevant definitions, compatibility rules, conformance scenarios, and Task/Scheduling references. An implementation profile MUST NOT silently redefine a PACN capability identifier.
