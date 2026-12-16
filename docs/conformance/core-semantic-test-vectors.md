@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.9.0
+- Version: 1.0.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
 - Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -276,7 +276,126 @@ The following vectors expand requirement coverage with explicit initial state, i
 - Input: The administrator removes/suspends Client role while retaining Node identity and capability assertions.
 - Expected result: Client role grants no Node-administration/policy authority; individual roles can be removed without deleting Node; role identifiers/meaning remain distinct from capability identifiers.
 
-## 6. Capability matching and freshness vectors
+## 6. Remaining Node cross-boundary, compatibility, security, and audit vectors
+
+### NODE-V-041
+
+- Requirements: NODE-REQ-053, NODE-REQ-054, NODE-REQ-055, NODE-REQ-056, NODE-REQ-057, NODE-REQ-077, NODE-REQ-078, NODE-REQ-079
+- Conformance scenarios: NODE-CONF-019
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.
+- Input: Compare same-Node multi-service, independently enrolled co-resident Nodes, a service needing its own principal, and operation without inventory.
+- Expected result: Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory.
+
+### NODE-V-042
+
+- Requirements: NODE-REQ-058, NODE-REQ-059, NODE-REQ-060, NODE-REQ-061, NODE-REQ-062, NODE-REQ-063
+- Conformance scenarios: NODE-CONF-015
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: Two implementations declare supported Node contract versions and optional metadata; one peer lacks a required semantic.
+- Input: Negotiate declared versions, then test matching software version strings with incompatible semantics, additive optional metadata, unknown mandatory fields, and unsupported required behavior.
+- Expected result: Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade.
+
+### NODE-V-043
+
+- Requirements: NODE-REQ-064, NODE-REQ-065, NODE-REQ-066, NODE-REQ-067, NODE-REQ-100
+- Conformance scenarios: NODE-CONF-016, NODE-CONF-052
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: Node requests can fail during authentication, lifecycle, role, trust, action authorization, or scoped availability checks.
+- Input: Inject each failure separately and inspect Common Error Model category, phase, and response details.
+- Expected result: Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable.
+
+### NODE-V-044
+
+- Requirements: NODE-REQ-068, NODE-REQ-069
+- Conformance scenarios: NODE-CONF-024
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: A Node has an active credential and an authorized rotation process.
+- Input: Rotate credentials, verify the new credential, replay the invalidated credential, and attempt unauthorized disclosure/use.
+- Expected result: Protect credentials against unauthorized disclosure/use; support invalidation in every conforming implementation and support rotation as a recommended capability. Invalidated credentials cannot authenticate the Node.
+
+### NODE-V-045
+
+- Requirements: NODE-REQ-070, NODE-REQ-071, NODE-REQ-072
+- Conformance scenarios: NODE-CONF-024
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: A portable Node record and administrative view contain identity, metadata, private addresses, serials, hardware fingerprints, inventory, and credentials.
+- Input: An authorized administrator requests necessary fields; an ordinary principal requests the portable identity contract.
+- Expected result: Disclose identity and administrative metadata only to authorized principals; minimize collection/publication to declared function needs. Private addresses, serials, fingerprints, personal inventory, and credentials are not required portable Node fields.
+
+### NODE-V-046
+
+- Requirements: NODE-REQ-073, NODE-REQ-074
+- Conformance scenarios: NODE-CONF-024
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: Enrollment, role assignment/removal, suspension, revocation, and retirement events occur under an audit retention policy.
+- Input: Inspect audit records, including secret-bearing input attempts and records after the configured retention boundary.
+- Expected result: All listed changes are auditable. Audit records contain no secrets and follow an explicit retention policy.
+
+### NODE-V-047
+
+- Requirements: NODE-REQ-075
+- Conformance scenarios: NODE-CONF-024
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: A Node advertises Worker role, a capability, hostname, and inventory attribute that it does not possess or is not assigned.
+- Input: A scheduler evaluates eligibility using only self-advertised claims.
+- Expected result: No advertised role, capability, hostname, or inventory attribute grants identity, role assignment, trust, or authorization.
+
+### NODE-V-048
+
+- Requirements: NODE-REQ-080, NODE-REQ-081, NODE-REQ-082
+- Conformance scenarios: NODE-CONF-009
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: One Node has separate observations for Control Plane, Worker, and Storage Endpoint scopes.
+- Input: Control Plane responds, Worker is Unknown, Storage Endpoint is Unavailable; a consumer requests global and scoped Worker status.
+- Expected result: Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. Any aggregate is explicitly derived and cannot replace underlying scoped observations.
+
+### NODE-V-049
+
+- Requirements: NODE-REQ-083, NODE-REQ-084
+- Conformance scenarios: NODE-CONF-022
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: A client/Agent principal submits a Task; a service principal and a Node identity have separate credentials.
+- Input: Present client or service credentials as proof of Node identity, then repeat with an explicit separately authorized identity binding.
+- Expected result: Client and service principals remain distinct from Node identity. Their credentials do not prove Node identity without a separately authorized binding; task submission alone never makes a client a Node.
+
+### NODE-V-050
+
+- Requirements: NODE-REQ-085, NODE-REQ-086, NODE-REQ-087
+- Conformance scenarios: NODE-CONF-018, NODE-CONF-011
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: A Node is retired/revoked and personal inventory may be deleted; the domain supports core and extension roles.
+- Input: Attempt Node ID reuse; present unknown role, extension inside reserved pacn namespace, valid namespaced extension, and all five core identifiers with localized display labels.
+- Expected result: Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct.
+
+### NODE-V-051
+
+- Requirements: NODE-REQ-088, NODE-REQ-089, NODE-REQ-090, NODE-REQ-091, NODE-REQ-092, NODE-REQ-093, NODE-REQ-094
+- Conformance scenarios: NODE-CONF-041, NODE-CONF-042, NODE-CONF-043, NODE-CONF-044, NODE-CONF-045, NODE-CONF-040, NODE-CONF-046
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.
+- Input: Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.
+- Expected result: Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped.
+
+### NODE-V-052
+
+- Requirements: NODE-REQ-097, NODE-REQ-098, NODE-REQ-099
+- Conformance scenarios: NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: Two domains each contain the same bare Node ID and portable references are exchanged among components.
+- Input: Submit complete NodeRef, incomplete reference without Administrative Domain ID, and bare Node ID inside explicit local context and as exported reference.
+- Expected result: Portable NodeRef requires both Administrative Domain ID and Node ID; compare both. Same bare IDs in different domains are distinct. Bare Node ID is usable only in unambiguous local domain context and cannot be persisted, forwarded, or exchanged as a portable reference.
+
+### NODE-V-053
+
+- Requirements: NODE-REQ-106
+- Conformance scenarios: NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058
+- Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
+- Initial state: A lifecycle, role, or status event ID/revision has already been accepted.
+- Input: Replay the same event ID/revision with different semantic content, including a delayed conflicting event with later wall-clock receive time.
+- Expected result: Surface state_conflict. Neither arrival order nor wall-clock time may silently select authoritative state.
+
+## 7. Capability matching and freshness vectors
 
 Unless otherwise stated, the assertion is valid, supported, in scope, authorized for inspection, and has the required definition version.
 
@@ -316,7 +435,7 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | CAP-V-032 | Compare opaque tokens 1.10 and 1.9 | No lexical/numeric ordering is inferred | CAP-REQ-091, 095 |
 | CAP-V-033 | Extension declares compatibility for exact pair 1.2 → 1.3 | Only that exact pair and its declared semantics are accepted | CAP-REQ-097 |
 
-## 7. Task lifecycle, attempt, and reconciliation vectors
+## 8. Task lifecycle, attempt, and reconciliation vectors
 
 | Vector | Current state / input | Expected | Requirements |
 |---|---|---|---|
@@ -366,7 +485,7 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | ERR-V-011 | Extension error includes unknown local detail code | Core primary category remains interpretable | ERR-REQ-021, 022 |
 | ERR-V-012 | Task result is cancelled | cancelled is a result outcome, not an error category | ERR-REQ-001, 002 |
 
-## 8. Vector governance
+## 9. Vector governance
 
 - Vector IDs are stable within this document. Changed expected outcomes require a reviewed vector revision.
 - Every vector MUST cite the normative requirement(s) it verifies.
