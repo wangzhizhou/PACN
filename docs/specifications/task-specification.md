@@ -47,6 +47,11 @@ An implementation claiming conformance MUST identify the exact Task Specificatio
 | Task | A durable logical request for a bounded unit of work. |
 | Submitter | An authenticated principal that requests task creation; not necessarily a Node. |
 | Task ID | Stable identifier for one logical task within its administrative domain. |
+| Administrative Domain ID | The stable identifier for the domain in which a Task or Node identity is scoped. |
+| NodeRef | The Node Specification's exact pair of Administrative Domain ID and Node ID. |
+| TaskRef | The exact pair of Administrative Domain ID and Task ID. |
+| AttemptRef | The TaskRef plus the Attempt ID scoped to that Task. |
+| PrincipalRef | A Security-defined typed reference to a submitting or acting principal; Task does not define its categories. |
 | Idempotency key | Submitter-scoped key used to recognize repeated submission of the same logical request. |
 | Attempt | One authorized execution try associated with a Task. |
 | Executor | A named, versioned implementation capability that performs a defined task class. |
