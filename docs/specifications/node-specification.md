@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -51,7 +51,7 @@ Each normative requirement has a stable identifier. Implementations claiming con
 | Administrative domain | A PACN deployment boundary within which Node identity, policy, and lifecycle are administered. |
 | Node | A logical participant registered or recognized in an administrative domain. |
 | Node ID | An opaque, stable identifier for a logical Node within its identity scope. |
-| Node agent | An implementation component that represents or manages a Node. It may be a process, service, embedded component, or remote adapter. |
+| Node agent | An implementation component that represents or manages a Node. It may be a process, service, embedded component, or remote adapter. |\n| Service / process | A component running within or on behalf of a Node; it is not automatically a separate Node identity. |\n| Host / asset | A physical or virtual computing resource that may host one or more Nodes. |
 | Enrollment | The controlled process by which a candidate Node establishes an identity relationship with an administrative domain. |
 | Registration | Recording a Node identity and its administrative metadata in the domain. Registration alone does not authorize execution. |
 | Trust | An administrative assessment that an identity and its credentials are acceptable for specified interactions. |
@@ -85,7 +85,7 @@ Node IDs are scoped to an administrative domain unless a future federation speci
 
 **NODE-REQ-008** Implementations that support federation MUST preserve the originating identity scope when exchanging Node references; they MUST NOT assume that a bare Node ID is globally unique.
 
-**NODE-REQ-009** Implementations MUST NOT require a particular identifier algorithm, textual encoding, or identifier authority as a condition of conformance, provided the identity requirements above are met.
+**NODE-REQ-009** Implementations MUST NOT require a particular identifier algorithm, textual encoding, or identifier authority as a condition of conformance, provided the identity requirements above are met.\n\n**NODE-REQ-076** A Node identity MUST represent one independently administered PACN participation and policy boundary, not necessarily one host or one process.\n\n**NODE-REQ-077** Multiple services or processes that share the same Node identity and administrative policy boundary MUST NOT be treated as separate Nodes solely because they are separate processes.\n\n**NODE-REQ-078** Separate logical Nodes MAY be hosted on the same asset when they have independently managed identity and authorization boundaries.\n\n**NODE-REQ-079** A service or process requiring an independently authenticated principal without an independent Node lifecycle MUST be modeled by the Security Specification, not by inventing an additional Node identity.
 
 ### 4.3 Identity provenance
 
@@ -236,7 +236,7 @@ Suggested generic status values:
 
 **NODE-REQ-043** A status change MUST NOT silently alter the Node's administrative lifecycle or assigned roles.
 
-**NODE-REQ-044** An implementation MUST expose enough information to distinguish an explicit administrative disablement from a transient communication failure.
+**NODE-REQ-044** An implementation MUST expose enough information to distinguish an explicit administrative disablement from a transient communication failure.\n\n**NODE-REQ-080** An operational status observation MUST identify, directly or by reference, the Node and the interaction, role, or service scope to which it applies.\n\n**NODE-REQ-081** An implementation MUST NOT infer that a Node is globally Online merely because one of its functions is responsive.\n\n**NODE-REQ-082** A derived aggregate status MUST be identified as derived and MUST NOT replace the underlying scoped observations.
 
 ## 9. Node roles
 
@@ -421,7 +421,7 @@ These questions are intentionally unresolved in this draft and require review be
 - [ ] Discovery, enrollment, registration, trust, and authorization are separate.
 - [ ] Administrative lifecycle is separate from operational status.
 - [ ] Roles are policy-assigned responsibilities, not capabilities or hardware classes.
-- [ ] Multiple roles and multiple logical Nodes per physical asset are addressed.
+- [ ] Multiple roles and multiple logical Nodes per physical asset are addressed.\n- [ ] Node identity represents an independent participation and policy boundary; service/process identities are not conflated with Node identities.\n- [ ] Operational status is scoped to the function or interaction observed.\n- [ ] Retirement prevents ID reuse while allowing unnecessary personal metadata to be deleted.
 - [ ] Inventory, runtime observations, and execution policy are not conflated.
 - [ ] Security, privacy, recovery, and compatibility behavior are testable.
 - [ ] Requirements have stable IDs and map to conformance scenarios.
