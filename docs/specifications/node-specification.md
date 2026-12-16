@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.4
+- Version: 0.1.5
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -273,15 +273,23 @@ Suggested observation values:
 
 A role describes a Node's assigned responsibility. A role is not a hardware class, operating system, capability declaration, or security credential.
 
-Initial role vocabulary:
+### 9.1 Core role identifiers
 
-| Role | Responsibility |
-|---|---|
-| Control Plane | Hosts or participates in coordination functions such as registry, gateway, or scheduling |
-| Worker | Can be considered for approved task execution, subject to capability and execution policy |
-| Storage Endpoint | Exposes explicitly authorized artifact or data storage operations |
-| *(No core Client role)* | A submitting Agent or API client is a principal, not necessarily a Node; it is modeled separately from Node identity. |
-| Gateway / Relay | Provides a bounded communication or protocol mediation function |
+PACN core roles use stable, machine-readable, namespaced identifiers. The identifier is the normative value exchanged and stored by implementations; the display name is for human-readable presentation and MAY be localized.
+
+| Role identifier | Display name | Responsibility |
+|---|---|---|
+| `pacn:control-plane` | Control Plane | Hosts or participates in coordination functions such as registry, policy administration, or scheduling |
+| `pacn:worker` | Worker | Can be considered for approved task execution, subject to capability and execution policy |
+| `pacn:storage-endpoint` | Storage Endpoint | Exposes explicitly authorized artifact or data storage operations |
+| `pacn:gateway` | Gateway | Provides an authorized ingress/egress boundary between PACN and another network, administrative environment, or protocol domain |
+| `pacn:relay` | Relay | Forwards or relays PACN communications between participants without necessarily acting as an ingress/egress policy boundary |
+ 
+Gateway and Relay are distinct roles and MUST NOT be treated as synonyms. A Node MAY hold both roles only when each responsibility is separately assigned and authorized.
+
+There is no core Client role. A submitting Agent or API client is a principal, not necessarily a Node; it is modeled separately from Node identity.
+
+The identifier strings above are stable protocol identifiers. Implementations MUST compare and exchange these identifiers as exact, case-sensitive values and MUST NOT derive them from localized display names. A future specification may define an explicit, versioned identifier migration, but implementations MUST NOT silently rename or reinterpret an existing core identifier.
 
 Roles may be extended by future specifications or deployment profiles. The vocabulary above does not require every implementation to support every role. A client that submits or observes tasks is not automatically a Node and MUST be modeled as a client principal. A deployment MAY represent a client host as a Node only when it independently participates in the Node lifecycle and has an assigned Node role.
 
@@ -300,6 +308,8 @@ Roles may be extended by future specifications or deployment profiles. The vocab
 **NODE-REQ-051** Implementations MUST be able to remove or suspend an individual role without necessarily deleting the Node identity.
 
 **NODE-REQ-052** Role names and meanings MUST be distinguishable from capability identifiers. Roles express responsibility; capabilities express what the Node can provide.
+
+**NODE-REQ-087** Implementations MUST use the exact stable identifiers defined in Section 9.1 for the five core roles. Display names MUST NOT be used as protocol identifiers, and Gateway and Relay MUST remain distinct role values.
 
 ## 10. Node and physical asset relationship
 
@@ -450,6 +460,7 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-034 | Request an interaction using a protocol version or required semantic the implementation does not support | The interaction fails with a distinguishable compatibility outcome rather than being misreported as unavailable or unauthorized |
 | NODE-CONF-035 | Retire or revoke a Node, delete personal inventory and operational metadata under retention policy, then attempt to reuse its ID | A minimal non-sensitive tombstone remains and the Node ID cannot be reused |
 | NODE-CONF-036 | Present an unknown or undefined role extension identifier as a basis for elevated access | The role is not treated as valid authority; the implementation requires a namespaced, profile-defined role |
+| NODE-CONF-037 | Exchange all five core roles, including Gateway and Relay, between implementations using localized display names | Stable `pacn:` identifiers are preserved exactly; display-name localization does not change role identity, and Gateway is not conflated with Relay |
 
 ### 15.3 Requirement-to-conformance traceability
 
@@ -475,6 +486,7 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-083–084 | CONF-022, 023 |
 | NODE-REQ-085 | CONF-018, 035 |
 | NODE-REQ-086 | CONF-011, 030, 036 |
+| NODE-REQ-087 | CONF-011, 012, 037 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
 
