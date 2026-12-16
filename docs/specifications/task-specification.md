@@ -1,0 +1,512 @@
+# PACN Task Specification
+
+- Specification ID: PACN-TASK
+- Version: 0.1.0
+- Status: **Draft — not accepted**
+- Document class: Normative draft
+- Date: 2026-12-16
+- Depends on: Design Foundation v1.0; Node Specification v0.1.x; Capability Specification v0.1.x
+- Related specifications: Security, Scheduling, Execution, Communication, Artifact, Observability
+
+> This document defines the portable task contract and externally observable lifecycle. It does not define a wire protocol, API, scheduler algorithm, executor implementation, sandbox mechanism, or artifact-transfer protocol. Normative requirements remain proposals until explicitly accepted by the project owner.
+
+## 1. Purpose and scope
+
+The Task Specification defines how an authorized client requests bounded work from a PACN administrative domain, how the domain validates and tracks that request, how a Worker claims and reports an attempt, and how results, cancellation, retries, and uncertain outcomes are represented.
+
+PACN coordinates tasks; it does not promise transparent CPU/RAM pooling, live process migration, exactly-once execution, or unrestricted remote shell access.
+
+### 1.1 In scope
+
+- Task identity, submitter reference, idempotent submission, and task envelope semantics.
+- Task intent, executor selection constraints, inputs, outputs, and resource requirements.
+- Admission, assignment, claim, lease, execution, cancellation, completion, and reconciliation states.
+- Attempt identity and at-least-once delivery implications.
+- Error categories, retryability, uncertainty, and side-effect reporting.
+- Result and artifact reference semantics.
+- Compatibility, authorization boundaries, and conformance scenarios.
+
+### 1.2 Out of scope
+
+- Principal taxonomy, authentication, credentials, and authorization policy details (Security Specification).
+- Candidate ranking and scheduling algorithms (Scheduling Specification).
+- Executor catalogue, command invocation, isolation, OS-specific process management, and resource enforcement mechanisms (Execution Specification).
+- Artifact transfer, storage API, content scanning, retention, and access-control implementation (Artifact Specification).
+- Transport, message delivery mechanism, API routes, serialization, and cryptographic protocol (Communication Specification).
+
+## 2. Normative language and identifiers
+
+MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT, and MAY are normative terms. Requirements use stable identifiers `TASK-REQ-nnn`; scenarios use `TASK-CONF-nnn`.
+
+An implementation claiming conformance MUST identify the exact Task Specification version and any optional task-class or executor profile it supports.
+
+## 3. Terminology
+
+| Term | Definition |
+|---|---|
+| Task | A durable logical request for a bounded unit of work. |
+| Submitter | An authenticated principal that requests task creation; not necessarily a Node. |
+| Task ID | Stable identifier for one logical task within its administrative domain. |
+| Idempotency key | Submitter-scoped key used to recognize repeated submission of the same logical request. |
+| Attempt | One authorized execution try associated with a Task. |
+| Executor | A named, versioned implementation capability that performs a defined task class. |
+| Worker | A Node assigned and authorized to execute a task attempt. |
+| Claim | A time-bounded assignment accepted by a Worker for one attempt. |
+| Lease | A bounded validity interval for a claim or execution ownership. |
+| Side effect | A change outside the task's isolated transient computation, including external writes, deployments, messages, or persistent mutations. |
+| Uncertain outcome | A state in which the system cannot establish whether execution or side effects occurred. |
+| Reconciliation | A process that resolves an uncertain attempt using authoritative evidence or explicit human review. |
+| Artifact reference | An opaque reference to an input or output object governed by the Artifact Specification. |
+
+## 4. Task conceptual model
+
+A Task is distinct from its submitter, selected Worker, executor, and execution attempt. A Task may have zero or more attempts, but attempts MUST NOT be confused with separate logical tasks.
+
+A task request has five conceptual groups:
+
+1. **Identity and authority references** — Task ID, administrative domain, submitter principal reference, idempotency scope.
+2. **Intent and constraints** — task class, executor requirement, capability predicates, platform constraints, priority hint and deadline.
+3. **Inputs and execution parameters** — typed parameters and authorized input artifact references.
+4. **Resource and side-effect policy** — budgets, workspace scope, network and external side-effect declarations, retry policy.
+5. **Lifecycle and result** — state, attempt history, timestamps, result summary, failure details and output artifact references.
+
+The exact field names and encoding are not mandated, but all required semantics MUST be represented.
+
+**TASK-REQ-001** An implementation MUST distinguish a logical Task from each execution Attempt.
+
+**TASK-REQ-002** Every Task MUST have a stable, domain-scoped Task ID that is not reused for another logical Task.
+
+**TASK-REQ-003** Every accepted Task MUST identify the authenticated submitter principal or an auditable delegated submission authority.
+
+**TASK-REQ-004** A submitter principal MUST NOT be treated as a Node or Worker solely because it submits a Task.
+
+**TASK-REQ-005** Every attempt MUST have a distinct attempt identity or an equivalent unambiguous sequence identity within its Task.
+
+**TASK-REQ-006** A Task MUST reference its administrative domain and MUST NOT be interpreted as globally addressable without an explicit federation contract.
+
+**TASK-REQ-007** Task identity and attempt identity MUST remain stable across retries, reconciliation, and transport redelivery.
+
+## 5. Submission contract
+
+A submit request MUST express the desired work as a declared task class and typed parameters, not as an unrestricted command string.
+
+Conceptual task request information:
+
+| Member | Required semantics |
+|---|---|
+| task_class | Namespaced, policy-recognized kind of work |
+| executor_constraint | Optional executor identifier and version/range constraints |
+| requirements | Capability predicates using Capability Specification semantics |
+| inputs | Typed values and/or authorized Artifact references |
+| parameters | Task-class-defined structured parameters |
+| resource_budget | Requested and enforceable limits with explicit units |
+| side_effects | Declared external effects and required permission scopes |
+| retry_policy | Maximum attempts and rules for safe retry |
+| deadline | Optional absolute deadline or bounded duration with defined start point |
+| priority | Optional policy-bounded hint, not an authorization level |
+| idempotency_key | Submitter-scoped duplicate-submission key |
+
+**TASK-REQ-008** A Task MUST identify a task class using a fully qualified, namespaced identifier.
+
+**TASK-REQ-009** A Task class MUST have a versioned definition that specifies parameter semantics, input/output contract, side-effect expectations, and required executor behavior.
+
+**TASK-REQ-010** A Task MUST NOT rely on a display label or natural-language prompt as the sole machine-readable execution contract.
+
+**TASK-REQ-011** Arbitrary shell commands, unrestricted scripts, or arbitrary uploaded executables MUST NOT be enabled by default.
+
+**TASK-REQ-012** An executor MUST be identified by a stable namespaced identifier and version or an explicitly defined compatibility range.
+
+**TASK-REQ-013** A Task MUST express capability requirements using identifiers, types, predicates, freshness and scope semantics defined by the Capability Specification.
+
+**TASK-REQ-014** A Task MUST distinguish required constraints from optional preferences or ranking hints.
+
+**TASK-REQ-015** A Task MUST identify resource budgets with unambiguous units and distinguish requested resources from limits the Worker can enforce.
+
+**TASK-REQ-016** A Task MUST declare externally visible side effects or explicitly declare that its task-class definition has no external side effects.
+
+**TASK-REQ-017** A Task MUST NOT contain credentials or secrets as ordinary parameters or artifact content unless a separately accepted Security contract authorizes a controlled secret reference mechanism.
+
+**TASK-REQ-018** A Task MUST reference inputs and outputs through typed values or Artifact references; it MUST NOT assume shared filesystem paths between Nodes.
+
+**TASK-REQ-019** A Task submission MUST be validated for structure, task-class support, authorization, policy, and mandatory compatibility before it can be admitted to execution.
+
+**TASK-REQ-020** A Task MUST be rejected before execution when required task-class semantics, mandatory executor constraints, or mandatory capability definitions are unsupported.
+
+### 5.1 Idempotent submission
+
+The idempotency key is scoped to the submitter principal and administrative domain. It prevents accidental creation of multiple logical tasks when a submission is retried due to lost responses; it does not make execution itself exactly-once.
+
+**TASK-REQ-021** A repeated submission with the same submitter scope, idempotency key, and semantically identical request MUST resolve to the same logical Task.
+
+**TASK-REQ-022** Reuse of an idempotency key with a semantically different request MUST be rejected as an idempotency conflict.
+
+**TASK-REQ-023** Idempotency records MUST be retained for a declared period sufficient for the implementation's documented retry behavior; expiry behavior MUST be explicit.
+
+**TASK-REQ-024** A submitter MUST be able to distinguish a newly created Task from a previously accepted Task returned due to duplicate submission.
+
+## 6. Admission and eligibility
+
+Task admission, scheduling eligibility, and execution authorization are separate decisions.
+
+- **Admission** validates whether the domain accepts the request.
+- **Eligibility** determines whether a candidate Worker appears to satisfy role, status, capability, and policy constraints.
+- **Assignment** selects a candidate according to Scheduling policy.
+- **Execution authorization** determines whether the specific principal, Node, executor, task class, resources, inputs, and side effects are permitted.
+- **Launch validation** rechecks volatile evidence and enforceable constraints immediately before execution.
+
+**TASK-REQ-025** Successful admission MUST NOT be represented as proof that a Worker has been selected or execution is authorized.
+
+**TASK-REQ-026** A Worker MUST be a Node with the required assigned role and eligible administrative lifecycle as defined by the Node Specification.
+
+**TASK-REQ-027** Capability match MUST NOT be treated as authorization to execute the Task.
+
+**TASK-REQ-028** A Task MUST NOT be assigned to a Node whose relevant operational observation is stale, unknown, unavailable, or outside the requested interaction scope when current availability is required.
+
+**TASK-REQ-029** A Worker MUST revalidate volatile capability and resource requirements before launch.
+
+**TASK-REQ-030** If a required condition ceases to hold before launch, the attempt MUST NOT start and the reason MUST be reported distinctly from task execution failure.
+
+**TASK-REQ-031** A policy or authorization denial MUST NOT be mislabeled as a capability mismatch or operational unavailability.
+
+**TASK-REQ-032** Unknown, missing, stale, conflicting, or unauthorized evidence MUST NOT be treated as satisfying a required predicate.
+
+## 7. Task lifecycle
+
+The lifecycle describes the logical Task. Attempt-level states and Worker process states are separate.
+
+### 7.1 Task states
+
+| State | Meaning | Terminal |
+|---|---|---|
+| submitted | Request received but admission decision not complete | No |
+| rejected | Request rejected before execution | Yes |
+| queued | Admitted and awaiting assignment | No |
+| assigned | Worker selected; claim not yet accepted | No |
+| running | At least one attempt has started and is executing | No |
+| cancel_requested | Cancellation accepted as a request; execution may continue | No |
+| succeeded | Task completed successfully under its declared result contract | Yes |
+| failed | Task definitively failed and no further attempt is authorized | Yes |
+| cancelled | Task is confirmed stopped according to cancellation semantics | Yes |
+| timed_out | Deadline or execution time limit ended the Task with a known outcome | Yes |
+| expired | Task expired before execution began | Yes |
+| unknown | Outcome cannot currently be determined; reconciliation is required | No |
+| manual_review | Automated reconciliation cannot safely resolve the outcome | No |
+
+Allowed logical transitions:
+
+- submitted → queued | rejected
+- queued → assigned | cancel_requested | expired
+- assigned → queued | running | cancel_requested | unknown
+- running → succeeded | failed | cancel_requested | timed_out | unknown
+- cancel_requested → cancelled | succeeded | failed | timed_out | unknown
+- unknown → succeeded | failed | cancelled | manual_review
+- manual_review → succeeded | failed | cancelled (only through an authorized, auditable resolution)
+
+Terminal states MUST NOT transition to a different terminal state. A new execution after a terminal result requires a new Task, linked by an explicit relationship if needed.
+
+**TASK-REQ-033** Implementations MUST enforce the permitted Task state transitions.
+
+**TASK-REQ-034** Every state transition MUST be attributable to an authorized principal or documented automated policy and MUST have an event time.
+
+**TASK-REQ-035** State changes MUST be monotonic with respect to the recorded event history; delayed messages MUST NOT silently roll back a newer state.
+
+**TASK-REQ-036** A Task MUST NOT be marked succeeded until its task-class-defined success conditions and required result evidence are satisfied.
+
+**TASK-REQ-037** A Task MUST NOT be marked failed when the system only knows that the Worker disconnected and the execution outcome is uncertain.
+
+**TASK-REQ-038** unknown and manual_review MUST NOT be treated as successful, failed, cancelled, or safe-to-retry terminal outcomes.
+
+**TASK-REQ-039** A Task terminal state MUST be immutable. Corrections to erroneous records MUST be represented by an auditable correction or superseding record, not silent mutation.
+
+**TASK-REQ-040** A Task MUST expose enough state and event information for a client to distinguish admission, queueing, assignment, execution, cancellation, completion, and uncertainty.
+
+### 7.2 Attempt states
+
+An attempt has its own state independent of the logical Task:
+
+| Attempt state | Meaning |
+|---|---|
+| created | Attempt record exists but has not been claimed |
+| claimed | A Worker accepted the attempt under a valid claim |
+| preparing | Worker is validating inputs and preparing the execution context |
+| running | Executor has started the task-class operation |
+| succeeded | Attempt produced a valid success result |
+| failed | Attempt definitively failed |
+| cancelled | Attempt is confirmed stopped |
+| timed_out | Attempt exceeded a declared enforced time limit |
+| lost | Worker/claim was lost and outcome requires reconciliation |
+| rejected | Worker rejected the assignment before execution |
+
+**TASK-REQ-041** Every attempt MUST identify the Worker Node, executor, attempt sequence, claim/lease reference, and start/result times when known.
+
+**TASK-REQ-042** A Worker MUST distinguish rejection before execution from failure after execution has started.
+
+**TASK-REQ-043** A Worker MUST report whether execution started, whether side effects may have occurred, and whether the outcome is known.
+
+**TASK-REQ-044** A Task with multiple attempts MUST preserve the history and result of every attempt; a later attempt MUST NOT erase an earlier uncertain or side-effecting attempt.
+
+## 8. Assignment, claim, and lease
+
+A selected Worker must accept a bounded assignment before it owns an attempt. The lease is a coordination mechanism, not proof that a process has stopped when it expires.
+
+**TASK-REQ-045** A claim MUST be bound to one Task, one attempt, one Worker Node, and one administrative domain.
+
+**TASK-REQ-046** A claim MUST have an expiry or explicit revocation condition.
+
+**TASK-REQ-047** A Worker MUST NOT execute an attempt without a valid claim and required authorization.
+
+**TASK-REQ-048** A Worker MUST reject a claim addressed to a different Node identity or attempt.
+
+**TASK-REQ-049** Claim renewal MUST be attributable to the assigned Worker and MUST NOT extend a claim that has been revoked or superseded.
+
+**TASK-REQ-050** The system MUST prevent two Workers from simultaneously holding valid exclusive claims for the same attempt.
+
+**TASK-REQ-051** Claim expiry MUST NOT be interpreted as proof that the Worker process or side effects have stopped.
+
+**TASK-REQ-052** If a claim expires after execution may have started, the attempt MUST enter an uncertain/lost state until reconciled.
+
+**TASK-REQ-053** If the system can prove an attempt never started, it MAY return the Task to queued or create a replacement attempt according to policy.
+
+**TASK-REQ-054** Lease duration, renewal interval, and grace period MAY be profile-configurable, but their expiry and race behavior MUST be explicit and testable.
+
+## 9. Delivery, duplication, and retry semantics
+
+PACN does not promise exactly-once execution. Communication may redeliver messages; a Worker may crash after performing side effects but before reporting completion.
+
+**TASK-REQ-055** Implementations MUST NOT claim exactly-once execution unless a separately specified mechanism proves that guarantee for the relevant task class and side effects.
+
+**TASK-REQ-056** Duplicate delivery of the same Task or attempt MUST NOT create a second logical Task or a second valid exclusive claim.
+
+**TASK-REQ-057** Each attempt MUST have a stable identifier so duplicate status/result messages can be recognized.
+
+**TASK-REQ-058** A retry MUST create a distinct attempt under the same logical Task and MUST preserve previous attempt outcomes.
+
+**TASK-REQ-059** Automatic retry after an uncertain outcome MUST be disabled by default.
+
+**TASK-REQ-060** Automatic retry of a task with external side effects MUST require an explicit task-class or policy declaration that makes the retry safe, such as a proven idempotency mechanism or a reconciliation result showing the prior attempt did not perform the side effect.
+
+**TASK-REQ-061** A retry policy MUST define maximum attempts, eligible failure categories, backoff behavior or profile reference, and behavior for uncertain outcomes.
+
+**TASK-REQ-062** A retry MUST NOT bypass a changed authorization decision, revoked credential, suspended Node, or current policy restriction.
+
+**TASK-REQ-063** A Task MUST distinguish retryable failure, non-retryable failure, and uncertain outcome.
+
+**TASK-REQ-064** A client MUST NOT interpret a lost response as proof that submission or execution did not occur; it MUST use the same idempotency key or query the existing Task.
+
+## 10. Cancellation and deadlines
+
+Cancellation is a request to stop, not a guarantee of immediate process termination or rollback of side effects.
+
+**TASK-REQ-065** A cancellation request MUST be authenticated and authorized for the target Task.
+
+**TASK-REQ-066** A Task MUST expose whether cancellation is requested, acknowledged by the Worker, and confirmed complete.
+
+**TASK-REQ-067** A Worker MUST report whether the attempt was stopped and whether side effects may already have occurred.
+
+**TASK-REQ-068** A Task MUST NOT be marked cancelled solely because the control plane accepted a cancellation request.
+
+**TASK-REQ-069** If completion races with cancellation, the implementation MUST resolve the outcome using an explicit event ordering or authoritative result rule; it MUST NOT report both success and cancellation as final outcomes.
+
+**TASK-REQ-070** A deadline MUST define its reference point (for example, submission, admission, or execution start) and whether it is an absolute instant or duration.
+
+**TASK-REQ-071** A timeout MUST distinguish a known enforced execution timeout from a control-plane observation timeout or Worker disconnection.
+
+**TASK-REQ-072** A timeout or cancellation MUST NOT imply that external side effects were rolled back.
+
+## 11. Results, errors, and artifacts
+
+A result reports what is known about an attempt and the logical Task. It must not overstate certainty.
+
+A result SHOULD include:
+- Task ID and attempt ID.
+- Worker Node reference and executor identity/version.
+- Attempt state and Task state.
+- Whether execution started and timestamps when known.
+- Duration and resource usage observations, with source and units.
+- Structured outcome/error category and stable code.
+- Whether side effects occurred, may have occurred, or are known not to have occurred.
+- Bounded diagnostic/log references.
+- Output Artifact references, size and integrity metadata where available.
+- A concise summary safe for the authorized submitter.
+- Reconciliation status and reason when the outcome is uncertain.
+
+**TASK-REQ-073** A result MUST identify the Task and attempt to which it belongs.
+
+**TASK-REQ-074** A result MUST distinguish success, definitive failure, cancellation, timeout, rejection, and uncertainty.
+
+**TASK-REQ-075** A result MUST NOT include secrets, unrestricted environment dumps, or unrelated host data.
+
+**TASK-REQ-076** Output Artifact references MUST be governed by the Artifact Specification and MUST NOT imply public visibility.
+
+**TASK-REQ-077** A result MUST distinguish absent output from an empty output and from output withheld by authorization policy.
+
+**TASK-REQ-078** Resource usage and duration values MUST include units and measurement scope.
+
+**TASK-REQ-079** A result MUST report side-effect certainty using at least: none_known, may_have_occurred, occurred, or not_applicable.
+
+### 11.1 Stable error categories
+
+The following semantic categories are required. Implementations may define local codes, but MUST map them to one of these categories and preserve the distinction.
+
+| Category | Meaning | Typical handling |
+|---|---|---|
+| invalid_request | Malformed envelope or invalid field | Correct request; do not retry unchanged |
+| unsupported_contract | Required Task/class/executor semantics unsupported | Negotiate or use a supported contract |
+| unauthorized | Principal lacks permission | Do not retry without authorization change |
+| forbidden_policy | Request violates domain or execution policy | Do not retry unchanged |
+| node_ineligible | Node lifecycle, role, or trust state disallows assignment | Select another eligible Node or resolve policy |
+| capability_unsatisfied | Valid evidence proves requirements are not met | Select another Worker or revise requirements |
+| capability_indeterminate | Evidence missing, stale, conflicting, or insufficient | Refresh evidence; do not treat as match |
+| resource_unavailable | Required resource cannot currently be reserved or enforced | Retry only under declared policy |
+| claim_conflict | Claim is invalid, expired, superseded, or owned by another Worker | Do not execute |
+| executor_unavailable | Required executor/version is absent or disabled | Use supported executor or reject |
+| input_invalid | Input or Artifact violates task-class contract | Correct input |
+| execution_failed | Executor reports a definitive failure | Apply task-class retry policy |
+| execution_timed_out | Enforced execution limit expired | Apply declared retry policy |
+| cancelled | Cancellation was confirmed | Terminal unless a new Task is submitted |
+| outcome_unknown | Execution or side effects may have occurred but cannot be established | Reconcile; no blind retry |
+| internal_error | Unexpected implementation failure | Retry only if operation is idempotent and policy permits |
+
+**TASK-REQ-080** Externally observable failures MUST map to a stable semantic error category.
+
+**TASK-REQ-081** Implementations MUST distinguish authorization/policy denial from capability mismatch, resource shortage, executor failure, and operational unavailability.
+
+**TASK-REQ-082** Error details MUST NOT disclose secrets, protected capability values, or internal host details to unauthorized principals.
+
+**TASK-REQ-083** An error MUST identify whether it occurred before execution, during execution, or while reporting/reconciling an outcome when that distinction is known.
+
+## 12. Security and execution boundary
+
+The Task contract assumes that task content and all externally supplied inputs are untrusted, including Agent-generated parameters, repository content, scripts, dependencies, archives, filenames, and artifacts.
+
+**TASK-REQ-084** Task submission MUST be authorized independently of the submitter's authentication.
+
+**TASK-REQ-085** A Task MUST NOT grant its submitter, Worker, or executor additional privileges merely by declaring a task class, capability requirement, role, resource budget, or side effect.
+
+**TASK-REQ-086** A Worker MUST enforce task-class and executor allowlists defined by accepted Security and Execution policies.
+
+**TASK-REQ-087** A Task MUST declare the resource, workspace, network, and external side-effect scopes required by its task class; unsupported required controls MUST result in rejection or an explicit reviewed profile exception.
+
+**TASK-REQ-088** A Worker MUST NOT silently downgrade a required isolation or resource-enforcement level.
+
+**TASK-REQ-089** Secrets MUST be provided only through a separately authorized secret-reference/injection contract; ordinary Task payloads and results MUST NOT transport raw long-lived credentials.
+
+**TASK-REQ-090** A Worker MUST report a policy or enforcement failure before execution rather than claim that an unenforced restriction was applied.
+
+**TASK-REQ-091** Task cancellation, Node revocation, or claim expiry MUST NOT be reported as proof that already-started processes or external side effects have stopped.
+
+## 13. Compatibility and extensibility
+
+**TASK-REQ-092** Implementations MUST identify supported Task Specification versions and supported task-class and executor definition versions.
+
+**TASK-REQ-093** Unknown optional metadata MAY be ignored if doing so does not change required semantics.
+
+**TASK-REQ-094** Unknown mandatory fields, task classes, executor requirements, or semantic extensions MUST cause an explicit unsupported-contract outcome.
+
+**TASK-REQ-095** Implementations MUST NOT silently reinterpret an unknown field or task-class version as a known meaning.
+
+**TASK-REQ-096** A task-class or executor definition MUST use a controlled namespace and versioned compatibility rules.
+
+**TASK-REQ-097** A Task MUST remain interpretable using the contract version under which it was admitted for its entire lifecycle, including retries and reconciliation.
+
+## 14. Cross-specification contract
+
+| Concern | Authority | Task contract |
+|---|---|---|
+| Node identity, roles, lifecycle, scoped operational status | Node | Reference Node IDs and eligibility; do not redefine them |
+| Capability identifiers, values, freshness, matching outcomes | Capability | Express requirements and preserve indeterminate/no-match distinctions |
+| Task identity, submission, attempts, state and results | Task | Normative authority |
+| Principal taxonomy, authentication, authorization, credentials | Security | Reference submitter and decision outcomes; do not invent principal classes |
+| Candidate selection, ranking, fairness and queue policy | Scheduling | Consume admission/eligibility inputs; do not change task semantics |
+| Executor catalogue, sandbox, resource enforcement and process lifecycle | Execution | Declare requirements and report enforcement outcomes |
+| Message exchange, replay protection and version negotiation | Communication | Require stable IDs and explicit duplicate/failure semantics |
+| Input/output object lifecycle and integrity | Artifact | Reference typed artifacts without assuming shared filesystems |
+| Logs, metrics, audit and event retention | Observability | Expose task/attempt events without leaking secrets |
+
+The Task Specification MUST NOT define a universal scheduling algorithm or imply that a Worker role grants unrestricted execution. It MUST preserve the distinction between Node eligibility, capability matching, policy authorization, resource feasibility, and executor availability.
+
+## 15. Conformance requirements and scenarios
+
+A conforming implementation MUST demonstrate externally observable positive, negative, boundary, race, and failure behavior. Conformance MUST NOT depend on a specific transport, serialization, database, programming language, or executor technology.
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| TASK-CONF-001 | Submit a valid task request with authorized submitter | One logical Task is created and identified |
+| TASK-CONF-002 | Repeat identical submission with same submitter and idempotency key | Existing Task is returned; no second logical Task is created |
+| TASK-CONF-003 | Reuse idempotency key with changed parameters | Explicit idempotency conflict |
+| TASK-CONF-004 | Submit an unqualified task class or unknown mandatory task class | Rejected as invalid/unsupported |
+| TASK-CONF-005 | Submit arbitrary shell command without an accepted executor policy | Rejected before execution |
+| TASK-CONF-006 | Submit a Task with malformed typed parameters or unsupported required executor version | Rejected with a stable category |
+| TASK-CONF-007 | Submit a task with unknown optional metadata | Optional metadata may be ignored without changing required semantics |
+| TASK-CONF-008 | Submit a Task without authorization | Denied; authentication alone is insufficient |
+| TASK-CONF-009 | Admit a Task while no Worker is selected | State is queued/admitted, not running |
+| TASK-CONF-010 | Select a Node without Worker role or with suspended lifecycle | Assignment is denied; not mislabeled as capability mismatch |
+| TASK-CONF-011 | Candidate capability evidence is stale or unknown | Candidate does not satisfy required predicate |
+| TASK-CONF-012 | Capability matches but task authorization is denied | Task is denied; capability is not treated as permission |
+| TASK-CONF-013 | Required volatile resource disappears before launch | Worker revalidates and rejects before execution |
+| TASK-CONF-014 | Two Workers attempt to claim the same attempt | At most one valid exclusive claim is accepted |
+| TASK-CONF-015 | Worker presents a claim for another Node or attempt | Claim is rejected |
+| TASK-CONF-016 | Duplicate claim or status message is delivered | No duplicate logical Task or concurrent valid claim is created |
+| TASK-CONF-017 | Claim expires before execution is proven to have started | Task may return to queue or be reassigned under policy |
+| TASK-CONF-018 | Claim expires after execution may have started | Attempt becomes lost/unknown and requires reconciliation |
+| TASK-CONF-019 | Worker disconnects after a side effect may have occurred | Outcome is unknown; no blind retry |
+| TASK-CONF-020 | Retry is requested after definitive idempotent failure | New attempt is created under declared retry policy |
+| TASK-CONF-021 | Retry is requested after uncertain non-idempotent execution | Retry is denied or held for reconciliation/manual review |
+| TASK-CONF-022 | Earlier attempt was uncertain and later attempt succeeds | Both attempt records remain; uncertainty is not erased |
+| TASK-CONF-023 | Cancel a queued Task | Task becomes cancelled without creating an execution attempt |
+| TASK-CONF-024 | Cancel a running Task | Cancellation request and Worker acknowledgement are distinct; final result reflects actual stop/side-effect certainty |
+| TASK-CONF-025 | Completion races with cancellation | Exactly one final logical outcome is recorded according to the defined event rule |
+| TASK-CONF-026 | Task deadline expires before execution | Task becomes expired or timed_out according to its declared deadline semantics |
+| TASK-CONF-027 | Worker reports enforced execution time limit | Result is timed_out with known enforcement context |
+| TASK-CONF-028 | Control-plane heartbeat expires but Worker may still run | Outcome is unknown, not falsely reported as stopped |
+| TASK-CONF-029 | Result contains secret or unrestricted environment dump | Sensitive data is withheld/redacted |
+| TASK-CONF-030 | Result omits output versus returns empty output versus hides output by policy | Three cases remain distinguishable |
+| TASK-CONF-031 | Task produces output Artifact references | References are typed and access remains governed by Artifact policy |
+| TASK-CONF-032 | A required isolation/resource control cannot be enforced | Task is rejected or requires explicit reviewed exception; no silent downgrade |
+| TASK-CONF-033 | Node is revoked while a task is queued or assigned | New assignment/launch is denied; in-flight outcome is not falsely assumed stopped |
+| TASK-CONF-034 | Authorization is revoked before retry | Retry is denied under current policy |
+| TASK-CONF-035 | Unknown mandatory task semantics are received | Explicit unsupported-contract outcome |
+| TASK-CONF-036 | Task state update arrives out of order | Older event does not silently roll back newer state |
+| TASK-CONF-037 | A terminal Task receives a contradictory late result | Terminal state is not silently mutated; conflict is surfaced for audit/reconciliation |
+| TASK-CONF-038 | Error is caused by policy denial, capability mismatch, resource shortage, or executor failure | Stable categories distinguish the causes |
+| TASK-CONF-039 | Task references a filesystem path that exists only on the submitter's host | Request is rejected or requires an explicit Artifact/input transfer reference |
+| TASK-CONF-040 | Worker attempts to start without valid claim or authorization | Execution is denied |
+
+### 15.1 Requirement traceability
+
+| Requirement IDs | Conformance coverage |
+|---|---|
+| TASK-REQ-001–007 | TASK-CONF-001, 016, 022, 036 |
+| TASK-REQ-008–020 | TASK-CONF-004–007, 031, 039 |
+| TASK-REQ-021–024 | TASK-CONF-002, 003 |
+| TASK-REQ-025–032 | TASK-CONF-008–013, 033, 034 |
+| TASK-REQ-033–040 | TASK-CONF-009, 023–028, 036, 037 |
+| TASK-REQ-041–044 | TASK-CONF-014–022 |
+| TASK-REQ-045–054 | TASK-CONF-014–019, 028, 040 |
+| TASK-REQ-055–064 | TASK-CONF-016, 018–022 |
+| TASK-REQ-065–072 | TASK-CONF-023–028, 033 |
+| TASK-REQ-073–079 | TASK-CONF-022, 024, 027, 029–031 |
+| TASK-REQ-080–083 | TASK-CONF-006, 010–013, 038 |
+| TASK-REQ-084–091 | TASK-CONF-005, 008, 012, 019, 021, 029, 032–034, 040 |
+| TASK-REQ-092–097 | TASK-CONF-004, 006, 007, 035 |
+
+## 16. Open decisions and acceptance checklist
+
+The following require explicit review and must not be inferred from a reference implementation:
+
+- Initial PACN task-class and executor catalogues and their namespace governance.
+- Whether task-class definitions are maintained in the core specification repository or separate extension packages.
+- Canonical resource budget dimensions and the distinction between requested, reserved, and enforced values.
+- Event ordering and conflict resolution under simultaneous cancellation, completion, timeout, and revocation.
+- Idempotency retention requirements and key length/character constraints.
+- Whether the base contract requires durable Worker-side attempt journals or allows profile-specific evidence mechanisms.
+- Reconciliation authority and evidence requirements for unknown outcomes.
+- Task priority bounds, deadline defaults, and queue-expiry defaults.
+- Minimum result and audit retention requirements.
+- Formal schema and transport bindings, which belong to later Communication/Conformance work.
+
+Acceptance requires review of the state machines, race semantics, idempotency, lease behavior, retry safety, side-effect certainty, error taxonomy, security boundaries, and complete requirement traceability. This document remains Draft until explicitly accepted by the project owner.
+
+## 17. Change control
+
+Any accepted change to task identity, lifecycle, attempt, claim, retry, cancellation, result, or error semantics MUST update this specification's requirements and conformance scenarios and assess impacts on Node, Capability, Security, Scheduling, Execution, Communication, and Artifact specifications. A reference implementation MUST NOT silently define task semantics.
