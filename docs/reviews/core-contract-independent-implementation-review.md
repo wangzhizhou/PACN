@@ -178,11 +178,10 @@ The three core contracts are still **not yet ready for end-to-end independent in
 
 ## 4. Suggested order of closure
 
-1. Fix the direct contradictions: BLOCKER-01 through BLOCKER-04 and BLOCKER-07.
-2. Specify portable Capability predicate and freshness semantics: BLOCKER-05 and BLOCKER-06.
-3. Unify identity references, error causes, and version compatibility: MAJOR-10 through MAJOR-12.
-4. Define Node event ordering semantics: MAJOR-13.
-5. Build language-neutral test vectors and a conformance harness contract: MAJOR-14.
+1. Unify identity references, error causes, and version compatibility: MAJOR-10 through MAJOR-12.
+2. Define Node role/status event ordering semantics: MAJOR-13.
+3. Complete language-neutral test vectors and define the conformance harness contract: MAJOR-14.
+4. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability contracts needed for deployed interoperability.
 
 ## 5. Independent implementation readiness gates
 
