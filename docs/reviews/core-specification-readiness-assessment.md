@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.8
+- Version: 0.1.9
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -160,6 +160,10 @@ The six Node event-ordering scenarios (lifecycle revision gaps, delayed role ass
 ### 5.5 Capability predicate and freshness vector precision — CORE-L2-12
 
 The Capability contract already defines composition precedence and deterministic freshness boundaries, but the referenced vectors did not instantiate the full outcome precedence or exact time/value boundaries. Added CAP-V-049 for the complete and/or/not outcome table and child-order invariance, CAP-V-050 for fixed max-age/expiry/future-observation instants, and CAP-V-051 for exact decimal, byte, and range endpoint comparisons. Normative Capability semantics are unchanged; the targeted vector-precision finding is closed, not the full Capability scenario audit.
+
+### 5.6 Common Error Model phase-precedence vector precision — CORE-L2-13
+
+ERR-V-014 previously described causes in broad phases without fixing the actual phase/category pairs. It now covers authentication vs identity resolution, Node eligibility vs Capability evaluation, resource admission vs executor preparation, claim validation vs execution, and Capability match/no_match/not_authorized distinctions with exact primary outcomes. The normative phase order is unchanged; this closes the targeted vector-instantiation finding, not the full cross-contract mapping audit.
 
 ## 6. Minimal closure plan
 
