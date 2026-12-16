@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.2
+- Version: 0.1.3
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -134,7 +134,17 @@ Conceptual task request information:
 
 ### 5.1 Identifier syntax
 
-Task class and executor identifiers MUST use the shared PACN identifier syntax: `namespace:local-name`, where the namespace is `pacn` or a controlled/delegated reverse-domain namespace; local-name is one or more lowercase ASCII segments separated by dots, with letters, digits, hyphens, and underscores permitted after the first character of each segment. Identifiers MUST be at most 255 ASCII bytes, contain no whitespace, and be compared exactly without normalization. The `pacn` namespace is reserved to PACN. Extension task classes and executors MUST use a namespace controlled by or explicitly delegated to their defining authority.
+```text
+identifier  = namespace ":" local-name
+namespace   = "pacn" / reverse-domain
+reverse-domain = label "." label *("." label)
+local-name  = segment *("." segment)
+segment     = lowercase-letter *(lowercase-letter / digit / "-" / "_")
+label       = alnum / (alnum *(alnum / "-") alnum)
+alnum       = lowercase-letter / digit
+```
+
+Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved to PACN. Extension task classes and executors MUST use a namespace controlled by or explicitly delegated to their defining authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
 
 ### 5.2 Idempotent submission
 
@@ -260,11 +270,11 @@ created → claimed → preparing → running → succeeded
                                   ├──→ timed_out
                                   └──→ lost
 created ──→ rejected
-claimed ──→ rejected | cancelled | lost
-preparing ──→ rejected | cancelled | lost
+claimed ──→ rejected | cancelled (confirmed no-start) | lost
+preparing ──→ rejected | cancelled (confirmed no-start) | lost
 ```
 
-A Worker rejection is valid only before the executor starts. A claimed or preparing attempt MAY become cancelled only when the Worker confirms that execution did not start. Once execution may have started, loss of contact or lease expiry MUST be represented as `lost`/uncertain, not as a pre-execution rejection or confirmed cancellation. An attempt in `lost` requires reconciliation and MUST NOT be silently reset to `created`.
+A Worker rejection is valid only before the executor starts. A claimed or preparing attempt MAY become cancelled only when the Worker provides authoritative evidence that execution did not start, such as an executor launch record proving no launch occurred; a mere timeout or lost connection is insufficient. Once execution may have started, loss of contact or lease expiry MUST be represented as `lost`/uncertain, not as a pre-execution rejection or confirmed cancellation. An attempt in `lost` requires reconciliation and MUST NOT be silently reset to `created`.
 
 ## 8. Assignment, claim, and lease
 
@@ -436,7 +446,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-100** An accepted Task record MUST preserve the semantic fields required by Section 5, including task class/version, submitter reference, requirements, inputs/parameters, resource budget, side-effect declaration, retry policy, and idempotency scope; optional fields MUST be explicitly distinguishable from omitted required fields.
 
-**TASK-REQ-101** Attempt state transitions MUST follow the attempt lifecycle: created → claimed → preparing → running → succeeded | failed | cancelled | timed_out | lost; created MAY transition to rejected, and claimed or preparing MAY transition to rejected or lost only with an explicit reason. Invalid transitions MUST be rejected.
+**TASK-REQ-101** Attempt state transitions MUST follow the attempt lifecycle: created → claimed → preparing → running → succeeded | failed | cancelled | timed_out | lost; created MAY transition to rejected; claimed or preparing MAY transition to rejected or lost only with an explicit reason; and claimed or preparing MAY transition to cancelled only when the Worker provides authoritative evidence that the executor did not start. Invalid transitions MUST be rejected.
 
 **TASK-REQ-102** Each claim generation MUST have a monotonically increasing generation number or equivalent ordered fencing value within the attempt, and MUST be uniquely bound to the Task, attempt, and Worker. A superseded or expired claim MUST NOT start or renew an attempt or commit a new authoritative Task state.
 
@@ -450,7 +460,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-107** An implementation MUST define which attempt events are authoritative for cancellation/completion races and MUST expose a conflict when no safe ordering can be established.
 
-**TASK-REQ-108** A Task class definition MUST state which side effects are possible, its default resource and retry constraints, and the evidence required to classify side-effect certainty for its result. A task class with undeclared side effects MUST be treated as potentially side-effecting.
+**TASK-REQ-108** A Task class definition MUST state which side effects are possible, either its default resource and retry constraints or the submission fields that MUST provide explicit bounded values, and the evidence required to classify side-effect certainty for its result. A task class with undeclared side effects MUST be treated as potentially side-effecting.
 
 **TASK-REQ-109** Each Task class definition MUST state which request fields are required, optional, defaulted, or forbidden; an implementation MUST expose the effective values used for admission and execution.
 
@@ -462,7 +472,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-113** A claim fencing generation MUST be monotonically ordered within an attempt; a lower generation MUST never regain authority after a higher generation is issued.
 
-**TASK-REQ-114** A Task class MUST define default resource limits and retry behavior or explicitly require them in every submission; a Task MUST NOT be admitted with unbounded execution duration, resource consumption, or output solely because a field was omitted.
+**TASK-REQ-114** A Task class MUST either define default resource limits and retry behavior or explicitly require them in every submission; a Task MUST NOT be admitted with unbounded execution duration, resource consumption, or output solely because a field was omitted.
 
 ## 14. Cross-specification contract
 
@@ -542,6 +552,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-050 | Submit Task without an idempotency key and retry the request | Client is explicitly warned/directed that a new logical Task may be created |
 | TASK-CONF-051 | Deliver duplicate and out-of-order Task/Attempt events | Sequence and event identity prevent rollback; unresolved conflicts are surfaced |
 | TASK-CONF-052 | Omit resource limits from a Task submission | Versioned task-class defaults are applied and exposed, or admission is rejected |
+| TASK-CONF-053 | Cancel a claimed/preparing Attempt with authoritative proof that execution did not start | Attempt becomes cancelled; the same transition without no-start proof is rejected or remains uncertain |
+| TASK-CONF-054 | Use one task class with defaults and another requiring explicit per-submission limits/retry policy | Defaults are applied for the first; missing required fields reject the second |
 
 ### 15.1 Requirement traceability
 
@@ -562,6 +574,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-092–097 | TASK-CONF-004, 006, 007, 035 |
 | TASK-REQ-098–108 | TASK-CONF-041–047 |
 | TASK-REQ-109–114 | TASK-CONF-048–052 |
+| TASK-REQ-101 | TASK-CONF-043, 048, 053 |
 
 ## 16. Open decisions and acceptance checklist
 
