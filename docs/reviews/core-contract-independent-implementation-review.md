@@ -4,7 +4,8 @@
 - Version: 0.1.0
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
-- Scope: Node v0.1.8, Capability v0.1.2, Task v0.1.2
+- Initial review baseline: Node v0.1.8, Capability v0.1.2, Task v0.1.2
+- Follow-up revisions: Node v0.1.9, Capability v0.1.4, Task v0.1.3
 - Method: adversarial desk review from the perspective of three independent implementations with no shared code, storage, or runtime.
 
 ## 1. Review objective
@@ -120,6 +121,17 @@ The main blockers are semantic contradictions and under-specified shared decisio
 - Impact: “Same externally observable behavior” cannot yet be mechanically checked by independent implementations.
 - Required resolution: Create language-neutral semantic test vectors and a conformance profile describing fixtures, expected outcomes, versioning, and test coverage. A JSON fixture format may be used for the test package without making JSON the PACN wire protocol.
 - Conformance needed: cross-implementation test runner contract, deterministic fixture identifiers, expected semantic outcomes, and negative vectors.
+
+## 3.1 Follow-up disposition (2026-12-16)
+
+The following direct contradictions have been corrected in the follow-up drafts; they remain subject to owner review:
+
+- BLOCKER-01 and BLOCKER-02: Capability v0.1.3 separates assertion evidence classes/states from requester-specific authorization outcomes.
+- BLOCKER-03 and BLOCKER-04: Task v0.1.3 aligns Attempt pre-start cancellation transitions and makes resource/retry defaults versus mandatory per-submission fields consistent.
+- BLOCKER-07: Node v0.1.9, Capability v0.1.4 and Task v0.1.3 use the same tightened identifier grammar, including leading/trailing character constraints.
+- BLOCKER-05 and BLOCKER-06: Capability v0.1.4 defines base predicate operators, composition outcomes, decision reference time, and deterministic freshness boundaries. Shared vectors are published in [core-semantic-test-vectors.md](../conformance/core-semantic-test-vectors.md).
+
+The remaining MAJOR findings concerning multi-attempt aggregation, lost-attempt reconciliation, identity reference structure, cross-specification error precedence, definition-version compatibility, Node event ordering, and a full conformance harness remain open. The new vectors are an initial subset, not full conformance.
 
 ## 4. Suggested order of closure
 
