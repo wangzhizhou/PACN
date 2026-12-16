@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.3
+- Version: 0.1.4
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -230,7 +230,7 @@ A Node may restart, lose connectivity, reinstall its agent, rotate credentials, 
 
 ## 8. Operational status and availability
 
-Operational status describes observations, not administrative permission. It is time-sensitive and MUST be scoped to the interaction or function being observed. A Node may be reachable for status reporting but unavailable for execution, or available for storage while not eligible as a Worker. A single domain-wide status MAY be exposed as a derived summary, but MUST NOT erase the underlying scope of observations.
+Operational status describes observations, not administrative permission. It is time-sensitive and MUST be scoped to the interaction or function being observed. A Node may be reachable for status reporting but unavailable for execution, or available for storage while not eligible as a Worker. A single domain-wide status MAY be exposed as a derived summary, but MUST NOT erase the underlying scope of observations. A policy decision that denies an action, or the absence of a required role or authorization, MUST NOT by itself be represented as an operational status of Unavailable; operational status and policy eligibility are separate facts.
 
 Suggested observation values:
 
@@ -239,8 +239,8 @@ Suggested observation values:
 | Unknown | No sufficiently fresh observation is available |
 | Online | A recent valid observation indicates the Node is responsive for the reported interaction |
 | Degraded | The Node responds but reports or exhibits a limitation |
-| Unavailable | A current observation or policy indicates it cannot serve the relevant interaction |
-| Maintenance | The Node is intentionally unavailable for normal operations |
+| Unavailable | A sufficiently current observation indicates that the Node cannot currently serve the relevant interaction |
+| Maintenance | The Node reports an intentional maintenance condition for the relevant interaction or function |
 
 **NODE-REQ-036** Implementations MUST represent operational status separately from administrative lifecycle.
 
@@ -429,7 +429,7 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-018 | Retire a Node and attempt to reuse its Node ID | Reuse is rejected |
 | NODE-CONF-019 | Run multiple services under one Node identity | Services share the Node identity unless independently enrolled with separate Node lifecycle and policy boundaries |
 | NODE-CONF-020 | Host two independently enrolled Nodes on one physical asset | Each Node retains its own identity, lifecycle, roles, and authorization boundary |
-| NODE-CONF-021 | Report one Node as responsive for status but unavailable for Worker execution | Scoped observations remain distinct; a derived aggregate does not incorrectly imply global availability |
+| NODE-CONF-021 | Report one Node as responsive for status while Worker task assignment is denied by role or policy | The operational observation remains distinct from the task-eligibility decision; a policy denial does not relabel the Node as operationally Unavailable |
 | NODE-CONF-022 | Submit a task using a client principal that is not enrolled as a Node | The client may be authenticated as a client, but is not misidentified as a Worker or Node |
 | NODE-CONF-023 | Present client or service credentials as proof of a different Node identity | Authentication is rejected unless an explicit, separately authorized identity binding exists |
 
