@@ -80,3 +80,7 @@ Every entry in this table is a candidate for one reference implementation only. 
 PACN does not own a user's personal device catalogue. A deployment may provide inventory through a local file, a private repository, an inventory service or manual onboarding. Such sources are read-only inputs to discovery/onboarding; they are not runtime dependencies and must not be copied into the PACN source repository by default. PACN Workers independently probe and report current capabilities and availability, then reconcile them with user policy. The same PACN release must remain usable without any particular inventory provider.
 
 Device records describe potential assets, not guaranteed Workers. A device may be storage-only, a specialized capability endpoint, an intermittent Worker, a control-plane candidate or excluded. Eligibility is decided by PACN policy and live Worker checks—not by the fact that a device appears in an inventory.
+
+## PACN specifications and conformance
+
+The [specification index](docs/specifications/README.md) lists the normative contracts. The [requirement coverage matrix](docs/conformance/requirement-coverage-matrix.md) shows which requirements have conformance scenarios and which are represented in the current semantic vectors.
