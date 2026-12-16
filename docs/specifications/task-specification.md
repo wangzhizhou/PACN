@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.10
+- Version: 0.1.11
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -344,11 +344,15 @@ A Reconciliation Record MUST contain:
 - side-effect certainty and evidence references;
 - the prior record reference when it supersedes an earlier reconciliation record.
 
-Only an authority permitted by the Security contract MAY issue or supersede a Reconciliation Record. Records are append-only. A later record MAY supersede an earlier decision only with an explicit reason and additional or corrected evidence; it MUST NOT erase the earlier record.
+Only an authority permitted by the Security contract MAY issue or supersede a Reconciliation Record. Security authorization MUST be evaluated when the record is accepted, not inferred from the authority's identity at an earlier decision time. The Task authority MUST serialize acceptance of Reconciliation Records within each Attempt's reconciliation stream and assign each accepted record a strictly increasing sequence beginning at 1. This sequence is the authoritative record order; decision timestamps are diagnostic and MUST NOT determine order. A sequence value MUST NOT be reused.
 
-A `confirmed_not_started` outcome requires authoritative evidence that the executor never started and no task side effect occurred. A `confirmed_succeeded`, `confirmed_failed`, or `confirmed_cancelled` outcome requires evidence sufficient for the task-class result contract. If evidence conflicts or is insufficient, the outcome MUST remain `unresolved` and the Task MUST remain `unknown` or enter `manual_review`.
+Each Attempt's accepted Reconciliation Records MUST form one linear append-only chain with at most one effective head. The first accepted record MUST NOT name a superseded record. Every later accepted record MUST identify the current effective head as the record it supersedes. A record that names an older head, creates a second successor to an already superseded record, or otherwise creates a branch MUST be rejected as a state conflict and MUST NOT change the effective outcome. A concurrent submission is ordered by the Task authority's acceptance sequence; the first valid append advances the head, and a competing append based on the previous head is stale and MUST be rejected rather than silently merged or applied as last-write-wins.
 
-A reconciled Attempt remains `lost`; the effective outcome is obtained from its latest accepted Reconciliation Record. A Task MAY transition from `unknown` to `queued` only when reconciliation establishes that retry is safe and the current retry policy permits another Attempt. A Task MAY transition to a final state only when the aggregate conditions in Section 7.4 are satisfied.
+A record ID and its sequence MUST each be unique within the Attempt. Redelivery of the same record ID with identical semantic content MUST be idempotent and MUST NOT append another record. Reuse of a record ID with different semantic content, or reuse of a sequence for a different record, MUST be surfaced as a conflict and MUST NOT alter the accepted chain. The semantic content comparison MUST include the Task/Attempt/Worker/claim references, authority, outcome, side-effect certainty, evidence references, and supersession reference; transport-only metadata and delivery timestamps are excluded.
+
+A `confirmed_not_started` outcome requires authoritative evidence that the executor never started and no task side effect occurred. A `confirmed_succeeded`, `confirmed_failed`, or `confirmed_cancelled` outcome requires evidence sufficient for the task-class result contract. If evidence conflicts or is insufficient, the outcome MUST remain `unresolved` and the Task MUST remain `unknown` or enter `manual_review`. A late Worker event, including one from an expired or superseded claim, is evidence only; it MUST NOT directly replace an accepted reconciliation outcome. Any changed conclusion MUST be recorded through a valid superseding record with additional or corrected evidence.
+
+A reconciled Attempt remains `lost`; its effective outcome is obtained from the single latest accepted record in the ordered chain. A Task MAY transition from `unknown` to `queued` only when that effective record establishes that retry is safe and the current retry policy permits another Attempt. A Task MAY transition to a final state only when the aggregate conditions in Section 7.4 are satisfied.
 
 ## 8. Assignment, claim, and lease
 
@@ -623,6 +627,14 @@ The claim lease uses a strict, authority-ordered validity interval. A lease expi
 
 **TASK-REQ-146** A profile-defined grace period MUST NOT extend claim validity, permit renewal after expiry, or authorize execution start after expiry. A grace period MAY govern recovery, reassignment delay, or uncertainty handling only, and its effect MUST be explicitly declared without changing claim-generation fencing or the expiry boundary.
 
+**TASK-REQ-147** The Task authority MUST serialize acceptance of Reconciliation Records within each Attempt and assign each accepted record a strictly increasing sequence beginning at 1. The assigned sequence, not decision time or message arrival order, MUST determine the authoritative record order; a sequence value MUST NOT be reused.
+
+**TASK-REQ-148** A Reconciliation Record ID and its accepted sequence MUST each be unique within the Attempt. Redelivery with the same record ID and identical semantic content MUST be idempotent. Reuse of a record ID with different semantic content, or reuse of a sequence for a different record, MUST be surfaced as a conflict and MUST NOT change the accepted reconciliation history.
+
+**TASK-REQ-149** Accepted Reconciliation Records for one Attempt MUST form a single linear supersession chain. The first record MUST NOT name a predecessor; each later record MUST supersede the current effective record. A stale predecessor, competing successor, or branched history MUST be rejected as a state conflict and MUST NOT change the effective outcome.
+
+**TASK-REQ-150** A late Worker event MUST NOT directly replace an accepted Reconciliation Record or its effective outcome. Any changed reconciliation conclusion MUST be represented by an authorized superseding record with additional or corrected evidence; unresolved contradictory evidence MUST remain unknown or require manual review.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
@@ -740,6 +752,10 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-086 | Worker cannot establish lease validity at launch within the profile's time-uncertainty bounds | Worker fails closed and does not start execution |
 | TASK-CONF-087 | Profile defines a grace period after expiry | Grace period cannot extend validity, permit renewal, or authorize new execution start |
 | TASK-CONF-088 | Renewal and expiry share an equal timestamp but distinct authority ordering identities | Authority ordering identity resolves the race; timestamps alone do not |
+| TASK-CONF-089 | Reconciliation records are accepted with equal or reversed decision timestamps | The Task authority assigns strictly increasing per-Attempt sequences; accepted sequence, not timestamp or arrival order, determines the effective record |
+| TASK-CONF-090 | A reconciliation record is redelivered identically, then its ID or sequence is reused with different semantic content | Identical redelivery is idempotent; conflicting ID/sequence reuse is rejected and does not alter the accepted history |
+| TASK-CONF-091 | Two superseding records concurrently name the same prior effective record | At most one append advances the chain; the other is rejected as stale, and no branched history or last-write-wins outcome is created |
+| TASK-CONF-092 | A late Worker event contradicts an accepted reconciliation outcome | The event is retained as evidence only; the accepted outcome changes only through an authorized superseding record with additional or corrected evidence |
 
 
 ### 15.1 Requirement traceability
@@ -772,6 +788,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-135–139 | TASK-CONF-075–080 |
 | TASK-REQ-140 | TASK-CONF-081, 082 |
 | TASK-REQ-141–146 | TASK-CONF-083–088 |
+| TASK-REQ-147–150 | TASK-CONF-089–092 |
 
 ## 16. Open decisions and acceptance checklist
 
