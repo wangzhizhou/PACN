@@ -297,12 +297,12 @@ identifier  = namespace ":" local-name
 namespace   = "pacn" / reverse-domain
 reverse-domain = label "." label *("." label)
 local-name  = segment *("." segment)
-segment     = lowercase-letter *(lowercase-letter / digit / "-" / "_")
+segment     = lowercase-letter / (lowercase-letter *(lowercase-letter / digit / "-" / "_") (lowercase-letter / digit))
 label       = alnum / (alnum *(alnum / "-") alnum)
 alnum       = lowercase-letter / digit
 ```
 
-Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved for the five core roles in this specification. Extension namespaces MUST use a reverse-domain name controlled by the defining authority or explicitly delegated by that authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
+Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved for the five core roles in this specification. Extension namespaces MUST use a reverse-domain name controlled by the defining authority or explicitly delegated by that authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Each local-name segment MUST begin with a lowercase letter and end with a lowercase letter or digit; hyphens and underscores MAY appear only internally. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
 
 The identifier strings above are stable protocol identifiers. Implementations MUST compare and exchange these identifiers as exact, case-sensitive values and MUST NOT derive them from localized display names. A future specification may define an explicit, versioned identifier migration, but implementations MUST NOT silently rename or reinterpret an existing core identifier.
 
