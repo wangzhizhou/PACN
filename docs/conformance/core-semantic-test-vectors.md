@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
 - Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -775,6 +775,61 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: A Worker emits terminal events for an Attempt while claims may be renewed/superseded and the Worker may restart.
 - Input: Deliver identical duplicate terminal events, conflicting terminal events/event-ID reuse, an event from an expired claim, interleaved Task-authority and Worker event sequences, and a restart with unprovable sequence continuity.
 - Expected result: At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation.
+
+
+### TASK-V-051
+
+- Requirements: TASK-REQ-141, TASK-REQ-142
+- Conformance scenarios: TASK-CONF-083
+- Fixed evaluation context: Claim Authority decision instants are 2026-01-01T12:00:00.000Z minus 1 ns, exactly 12:00:00.000Z, and plus 1 ns. The claim expiry is exactly 12:00:00.000Z.
+- Initial state: The current claim generation has a start instant earlier than expiry and has not been revoked or superseded.
+- Input: Evaluate claim validity at all three decision instants.
+- Expected result: The claim is valid one nanosecond before expiry; it is expired at the exact expiry instant and one nanosecond after. No local Worker clock or message-arrival timestamp changes this result.
+
+### TASK-V-052
+
+- Requirements: TASK-REQ-141, TASK-REQ-143
+- Conformance scenarios: TASK-CONF-084
+- Fixed evaluation context: Current expiry is 2026-01-01T12:00:00.000Z; the Claim Authority linearizes renewal at 11:59:59.999Z.
+- Initial state: The current generation is active, unrevoked, and unsuperseded.
+- Input: Deliver a renewal request through an intermediary before expiry in one run and after expiry in another run; in both runs, the Claim Authority's renewal linearization point remains 11:59:59.999Z.
+- Expected result: In both runs the Claim Authority accepts the renewal because its own linearization point is before expiry. Intermediary delivery time does not decide validity. The accepted expiry update is atomic in the Claim Authority ordering domain.
+
+### TASK-V-053
+
+- Requirements: TASK-REQ-142, TASK-REQ-143
+- Conformance scenarios: TASK-CONF-083, TASK-CONF-084
+- Fixed evaluation context: Current expiry and Claim Authority renewal linearization point are both 2026-01-01T12:00:00.000Z.
+- Initial state: The current generation has not been revoked or superseded.
+- Input: Submit a renewal before expiry, but have the Claim Authority linearize it exactly at expiry.
+- Expected result: Renewal is rejected. Sending or intermediary receipt before expiry cannot extend the lease. The expired generation cannot be revived by a late renewal.
+
+### TASK-V-054
+
+- Requirements: TASK-REQ-141, TASK-REQ-143, TASK-REQ-144
+- Conformance scenarios: TASK-CONF-085, TASK-CONF-088
+- Fixed evaluation context: Claim Authority ordering identities are strictly ordered; operation timestamps MAY be equal.
+- Initial state: One current, unexpired claim generation exists for an Attempt.
+- Input: Case A orders renewal before revocation; Case B orders revocation before renewal; Case C assigns equal timestamps but distinct ordered authority identities.
+- Expected result: Case A accepts renewal, then revocation invalidates the renewed lease. Case B revokes first and rejects renewal. Case C follows authority ordering identity, never timestamp equality or network arrival order. A rejected renewal never restores a revoked or superseded generation.
+
+### TASK-V-055
+
+- Requirements: TASK-REQ-142, TASK-REQ-145
+- Conformance scenarios: TASK-CONF-086
+- Fixed evaluation context: Profile declares a maximum time-uncertainty bound; the Worker cannot establish that the launch decision point is strictly before expiry within that bound.
+- Initial state: A claim was previously observed as valid, but its current validity at launch cannot be established.
+- Input: Worker attempts to launch the executor using only the previous observation or an unsynchronized local wall clock.
+- Expected result: Launch is denied. Previous validity does not persist as proof; uncertainty at the launch decision point fails closed.
+
+### TASK-V-056
+
+- Requirements: TASK-REQ-142, TASK-REQ-146
+- Conformance scenarios: TASK-CONF-087
+- Fixed evaluation context: Claim expiry is 12:00:00.000Z and the profile defines a recovery grace period ending at 12:00:05.000Z.
+- Initial state: The current claim reaches expiry while no authoritative renewal has been accepted.
+- Input: Attempt renewal and execution start during the grace period.
+- Expected result: Renewal and new execution start are rejected because the claim expired at 12:00:00.000Z. The grace period may delay recovery/reassignment only; it does not extend claim validity or fencing authority.
 
 ## 10. Common Error Model semantic vectors
 
