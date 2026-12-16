@@ -1,11 +1,11 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.1
+- Version: 0.1.2
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
-- Scope: Node v0.1.12, Capability v0.1.7, Task v0.1.9, Common Error Model v0.1.0
+- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.1
 - Method: Normative text, scenario tables, acceptance checklists, requirement traceability, semantic vectors, and existing review records. No Runtime or executable fixture was run.
 
 ## 1. Decision summary
@@ -16,10 +16,10 @@ This assessment does not reject the designs. It separates what is already specif
 
 | Specification | Design assessment | L2 assessment | Owner acceptance |
 |---|---|---|---|
-| Node v0.1.12 | L1 candidate; targeted closure review required | Not demonstrated | Pending |
-| Capability v0.1.7 | L1 candidate; targeted test-precision review required | Not demonstrated | Pending |
-| Task v0.1.9 | L1 candidate; targeted profile-boundary review required | Not demonstrated | Pending |
-| Common Error Model v0.1.0 | L1 candidate; mapping precision review required | Not demonstrated | Pending |
+| Node v0.1.13 | L1 candidate; targeted closure review required | Not demonstrated | Pending |
+| Capability v0.1.8 | L1 candidate; targeted test-precision review required | Not demonstrated | Pending |
+| Task v0.1.10 | L1 candidate; targeted profile-boundary review required | Not demonstrated | Pending |
+| Common Error Model v0.1.1 | L1 candidate; mapping precision review required | Not demonstrated | Pending |
 
 No Specification is promoted to L1 or L2 by this assessment. The L1 candidate label means the document has the expected design structure and coherent semantics in the reviewed areas; it is not a formal level award.
 
@@ -129,8 +129,10 @@ Preliminary disposition: coherent initial taxonomy; final mapping precision depe
 | CORE-L2-03 | Coverage matrix records references, not test quality or execution | Add a separate scenario-quality disposition; preserve distinct reference/design/fixture/execution measures | Major for claiming L2 based only on matrix |
 | CORE-L2-04 | Error mappings will gain new cases as system contracts are written | Cross-contract mapping table and exact expected category for each mandatory operation | Major for the complete MVP contract set |
 | CORE-L2-05 | Same-phase primary-cause ordering had no dedicated semantic vector, despite ERR-CONF-011 specifying a deterministic tie-break | Added ERR-V-016 with two same-phase causes, both arrival orders, exact primary category, and sorted secondary cause | Closed by vector design; execution remains pending |
+| CORE-L2-06 | NODE-CONF-009 allowed heartbeat timeout to produce Unknown or Unavailable, although NODE-REQ-037/039 and NODE-V-034/035 require absence/staleness to remain Unknown and not prove process termination | Node v0.1.13 now fixes the scenario outcome to Unknown for the affected scope, with lifecycle unchanged and no inference of Unavailable/stopped | Closed by scenario clarification; execution remains pending |
+| CORE-L2-07 | CAP-CONF-051 allowed a generic compatibility/unsupported result despite CAP-REQ-094 and CAP-V-030 requiring invalid_requirement when the evaluator lacks the required definition version | Capability v0.1.8 fixes the scenario to invalid_requirement; Common Error Model v0.1.1 separates unsupported PACN Specification version from unsupported Capability definition version | Closed by scenario and cross-error mapping clarification; execution remains pending |
 
-No normative contradiction is declared by this assessment. The findings are evidence and completeness gates, not instructions to expand the architecture.
+Two concrete scenario-level ambiguities were found and corrected in the revised contract versions. No remaining normative contradiction is declared by this targeted pass. The findings are evidence and completeness gates, not instructions to expand the architecture.
 
 ## 6. Minimal closure plan
 
