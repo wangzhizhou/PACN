@@ -1,7 +1,7 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.6
+- Version: 0.1.7
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
 - Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
@@ -154,11 +154,9 @@ These are proposed normative semantics in a Draft revision. The owner must revie
 
 ## 3.3 Remaining independent-implementation blockers
 
-The following earlier findings remain open and should be addressed in this order:
+The remaining core-contract review finding is:
 
-2. **MAJOR-12 — Capability definition version compatibility:** define exact version identity and compatibility declarations without lexical comparison.
-1. **MAJOR-14 — Full conformance harness contract:** define effective ordering and stale-update behavior for role assignment and scoped operational observations.
-** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
+1. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current semantic vectors are an initial subset, not a complete executable conformance suite.
 
 The three core contracts are still **not yet ready for end-to-end independent interoperability implementation**. Security, Communication, Execution, Artifact, Scheduling, and Observability contracts remain necessary for a complete deployed PACN interaction.
 
@@ -225,9 +223,9 @@ These rules define semantic event ordering without mandating a database, event b
 
 ## 4. Suggested order of closure
 
-1. Define Node role/status event ordering semantics: MAJOR-13.
-2. Complete language-neutral test vectors and define the conformance harness contract: MAJOR-14.
-3. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability contracts needed for deployed interoperability.
+1. Complete the language-neutral conformance harness contract: MAJOR-14.
+2. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability specifications required for deployed interoperability.
+3. Run independent implementations against the accepted semantic and interoperability suites; only then evaluate implementation readiness.
 
 ## 5. Independent implementation readiness gates
 
