@@ -284,13 +284,13 @@ The logical Task state is an aggregate over its attempts and accepted reconcilia
 
 | Task state | Required aggregate condition |
 |---|---|
-| running | At least one Attempt may currently be executing and no accepted cancellation request is controlling the Task |
+| cancel_requested | Cancellation has been accepted but all relevant Attempts are not yet confirmed stopped or reconciled |\n| running | At least one Attempt may currently be executing |
 | unknown | At least one Attempt has unresolved execution or side-effect uncertainty and no stronger safe aggregate outcome is established |
 | succeeded | A valid success satisfies the task-class result contract, and no other Attempt remains unresolved in a way that could invalidate the result or violate side-effect policy |
 | failed | No Attempt is active or unresolved, no retry remains authorized, and the Task has a definitive unsuccessful outcome |
 | cancelled | Cancellation is confirmed for every Attempt that could still execute; no unresolved Attempt may still produce effects |
 | queued | No Attempt is active or unresolved in a way that blocks retry, and another Attempt is permitted by the retry policy |
-| manual_review | Conflicting evidence or policy makes automated aggregation unsafe |
+| timed_out | The deadline or enforced limit has a known outcome and no Attempt remains active or unresolved |\n| expired | The Task expired before any Attempt began |\n| manual_review | Conflicting evidence or policy makes automated aggregation unsafe |
 
 For a Task with concurrent Attempts, a successful Attempt MUST NOT by itself make the Task succeeded while another Attempt remains unresolved, unless the task-class definition explicitly defines an aggregation rule that proves the unresolved Attempt cannot invalidate the Task outcome or violate its side-effect contract. A task class that permits concurrent attempts MUST define how partial success, duplicate effects, cancellation, and conflicting results are aggregated.
 
@@ -298,7 +298,7 @@ A Task MUST NOT become cancelled merely because a cancellation request was accep
 
 When aggregate conditions overlap, implementations MUST apply this precedence: manual_review for conflicting evidence; cancel_requested while an accepted cancellation remains unresolved; running while any Attempt may still be executing; unknown when no Attempt is active but at least one Attempt remains unresolved; queued only when no active or blocking unresolved Attempt remains and retry is permitted. A Task may become timed_out only when the deadline/limit outcome is known and no Attempt remains active or unresolved; expired applies only before any Attempt begins.
 
-### 7.6 Attempt event ordering and cancellation/completion races
+### 7.5 Attempt event ordering and cancellation/completion races
 
 An Attempt event is a protocol-visible fact that may affect Attempt or Task state. A Worker-originated Attempt event MUST be bound to the Task ID, Attempt ID, Worker Node reference, and claim generation.
 
@@ -312,9 +312,9 @@ A cancellation request is not a terminal event and MUST NOT itself determine the
 
 If two distinct terminal events for the same Attempt conflict, or an event sequence gap prevents establishing the terminal history, the consumer MUST preserve the evidence and mark the outcome unresolved; the logical Task MUST remain unknown or enter manual_review. It MUST NOT select the last-arriving event as authoritative.
 
-An event from a superseded or expired claim generation MUST NOT directly commit authoritative Attempt or Task state. It MAY be retained as evidence for a Reconciliation Record under Section 7.5.
+An event from a superseded or expired claim generation MUST NOT directly commit authoritative Attempt or Task state. It MAY be retained as evidence for a Reconciliation Record under Section 7.6.
 
-### 7.5 Lost Attempt reconciliation
+### 7.6 Lost Attempt reconciliation
 
 An Attempt that enters `lost` remains in the `lost` state as an immutable historical execution state. Reconciliation does not rewrite the Attempt state; it appends a separate Reconciliation Record linked to the Task and Attempt.
 
@@ -514,7 +514,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-106** Before each retry, the implementation MUST re-evaluate current Node lifecycle, role, authorization, task policy, and required capability/resource evidence; prior admission or assignment MUST NOT be treated as continuing authorization.
 
-**TASK-REQ-107** Attempt and Task state changes MUST follow the shared event-ordering and authority rules in Section 7.6; implementations MUST NOT define incompatible local cancellation/completion precedence.
+**TASK-REQ-107** Attempt and Task state changes MUST follow the shared event-ordering and authority rules in Section 7.5; implementations MUST NOT define incompatible local cancellation/completion precedence.
 
 **TASK-REQ-108** A Task class definition MUST state which side effects are possible, either its default resource and retry constraints or the submission fields that MUST provide explicit bounded values, and the evidence required to classify side-effect certainty for its result. A task class with undeclared side effects MUST be treated as potentially side-effecting.
 
