@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.8.0
+- Version: 1.9.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.2
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.11, Common Error Model v0.1.2
 
 ## 1. Purpose and execution model
 
@@ -830,6 +830,42 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: The current claim reaches expiry while no authoritative renewal has been accepted.
 - Input: Attempt renewal and execution start during the grace period.
 - Expected result: Renewal and new execution start are rejected because the claim expired at 12:00:00.000Z. The grace period may delay recovery/reassignment only; it does not extend claim validity or fencing authority.
+
+### TASK-V-057
+
+- Requirements: TASK-REQ-120, TASK-REQ-122, TASK-REQ-147
+- Conformance scenarios: TASK-CONF-058, TASK-CONF-089
+- Fixed evaluation context: One Attempt has no accepted reconciliation record; the Task authority accepts record R-A with sequence 1 at 12:00:00.200Z, then R-B with sequence 2 at 12:00:00.100Z.
+- Initial state: The Attempt is lost; both records are authorized, valid, and otherwise non-conflicting, and R-B explicitly supersedes R-A.
+- Input: Deliver R-B before R-A to one consumer and R-A before R-B to another; both receive the authority-assigned accepted sequences.
+- Expected result: Both consumers derive R-B as the effective record because sequence 2 follows sequence 1. The earlier decision timestamp and delivery order do not reorder the accepted history.
+
+### TASK-V-058
+
+- Requirements: TASK-REQ-120, TASK-REQ-122, TASK-REQ-148
+- Conformance scenarios: TASK-CONF-060, TASK-CONF-061, TASK-CONF-090
+- Fixed evaluation context: Attempt reconciliation stream currently contains record ID R-1 at sequence 1 with outcome confirmed_failed and evidence reference E-1.
+- Initial state: R-1 is accepted and is the effective head.
+- Input: Case A redelivers R-1 with identical semantic content but different transport metadata. Case B reuses R-1 with outcome confirmed_succeeded or a different evidence reference. Case C submits a different record ID using sequence 1.
+- Expected result: Case A is idempotent and does not append or change state. Cases B and C are conflicts; neither changes the accepted record or effective outcome. The conflict is surfaced for safe review and is not resolved by last-write-wins.
+
+### TASK-V-059
+
+- Requirements: TASK-REQ-120, TASK-REQ-122, TASK-REQ-149
+- Conformance scenarios: TASK-CONF-060, TASK-CONF-089, TASK-CONF-091
+- Fixed evaluation context: Attempt stream has accepted record R-1 at sequence 1; two authorized candidates R-2 and R-3 both name R-1 as their superseded predecessor.
+- Initial state: R-1 is the current effective head; neither candidate has been accepted.
+- Input: Submit R-2 and R-3 concurrently. The Task authority serializes R-2 first, assigning sequence 2; R-3 is then evaluated against the current head R-2 while still naming R-1.
+- Expected result: R-2 is accepted and becomes the only effective head. R-3 is rejected as stale-predecessor conflict; it is not appended, merged, or allowed to create a second branch. Reversing the authority order produces the symmetric result with R-3 as the sole accepted successor.
+
+### TASK-V-060
+
+- Requirements: TASK-REQ-117, TASK-REQ-120, TASK-REQ-122, TASK-REQ-128, TASK-REQ-150
+- Conformance scenarios: TASK-CONF-059, TASK-CONF-067, TASK-CONF-092
+- Fixed evaluation context: Attempt A is lost; accepted reconciliation record R-1 at sequence 1 is confirmed_failed with evidence E-1. A late terminal event from the expired claim reports succeeded with event sequence 4.
+- Initial state: R-1 is the effective accepted reconciliation outcome; no superseding record exists.
+- Input: Deliver the late Worker event before and after consumers receive R-1.
+- Expected result: The late event is retained as conflicting evidence and does not directly replace R-1 or change the effective outcome. The Attempt remains historically lost. Until an authorized superseding record with additional or corrected evidence resolves the conflict, the Task remains unknown or enters manual_review; consumers do not choose by arrival time.
 
 ## 10. Common Error Model semantic vectors
 
