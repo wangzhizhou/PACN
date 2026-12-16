@@ -1,7 +1,7 @@
 # PACN Capability Specification
 
 - Specification ID: PACN-CAPABILITY
-- Version: 0.1.2
+- Version: 0.1.3
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -127,10 +127,11 @@ namespace   = "pacn" / reverse-domain
 reverse-domain = label "." label *("." label)
 local-name  = segment *("." segment)
 segment     = lowercase-letter *(lowercase-letter / digit / "-" / "_")
-label       = lowercase-letter-or-digit *(lowercase-letter-or-digit / "-")
+label       = alnum / (alnum *(alnum / "-") alnum)
+alnum       = lowercase-letter / digit
 ```
 
-Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved to the PACN specification authority. Extension namespaces MUST use a reverse-domain name controlled by the defining authority (for example, `com.vendor:compute.cuda`) or explicitly delegated by that authority. An implementation MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
+Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved to the PACN specification authority. Extension namespaces MUST use a reverse-domain name controlled by the defining authority (for example, `com.vendor:compute.cuda`) or explicitly delegated by that authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
 
 ### 5.2 Identifier and definition stability
 
@@ -180,7 +181,7 @@ A capability assertion SHOULD be modeled conceptually with the following informa
 | capability_id | Fully qualified capability identifier |
 | definition_version | Version of the capability definition |
 | value | Typed value conforming to the definition |
-| information_class | inventory_fact, runtime_observation, or policy |
+| information_class | inventory_fact or runtime_observation |
 | state | One of the defined assertion states |
 | source | Provenance category and source identity where disclosable |
 | observed_at | Time the value was observed or established |
@@ -223,7 +224,7 @@ A source reference MAY be redacted from an unauthorized audience, but the effect
 
 ## 8. Capability states and absence semantics
 
-The following states are distinct and MUST NOT be collapsed:
+The following evidence states are distinct and MUST NOT be collapsed. They describe the assertion, not whether a particular requester may inspect it:
 
 | State | Meaning | Matching consequence |
 |---|---|---|
@@ -231,12 +232,11 @@ The following states are distinct and MUST NOT be collapsed:
 | unsupported | Subject explicitly reports that the capability is not supported | Does not match a positive requirement |
 | unavailable | Capability exists but cannot currently be used or observed for the stated scope | Does not match a current availability requirement |
 | unknown | No reliable conclusion is available | Does not satisfy a requirement that needs proof |
-| not-authorized | The capability may exist, but the requester is not permitted to learn or use it | Must not be exposed as unsupported; request is denied or redacted according to policy |
 | invalid | Assertion violates its definition or integrity/provenance requirements | Must not be used for matching |
 
 Absence of an assertion is not equivalent to unsupported. A consumer may have no data, insufficient permission to view it, or an implementation that does not collect it.
 
-**CAP-REQ-031** Implementations MUST preserve the six states above where applicable.
+**CAP-REQ-031** Implementations MUST preserve the five evidence states above where applicable; requester-specific access decisions MUST NOT mutate or replace an assertion's evidence state.
 
 **CAP-REQ-032** Missing capability data MUST be treated as unknown for matching unless an explicit definition specifies another safe interpretation.
 
@@ -280,7 +280,7 @@ The base matching outcomes are:
 - **not_authorized** — the requester or decision-maker lacks permission to inspect or use the relevant information.
 - **invalid_requirement** — the requirement is malformed, unsupported in a mandatory way, or internally contradictory.
 
-A Task Specification MAY define a higher-level expression that combines predicates, but it MUST preserve these distinctions.
+A Task Specification MAY define a higher-level expression that combines predicates, but it MUST preserve these distinctions. `not_authorized` is an access/decision outcome, not an assertion state; it MUST be returned only according to the Security visibility contract and MUST NOT overwrite the stored evidence state.
 
 **CAP-REQ-045** A requirement MUST identify the capability identifier and a typed predicate supported by that capability definition.
 
@@ -364,6 +364,8 @@ Resource values are observations, not reservations. CPU count, free memory, free
 
 **CAP-REQ-081** An implementation MUST distinguish administrator policy from capability evidence in storage, query results, and matching decisions; policy values MUST NOT be represented as subject capability assertions.
 
+**CAP-REQ-082** Capability assertions MUST use only `inventory_fact` or `runtime_observation` as their information class. Policy decisions MUST be represented separately from subject assertions, even when a policy decision consumes capability evidence.
+
 
 ## 14. Cross-specification contract
 
@@ -423,6 +425,8 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-032 | Publish assertions using each defined provenance category | Category semantics are preserved and remain distinguishable |
 | CAP-CONF-033 | Publish a derived capability without source or derivation information | Assertion is rejected or marked invalid for decisions requiring provenance |
 | CAP-CONF-034 | Store a policy denial beside a supported capability assertion | Query and matching preserve policy and capability as separate facts |
+| CAP-CONF-035 | Two requesters with different visibility permissions query the same stored assertion | Stored assertion state remains unchanged; disclosure/access outcome follows requester policy |
+| CAP-CONF-036 | Attempt to publish a policy value as a capability assertion information class | Policy is rejected as an assertion class and remains a separate policy decision |
 
 ### 15.1 Requirement traceability
 
@@ -439,7 +443,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-REQ-060–064 | CAP-CONF-014, 017, 025, 026 |
 | CAP-REQ-065–069 | CAP-CONF-004, 005, 024 |
 | CAP-REQ-070–077 | CAP-CONF-027–031 |
-| CAP-REQ-078–081 | CAP-CONF-032–034 |
+| CAP-REQ-078–082 | CAP-CONF-032–036 |
 
 ## 16. Open decisions and acceptance checklist
 
