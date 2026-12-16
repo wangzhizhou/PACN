@@ -226,7 +226,7 @@ The [Conformance Harness Specification](../conformance/conformance-harness-speci
 - Defines a test-only JSON Lines adapter with describe/reset/run_vector/shutdown operations; this does not define or constrain PACN runtime APIs.
 - Defines runner behavior, profile/version pinning, pass/fail/unsupported/error results, requirement coverage, and machine-readable reports.
 - Separates semantic conformance from pairwise interoperability conformance, which still depends on the Communication Specification.
-- Quantifies current semantic vector coverage: 68 unique requirement references out of 366 requirements (18.6%); current package remains incomplete.
+- Current semantic vector package v1.3.0 contains 181 human-readable vectors and references all 366 normative requirements (100% requirement-reference coverage). This is not executable fixture coverage; the package remains incomplete for conformance execution.
 
 MAJOR-14 is therefore partially resolved as a design contract. Full conformance remains blocked on fixture coverage and implementation of the test adapter/runner, which have not been authorized as runtime code.
 
