@@ -715,10 +715,10 @@ The following require explicit review and must not be inferred from a reference 
 - Initial PACN task-class and executor catalogues and their namespace governance.
 - Whether task-class definitions are maintained in the core specification repository or separate extension packages.
 - Canonical resource budget dimensions and the distinction between requested, reserved, and enforced values.
-- Event ordering and conflict resolution under simultaneous cancellation, completion, timeout, and revocation.
+- Cross-specification interaction between in-flight Task attempts, deadline enforcement, Node revocation, and execution shutdown; Security and Execution specifications MUST define the enforcement/authority boundary without changing the Task event semantics.
+- The implementation/profile mechanism used to preserve Worker Attempt event sequence continuity across restart; the portable continuity requirement is fixed by TASK-REQ-130.
 - Idempotency retention requirements and key length/character constraints.
-- Whether the base contract requires durable Worker-side attempt journals or allows profile-specific evidence mechanisms.
-- Reconciliation authority and evidence requirements for unknown outcomes.
+- Reconciliation authority and evidence requirements for unknown outcomes, which must be defined by the Security contract and applicable task-class evidence rules.
 - Task priority bounds, deadline defaults, and queue-expiry defaults.
 - Minimum result and audit retention requirements.
 - Formal schema and transport bindings, which belong to later Communication/Conformance work.
