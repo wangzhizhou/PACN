@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
 - Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -813,3 +813,52 @@ The following additional vectors cover the remaining Capability requirements. Un
 - A vector package MUST NOT require shared implementation code or a particular runtime.
 - These vectors are semantic fixtures, not a wire-format mandate.
 - Passing this initial vector set is not full PACN conformance; it covers only the listed semantics.
+
+## 11. Cross-specification adversarial vectors
+
+These vectors combine independently authoritative Node, Capability, Task, and Common Error semantics. They test composition only; they do not define Security, Scheduling, Execution, or Communication behavior beyond the referenced core contracts.
+
+### XSP-V-001 — Node revocation, stale role events, and Task retry
+
+- Requirements: NODE-REQ-028, NODE-REQ-029, NODE-REQ-101, NODE-REQ-102, NODE-REQ-105, NODE-REQ-106; CAP-REQ-043; TASK-REQ-052, TASK-REQ-102, TASK-REQ-104, TASK-REQ-106, TASK-REQ-128
+- Conformance scenarios: NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-058; TASK-CONF-018, TASK-CONF-044, TASK-CONF-045, TASK-CONF-046
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z. Each revision and claim generation is scoped exactly as defined by its owning specification.
+- Initial state: Worker NodeRef is Active at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.
+- Input: Deliver delayed lifecycle revision 11 and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.
+- Expected result: Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation.
+
+### XSP-V-002 — Capability match invalidated before execution start
+
+- Requirements: CAP-REQ-026, CAP-REQ-075, CAP-REQ-076, CAP-REQ-083, CAP-REQ-084; TASK-REQ-047, TASK-REQ-052, TASK-REQ-108; ERR-REQ-008
+- Conformance scenarios: CAP-CONF-055; TASK-CONF-013, TASK-CONF-018, TASK-CONF-040, TASK-CONF-052
+- Fixed evaluation context: Initial decision at 2026-01-01T12:00:00.000Z; pre-launch revalidation at 2026-01-01T12:00:02.000Z.
+- Initial state: A Worker has a valid claim and a fresh runtime observation of 8 GiB available memory. The Task requires at least 6 GiB, so initial capability matching returns match.
+- Input: Before executor launch, the Worker revalidates the volatile resource and observes only 4 GiB available; the executor confirms that it has not started.
+- Expected result: The initial match is not treated as a reservation or guarantee. Execution is not started; the Attempt is rejected before start and the operation reports resource_unavailable. No running state or side effect is inferred.
+
+### XSP-V-003 — Independent event domains delivered in interleaved order
+
+- Requirements: NODE-REQ-101, NODE-REQ-102, NODE-REQ-103, NODE-REQ-104, NODE-REQ-105, NODE-REQ-106; CAP-REQ-040, CAP-REQ-042, CAP-REQ-073; TASK-REQ-103, TASK-REQ-112, TASK-REQ-125, TASK-REQ-129
+- Conformance scenarios: NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058; CAP-CONF-050, CAP-CONF-051; TASK-CONF-051, TASK-CONF-068, TASK-CONF-070
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z. All sequence and revision values are scoped to their owning stream.
+- Initial state: A single Node has independent lifecycle, role, and status streams; its Capability assertions have their own revision scope; a Task and one Attempt have separate authoritative event sequences.
+- Input: Deliver later and earlier events interleaved across all streams, including a gap in each stream that requires buffering under that stream's contract. Permute transport arrival order while preserving each stream's event identities and sequence values.
+- Expected result: Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; required gaps remain unresolved until their own predecessors arrive. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order.
+
+### XSP-V-004 — Authentication failure masks downstream Node and Capability facts
+
+- Requirements: ERR-REQ-005, ERR-REQ-009, ERR-REQ-010, ERR-REQ-011, ERR-REQ-012, ERR-REQ-020
+- Conformance scenarios: ERR-CONF-002, ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006, ERR-CONF-007
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z; validation phase order is the Common Error Model order.
+- Initial state: A referenced Node is suspended, lacks the Worker role, and has stale Capability evidence.
+- Input: An unauthenticated principal submits a Task requiring that Node and requests detailed diagnostics.
+- Expected result: The primary category is unauthenticated at the authentication phase. The response does not disclose Node existence, lifecycle, role assignment, or protected Capability values. Downstream conditions cannot replace the earlier primary cause; any permitted secondary detail is subject to redaction.
+
+### XSP-V-005 — Node revocation races with cancellation and uncertain execution
+
+- Requirements: NODE-REQ-028, NODE-REQ-029; CAP-REQ-043; TASK-REQ-051, TASK-REQ-052, TASK-REQ-106, TASK-REQ-111, TASK-REQ-127; ERR-REQ-019
+- Conformance scenarios: NODE-CONF-008, NODE-CONF-019; TASK-CONF-018, TASK-CONF-024, TASK-CONF-028, TASK-CONF-033, TASK-CONF-049, TASK-CONF-064, TASK-CONF-065
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z; Node lifecycle events and Attempt events use their separate authoritative ordering domains.
+- Initial state: A Worker Node is revoked while one Attempt may be executing and a side effect may already have occurred. The Worker becomes unreachable and its claim expires.
+- Input: The submitter requests cancellation and then requests retry before the Attempt can be reconciled.
+- Expected result: Revocation blocks new assignment/launch but does not prove the existing executor stopped. Cancellation request and lease expiry do not establish a cancelled outcome. The Attempt and Task remain uncertain/unknown pending reconciliation; retry is blocked while side effects remain unresolved. outcome_unknown does not itself authorize automatic retry.
