@@ -32,11 +32,13 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 | Human-readable semantic vectors | 206 |
 | Requirements with scenario references | 377 / 377 |
 | Requirements with vector references in the matrix | 377 / 377 |
+| Scenarios referenced by at least one semantic vector | 169 / 221 |
+| Scenarios not yet referenced by a semantic vector | 52 |
 | Machine-executable fixtures demonstrated by this review | 0 |
 | Runtime implementation conformance runs | 0 |
 | Independent implementation pairs tested | 0 |
 
-The matrix proves reference traceability only. The 194 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
+The matrix proves reference traceability only. The 206 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
 
 ## 3. Six-dimension assessment
 
@@ -93,7 +95,7 @@ Strengths:
 - Task and Attempt identities and lifecycles are separate.
 - Submission idempotency, event ordering, cancellation/completion races, retry constraints, lost-attempt reconciliation, unknown outcomes, and Claim/Lease semantics are explicit.
 - Claim expiry uses the half-open interval \`[start, expiry)\`; renewal and revocation are serialized by one Claim Authority; launch validation fails closed under declared time uncertainty.
-- 146 requirements and 88 scenarios are traceable.
+- 151 requirements and 96 scenarios are traceable.
 
 Required L2 checks:
 - Resolve the minimum MVP profile contract for resource budgets, requested/reserved/enforced values, deadline defaults, and idempotency retention without adding a general-purpose resource model.
@@ -165,9 +167,21 @@ The Capability contract already defines composition precedence and deterministic
 
 ERR-V-014 previously described causes in broad phases without fixing the actual phase/category pairs. It now covers authentication vs identity resolution, Node eligibility vs Capability evaluation, resource admission vs executor preparation, claim validation vs execution, and Capability match/no_match/not_authorized distinctions with exact primary outcomes. The normative phase order is unchanged; this closes the targeted vector-instantiation finding, not the full cross-contract mapping audit.
 
+### 5.7 Scenario-to-vector coverage gap — CORE-L2-14
+
+A structural audit found that 169 of 221 conformance scenarios are explicitly referenced by at least one semantic vector. The remaining 52 scenarios are not necessarily invalid: some may be sufficiently precise as direct conformance cases, while others may need fixed inputs, state, ordering, and expected outputs. That distinction has not yet been reviewed.
+
+Unreferenced scenarios by specification:
+- Node: 26 — NODE-CONF-003, 007, 010, 012–014, 017, 020–021, 023, 025–039, 047.
+- Capability: 9 — CAP-CONF-002, 005, 015–017, 021, 023, 025–026.
+- Task: 17 — TASK-CONF-003, 029–032, 034–039, 042–043, 056–057, 062, 082.
+- Common Error Model: 0.
+
+**Disposition:** Open. Review each of the 52 cases and classify it as (a) objective and independently executable directly from the scenario, (b) requiring a semantic vector, or (c) blocked on an explicitly named system-contract dependency. Do not add vectors mechanically where the scenario already supplies deterministic inputs and expected behavior. Until this audit is complete, the scenario-quality dimension cannot be marked PASS and L2 cannot be awarded.
+
 ## 6. Minimal closure plan
 
-1. Audit the existing 218 scenarios against the scenario-quality checklist. Do not rewrite scenarios that are already objective.
+1. Audit the existing 221 scenarios against the scenario-quality checklist. Do not rewrite scenarios that are already objective.
 2. Audit semantic vectors only for high-risk rules: identity/revocation, capability freshness/matching, task races/claims/recovery, error precedence, and cross-contract authority.
 3. Record only concrete gaps as findings. Do not create new requirements merely to make counts larger.
 4. Close the minimum profile decisions needed for the single-domain MVP; keep catalogue choices, wire encoding, database, transport, and deployment details out of core Specifications unless they change observable semantics.
@@ -179,7 +193,7 @@ ERR-V-014 previously described causes in broad phases without fixing the actual 
 This review does not claim:
 - 377 requirements have been independently validated.
 - 221 scenarios are all sufficiently precise.
-- 197 human-readable vectors have not been executed as fixtures.
+- 206 human-readable vectors have not been executed as fixtures.
 - Any implementation conforms.
 - Any two implementations interoperate.
 - The four core Specifications are Accepted.
