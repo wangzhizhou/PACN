@@ -2,7 +2,7 @@
 
 PACN (Personal AI Compute Network) is a general-purpose, private, extensible heterogeneous compute network. It connects independently operated nodes and exposes their capabilities through stable, implementation-independent contracts, so authorized clients—including AI Agent systems—can request work without knowing which machine executes it.
 
-**Current status: Design Foundation v1.0 accepted. Node v0.1.10, Capability v0.1.5 and Task v0.1.6 are Draft contracts under cross-specification review; runtime implementation is not authorized.**
+**Current status: Design Foundation v1.0 accepted. Node v0.1.10, Capability v0.1.6 and Task v0.1.7 are Draft contracts under cross-specification review; runtime implementation is not authorized.**
 
 ## Goals
 
