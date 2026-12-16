@@ -64,7 +64,7 @@ These are not reasons to expand the core specifications. They are the defined re
 
 ### G1-F04 — No executable evidence yet
 
-The 372/372 requirement-to-vector references and 187 semantic vectors are documentation traceability only. No fixture runner, test adapter, runtime, or two-implementation interoperability evidence exists.
+The 372/372 requirement-to-vector references and 188 semantic vectors are documentation traceability only. No fixture runner, test adapter, runtime, or two-implementation interoperability evidence exists.
 
 ## 5. G1 exit checklist
 
