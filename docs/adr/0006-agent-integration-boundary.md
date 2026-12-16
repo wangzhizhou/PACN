@@ -1,7 +1,10 @@
 # ADR 0006: Agent Integration Boundary
 
 - Status: Proposed
+- Decision class: Mixed (client boundary; API and adapter approach)
 - Date: 2026-12-16
+
+> This ADR remains Proposed. Its decision class distinguishes product-level design from replaceable implementation choices; it does not override accepted Specifications or make implementation technologies mandatory for PACN.
 
 ## Context
 
