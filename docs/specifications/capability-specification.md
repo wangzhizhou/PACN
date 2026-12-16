@@ -1,7 +1,7 @@
 # PACN Capability Specification
 
 - Specification ID: PACN-CAPABILITY
-- Version: 0.1.5
+- Version: 0.1.6
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -137,7 +137,21 @@ Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens,
 
 ### 5.2 Identifier and definition stability
 
-A capability definition's meaning MUST NOT change incompatibly while retaining the same identifier and definition version. An incompatible meaning requires a new identifier or a new major definition version with an explicit compatibility rule. Display labels and descriptions MAY be localized without changing protocol identity.
+A capability definition is immutable for a given capability identifier and definition version. Any change to value type, domain, unit, scope semantics, supported operators, freshness defaults, or matching behavior requires a new definition version. Display labels and descriptions MAY be localized without changing protocol identity.
+
+### 5.3 Definition version identifiers and compatibility
+
+A capability definition version is an opaque identity token, not an ordered version number. Its syntax is:
+
+```text
+definition-version = 1*128(ALPHA / DIGIT / "." / "_" / "-" / "+")
+```
+
+The token MUST contain 1–128 ASCII characters, MUST begin with an ASCII letter or digit, MUST contain no whitespace, and MUST be compared exactly and case-sensitively. A value such as `1.10` MUST NOT be assumed newer than `1.9`; lexical or numeric ordering MUST NOT be inferred.
+
+Core v1 matching requires an exact definition-version match between the assertion and the requirement. If the required version is not supported by the evaluator, the requirement is `invalid_requirement`. If the required version is supported but the assertion carries a different definition version, the evidence is `indeterminate`; the evaluator MUST NOT silently convert, reinterpret, or fall back to another version.
+
+A future compatibility extension MAY define compatibility for an exact pair of definition versions. It MUST identify both versions and define the value conversion, scope, operator, freshness, and matching semantics sufficiently for independent implementations. Compatibility MUST NOT be inferred from token shape, lexical order, shared prefix, or a major/minor convention. Core v1 defines no implicit cross-version compatibility.
 
 ## 6. Value model
 
@@ -500,6 +514,14 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-046 | Publish a capability with an unknown non-Node subject kind without an extension contract | Core v1 rejects or reports unsupported subject semantics; it does not coerce the subject to a Node |
 | CAP-CONF-047 | Publish a GPU/device-scoped capability under a Node subject | Scope remains a subresource of that Node and does not create a new principal or Node identity |
 
+| CAP-CONF-048 | Definition version token is empty, contains whitespace, or exceeds 128 ASCII characters | Token is rejected; no normalization occurs |
+| CAP-CONF-049 | Same capability ID and definition version are published with different value/operator semantics | Conflicting definition is rejected; semantic changes require a new version |
+| CAP-CONF-050 | Requirement pins version 1.2 while assertion carries version 1.3 | Matching is indeterminate unless an explicit future compatibility extension applies |
+| CAP-CONF-051 | Evaluator does not support the required definition version | Requirement returns invalid_requirement/unsupported mandatory semantics |
+| CAP-CONF-052 | Assertions for versions 1.2 and 1.3 coexist for the same Node and capability ID | They remain distinct and are not silently merged |
+| CAP-CONF-053 | Two implementations compare opaque versions 1.10 and 1.9 | Neither infers ordering; exact identity and explicit compatibility rules govern |
+| CAP-CONF-054 | An extension declares compatibility for one exact pair of versions | Only that pair and the declared semantics are accepted; no neighboring version is inferred |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -518,10 +540,25 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-REQ-078–082 | CAP-CONF-032–036 |
 | CAP-REQ-083–088 | CAP-CONF-037–044 |
 | CAP-REQ-089–090 | CAP-CONF-045–047 |
+| CAP-REQ-091–097 | CAP-CONF-048–054 |
 
 **CAP-REQ-089** A core v1 capability assertion MUST identify its subject using a NodeRef containing both Administrative Domain ID and Node ID; a bare Node ID MUST NOT be used as a portable subject reference.
 
 **CAP-REQ-090** A capability scope MAY identify a device, service, executor, or interaction within its Node subject, but MUST NOT implicitly create or identify a separate Node or Security principal. Any non-Node subject kind requires a separately versioned extension specification defining its identity and reference semantics.
+
+**CAP-REQ-091** A capability definition version MUST use the opaque version-token syntax in Section 5.3 and MUST be compared exactly and case-sensitively.
+
+**CAP-REQ-092** A capability identifier and definition-version pair MUST identify immutable semantic meaning; any normative semantic change MUST use a new definition version.
+
+**CAP-REQ-093** Core v1 capability matching MUST require exact equality between the assertion definition version and the requirement definition version.
+
+**CAP-REQ-094** If the evaluator does not support a required definition version, it MUST return `invalid_requirement`; if a supported requirement version is paired with evidence from a different version, the matching result MUST be `indeterminate`.
+
+**CAP-REQ-095** Implementations MUST NOT infer definition-version ordering or compatibility through lexical comparison, numeric parsing, shared prefixes, or assumed semantic-version conventions.
+
+**CAP-REQ-096** Assertions for different definition versions MUST remain distinct and MUST NOT be merged as one assertion merely because their capability identifiers and scopes match.
+
+**CAP-REQ-097** Any future cross-version compatibility MUST be declared for an exact version pair by the definition authority and MUST specify deterministic value, scope, operator, freshness, and matching semantics; core v1 defines no implicit compatibility.
 
 ## 16. Open decisions and acceptance checklist
 
