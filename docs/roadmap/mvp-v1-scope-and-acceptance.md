@@ -163,7 +163,7 @@ MVP v1 is ready for release consideration only when:
 
 ## 11. Current baseline and next work
 
-As of 2026-12-17, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.10 and Common Error Model v0.1.1 contracts; 372 normative requirements and 213 conformance scenarios are represented in the core matrix, with 188 human-readable semantic vectors. These are traceability/review counts, not executable test coverage or conformance results.
+As of 2026-12-17, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.10 and Common Error Model v0.1.2 contracts; 372 normative requirements and 213 conformance scenarios are represented in the core matrix, with 189 human-readable semantic vectors. These are traceability/review counts, not executable test coverage or conformance results.
 
 The next work is documentation and contract design only:
 
