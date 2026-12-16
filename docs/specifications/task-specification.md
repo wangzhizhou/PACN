@@ -139,12 +139,12 @@ identifier  = namespace ":" local-name
 namespace   = "pacn" / reverse-domain
 reverse-domain = label "." label *("." label)
 local-name  = segment *("." segment)
-segment     = lowercase-letter *(lowercase-letter / digit / "-" / "_")
+segment     = lowercase-letter / (lowercase-letter *(lowercase-letter / digit / "-" / "_") (lowercase-letter / digit))
 label       = alnum / (alnum *(alnum / "-") alnum)
 alnum       = lowercase-letter / digit
 ```
 
-Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved to PACN. Extension task classes and executors MUST use a namespace controlled by or explicitly delegated to their defining authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
+Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved to PACN. Extension task classes and executors MUST use a namespace controlled by or explicitly delegated to their defining authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Each local-name segment MUST begin with a lowercase letter and end with a lowercase letter or digit; hyphens and underscores MAY appear only internally. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
 
 ### 5.2 Idempotent submission
 
