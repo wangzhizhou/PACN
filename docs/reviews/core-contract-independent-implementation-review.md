@@ -1,7 +1,7 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.7
+- Version: 0.1.8
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
 - Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
@@ -154,9 +154,7 @@ These are proposed normative semantics in a Draft revision. The owner must revie
 
 ## 3.3 Remaining independent-implementation blockers
 
-The remaining core-contract review finding is:
-
-1. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current semantic vectors are an initial subset, not a complete executable conformance suite.
+The remaining conformance gate is **MAJOR-14 — Full fixture coverage and execution**. The [Conformance Harness Specification](../conformance/conformance-harness-specification.md) now defines package structure, test adapter operations, runner behavior, profile claims, result reporting, and the distinction between semantic and pairwise interoperability testing. The semantic vector package is still only an initial subset: 68 of 366 normative requirements (18.6%) are referenced by the current 104 vectors. Full conformance remains incomplete until every mandatory requirement has an executable fixture and the adapter/runner are implemented and tested.
 
 The three core contracts are still **not yet ready for end-to-end independent interoperability implementation**. Security, Communication, Execution, Artifact, Scheduling, and Observability contracts remain necessary for a complete deployed PACN interaction.
 
@@ -221,11 +219,22 @@ Node v0.1.12 Draft resolves MAJOR-13 by defining three independent, monotonic ev
 
 These rules define semantic event ordering without mandating a database, event bus, or wire protocol. Owner review is still required.
 
+## 3.9 Follow-up review — conformance harness contract
+
+The [Conformance Harness Specification](../conformance/conformance-harness-specification.md) v0.1.0 Draft resolves the harness-interface design portion of MAJOR-14:
+- Defines a language-neutral fixture package manifest and deterministic fixture semantics.
+- Defines a test-only JSON Lines adapter with describe/reset/run_vector/shutdown operations; this does not define or constrain PACN runtime APIs.
+- Defines runner behavior, profile/version pinning, pass/fail/unsupported/error results, requirement coverage, and machine-readable reports.
+- Separates semantic conformance from pairwise interoperability conformance, which still depends on the Communication Specification.
+- Quantifies current semantic vector coverage: 68 unique requirement references out of 366 requirements (18.6%); current package remains incomplete.
+
+MAJOR-14 is therefore partially resolved as a design contract. Full conformance remains blocked on fixture coverage and implementation of the test adapter/runner, which have not been authorized as runtime code.
+
 ## 4. Suggested order of closure
 
-1. Complete the language-neutral conformance harness contract: MAJOR-14.
+1. Expand executable semantic fixtures to cover all mandatory requirements and validate the test adapter/runner against independent implementations.
 2. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability specifications required for deployed interoperability.
-3. Run independent implementations against the accepted semantic and interoperability suites; only then evaluate implementation readiness.
+3. Define and run pairwise interoperability fixtures after the Communication Specification is accepted; only then evaluate implementation readiness.
 
 ## 5. Independent implementation readiness gates
 
