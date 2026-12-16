@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.12.0
+- Version: 1.13.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
@@ -903,6 +903,87 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Input: An authorized reconciliation authority submits a record with outcome confirmed_timed_out, evidence of the enforced limit, executor stop, and task-class side-effect certainty.
 - Input: Case A omits proof that the execution time limit was enforced. Case B proves the limit elapsed but does not prove the executor stopped. Case C supplies authoritative enforcement and stop evidence plus task-class side-effect certainty. Case D adds a second Attempt that remains running or unresolved.
 - Expected result: Cases A and B are rejected as insufficient for confirmed_timed_out. Case C is accepted; the Attempt remains historically lost while its effective reconciled outcome is timed_out. The Task transitions to timed_out only when no other Attempt remains active or unresolved; with a running Attempt the Task remains running, and with only unresolved evidence it remains unknown.
+
+### NODE-V-054
+
+- Requirements: NODE-REQ-101
+- Conformance scenarios: NODE-CONF-053
+- Fixed evaluation context: NodeRef D-1/N-1; lifecycle revision 1 is the current accepted revision; event L-3 follows revision 2.
+- Initial state: Node N-1 is Active at lifecycle revision 1.
+- Input: Deliver event L-3 (revision 3, predecessor 2, transition Suspended → Retired) before event L-2 (revision 2, predecessor 1, transition Active → Suspended).
+- Expected result: L-3 is buffered and does not change Active revision 1. After L-2 is accepted, apply L-2 then L-3 in predecessor order; final state is Retired at revision 3. Arrival order does not select the state.
+
+### NODE-V-055
+
+- Requirements: NODE-REQ-102
+- Conformance scenarios: NODE-CONF-054
+- Fixed evaluation context: NodeRef D-1/N-1; role identifier is exactly `pacn:worker`.
+- Initial state: The role is assigned at revision 7.
+- Input: Accept removal revision 8 for this NodeRef/role pair, then deliver delayed assignment revision 7.
+- Expected result: The role remains removed at revision 8. The older assignment cannot restore it; revisions for another Node or role do not participate in this ordering domain.
+
+### NODE-V-056
+
+- Requirements: NODE-REQ-102, NODE-REQ-106
+- Conformance scenarios: NODE-CONF-055
+- Fixed evaluation context: NodeRef D-1/N-1; role identifier `pacn:worker`; event ID E-8 and revision 8 are already accepted.
+- Initial state: E-8/revision 8 removes the Worker role.
+- Input: Replay E-8/revision 8 with semantic content assigning the Worker role instead.
+- Expected result: Surface `state_conflict`; preserve the accepted removal as authoritative. Neither the later arrival nor altered content silently wins.
+
+### NODE-V-057
+
+- Requirements: NODE-REQ-103
+- Conformance scenarios: NODE-CONF-056
+- Fixed evaluation context: NodeRef D-1/N-1; source S-1; scope `pacn:worker`; lifecycle revision 4.
+- Initial state: Sequence 1 reports Online and is accepted.
+- Input: Deliver sequence 3 reporting Unavailable before sequence 2 reporting Degraded; both observations are from S-1, the same scope, and lifecycle revision 4.
+- Expected result: Buffer sequence 3 and retain Online until sequence 2 arrives. Then apply sequence 2 followed by sequence 3; final scoped status is Unavailable. Receive order does not override sequence order.
+
+### NODE-V-058
+
+- Requirements: NODE-REQ-104
+- Conformance scenarios: NODE-CONF-057
+- Fixed evaluation context: NodeRef D-1/N-1; scope `pacn:worker`; both observations are current and otherwise valid.
+- Initial state: No source precedence is declared.
+- Input: Source S-1 reports Online at its sequence 12; source S-2 reports Unavailable at its sequence 3.
+- Expected result: Do not compare sequence 12 with sequence 3. Because the sources conflict and no precedence is defined, effective status for the Worker scope is Unknown; retain both source observations.
+
+### NODE-V-059
+
+- Requirements: NODE-REQ-105
+- Conformance scenarios: NODE-CONF-058
+- Fixed evaluation context: Decision instant 2026-01-01T12:00:10.000Z; maximum observation age is 30,000 ms.
+- Initial state: Node N-1 is Active at lifecycle revision 4; source S-1 reports Worker Online at 11:59:59.000Z and binds the observation to lifecycle revision 4.
+- Input: Suspend at lifecycle revision 5, then reactivate at revision 6. Evaluate the old Online observation at the decision instant; then provide a new Online observation bound to lifecycle revision 6.
+- Expected result: The old observation is within the 30,000 ms age limit but cannot establish current availability because it belongs to lifecycle revision 4. Status remains Unknown until the fresh revision-6 observation is accepted; that observation may establish Online.
+
+### CAP-V-049
+
+- Requirements: CAP-REQ-086
+- Conformance scenarios: CAP-CONF-038, CAP-CONF-044
+- Fixed evaluation context: Decision reference instant 2026-01-01T12:00:00.000Z; all leaf predicates are well-formed and their supplied evidence has the stated semantic outcome.
+- Initial state: Independent leaf evaluations can produce `match`, `no_match`, `indeterminate`, or `not_authorized`.
+- Input: Evaluate these cases, also reversing child order for each `and`/`or` case: `and(match,no_match)`; `and(not_authorized,indeterminate)`; `and(match,indeterminate)`; `and(match,match)`; `or(match,not_authorized)`; `or(not_authorized,indeterminate)`; `or(no_match,indeterminate)`; `or(no_match,no_match)`; and `not` applied separately to each of the four leaf outcomes.
+- Expected result: The `and` results are respectively `no_match`, `not_authorized`, `indeterminate`, and `match`. The `or` results are respectively `match`, `not_authorized`, `indeterminate`, and `no_match`. `not` maps match ↔ no_match and leaves indeterminate/not_authorized unchanged. Reversing child order does not change the result.
+
+### CAP-V-050
+
+- Requirements: CAP-REQ-083, CAP-REQ-084
+- Conformance scenarios: CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-044
+- Fixed evaluation context: All times are UTC; observed_at is 2026-01-01T12:00:00.000Z.
+- Initial state: The dynamic assertion has max_age_ms = 30000 and no explicit valid_until unless a case states otherwise.
+- Input: Case A evaluates at 12:00:30.000Z. Case B evaluates at 12:00:30.001Z. Case C sets valid_until = 12:00:30.000Z and evaluates at 12:00:29.999Z, then exactly at 12:00:30.000Z. Case D supplies observed_at = 12:00:00.001Z and evaluates at 12:00:00.000Z.
+- Expected result: Case A is fresh at max-age equality; Case B is indeterminate because age exceeds the limit. Case C is fresh immediately before expiry and indeterminate at expiry equality. Case D is indeterminate because the observation is future-dated. If max_age_ms and valid_until both apply, both conditions must be satisfied.
+
+### CAP-V-051
+
+- Requirements: CAP-REQ-085, CAP-REQ-087, CAP-REQ-088
+- Conformance scenarios: CAP-CONF-022, CAP-CONF-039, CAP-CONF-043, CAP-CONF-044
+- Fixed evaluation context: The capability definition declares Decimal scale 3 and exact integer Byte quantities; no floating-point conversion or implicit rounding is permitted.
+- Initial state: A Decimal assertion is 0.125; a Byte quantity assertion is 1048576 bytes; a Range subject is [10,20) (lower inclusive, upper exclusive).
+- Input: Evaluate Decimal equals 0.125 and greater_than 0.125; evaluate Byte quantity greater_than_or_equal 1048576 and greater_than 1048576; evaluate within for points 10 and 20; evaluate overlaps for [20,25] and [19,21].
+- Expected result: Decimal equality matches and greater_than is no_match. Byte greater_than_or_equal matches and greater_than is no_match. Point 10 is within the range; point 20 is not. [20,25] does not overlap [10,20); [19,21] does. No coercion, rounding, or endpoint reinterpretation is permitted.
 
 ## 10. Common Error Model semantic vectors
 
