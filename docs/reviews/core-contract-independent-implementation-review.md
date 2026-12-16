@@ -1,10 +1,10 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.1
+- Version: 0.1.2
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
-- Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.4
+- Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
 - Follow-up revisions: Node v0.1.9, Capability v0.1.4, Task v0.1.3
 - Method: adversarial desk review from the perspective of three independent implementations with no shared code, storage, or runtime.
 
@@ -73,6 +73,13 @@ The main blockers are semantic contradictions and under-specified shared decisio
 - Required resolution: Publish one identical normative grammar for all PACN machine identifiers and use it for role, capability, task-class, and executor identifiers. Explicitly constrain reverse-domain labels (no leading/trailing hyphen), ASCII length, and exact comparison.
 - Conformance needed: valid/invalid vectors shared across all three specifications.
 
+### BLOCKER-08 — Task cancellation/completion race delegates authoritative ordering to each implementation
+
+- Evidence: TASK-REQ-107 previously required each implementation to define which events are authoritative for cancellation/completion races. This permits incompatible outcomes for the same event history.
+- Impact: One implementation may mark a Task cancelled while another marks it succeeded, depending on message arrival order or local policy.
+- Required resolution: Define one shared Attempt event sequence, one Worker terminal-outcome authority, duplicate/conflict behavior, and fail-closed handling of event gaps. Wall-clock time and receive order must not determine the result.
+- Conformance needed: cancellation request followed by completion; confirmed stop; duplicate/conflicting terminal events; out-of-order event sequence.
+
 ### MAJOR-08 — Task and Attempt aggregate-state semantics are incomplete for multiple attempts
 
 - Evidence: Task §7 allows multiple attempts and defines Task state `running` as at least one running attempt, while retries preserve earlier uncertain attempts. It does not fully define whether attempts may run concurrently or how a later success interacts with an earlier unresolved side-effecting attempt.
@@ -131,7 +138,7 @@ The following direct contradictions have been corrected in the follow-up drafts;
 - BLOCKER-07: Node v0.1.9, Capability v0.1.4 and Task v0.1.3 use the same tightened identifier grammar, including leading/trailing character constraints.
 - BLOCKER-05 and BLOCKER-06: Capability v0.1.4 defines base predicate operators, composition outcomes, decision reference time, and deterministic freshness boundaries. Shared vectors are published in [core-semantic-test-vectors.md](../conformance/core-semantic-test-vectors.md).
 
-The remaining MAJOR findings concerning identity reference structure, cross-specification error precedence, definition-version compatibility, Node event ordering, and a full conformance harness remain open. The new vectors are an initial subset, not full conformance.
+The remaining MAJOR findings concerning identity reference structure, cross-specification error precedence, definition-version compatibility, Node event ordering, and a full conformance harness remain open. Task multi-attempt aggregation, lost-attempt reconciliation, and cancellation/completion ordering have proposed resolutions in Task v0.1.5 Draft. The new vectors are an initial subset, not full conformance.
 
 ## 3.2 Follow-up review — Task multi-attempt semantics
 
@@ -144,6 +151,18 @@ The next implementation-blocking Task gaps have been addressed in Task v0.1.4 Dr
 - Removed a duplicate traceability row for TASK-REQ-101 and split the requirement range so every Task requirement has one unambiguous traceability entry.
 
 These are proposed normative semantics in a Draft revision. The owner must review them before acceptance.
+
+## 3.4 Follow-up review — canonical Task event ordering
+
+Task v0.1.5 Draft closes BLOCKER-08 by replacing implementation-defined race precedence with a shared semantic rule:
+- Attempt events have stable IDs and contiguous per-Attempt sequence values; consumers buffer gaps and apply events in order.
+- The Worker terminal event reports the actual Attempt outcome; a cancellation request alone is never terminal.
+- A confirmed stop may produce cancelled; a completed operation reports succeeded/failed; an unknown outcome remains lost/uncertain.
+- Duplicate identical events are idempotent; conflicting terminal events, event-ID reuse with changed content, and unresolved sequence gaps fail closed.
+- Superseded-claim events are evidence for reconciliation, not authority to mutate current state.
+- Added TASK-REQ-125–128, TASK-CONF-065–068, and TASK-V-019–022.
+
+Task v0.1.5 now has 128 normative requirements and 68 conformance scenarios. This closes the identified Task state/attempt blockers at the semantic-contract level, subject to review and conformance testing.
 
 ## 3.3 Remaining independent-implementation blockers
 
@@ -161,10 +180,9 @@ The three core contracts are still **not yet ready for end-to-end independent in
 
 1. Fix the direct contradictions: BLOCKER-01 through BLOCKER-04 and BLOCKER-07.
 2. Specify portable Capability predicate and freshness semantics: BLOCKER-05 and BLOCKER-06.
-3. Resolve Task attempt concurrency and reconciliation: MAJOR-08 and MAJOR-09.
-4. Unify identity references, error causes, and version compatibility: MAJOR-10 through MAJOR-12.
-5. Define Node event ordering semantics: MAJOR-13.
-6. Build language-neutral test vectors and a conformance harness contract: MAJOR-14.
+3. Unify identity references, error causes, and version compatibility: MAJOR-10 through MAJOR-12.
+4. Define Node event ordering semantics: MAJOR-13.
+5. Build language-neutral test vectors and a conformance harness contract: MAJOR-14.
 
 ## 5. Independent implementation readiness gates
 
