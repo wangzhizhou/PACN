@@ -49,7 +49,7 @@ Each normative requirement has a stable identifier. Implementations claiming con
 | Term | Definition |
 |---|---|
 | Administrative domain | A PACN deployment boundary within which Node identity, policy, and lifecycle are administered. |
-| Administrative Domain ID | A stable, opaque, non-reusable identifier for one administrative domain; unique within the PACN interoperability namespace. |
+| Administrative Domain ID | A stable, opaque, non-reusable identifier for one administrative domain; globally unique among PACN administrative domains. |
 | Node Reference (NodeRef) | The pair of Administrative Domain ID and Node ID that identifies one Node without relying on implicit domain context. |
 | Node | A logical participant registered or recognized in an administrative domain. |
 | Node ID | An opaque, stable identifier for a logical Node within its identity scope. |
@@ -130,7 +130,7 @@ NodeRef = {
 }
 ```
 
-The Administrative Domain ID identifies the domain that issued or recognizes the Node ID. Both components are opaque identifiers; this specification does not mandate their textual encoding, storage representation, or transport representation. The Administrative Domain ID MUST be stable and non-reusable and MUST be unique within the PACN interoperability namespace. A Node ID MUST be unique within its Administrative Domain ID.
+The Administrative Domain ID identifies the domain that issued or recognizes the Node ID. Both components are opaque identifiers; this specification does not mandate their textual encoding, storage representation, or transport representation. The Administrative Domain ID MUST be stable and non-reusable and MUST be globally unique among PACN administrative domains. A Node ID MUST be unique within its Administrative Domain ID.
 
 A NodeRef is compared as the exact pair of Administrative Domain ID and Node ID. Two references with the same Node ID but different Administrative Domain IDs identify different Nodes. A bare Node ID MAY be used only inside a context in which the administrative domain is already unambiguous; it MUST NOT be persisted, forwarded, or exchanged as a portable cross-component reference without its Administrative Domain ID.
 
