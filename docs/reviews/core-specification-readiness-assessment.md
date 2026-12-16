@@ -29,7 +29,7 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 |---|---:|
 | Normative requirements | 372 |
 | Specification conformance scenarios | 213 |
-| Human-readable semantic vectors | 187 |
+| Human-readable semantic vectors | 188 |
 | Requirements with scenario references | 372 / 372 |
 | Requirements with vector references in the matrix | 372 / 372 |
 | Machine-executable fixtures demonstrated by this review | 0 |
@@ -128,6 +128,7 @@ Preliminary disposition: coherent initial taxonomy; final mapping precision depe
 | CORE-L2-02 | System-contract hand-offs are intentionally deferred but not yet all bounded by an accepted MVP profile | Security/Scheduling/Execution/Communication/Artifact contracts define the minimum authority and failure boundaries without changing core semantics | Major for end-to-end MVP; not a reason to block a core-only L2 rule whose hand-off is already explicit |
 | CORE-L2-03 | Coverage matrix records references, not test quality or execution | Add a separate scenario-quality disposition; preserve distinct reference/design/fixture/execution measures | Major for claiming L2 based only on matrix |
 | CORE-L2-04 | Error mappings will gain new cases as system contracts are written | Cross-contract mapping table and exact expected category for each mandatory operation | Major for the complete MVP contract set |
+| CORE-L2-05 | Same-phase primary-cause ordering had no dedicated semantic vector, despite ERR-CONF-011 specifying a deterministic tie-break | Added ERR-V-016 with two same-phase causes, both arrival orders, exact primary category, and sorted secondary cause | Closed by vector design; execution remains pending |
 
 No normative contradiction is declared by this assessment. The findings are evidence and completeness gates, not instructions to expand the architecture.
 
