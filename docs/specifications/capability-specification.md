@@ -1,7 +1,7 @@
 # PACN Capability Specification
 
 - Specification ID: PACN-CAPABILITY
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -117,7 +117,22 @@ Examples (illustrative vocabulary; an identifier's presence does not mean every 
 
 **CAP-REQ-014** Implementations MUST NOT infer capability equivalence from similar names, vendor labels, or display text.
 
-### 5.1 Identifier and definition stability
+### 5.1 Identifier syntax
+
+All PACN machine identifiers used for capability definitions, task classes, executors, and role extensions use this grammar:
+
+```text
+identifier  = namespace ":" local-name
+namespace   = "pacn" / reverse-domain
+reverse-domain = label "." label *("." label)
+local-name  = segment *("." segment)
+segment     = lowercase-letter *(lowercase-letter / digit / "-" / "_")
+label       = lowercase-letter-or-digit *(lowercase-letter-or-digit / "-")
+```
+
+Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved to the PACN specification authority. Extension namespaces MUST use a reverse-domain name controlled by the defining authority (for example, `com.vendor:compute.cuda`) or explicitly delegated by that authority. An implementation MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
+
+### 5.2 Identifier and definition stability
 
 A capability definition's meaning MUST NOT change incompatibly while retaining the same identifier and definition version. An incompatible meaning requires a new identifier or a new major definition version with an explicit compatibility rule. Display labels and descriptions MAY be localized without changing protocol identity.
 
@@ -311,6 +326,22 @@ Resource values are observations, not reservations. CPU count, free memory, free
 
 **CAP-REQ-069** A change to the meaning, type, unit, or comparison behavior of an existing capability definition MUST follow the versioning rules in Section 5.1.
 
+**CAP-REQ-070** Capability identifiers MUST conform to the identifier syntax in Section 5.1; extensions MUST use a controlled or explicitly delegated reverse-domain namespace.
+
+**CAP-REQ-071** A `supported` assertion MUST include a valid value; `unsupported`, `unavailable`, and `unknown` assertions MUST NOT fabricate a positive value.
+
+**CAP-REQ-072** When assertions conflict, an implementation MUST apply only an explicitly defined authority rule; absent such a rule, the effective result MUST be indeterminate and the conflict MUST remain observable to an authorized decision-maker.
+
+**CAP-REQ-073** Each assertion MUST be unambiguously ordered within its subject, capability identifier, definition version, and scope, using a revision, sequence, or equivalent ordering token.
+
+**CAP-REQ-074** A complete snapshot MUST define whether it replaces all prior assertions in its declared subject/scope or only a named subset; consumers MUST NOT infer replacement scope.
+
+**CAP-REQ-075** An assertion's freshness evaluation MUST use its observation time and the capability definition or declared policy's freshness rule, not its receive or cache time.
+
+**CAP-REQ-076** Given the same accepted capability definition, assertion evidence, freshness policy, and requirement predicate, conforming implementations MUST produce the same semantic matching outcome, even if their internal representations differ.
+
+**CAP-REQ-077** An extension definition MUST publish sufficient machine-readable or unambiguous normative information for an independent implementation to validate values and evaluate predicates without relying on the extension author's private implementation.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Capability contract |
@@ -358,6 +389,13 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-025 | Publish private topology or hardware identifiers without authorization | Sensitive information is not exposed |
 | CAP-CONF-026 | Claim a role by publishing a similarly named capability | Capability does not create or modify Node role assignment |
 
+
+| CAP-CONF-027 | Submit identifiers with uppercase, whitespace, missing namespace, malformed reverse-domain namespace, or excessive length | Invalid identifiers are rejected; no normalization or aliasing changes their identity |
+| CAP-CONF-028 | Two sources publish conflicting values with no declared authority precedence | Effective result is indeterminate and conflict is observable |
+| CAP-CONF-029 | Publish supported without a value, or unsupported with a fabricated positive value | Assertion is rejected or marked invalid |
+| CAP-CONF-030 | Deliver assertions with out-of-order revision tokens | Older assertion does not overwrite a newer accepted assertion |
+| CAP-CONF-031 | Evaluate the same predicate and evidence in two independent implementations | Both produce the same semantic matching outcome |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -372,6 +410,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-REQ-053–059 | CAP-CONF-018–020 |
 | CAP-REQ-060–064 | CAP-CONF-014, 017, 025, 026 |
 | CAP-REQ-065–069 | CAP-CONF-004, 005, 024 |
+| CAP-REQ-070–077 | CAP-CONF-027–031 |
 
 ## 16. Open decisions and acceptance checklist
 
