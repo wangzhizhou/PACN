@@ -302,7 +302,7 @@ When aggregate conditions overlap, implementations MUST apply this precedence: m
 
 An Attempt event is a protocol-visible fact that may affect Attempt or Task state. A Worker-originated Attempt event MUST be bound to the Task ID, Attempt ID, Worker Node reference, and claim generation.
 
-Each Attempt event stream MUST use a monotonically increasing sequence beginning at 1. Sequence values MUST be contiguous for emitted protocol-visible events. An event MUST also have a stable event ID. Event timestamps are diagnostic and MUST NOT determine event order.
+For Worker-originated Attempt events, the assigned Worker is the sequence authority and MUST use a monotonically increasing, contiguous sequence beginning at 1 for each Attempt. The sequence MUST NOT reset across process restarts, reconnections, or redelivery. The Worker MUST persist or otherwise preserve sufficient sequence continuity to prove the ordering. If continuity cannot be established, the Attempt outcome MUST be treated as lost/uncertain and reconciled. The Task authority separately assigns the monotonically increasing Task-level sequence for accepted logical Task events; Task-level and Worker Attempt-level sequences MUST NOT be conflated. Every event MUST also have a stable event ID. Event timestamps are diagnostic and MUST NOT determine event order.
 
 A consumer MUST apply events in sequence order. An event received with a sequence greater than the next expected sequence MUST be buffered; it MUST NOT change authoritative state until all preceding sequence values have been received. A repeated event with the same event ID and identical semantic content is a duplicate and MUST be idempotent. Reuse of an event ID with different semantic content is a conflict.
 
@@ -558,6 +558,10 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-128** A terminal event from a superseded or expired claim generation MUST NOT directly mutate authoritative Attempt or Task state; it MAY be retained as evidence for reconciliation.
 
+**TASK-REQ-129** The assigned Worker MUST be the sequence authority for its Worker-originated Attempt events; the Task authority MUST separately assign Task-level event sequence values, and the two sequence domains MUST remain distinct.
+
+**TASK-REQ-130** A Worker MUST preserve Attempt event sequence continuity across restarts and reconnections; if continuity cannot be proven, it MUST NOT reset the sequence or emit a new authoritative terminal outcome and MUST treat the Attempt as lost/uncertain pending reconciliation.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
@@ -654,6 +658,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-066 | Worker confirms executor stopped before completion and emits a valid cancelled terminal event | Attempt is cancelled; Task becomes cancelled only when all relevant Attempts satisfy aggregate rules |
 | TASK-CONF-067 | Same terminal event is duplicated, or two distinct conflicting terminal events are received | Identical duplicate is idempotent; conflicting outcomes remain unresolved/manual_review |
 | TASK-CONF-068 | Attempt event sequence 3 arrives before sequence 2 | Event 3 is buffered; no authoritative state change occurs until the missing sequence is resolved |
+| TASK-CONF-069 | Worker restarts while an Attempt is active but cannot prove its previous event sequence | Worker does not reset the sequence or emit a conflicting terminal outcome; Attempt becomes lost/uncertain for reconciliation |
+| TASK-CONF-070 | Task-authority events and Worker-originated Attempt events interleave | Task-level and Attempt-level sequence domains remain distinct and are not ordered by wall-clock timestamps |
 
 ### 15.1 Requirement traceability
 
@@ -680,6 +686,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-119–123 | TASK-CONF-058–061 |
 | TASK-REQ-124 | TASK-CONF-063, 064 |
 | TASK-REQ-125–128 | TASK-CONF-065–068 |
+| TASK-REQ-129–130 | TASK-CONF-069, 070 |
 
 ## 16. Open decisions and acceptance checklist
 
