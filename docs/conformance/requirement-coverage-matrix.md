@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-16
 - Source contracts: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -18,10 +18,11 @@ This matrix is generated from the current specification traceability tables and 
 | Measure | Current value |
 |---|---:|
 | Normative requirements | 366 |
-| Requirements with at least one conformance scenario | 260 |
-| Requirements referenced by at least one semantic vector | 65 |
-| Requirements without a current semantic vector | 301 |
-| Semantic vector reference coverage | 17.8% |
+| Requirements with at least one conformance scenario | 366 |
+| Requirements referenced by at least one semantic vector | 68 |
+| Requirements without a current semantic vector | 298 |
+| Semantic vector reference coverage | 18.6% |
+| Human-readable semantic vectors | 104 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
@@ -98,7 +99,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | CAP-REQ-067 | CAP-CONF-004 | — | Scenario only |
 | CAP-REQ-068 | CAP-CONF-004 | — | Scenario only |
 | CAP-REQ-069 | CAP-CONF-004 | — | Scenario only |
-| CAP-REQ-070 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-070 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | ID-002, ID-003, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
 | CAP-REQ-071 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
 | CAP-REQ-072 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
 | CAP-REQ-073 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
@@ -149,112 +150,112 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | ERR-REQ-020 | ERR-CONF-009 | — | Scenario only |
 | ERR-REQ-021 | ERR-CONF-012 | ERR-V-011 | Human-readable vector |
 | ERR-REQ-022 | ERR-CONF-012 | — | Scenario only |
-| NODE-REQ-001 | — | NODE-V-001 | Human-readable vector |
-| NODE-REQ-002 | — | — | Scenario only |
-| NODE-REQ-003 | — | NODE-V-007 | Human-readable vector |
-| NODE-REQ-004 | — | — | Scenario only |
-| NODE-REQ-005 | — | — | Scenario only |
-| NODE-REQ-006 | — | — | Scenario only |
-| NODE-REQ-007 | — | — | Scenario only |
-| NODE-REQ-008 | — | NODE-V-002 | Human-readable vector |
-| NODE-REQ-009 | — | — | Scenario only |
-| NODE-REQ-010 | — | NODE-V-003 | Human-readable vector |
-| NODE-REQ-011 | — | — | Scenario only |
-| NODE-REQ-012 | — | — | Scenario only |
-| NODE-REQ-013 | — | — | Scenario only |
-| NODE-REQ-014 | — | — | Scenario only |
-| NODE-REQ-015 | — | — | Scenario only |
-| NODE-REQ-016 | — | — | Scenario only |
-| NODE-REQ-017 | — | — | Scenario only |
-| NODE-REQ-018 | — | — | Scenario only |
-| NODE-REQ-019 | — | — | Scenario only |
-| NODE-REQ-020 | — | — | Scenario only |
-| NODE-REQ-021 | — | — | Scenario only |
-| NODE-REQ-022 | — | — | Scenario only |
-| NODE-REQ-023 | — | — | Scenario only |
-| NODE-REQ-024 | — | — | Scenario only |
-| NODE-REQ-025 | — | — | Scenario only |
-| NODE-REQ-026 | — | — | Scenario only |
-| NODE-REQ-027 | — | — | Scenario only |
-| NODE-REQ-028 | — | NODE-V-006 | Human-readable vector |
-| NODE-REQ-029 | — | — | Scenario only |
-| NODE-REQ-030 | — | — | Scenario only |
-| NODE-REQ-031 | — | — | Scenario only |
-| NODE-REQ-032 | — | — | Scenario only |
-| NODE-REQ-033 | — | — | Scenario only |
-| NODE-REQ-034 | — | — | Scenario only |
-| NODE-REQ-035 | — | — | Scenario only |
-| NODE-REQ-036 | — | — | Scenario only |
-| NODE-REQ-037 | — | — | Scenario only |
-| NODE-REQ-038 | — | — | Scenario only |
-| NODE-REQ-039 | — | — | Scenario only |
-| NODE-REQ-040 | — | NODE-V-004 | Human-readable vector |
-| NODE-REQ-041 | — | NODE-V-005 | Human-readable vector |
-| NODE-REQ-042 | — | — | Scenario only |
-| NODE-REQ-043 | — | — | Scenario only |
-| NODE-REQ-044 | — | — | Scenario only |
-| NODE-REQ-045 | — | NODE-V-009 | Human-readable vector |
-| NODE-REQ-046 | — | — | Scenario only |
-| NODE-REQ-047 | — | — | Scenario only |
-| NODE-REQ-048 | — | — | Scenario only |
-| NODE-REQ-049 | — | — | Scenario only |
-| NODE-REQ-050 | — | — | Scenario only |
-| NODE-REQ-051 | — | — | Scenario only |
-| NODE-REQ-052 | — | — | Scenario only |
-| NODE-REQ-053 | — | — | Scenario only |
-| NODE-REQ-054 | — | — | Scenario only |
-| NODE-REQ-055 | — | — | Scenario only |
-| NODE-REQ-056 | — | — | Scenario only |
-| NODE-REQ-057 | — | — | Scenario only |
-| NODE-REQ-058 | — | — | Scenario only |
-| NODE-REQ-059 | — | — | Scenario only |
-| NODE-REQ-060 | — | — | Scenario only |
-| NODE-REQ-061 | — | — | Scenario only |
-| NODE-REQ-062 | — | — | Scenario only |
-| NODE-REQ-063 | — | — | Scenario only |
-| NODE-REQ-064 | — | — | Scenario only |
-| NODE-REQ-065 | — | — | Scenario only |
-| NODE-REQ-066 | — | — | Scenario only |
-| NODE-REQ-067 | — | — | Scenario only |
-| NODE-REQ-068 | — | — | Scenario only |
-| NODE-REQ-069 | — | — | Scenario only |
-| NODE-REQ-070 | — | — | Scenario only |
-| NODE-REQ-071 | — | — | Scenario only |
-| NODE-REQ-072 | — | — | Scenario only |
-| NODE-REQ-073 | — | — | Scenario only |
-| NODE-REQ-074 | — | — | Scenario only |
-| NODE-REQ-075 | — | — | Scenario only |
-| NODE-REQ-076 | — | NODE-V-008 | Human-readable vector |
-| NODE-REQ-077 | — | — | Scenario only |
-| NODE-REQ-078 | — | — | Scenario only |
-| NODE-REQ-079 | — | — | Scenario only |
-| NODE-REQ-080 | — | — | Scenario only |
-| NODE-REQ-081 | — | — | Scenario only |
-| NODE-REQ-082 | — | — | Scenario only |
-| NODE-REQ-083 | — | — | Scenario only |
-| NODE-REQ-084 | — | — | Scenario only |
-| NODE-REQ-085 | — | — | Scenario only |
-| NODE-REQ-086 | — | — | Scenario only |
-| NODE-REQ-087 | — | — | Scenario only |
-| NODE-REQ-088 | — | — | Scenario only |
-| NODE-REQ-089 | — | — | Scenario only |
-| NODE-REQ-090 | — | — | Scenario only |
-| NODE-REQ-091 | — | — | Scenario only |
-| NODE-REQ-092 | — | — | Scenario only |
-| NODE-REQ-093 | — | — | Scenario only |
-| NODE-REQ-094 | — | — | Scenario only |
-| NODE-REQ-095 | — | — | Scenario only |
-| NODE-REQ-096 | — | NODE-V-010 | Human-readable vector |
-| NODE-REQ-097 | — | — | Scenario only |
-| NODE-REQ-098 | — | — | Scenario only |
-| NODE-REQ-099 | — | — | Scenario only |
-| NODE-REQ-100 | — | — | Scenario only |
-| NODE-REQ-101 | — | NODE-V-011 | Human-readable vector |
-| NODE-REQ-102 | — | NODE-V-012, NODE-V-013 | Human-readable vector |
-| NODE-REQ-103 | — | NODE-V-014 | Human-readable vector |
-| NODE-REQ-104 | — | NODE-V-015 | Human-readable vector |
-| NODE-REQ-105 | — | NODE-V-016 | Human-readable vector |
-| NODE-REQ-106 | — | — | Scenario only |
+| NODE-REQ-001 | NODE-CONF-001 | NODE-V-001 | Human-readable vector |
+| NODE-REQ-002 | NODE-CONF-001 | — | Scenario only |
+| NODE-REQ-003 | NODE-CONF-001 | NODE-V-007 | Human-readable vector |
+| NODE-REQ-004 | NODE-CONF-001 | — | Scenario only |
+| NODE-REQ-005 | NODE-CONF-001 | — | Scenario only |
+| NODE-REQ-006 | NODE-CONF-001 | — | Scenario only |
+| NODE-REQ-007 | NODE-CONF-005 | — | Scenario only |
+| NODE-REQ-008 | NODE-CONF-005 | NODE-V-002 | Human-readable vector |
+| NODE-REQ-009 | NODE-CONF-005 | — | Scenario only |
+| NODE-REQ-010 | NODE-CONF-001 | NODE-V-003 | Human-readable vector |
+| NODE-REQ-011 | NODE-CONF-001 | — | Scenario only |
+| NODE-REQ-012 | NODE-CONF-001 | — | Scenario only |
+| NODE-REQ-013 | NODE-CONF-016 | — | Scenario only |
+| NODE-REQ-014 | NODE-CONF-016 | — | Scenario only |
+| NODE-REQ-015 | NODE-CONF-016 | — | Scenario only |
+| NODE-REQ-016 | NODE-CONF-016 | — | Scenario only |
+| NODE-REQ-017 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-018 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-019 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-020 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-021 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-022 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-023 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-024 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-025 | NODE-CONF-002 | — | Scenario only |
+| NODE-REQ-026 | NODE-CONF-008 | — | Scenario only |
+| NODE-REQ-027 | NODE-CONF-008 | — | Scenario only |
+| NODE-REQ-028 | NODE-CONF-008 | NODE-V-006 | Human-readable vector |
+| NODE-REQ-029 | NODE-CONF-008 | — | Scenario only |
+| NODE-REQ-030 | NODE-CONF-008 | — | Scenario only |
+| NODE-REQ-031 | NODE-CONF-008 | — | Scenario only |
+| NODE-REQ-032 | NODE-CONF-008 | — | Scenario only |
+| NODE-REQ-033 | NODE-CONF-006 | — | Scenario only |
+| NODE-REQ-034 | NODE-CONF-006 | — | Scenario only |
+| NODE-REQ-035 | NODE-CONF-006 | — | Scenario only |
+| NODE-REQ-036 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-037 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-038 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-039 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-040 | NODE-CONF-009 | NODE-V-004 | Human-readable vector |
+| NODE-REQ-041 | NODE-CONF-009 | NODE-V-005 | Human-readable vector |
+| NODE-REQ-042 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-043 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-044 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-045 | NODE-CONF-004 | NODE-V-009 | Human-readable vector |
+| NODE-REQ-046 | NODE-CONF-004 | — | Scenario only |
+| NODE-REQ-047 | NODE-CONF-004 | — | Scenario only |
+| NODE-REQ-048 | NODE-CONF-004 | — | Scenario only |
+| NODE-REQ-049 | NODE-CONF-004 | — | Scenario only |
+| NODE-REQ-050 | NODE-CONF-004 | — | Scenario only |
+| NODE-REQ-051 | NODE-CONF-004 | — | Scenario only |
+| NODE-REQ-052 | NODE-CONF-004 | — | Scenario only |
+| NODE-REQ-053 | NODE-CONF-019 | — | Scenario only |
+| NODE-REQ-054 | NODE-CONF-019 | — | Scenario only |
+| NODE-REQ-055 | NODE-CONF-019 | — | Scenario only |
+| NODE-REQ-056 | NODE-CONF-019 | — | Scenario only |
+| NODE-REQ-057 | NODE-CONF-019 | — | Scenario only |
+| NODE-REQ-058 | NODE-CONF-015 | — | Scenario only |
+| NODE-REQ-059 | NODE-CONF-015 | — | Scenario only |
+| NODE-REQ-060 | NODE-CONF-015 | — | Scenario only |
+| NODE-REQ-061 | NODE-CONF-015 | — | Scenario only |
+| NODE-REQ-062 | NODE-CONF-015 | — | Scenario only |
+| NODE-REQ-063 | NODE-CONF-015 | — | Scenario only |
+| NODE-REQ-064 | NODE-CONF-016 | — | Scenario only |
+| NODE-REQ-065 | NODE-CONF-016 | — | Scenario only |
+| NODE-REQ-066 | NODE-CONF-016 | — | Scenario only |
+| NODE-REQ-067 | NODE-CONF-016 | — | Scenario only |
+| NODE-REQ-068 | NODE-CONF-024 | — | Scenario only |
+| NODE-REQ-069 | NODE-CONF-024 | — | Scenario only |
+| NODE-REQ-070 | NODE-CONF-024 | — | Scenario only |
+| NODE-REQ-071 | NODE-CONF-024 | — | Scenario only |
+| NODE-REQ-072 | NODE-CONF-024 | — | Scenario only |
+| NODE-REQ-073 | NODE-CONF-024 | — | Scenario only |
+| NODE-REQ-074 | NODE-CONF-024 | — | Scenario only |
+| NODE-REQ-075 | NODE-CONF-024 | — | Scenario only |
+| NODE-REQ-076 | NODE-CONF-019 | NODE-V-008 | Human-readable vector |
+| NODE-REQ-077 | NODE-CONF-019 | — | Scenario only |
+| NODE-REQ-078 | NODE-CONF-019 | — | Scenario only |
+| NODE-REQ-079 | NODE-CONF-019 | — | Scenario only |
+| NODE-REQ-080 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-081 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-082 | NODE-CONF-009 | — | Scenario only |
+| NODE-REQ-083 | NODE-CONF-022 | — | Scenario only |
+| NODE-REQ-084 | NODE-CONF-022 | — | Scenario only |
+| NODE-REQ-085 | NODE-CONF-018 | — | Scenario only |
+| NODE-REQ-086 | NODE-CONF-011 | — | Scenario only |
+| NODE-REQ-087 | NODE-CONF-011 | — | Scenario only |
+| NODE-REQ-088 | NODE-CONF-041 | — | Scenario only |
+| NODE-REQ-089 | NODE-CONF-042 | — | Scenario only |
+| NODE-REQ-090 | NODE-CONF-043 | — | Scenario only |
+| NODE-REQ-091 | NODE-CONF-044 | — | Scenario only |
+| NODE-REQ-092 | NODE-CONF-045 | — | Scenario only |
+| NODE-REQ-093 | NODE-CONF-040 | — | Scenario only |
+| NODE-REQ-094 | NODE-CONF-046 | — | Scenario only |
+| NODE-REQ-095 | NODE-CONF-038 | ID-001, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
+| NODE-REQ-096 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | NODE-V-010 | Human-readable vector |
+| NODE-REQ-097 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | — | Scenario only |
+| NODE-REQ-098 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | — | Scenario only |
+| NODE-REQ-099 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | — | Scenario only |
+| NODE-REQ-100 | NODE-CONF-052 | — | Scenario only |
+| NODE-REQ-101 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | NODE-V-011 | Human-readable vector |
+| NODE-REQ-102 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | NODE-V-012, NODE-V-013 | Human-readable vector |
+| NODE-REQ-103 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | NODE-V-014 | Human-readable vector |
+| NODE-REQ-104 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | NODE-V-015 | Human-readable vector |
+| NODE-REQ-105 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | NODE-V-016 | Human-readable vector |
+| NODE-REQ-106 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | — | Scenario only |
 | TASK-REQ-001 | TASK-CONF-001 | — | Scenario only |
 | TASK-REQ-002 | TASK-CONF-001 | TASK-V-025 | Human-readable vector |
 | TASK-REQ-003 | TASK-CONF-001 | TASK-V-026 | Human-readable vector |
@@ -352,7 +353,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-095 | TASK-CONF-004 | — | Scenario only |
 | TASK-REQ-096 | TASK-CONF-004 | — | Scenario only |
 | TASK-REQ-097 | TASK-CONF-004 | — | Scenario only |
-| TASK-REQ-098 | TASK-CONF-041 | — | Scenario only |
+| TASK-REQ-098 | TASK-CONF-041 | ID-003, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
 | TASK-REQ-099 | TASK-CONF-041 | — | Scenario only |
 | TASK-REQ-100 | TASK-CONF-041 | — | Scenario only |
 | TASK-REQ-101 | TASK-CONF-043 | TASK-V-001, TASK-V-002, TASK-V-003, TASK-V-004 | Human-readable vector |
