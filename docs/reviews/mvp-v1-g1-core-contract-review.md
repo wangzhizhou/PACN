@@ -93,4 +93,6 @@ The semantic vector package contains 187 human-readable vectors. All 372 require
 
 ## 7. Next action
 
-After owner acceptance of the four core contracts, proceed to G2 in dependency order, starting with the smallest Security contract and its cross-contract authority map. Draft the remaining four system contracts only to the extent required by the MVP workflow. Do not start Runtime, Runner, Adapter or infrastructure implementation without separate authorization.
+Apply the readiness criteria in [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md). The initial evidence-based disposition is recorded in [Core Specification Readiness Assessment](core-specification-readiness-assessment.md): the four contracts are L1 candidates, L2 is not yet demonstrated, and owner acceptance remains pending.
+
+The next gate is a targeted audit of the existing scenario and high-risk vector quality. This review does not authorize Runtime, Runner, Adapter, or infrastructure implementation.
