@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.3
+- Version: 0.1.4
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-16
 - Source contracts: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -22,7 +22,7 @@ This matrix is generated from the current specification traceability tables and 
 | Requirements referenced by at least one semantic vector | 112 |
 | Requirements without a current semantic vector | 254 |
 | Semantic vector reference coverage | 30.6% |
-| Human-readable semantic vectors | 127 |
+| Human-readable semantic vectors | 128 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
