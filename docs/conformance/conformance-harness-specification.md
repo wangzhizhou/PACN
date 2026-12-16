@@ -243,7 +243,7 @@ The result `incomplete` MUST be used when required fixtures or requirement cover
 
 ## 13. Current coverage status
 
-At the time of this draft, the semantic vector package contains 104 human-readable vectors and references 68 unique normative requirement IDs across 366 requirements in Node, Capability, Task, and Common Error Model. This is approximately 18.6% requirement reference coverage. The package is therefore an initial subset and the overall conformance status remains **incomplete**.
+As of 2026-12-17, the core semantic vector package contains 187 human-readable vectors and references all 372 normative requirement IDs across Node v0.1.12, Capability v0.1.7, Task v0.1.9, and Common Error Model v0.1.0. This is 100% requirement-reference coverage only. The vectors remain human-readable; no machine-executable fixture coverage, runner execution, or implementation conformance is established. Overall conformance status remains **incomplete**.
 
 The next conformance work MUST expand fixtures until every mandatory requirement is covered, then implement the test adapter and run at least two independently developed implementations through the semantic and pairwise interoperability suites.
 
