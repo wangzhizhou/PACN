@@ -5,7 +5,7 @@
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
-- Depends on: Design Foundation v1.0; Node Specification v0.1.10; Capability Specification v0.1.5
+- Depends on: Design Foundation v1.0; Node Specification v0.1.12; Capability Specification v0.1.7
 - Related specifications: Security, Scheduling, Execution, Communication, Artifact, Observability
 
 > This document defines the portable task contract and externally observable lifecycle. It does not define a wire protocol, API, scheduler algorithm, executor implementation, sandbox mechanism, or artifact-transfer protocol. Normative requirements remain proposals until explicitly accepted by the project owner.
