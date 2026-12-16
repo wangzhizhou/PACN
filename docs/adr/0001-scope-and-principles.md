@@ -36,3 +36,18 @@ Trade-offs:
 - Confirm real workloads map cleanly to task types.
 - Confirm expected Agent concurrency is compatible with physical resources.
 - Confirm users accept task-level rather than process-level mobility.
+
+## Additional portability decision
+
+PACN is a generic, deployable project—not a hard-coded solution for its original maintainer's household. The architecture, protocol, scheduler and Worker must not depend on any specific device model, private asset repository, home network layout or fixed set of operating systems.
+
+Personal or deployment-specific inventory is an optional external input. PACN may provide a read-only adapter/import boundary, but the external inventory remains independently owned and maintained. PACN must also support manual onboarding and operation without an inventory provider. The runtime Worker remains responsible for reporting live capabilities and availability; the scheduler combines observations with explicit authorization policy.
+
+The node model is capability-oriented and role-neutral: general Worker, specialized Worker, utility node, control-plane candidate, storage endpoint, client endpoint or excluded/unavailable. These are policy roles, not hard-coded hardware classes. Specialized capabilities (for example GPU compute, media codecs, toolchains or storage) are discoverable and independently permissioned.
+
+## Validation required
+
+- Demonstrate that the same task contract can target multiple hardware vendors and OS/architectures without model-specific branches in the core.
+- Validate optional external inventory ingestion without write access or runtime coupling.
+- Validate capability discovery where some fields are unknown or unavailable.
+- Verify that storage-only and non-Worker devices cannot receive execution tasks by accidental classification.
