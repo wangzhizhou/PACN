@@ -486,7 +486,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-021 | A Node is suspended or revoked while old capabilities remain stored | Old assertions are not used as current eligible Worker evidence |
 | CAP-CONF-022 | Evaluate numeric, version, set, and range predicates | Results follow declared type, unit, and comparison semantics |
 | CAP-CONF-023 | Evaluate a requirement with insufficient or conflicting evidence | Result is indeterminate, not match |
-| CAP-CONF-024 | Evaluate a requirement requiring an unsupported mandatory definition version | Explicit compatibility/unsupported outcome is returned |
+| CAP-CONF-024 | Evaluate a mandatory requirement containing an unknown capability identifier that the implementation does not define | Return `invalid_requirement`; do not silently ignore the unknown mandatory requirement. Unknown optional identifiers remain eligible for the separate CAP-REQ-066 behavior |
 | CAP-CONF-025 | Publish private topology or hardware identifiers without authorization | Sensitive information is not exposed |
 | CAP-CONF-026 | Claim a role by publishing a similarly named capability | Capability does not create or modify Node role assignment |
 
@@ -519,7 +519,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-048 | Definition version token is empty, contains whitespace, or exceeds 128 ASCII characters | Token is rejected; no normalization occurs |
 | CAP-CONF-049 | Same capability ID and definition version are published with different value/operator semantics | Conflicting definition is rejected; semantic changes require a new version |
 | CAP-CONF-050 | Requirement pins version 1.2 while assertion carries version 1.3 | Matching is indeterminate unless an explicit future compatibility extension applies |
-| CAP-CONF-051 | Evaluate a requirement using a capability definition version the evaluator does not support | Matching returns `invalid_requirement` as required by CAP-REQ-094; it does not return `unsupported_contract` or `indeterminate` |
+| CAP-CONF-051 | A requirement pins definition version 1.2 while the evaluator supports only version 1.3 and would otherwise be able to use that newer version | Return `invalid_requirement` as required by CAP-REQ-094; do not silently substitute the supported version 1.3 |
 | CAP-CONF-052 | Assertions for versions 1.2 and 1.3 coexist for the same Node and capability ID | They remain distinct and are not silently merged |
 | CAP-CONF-053 | Two implementations compare opaque versions 1.10 and 1.9 | Neither infers ordering; exact identity and explicit compatibility rules govern |
 | CAP-CONF-054 | An extension declares compatibility for one exact pair of versions | Only that pair and the declared semantics are accepted; no neighboring version is inferred |
