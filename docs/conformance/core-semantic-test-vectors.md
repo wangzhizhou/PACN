@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.8.0
+- Version: 0.9.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
 - Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -175,7 +175,108 @@ The following vectors expand requirement coverage with explicit initial state, i
 - Input: The control plane can act without contacting the Node; credential-to-identity binding is explicit.
 - Expected result: Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential.
 
-## 5. Capability matching and freshness vectors
+## 5. Node lifecycle, operational status, and role vectors
+
+### NODE-V-030
+
+- Requirements: NODE-REQ-026, NODE-REQ-027
+- Conformance scenarios: NODE-CONF-008
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: Node lifecycle is Active at revision 4.
+- Input: A transition request attempts Active → Retired and includes an actor/policy reference.
+- Expected result: Enforce only permitted transitions; accept a valid transition only when attributable to an authorized actor or documented automated policy.
+
+### NODE-V-031
+
+- Requirements: NODE-REQ-028, NODE-REQ-029
+- Conformance scenarios: NODE-CONF-008
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A Node has one running Attempt and is Active.
+- Input: An authorized transition changes lifecycle to Suspended, Revoked, or Retired.
+- Expected result: Block new assignments/launches immediately; do not claim that the existing process or side effects have stopped.
+
+### NODE-V-032
+
+- Requirements: NODE-REQ-030, NODE-REQ-031, NODE-REQ-032
+- Conformance scenarios: NODE-CONF-008
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A Node has lifecycle history and is currently Suspended; another Node ID is Revoked or Retired.
+- Input: Requests attempt reactivation with and without fresh authorization/trust validation.
+- Expected result: Preserve transition history; allow Suspended reactivation only after authorized action and required revalidation; never reactivate Revoked/Retired IDs.
+
+### NODE-V-033
+
+- Requirements: NODE-REQ-033, NODE-REQ-034, NODE-REQ-035
+- Conformance scenarios: NODE-CONF-006
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A previously enrolled Node returns after outage, reinstall, or agent replacement.
+- Input: Cases include proven continuity, missing prior credentials, and only a matching display name/hostname/address.
+- Expected result: Resume the old identity only with proven continuity and eligible lifecycle; otherwise require recovery/re-enrollment; descriptive attributes alone never prove identity.
+
+### NODE-V-034
+
+- Requirements: NODE-REQ-036, NODE-REQ-037
+- Conformance scenarios: NODE-CONF-009
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A Node is administratively Active with a previously observed Online status.
+- Input: Heartbeat observations stop arriving while an Attempt may still be running.
+- Expected result: Represent operational status independently; heartbeat absence does not prove Node/process termination or change lifecycle.
+
+### NODE-V-035
+
+- Requirements: NODE-REQ-038, NODE-REQ-039
+- Conformance scenarios: NODE-CONF-009
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A Node receives observations from multiple sources at different times.
+- Input: One observation is stale, another is contradictory, and one lacks source/time provenance.
+- Expected result: Associate each observation with source and time; report Unknown when evidence is absent, stale, contradictory, or insufficient.
+
+### NODE-V-036
+
+- Requirements: NODE-REQ-042
+- Conformance scenarios: NODE-CONF-009
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A deployment profile defines its own heartbeat freshness threshold.
+- Input: Two implementations use different configured thresholds and the same explicit observation/decision instants.
+- Expected result: Both may conform; no universal heartbeat expiry duration is imposed by the Node Specification.
+
+### NODE-V-037
+
+- Requirements: NODE-REQ-043, NODE-REQ-044
+- Conformance scenarios: NODE-CONF-009
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A Node is administratively Active with Worker role assigned.
+- Input: A transient communication failure occurs, followed by an explicit administrative disablement.
+- Expected result: Status changes do not silently mutate lifecycle or roles; expose transient communication failure distinctly from explicit disablement.
+
+### NODE-V-038
+
+- Requirements: NODE-REQ-046, NODE-REQ-047
+- Conformance scenarios: NODE-CONF-004
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A Node has no assigned Worker role and self-reports that role plus several capabilities.
+- Input: No administrative authority or independent capability evidence accompanies the report.
+- Expected result: Ignore self-assigned role authority; role assignment requires authority and does not establish capability evidence.
+
+### NODE-V-039
+
+- Requirements: NODE-REQ-048, NODE-REQ-049
+- Conformance scenarios: NODE-CONF-004
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A Node has Worker role or Storage Endpoint role.
+- Input: The submitter requests arbitrary task execution using only the role assignment as evidence.
+- Expected result: Deny execution absent task-class, executor, resource-limit, and principal authorization; Storage Endpoint role never implies execution permission.
+
+### NODE-V-040
+
+- Requirements: NODE-REQ-050, NODE-REQ-051, NODE-REQ-052
+- Conformance scenarios: NODE-CONF-004
+- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
+- Initial state: A deployment uses an extension Client role and a separate capability vocabulary.
+- Input: The administrator removes/suspends Client role while retaining Node identity and capability assertions.
+- Expected result: Client role grants no Node-administration/policy authority; individual roles can be removed without deleting Node; role identifiers/meaning remain distinct from capability identifiers.
+
+## 6. Capability matching and freshness vectors
 
 Unless otherwise stated, the assertion is valid, supported, in scope, authorized for inspection, and has the required definition version.
 
@@ -215,7 +316,7 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | CAP-V-032 | Compare opaque tokens 1.10 and 1.9 | No lexical/numeric ordering is inferred | CAP-REQ-091, 095 |
 | CAP-V-033 | Extension declares compatibility for exact pair 1.2 → 1.3 | Only that exact pair and its declared semantics are accepted | CAP-REQ-097 |
 
-## 6. Task lifecycle, attempt, and reconciliation vectors
+## 7. Task lifecycle, attempt, and reconciliation vectors
 
 | Vector | Current state / input | Expected | Requirements |
 |---|---|---|---|
@@ -265,7 +366,7 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | ERR-V-011 | Extension error includes unknown local detail code | Core primary category remains interpretable | ERR-REQ-021, 022 |
 | ERR-V-012 | Task result is cancelled | cancelled is a result outcome, not an error category | ERR-REQ-001, 002 |
 
-## 7. Vector governance
+## 8. Vector governance
 
 - Vector IDs are stable within this document. Changed expected outcomes require a reviewed vector revision.
 - Every vector MUST cite the normative requirement(s) it verifies.
