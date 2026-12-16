@@ -6,7 +6,7 @@ PACN (Personal AI Compute Network) is a general-purpose, private, extensible het
 
 ## Goals
 
-- Support heterogeneous household devices through capability-based onboarding, including Windows, macOS, Linux/ARM, optional cloud nodes and specialized endpoints.
+- Support heterogeneous nodes across private deployments through capability-based onboarding, including Windows, macOS, Linux/ARM, optional cloud nodes and specialized endpoints.
 - Keep PACN generic: no specific household inventory, device model or personal topology is part of the product contract.
 - Discover node capabilities and availability.
 - Submit, schedule, execute, observe, cancel and recover tasks through a stable contract.
