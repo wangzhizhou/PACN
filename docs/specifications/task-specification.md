@@ -294,7 +294,9 @@ The logical Task state is an aggregate over its attempts and accepted reconcilia
 
 For a Task with concurrent Attempts, a successful Attempt MUST NOT by itself make the Task succeeded while another Attempt remains unresolved, unless the task-class definition explicitly defines an aggregation rule that proves the unresolved Attempt cannot invalidate the Task outcome or violate its side-effect contract. A task class that permits concurrent attempts MUST define how partial success, duplicate effects, cancellation, and conflicting results are aggregated.
 
-A Task MUST NOT become cancelled merely because a cancellation request was accepted. All Attempts that could still execute MUST be confirmed stopped or otherwise safely reconciled. A Task MUST NOT become failed or succeeded while unresolved side effects could invalidate that outcome, except where an explicit task-class aggregation contract defines a safe result.
+A Task MUST NOT become cancelled merely because a cancellation request was accepted. All Attempts that could still execute MUST be confirmed stopped or otherwise safely reconciled. A Task MUST NOT become failed, succeeded, or timed_out while unresolved side effects could invalidate that outcome, except where an explicit task-class aggregation contract defines a safe result.
+
+When aggregate conditions overlap, implementations MUST apply this precedence: manual_review for conflicting evidence; cancel_requested while an accepted cancellation remains unresolved; running while any Attempt may still be executing; unknown when no Attempt is active but at least one Attempt remains unresolved; queued only when no active or blocking unresolved Attempt remains and retry is permitted. A Task may become timed_out only when the deadline/limit outcome is known and no Attempt remains active or unresolved; expired applies only before any Attempt begins.
 
 ### 7.5 Lost Attempt reconciliation
 
@@ -518,7 +520,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-117** A Task MUST derive its logical state from all Attempts and accepted Reconciliation Records; a successful Attempt MUST NOT hide another unresolved Attempt that could invalidate the result or violate the side-effect contract.
 
-**TASK-REQ-118** A Task MUST NOT become succeeded, failed, or cancelled while an Attempt remains active or unresolved in a way that could invalidate that outcome, except where the Task class explicitly defines a safe aggregation rule.
+**TASK-REQ-118** A Task MUST NOT become succeeded, failed, cancelled, or timed_out while an Attempt remains active or unresolved in a way that could invalidate that outcome, except where the Task class explicitly defines a safe aggregation rule.
 
 **TASK-REQ-119** An Attempt that enters lost MUST remain lost as an immutable historical execution state; reconciliation MUST be represented by a separate linked Reconciliation Record and MUST NOT rewrite the Attempt state.
 
@@ -529,6 +531,8 @@ The Task contract assumes that task content and all externally supplied inputs a
 **TASK-REQ-122** Reconciliation Records MUST be append-only; a superseding record MUST identify the prior record, issuing authority, reason, and additional or corrected evidence.
 
 **TASK-REQ-123** A Task MAY transition from unknown to queued only when an accepted Reconciliation Record establishes that retry is safe and the current retry policy permits another Attempt; unresolved or contradictory evidence MUST keep the Task unknown or require manual review.
+
+**TASK-REQ-124** Implementations MUST apply the aggregate-state precedence and terminal-state evidence rules in Section 7.4 consistently; an active Attempt with another unresolved Attempt keeps the Task running but blocks terminal success/failure/cancellation/timeout, while no active Attempt plus unresolved evidence yields unknown unless manual_review or cancel_requested takes precedence.
 
 ## 14. Cross-specification contract
 
@@ -619,6 +623,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-060 | Two reconciliation records conflict or evidence is insufficient | Outcome is unresolved/manual_review; no silent last-write-wins |
 | TASK-CONF-061 | Same reconciliation record is delivered more than once | Duplicate is idempotent; no duplicate decision or Task transition |
 | TASK-CONF-062 | Retry is requested while an earlier Attempt remains unresolved and task class has no safe concurrency/aggregation declaration | Retry is blocked; Task remains unknown or enters manual_review |
+| TASK-CONF-063 | One Attempt is active while another Attempt is lost and unresolved | Task remains running; terminal outcome is blocked until the unresolved Attempt is safely reconciled |
+| TASK-CONF-064 | Deadline expires while a lost Attempt may still have produced side effects | Task remains unknown/manual_review, not timed_out, until the outcome is reconciled |
 
 ### 15.1 Requirement traceability
 
@@ -643,6 +649,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-109–114 | TASK-CONF-048–054 |
 | TASK-REQ-115–118 | TASK-CONF-055–057, 062 |
 | TASK-REQ-119–123 | TASK-CONF-058–061 |
+| TASK-REQ-124 | TASK-CONF-063, 064 |
 
 ## 16. Open decisions and acceptance checklist
 
