@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.0
+- Version: 0.1.1
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
