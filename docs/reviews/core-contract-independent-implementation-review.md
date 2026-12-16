@@ -1,7 +1,7 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.8
+- Version: 0.1.9
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
 - Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
@@ -154,7 +154,7 @@ These are proposed normative semantics in a Draft revision. The owner must revie
 
 ## 3.3 Remaining independent-implementation blockers
 
-The remaining conformance gate is **MAJOR-14 — Full fixture coverage and execution**. The [Conformance Harness Specification](../conformance/conformance-harness-specification.md) now defines package structure, test adapter operations, runner behavior, profile claims, result reporting, and the distinction between semantic and pairwise interoperability testing. The semantic vector package is still only an initial subset: 68 of 366 normative requirements (18.6%) are referenced by the current 104 vectors. The [requirement coverage matrix](../conformance/requirement-coverage-matrix.md) records all 366 requirement-to-scenario mappings and identifies the remaining fixture gaps. Full conformance remains incomplete until every mandatory requirement has an executable fixture and the adapter/runner are implemented and tested.
+The remaining conformance gate is **MAJOR-14 — Full fixture coverage and execution**. The [Conformance Harness Specification](../conformance/conformance-harness-specification.md) defines package structure, test adapter operations, runner behavior, profile claims, result reporting, and the distinction between semantic and pairwise interoperability testing. The current vector package is v1.3.0 with 181 human-readable vectors; all 366 normative requirements have at least one vector reference (100% reference coverage). This does not mean every requirement is exhaustively tested or that any vector has been executed. The [requirement coverage matrix](../conformance/requirement-coverage-matrix.md) records requirement-to-scenario and requirement-to-vector references. Full conformance remains incomplete until mandatory requirements have executable fixtures and the adapter/runner are implemented and tested.
 
 The three core contracts are still **not yet ready for end-to-end independent interoperability implementation**. Security, Communication, Execution, Artifact, Scheduling, and Observability contracts remain necessary for a complete deployed PACN interaction.
 
@@ -252,3 +252,21 @@ A core contract set is ready for independent implementation only when:
 ## 6. Review limitations
 
 This is a desk review of the current normative text, not a code execution, protocol interoperability test, formal verification, or external standards review. Findings should be verified against subsequent specification revisions before closure.
+
+## 3.10 Adversarial cross-specification review — 2026-12-16
+
+The expanded review compared the 176 existing human-readable vectors against the current Node, Capability, Task, and Common Error Model drafts, with emphasis on combinations that cross specification ownership boundaries.
+
+Five cross-specification vectors were added as XSP-V-001–005:
+- **Node eligibility versus Task retry:** delayed lifecycle/role events, retained Capability evidence, expired claims, and retry reauthorization are tested together.
+- **Capability match versus execution-time resource change:** a successful match is not treated as a reservation; pre-launch revalidation can prevent execution.
+- **Independent event domains:** Node lifecycle, role, status, Capability assertion, Task, and Attempt ordering remain separately scoped under interleaved delivery.
+- **Authentication and information disclosure:** an earlier authentication failure masks downstream Node and Capability facts.
+- **Revocation and cancellation uncertainty:** Node revocation, lease expiry, cancellation, side-effect uncertainty, and retry safety are evaluated together.
+
+The review also identified an unresolved contract-design point:
+
+- **ADV-OPEN-01 — Claim/Lease expiry boundary and renewal race.** TASK-REQ-046, TASK-REQ-049, and TASK-REQ-054 require expiry/revocation and explicit, testable race behavior, but the core draft does not itself define a portable boundary rule for equality at expiry or a deterministic winner for renewal concurrent with expiry/revocation. Profiles may configure lease duration and renewal intervals, but each claimed profile needs an explicit decision instant, expiry boundary, renewal acceptance authority, and fencing outcome. Do not infer these from message arrival time or local clocks. This remains open for a normative clarification and dedicated vectors.
+
+No runtime, Runner, Adapter, service, device, or network changes were made. The five added vectors are human-readable review cases, not executable fixtures. The lease-race point remains open; the current specifications remain Draft and are not accepted by this review.
+
