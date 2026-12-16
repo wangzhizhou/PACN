@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
 - Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -397,7 +397,143 @@ The following vectors expand requirement coverage with explicit initial state, i
 
 ## 7. Capability matching and freshness vectors
 
-Unless otherwise stated, the assertion is valid, supported, in scope, authorized for inspection, and has the required definition version.
+The following additional vectors cover the remaining Capability requirements. Unless a vector says otherwise, the assertion is valid, supported, in scope, authorized for inspection, and has the required definition version.
+
+### CAP-V-034
+
+- Requirements: CAP-REQ-001, CAP-REQ-003, CAP-REQ-004, CAP-REQ-005, CAP-REQ-006, CAP-REQ-007, CAP-REQ-030, CAP-REQ-082
+- Conformance scenarios: CAP-CONF-001, CAP-CONF-009, CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: A Node has imported inventory facts, administrator policy, and self-reported runtime observations.
+- Input: Publish a partial capability view to an authorized audience and an unauthorized audience; include an imported record that has not been authenticated.
+- Expected result: Keep inventory facts, runtime observations, and policy decisions distinct. Imported data remains labeled with provenance and is not promoted to authenticated observation. Self-reported evidence is not administrator policy. Empty/partial publication is allowed; unrelated sensitive inventory/topology is not required or disclosed. Capability assertions cannot establish trust, role, authorization, or execution permission. Assertion information class is only inventory_fact or runtime_observation.
+
+### CAP-V-035
+
+- Requirements: CAP-REQ-008, CAP-REQ-009, CAP-REQ-010, CAP-REQ-011, CAP-REQ-012, CAP-REQ-013, CAP-REQ-014, CAP-REQ-077, CAP-REQ-088
+- Conformance scenarios: CAP-CONF-003, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031, CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: Two independent implementations consume a core capability and an extension capability definition.
+- Input: Use localized display names, unknown identifiers, a base-namespace invention, a delegated extension namespace, and a definition whose value type/unit/operator semantics are fully specified versus omitted.
+- Expected result: Identifiers are fully qualified, stable, case-sensitive, and independent of display names. Only the PACN authority defines pacn namespace meanings; extensions require a versioned controlled/delegated profile. Preserve unknown identifiers safely but never interpret them as known capability/permission. Definitions publish type, domain, units, comparison semantics, and information class; no equivalence is inferred from similar labels. Independent evaluators have sufficient normative semantics to evaluate without private implementation knowledge.
+
+### CAP-V-036
+
+- Requirements: CAP-REQ-017, CAP-REQ-018, CAP-REQ-020, CAP-REQ-021
+- Conformance scenarios: CAP-CONF-006
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: A capability definition specifies temporal, version, and structured-value semantics.
+- Input: Compare UTC instants across implementations; compare opaque version tokens under a declared scheme; test missing versus zero/false/empty/null; evaluate a structured object with an unspecified member.
+- Expected result: Instants are unambiguous and comparable; version ordering follows only the declared scheme, never assumed lexical ordering. Missing remains distinct from explicit zero, false, empty set, or null where encoding supports it. Structured members without defined matching semantics are not guessed.
+
+### CAP-V-037
+
+- Requirements: CAP-REQ-022, CAP-REQ-023, CAP-REQ-024, CAP-REQ-025, CAP-REQ-026, CAP-REQ-027, CAP-REQ-028, CAP-REQ-029, CAP-REQ-075, CAP-REQ-084
+- Conformance scenarios: CAP-CONF-009, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031, CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: A dynamic capability observation has observed_at, received_at, stored_at, source, scope, and a freshness rule.
+- Input: Use a stale observation, a future-dated observation, and a resource value that changed after scheduling but before launch; also provide confidence metadata with no declared probability semantics.
+- Expected result: Observation time is distinct from receive/store/sync time. Freshness uses observation time and deterministic max-age/expiry boundaries; future-dated or stale evidence is indeterminate for fresh decisions. Scope is explicit and cannot be broadened without a definition. Dynamic placement evidence is revalidated by Worker/execution authority before launch unless equivalent reservation is defined. Confidence is not authorization, trust, or probability unless explicitly defined.
+
+### CAP-V-038
+
+- Requirements: CAP-REQ-033, CAP-REQ-034, CAP-REQ-035, CAP-REQ-063, CAP-REQ-064, CAP-REQ-071, CAP-REQ-078, CAP-REQ-079, CAP-REQ-080
+- Conformance scenarios: CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031, CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: Capability assertions can originate from inventory import, administrator, subject, or a derivation process.
+- Input: Test not_authorized visibility, invalid assertions, unsupported/unavailable/unknown states, a role/hardware label used to infer support, and a derived assertion referencing source assertions.
+- Expected result: Not-authorized remains distinguishable from unsupported/unavailable to authorized decision-makers without leaking protected details. Invalid assertions never count as positive evidence. Support is not inferred from role/model/OS/labels absent explicit definition. Authority/provenance is explicit; publication cannot grant authority. Supported assertions require valid values; other states cannot fabricate values. Shared provenance categories are preserved. Derived assertions identify source assertions and derivation definition/version sufficiently for authorized audit.
+
+### CAP-V-039
+
+- Requirements: CAP-REQ-036, CAP-REQ-037, CAP-REQ-038, CAP-REQ-039, CAP-REQ-074
+- Conformance scenarios: CAP-CONF-007, CAP-CONF-008, CAP-CONF-009, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: A capability snapshot revision 10 is complete for a declared subject/scope; revision 11 is a partial update.
+- Input: Revision 11 omits an assertion present in revision 10; later an explicit withdrawal and an expiry event occur. Also test a complete snapshot whose replacement subset is not specified.
+- Expected result: Snapshot identifies subject and revision/observation time. Consumers distinguish complete snapshot from partial update. Omission in partial update is not withdrawal. Withdrawal requires explicit event or defined expiry. Complete snapshot replacement scope must be explicit; consumers do not infer that it replaces all assertions or a guessed subset.
+
+### CAP-V-040
+
+- Requirements: CAP-REQ-042, CAP-REQ-043, CAP-REQ-044, CAP-REQ-072, CAP-REQ-073
+- Conformance scenarios: CAP-CONF-007, CAP-CONF-008, CAP-CONF-009, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: A subject/capability/version/scope has accepted assertion revision 8 and the Node lifecycle is Active.
+- Input: Deliver delayed revision 7, conflicting assertions from sources without authority precedence, then suspend/revoke the Node and expire/withdraw one assertion.
+- Expected result: Older delayed updates cannot overwrite newer assertions. Conflicts use only explicit authority rules; absent precedence result is indeterminate and conflict remains observable to authorized decision-makers. Suspended/revoked/retired Node assertions are not current eligible Worker evidence; historical data may remain for audit. Withdrawal/expiry does not delete Node identity or change lifecycle. Each assertion has unambiguous ordering within its full assertion key.
+
+### CAP-V-041
+
+- Requirements: CAP-REQ-045, CAP-REQ-046, CAP-REQ-047, CAP-REQ-049, CAP-REQ-050, CAP-REQ-051, CAP-REQ-052
+- Conformance scenarios: CAP-CONF-010
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: A Task requirement refers to a typed capability predicate with canonical units and declared semantics.
+- Input: Evaluate match, no_match, and indeterminate evidence; attempt implicit numeric coercion; authorize execution based only on capability match; change volatile evidence immediately before launch.
+- Expected result: Requirement identifies capability ID and supported typed predicate. Indeterminate never matches. Numeric comparison uses canonical units/domain. Matching includes state, freshness, provenance, and scope. Capability match grants no execution/resource/credential authorization. Worker revalidates volatile requirements immediately before execution and rejects or reports explicit unsatisfied outcome if no longer true. Candidate exclusion reason distinguishes no_match, indeterminate, not_authorized, invalid_requirement, and separate Node/Task policy decisions subject to disclosure policy.
+
+### CAP-V-042
+
+- Requirements: CAP-REQ-053, CAP-REQ-054, CAP-REQ-055, CAP-REQ-056, CAP-REQ-057, CAP-REQ-058, CAP-REQ-059
+- Conformance scenarios: CAP-CONF-018, CAP-CONF-019, CAP-CONF-020
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: A Worker reports total, available, quota, and reserved resource capacity for a scoped device at a fixed measurement instant.
+- Input: Two Tasks concurrently observe the same free capacity; a reservation is attempted; final launch check finds insufficient resources; enforcement mechanism is unavailable; a measurement fails.
+- Expected result: Resource observation identifies scope and measurement time. Free capacity is not reservation. Concurrent consumers cannot assume they each own the same capacity. Worker performs final check for declared minimum/budget. If enforcement is unavailable, do not claim enforcement; reject or report defined limitation. Total, available, quota, reserved remain semantically distinct. Measurement failure yields unknown/invalid evidence, never fabricated zero or stale-current value.
+
+### CAP-V-043
+
+- Requirements: CAP-REQ-060, CAP-REQ-061, CAP-REQ-062
+- Conformance scenarios: CAP-CONF-014
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: Capability values and telemetry are used internally for placement and may include precise device identifiers and private topology.
+- Input: An unauthorized requester asks for values that influenced placement; an authorized decision-maker requests only the minimum detail required to audit the decision.
+- Expected result: Visibility follows authorization and data minimization. Internal placement use does not entitle requester to protected values. Precise device IDs, personal inventory, topology, and detailed telemetry are not published unless necessary and authorized.
+
+### CAP-V-044
+
+- Requirements: CAP-REQ-065, CAP-REQ-066, CAP-REQ-067, CAP-REQ-068, CAP-REQ-069
+- Conformance scenarios: CAP-CONF-004
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: An implementation supports Capability Specification v1 and selected versioned capability definitions.
+- Input: Interact with a peer using unknown optional and unknown mandatory identifiers; claim an extension not implemented; attempt to change an existing definition's type/unit/operator without version change.
+- Expected result: Identify supported Capability Specification and relevant definition versions. Unknown optional identifiers may be ignored for matching but preserved safely. Unknown mandatory requirement fails explicitly as unsupported/invalid requirement. Do not claim unsupported extension conformance. Semantic changes to type/unit/comparison behavior require the specified versioning process.
+
+### CAP-V-045
+
+- Requirements: CAP-REQ-084, CAP-REQ-087
+- Conformance scenarios: CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: Two implementations evaluate exact numeric and freshness boundaries for the same definition.
+- Input: Test max-age equality, expiry equality, future observation, decimal precision, integer bytes, and inclusive/exclusive range endpoints.
+- Expected result: Apply deterministic freshness boundaries including future-date indeterminate. Numeric/range comparisons use exact declared units, precision, semantics, and endpoint inclusivity; no implicit coercion or result-changing rounding.
+
+### CAP-V-046
+
+- Requirements: CAP-REQ-089
+- Conformance scenarios: CAP-CONF-045, CAP-CONF-046, CAP-CONF-047
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: A capability assertion is exchanged outside its originating administrative domain.
+- Input: Provide a Node subject with both Administrative Domain ID and Node ID, then attempt a portable assertion using only a bare Node ID.
+- Expected result: Core v1 assertion subject uses complete NodeRef; bare Node ID is rejected as a portable subject reference.
+
+### CAP-V-047
+
+- Requirements: CAP-REQ-095, CAP-REQ-096
+- Conformance scenarios: CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: Assertions for one capability identifier coexist at definition versions 1.9 and 1.10.
+- Input: Compare tokens and query both versions for the same subject and scope without a declared compatibility pair.
+- Expected result: Do not infer ordering/compatibility by lexical comparison, numeric parsing, shared prefixes, or assumed semantic-version conventions. Keep different definition versions distinct; never merge merely because identifier/scope match.
+
+### CAP-V-048
+
+- Requirements: CAP-REQ-098
+- Conformance scenarios: CAP-CONF-055
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
+- Initial state: Capability evaluation produces no_match, indeterminate, not_authorized, or invalid_requirement.
+- Input: Expose each outcome through an operation failure and inspect the mapped Common Error Model category and phase.
+- Expected result: Map each outcome without conflating the four semantic results; preserve the Common Error Model distinctions.
+
 
 | Vector | Evidence / requirement | Decision instant or context | Expected outcome | Requirements |
 |---|---|---|---|---|
