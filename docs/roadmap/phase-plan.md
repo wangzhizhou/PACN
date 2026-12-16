@@ -30,7 +30,7 @@ Current disposition:
 - The four core contracts are L1 candidates, not formally awarded L1 and not demonstrated L2.
 - Owner acceptance remains pending for all four exact versions.
 - Requirement reference coverage (372/372) is not scenario-quality coverage, executable fixture coverage, implementation conformance, or interoperability.
-- The next work is a focused audit of the existing scenarios and high-risk vectors; do not inflate requirement counts or rewrite already-objective scenarios.
+- The focused sample audit corrected two scenario-level ambiguities: Node heartbeat timeout now deterministically yields Unknown for stale/missing evidence, and unsupported Capability definition versions map to invalid_requirement. Continue the remaining scenario and high-risk vector audit; do not inflate requirement counts or rewrite already-objective scenarios.
 - No Runtime, Runner, Adapter, or infrastructure implementation is authorized by this readiness process.
 
 ## Phase 1 — Core Specifications (in review)
@@ -39,10 +39,10 @@ Current baseline:
 
 | Contract | Version | Status | Requirements | Scenarios |
 |---|---:|---|---:|---:|
-| Node | 0.1.12 | Draft | 106 | 58 |
-| Capability | 0.1.7 | Draft | 98 | 55 |
-| Task | 0.1.9 | Draft | 146 | 88 |
-| Common Error Model | 0.1.0 | Draft | 22 | 12 |
+| Node | 0.1.13 | Draft | 106 | 58 |
+| Capability | 0.1.8 | Draft | 98 | 55 |
+| Task | 0.1.10 | Draft | 146 | 88 |
+| Common Error Model | 0.1.1 | Draft | 22 | 12 |
 | **Total** | | | **372** | **213** |
 
 The semantic vector package currently contains 188 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
