@@ -1,7 +1,10 @@
 # ADR 0004: Worker and Task Execution Model
 
 - Status: Proposed
+- Decision class: Mixed (execution security boundary; Worker technology choice)
 - Date: 2026-12-16
+
+> This ADR remains Proposed. Its decision class distinguishes product-level design from replaceable implementation choices; it does not override accepted Specifications or make implementation technologies mandatory for PACN.
 
 ## Context
 
