@@ -18,6 +18,7 @@ This directory contains the normative protocol contracts for independent PACN im
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
+| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.1 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
 ## Dependency and authority
 
