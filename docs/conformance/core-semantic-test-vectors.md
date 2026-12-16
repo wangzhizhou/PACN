@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.14.0
+- Version: 1.15.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
@@ -79,7 +79,7 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-019
 
 - Requirements: NODE-REQ-005
-- Conformance scenarios: NODE-CONF-001
+- Conformance scenarios: NODE-CONF-001, NODE-CONF-017
 - Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
 - Initial state: An enrolled Node restarts, changes IP address, upgrades its OS, and rotates credentials in separate events.
 - Input: Identity continuity is independently proven for each event.
@@ -124,7 +124,7 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-024
 
 - Requirements: NODE-REQ-012
-- Conformance scenarios: NODE-CONF-001
+- Conformance scenarios: NODE-CONF-001, NODE-CONF-003, NODE-CONF-033
 - Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
 - Initial state: An inventory adapter imports an asset record containing a serial-like identifier and hostname.
 - Input: No enrollment or authenticated identity proof exists.
@@ -169,7 +169,7 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-029
 
 - Requirements: NODE-REQ-022, NODE-REQ-023, NODE-REQ-024, NODE-REQ-025
-- Conformance scenarios: NODE-CONF-002
+- Conformance scenarios: NODE-CONF-002, NODE-CONF-007
 - Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
 - Initial state: An enrollment is rejected or suspended; a credential for Node A is presented for Node B; an administrator then withdraws Node A trust while Node A is offline; the old credential is later replayed.
 - Input: The control plane can act without contacting the Node; credential-to-identity binding is explicit.
@@ -252,9 +252,9 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-038
 
 - Requirements: NODE-REQ-046, NODE-REQ-047
-- Conformance scenarios: NODE-CONF-004
+- Conformance scenarios: NODE-CONF-004, NODE-CONF-010
 - Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
-- Initial state: A Node has no assigned Worker role and self-reports that role plus several capabilities.
+- Initial state: A Node is Online but has no assigned Worker role and self-reports that role plus several capabilities.
 - Input: No administrative authority or independent capability evidence accompanies the report.
 - Expected result: Ignore self-assigned role authority; role assignment requires authority and does not establish capability evidence.
 
@@ -281,16 +281,16 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-041
 
 - Requirements: NODE-REQ-053, NODE-REQ-054, NODE-REQ-055, NODE-REQ-056, NODE-REQ-057, NODE-REQ-077, NODE-REQ-078, NODE-REQ-079
-- Conformance scenarios: NODE-CONF-019
+- Conformance scenarios: NODE-CONF-019, NODE-CONF-020, NODE-CONF-025, NODE-CONF-032
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.
-- Input: Compare same-Node multi-service, independently enrolled co-resident Nodes, a service needing its own principal, and operation without inventory.
-- Expected result: Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory.
+- Input: Compare same-Node multi-service, independently enrolled co-resident Nodes, an attempt by one Node to use another Node's authority, a service needing its own principal, and operation without inventory.
+- Expected result: Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory.
 
 ### NODE-V-042
 
 - Requirements: NODE-REQ-058, NODE-REQ-059, NODE-REQ-060, NODE-REQ-061, NODE-REQ-062, NODE-REQ-063
-- Conformance scenarios: NODE-CONF-015
+- Conformance scenarios: NODE-CONF-015, NODE-CONF-026, NODE-CONF-034
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: Two implementations declare supported Node contract versions and optional metadata; one peer lacks a required semantic.
 - Input: Negotiate declared versions, then test matching software version strings with incompatible semantics, additive optional metadata, unknown mandatory fields, and unsupported required behavior.
@@ -299,7 +299,7 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-043
 
 - Requirements: NODE-REQ-064, NODE-REQ-065, NODE-REQ-066, NODE-REQ-067, NODE-REQ-100
-- Conformance scenarios: NODE-CONF-016, NODE-CONF-052
+- Conformance scenarios: NODE-CONF-016, NODE-CONF-028, NODE-CONF-052
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: Node requests can fail during authentication, lifecycle, role, trust, action authorization, or scoped availability checks.
 - Input: Inject each failure separately and inspect Common Error Model category, phase, and response details.
@@ -317,7 +317,7 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-045
 
 - Requirements: NODE-REQ-070, NODE-REQ-071, NODE-REQ-072
-- Conformance scenarios: NODE-CONF-024
+- Conformance scenarios: NODE-CONF-024, NODE-CONF-029
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: A portable Node record and administrative view contain identity, metadata, private addresses, serials, hardware fingerprints, inventory, and credentials.
 - Input: An authorized administrator requests necessary fields; an ordinary principal requests the portable identity contract.
@@ -326,7 +326,7 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-046
 
 - Requirements: NODE-REQ-073, NODE-REQ-074
-- Conformance scenarios: NODE-CONF-024
+- Conformance scenarios: NODE-CONF-024, NODE-CONF-029
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: Enrollment, role assignment/removal, suspension, revocation, and retirement events occur under an audit retention policy.
 - Input: Inspect audit records, including secret-bearing input attempts and records after the configured retention boundary.
@@ -335,7 +335,7 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-047
 
 - Requirements: NODE-REQ-075
-- Conformance scenarios: NODE-CONF-024
+- Conformance scenarios: NODE-CONF-024, NODE-CONF-030
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: A Node advertises Worker role, a capability, hostname, and inventory attribute that it does not possess or is not assigned.
 - Input: A scheduler evaluates eligibility using only self-advertised claims.
@@ -344,16 +344,16 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-048
 
 - Requirements: NODE-REQ-080, NODE-REQ-081, NODE-REQ-082
-- Conformance scenarios: NODE-CONF-009
+- Conformance scenarios: NODE-CONF-009, NODE-CONF-021, NODE-CONF-039
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: One Node has separate observations for Control Plane, Worker, and Storage Endpoint scopes.
-- Input: Control Plane responds, Worker is Unknown, Storage Endpoint is Unavailable; a consumer requests global and scoped Worker status.
-- Expected result: Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. Any aggregate is explicitly derived and cannot replace underlying scoped observations.
+- Input: Control Plane responds; Worker status is Online but Worker role assignment is absent; Storage Endpoint is Unavailable. A consumer requests global/scoped status and attempts Worker assignment.
+- Expected result: Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. An Online observation does not grant Worker eligibility when role or policy denies assignment. Any aggregate is explicitly derived and cannot replace underlying scoped observations.
 
 ### NODE-V-049
 
 - Requirements: NODE-REQ-083, NODE-REQ-084
-- Conformance scenarios: NODE-CONF-022
+- Conformance scenarios: NODE-CONF-022, NODE-CONF-023
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: A client/Agent principal submits a Task; a service principal and a Node identity have separate credentials.
 - Input: Present client or service credentials as proof of Node identity, then repeat with an explicit separately authorized identity binding.
@@ -362,16 +362,16 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-050
 
 - Requirements: NODE-REQ-085, NODE-REQ-086, NODE-REQ-087
-- Conformance scenarios: NODE-CONF-018, NODE-CONF-011
+- Conformance scenarios: NODE-CONF-011, NODE-CONF-018, NODE-CONF-035, NODE-CONF-036, NODE-CONF-037, NODE-CONF-038, NODE-CONF-047
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: A Node is retired/revoked and personal inventory may be deleted; the domain supports core and extension roles.
-- Input: Attempt Node ID reuse; present unknown role, extension inside reserved pacn namespace, valid namespaced extension, and all five core identifiers with localized display labels.
-- Expected result: Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct.
+- Input: Attempt Node ID reuse; present unknown role, extension inside reserved pacn namespace, valid namespaced extension, malformed role identifier syntax, and all five core identifiers with localized display labels.
+- Expected result: Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority; malformed identifiers are rejected without normalization. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct.
 
 ### NODE-V-051
 
 - Requirements: NODE-REQ-088, NODE-REQ-089, NODE-REQ-090, NODE-REQ-091, NODE-REQ-092, NODE-REQ-093, NODE-REQ-094
-- Conformance scenarios: NODE-CONF-041, NODE-CONF-042, NODE-CONF-043, NODE-CONF-044, NODE-CONF-045, NODE-CONF-040, NODE-CONF-046
+- Conformance scenarios: NODE-CONF-025, NODE-CONF-031, NODE-CONF-040, NODE-CONF-041, NODE-CONF-042, NODE-CONF-043, NODE-CONF-044, NODE-CONF-045, NODE-CONF-046
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.
 - Input: Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.
@@ -380,7 +380,7 @@ The following vectors expand requirement coverage with explicit initial state, i
 ### NODE-V-052
 
 - Requirements: NODE-REQ-097, NODE-REQ-098, NODE-REQ-099
-- Conformance scenarios: NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051
+- Conformance scenarios: NODE-CONF-031, NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051
 - Fixed evaluation context: 2026-01-01T00:00:00Z; protocol/event ordering uses contract-defined revisions and sequences, never local wall-clock arrival time.
 - Initial state: Two domains each contain the same bare Node ID and portable references are exchanged among components.
 - Input: Submit complete NodeRef, incomplete reference without Administrative Domain ID, and bare Node ID inside explicit local context and as exported reference.
@@ -984,6 +984,33 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: A Decimal assertion is 0.125; a Byte quantity assertion is 1048576 bytes; a Range subject is [10,20) (lower inclusive, upper exclusive).
 - Input: Evaluate Decimal equals 0.125 and greater_than 0.125; evaluate Byte quantity greater_than_or_equal 1048576 and greater_than 1048576; evaluate within for points 10 and 20; evaluate overlaps for [20,25] and [19,21].
 - Expected result: Decimal equality matches and greater_than is no_match. Byte greater_than_or_equal matches and greater_than is no_match. Point 10 is within the range; point 20 is not. [20,25] does not overlap [10,20); [19,21] does. No coercion, rounding, or endpoint reinterpretation is permitted.
+
+### NODE-V-060
+
+- Requirements: NODE-REQ-045, NODE-REQ-051, NODE-REQ-052
+- Conformance scenarios: NODE-CONF-012, NODE-CONF-013
+- Fixed evaluation context: NodeRef D-1/N-1; Worker role revision 7 and Storage Endpoint role revision 4 are independently assigned.
+- Initial state: Node N-1 is Active and holds both `pacn:worker` and `pacn:storage-endpoint`.
+- Input: Remove only the Storage Endpoint role at its next role revision, then query Node identity, Worker role, Storage Endpoint role, and their separately authorized actions.
+- Expected result: Node identity and Worker role remain unchanged; Storage Endpoint role is absent. The role removal does not delete or suspend the Node, and one role's permissions are not inherited by the other.
+
+### NODE-V-061
+
+- Requirements: NODE-REQ-026, NODE-REQ-032
+- Conformance scenarios: NODE-CONF-014
+- Fixed evaluation context: NodeRef D-1/N-1; current lifecycle state is Revoked.
+- Initial state: Revoked is terminal for this Node ID.
+- Input: Submit a transition Revoked → Active with an otherwise valid event ID, revision, and actor.
+- Expected result: Reject the transition as an invalid lifecycle transition/state_conflict. The accepted state remains Revoked; no credential or display-name evidence reactivates the Node ID.
+
+### NODE-V-062
+
+- Requirements: NODE-REQ-027, NODE-REQ-046
+- Conformance scenarios: NODE-CONF-027
+- Fixed evaluation context: NodeRef D-1/N-1; actor A is authenticated but the Security/administrative policy decision explicitly denies lifecycle and role-administration authority.
+- Initial state: Node N-1 is Active and has no Worker role.
+- Input: Actor A attempts Active → Suspended and separately attempts to assign `pacn:worker`.
+- Expected result: Both operations are denied; lifecycle remains Active and the Worker role remains absent. The denial does not mutate the Node record or create an audit record that claims the operation succeeded.
 
 ## 10. Common Error Model semantic vectors
 
