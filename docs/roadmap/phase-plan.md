@@ -45,7 +45,7 @@ Current baseline:
 | Common Error Model | 0.1.0 | Draft | 22 | 12 |
 | **Total** | | | **372** | **213** |
 
-The semantic vector package currently contains 187 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
+The semantic vector package currently contains 188 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
 
 Work:
 1. Apply the readiness governance and review record for each exact Specification version.
