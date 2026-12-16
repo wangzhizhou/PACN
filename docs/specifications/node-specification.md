@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.2
+- Version: 0.1.3
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -100,6 +100,10 @@ Node IDs are scoped to an administrative domain. Cross-domain federation is expl
 **NODE-REQ-083** Node identity MUST be distinct from Agent/client identity and service-principal identity. A client principal MUST NOT be treated as a Node solely because it submits tasks to the domain.
 
 **NODE-REQ-084** Credentials or authentication evidence issued for a client principal or service principal MUST NOT be accepted as proof of a Node identity unless an explicit, separately authorized identity binding is established.
+
+**NODE-REQ-085** An administrative domain MUST retain a minimal, non-sensitive tombstone for each retired or revoked Node ID sufficient to prevent its reuse. The tombstone MUST NOT require retention of personal inventory or detailed operational metadata.
+
+**NODE-REQ-086** Any role extension MUST use a namespaced identifier and MUST be defined by a profile or extension specification. An implementation MUST NOT infer authority from an unknown or undefined role identifier.
 
 
 
@@ -444,6 +448,8 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-032 | Operate the domain without an external inventory provider | Core enrollment, registration, status and policy functions remain usable |
 | NODE-CONF-033 | Attempt to enroll using imported inventory identifiers without authorized identity proof | Inventory identifiers remain advisory and do not authenticate or create an executable Node |
 | NODE-CONF-034 | Request an interaction using a protocol version or required semantic the implementation does not support | The interaction fails with a distinguishable compatibility outcome rather than being misreported as unavailable or unauthorized |
+| NODE-CONF-035 | Retire or revoke a Node, delete personal inventory and operational metadata under retention policy, then attempt to reuse its ID | A minimal non-sensitive tombstone remains and the Node ID cannot be reused |
+| NODE-CONF-036 | Present an unknown or undefined role extension identifier as a basis for elevated access | The role is not treated as valid authority; the implementation requires a namespaced, profile-defined role |
 
 ### 15.3 Requirement-to-conformance traceability
 
@@ -467,6 +473,8 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-076–079 | CONF-019, 020, 025 |
 | NODE-REQ-080–082 | CONF-009, 021 |
 | NODE-REQ-083–084 | CONF-022, 023 |
+| NODE-REQ-085 | CONF-018, 035 |
+| NODE-REQ-086 | CONF-011, 030, 036 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
 
@@ -485,29 +493,29 @@ The Node contract addresses identity and administrative-boundary consequences of
 
 This table does not claim that the Node Specification alone mitigates these threats. Cryptographic mechanisms, isolation strength, task-level authorization, replay resistance, executor policy, resource limits, and network egress controls remain security/system-specification responsibilities.
 
-## 16. Design resolutions proposed for review
+## 16. Design resolutions and owner decisions
 
-The following resolutions are recommended for the initial PACN Node contract. They clarify the current model without selecting implementation technologies. They remain proposals until the project owner accepts this specification.
+The following four decisions were explicitly confirmed by the project owner on 2026-12-16. They settle the corresponding design review points but do not constitute acceptance of this entire specification. Other resolutions in this section remain proposals until separately reviewed.
 
 1. **Identity scope — domain-scoped.** A Node ID is unique within one administrative domain. Cross-domain federation is deferred to a future specification. This keeps the initial trust and identity model bounded.
-2. **Node versus service and client identity — Node is the participation boundary.** A Node represents one independently administered PACN participation boundary. Multiple processes and services may belong to one Node. Create multiple Nodes on one host only when each requires independent enrollment, lifecycle, and Node-level authorization. A service that needs a separate principal but not a separate Node lifecycle belongs in the Security Specification. An Agent or API client that submits tasks is a client principal, not a Node by default.
+2. **Node versus service and client identity — ACCEPTED.** A Node always represents an independent participation and authorization boundary. Multiple processes and services may belong to one Node. Create multiple Nodes on one host only when each requires independent enrollment, lifecycle, and Node-level authorization. Service principals and Agent/client principals are defined by the Security Specification, not modeled as child Nodes merely to obtain separate credentials. An Agent or API client that submits tasks is a client principal, not a Node by default.
 3. **Control Plane — a Node role.** Control Plane is an assigned Node role, not a separate identity class. Individual control-plane services may have their own service principals under the Security Specification. This permits a single Node to host several control-plane functions without multiplying Node identities.
-4. **Role extensibility — namespaced extensions.** The base specification defines a small core vocabulary. Additional roles should be namespaced and defined by a profile or extension specification; implementations must not infer authority from an unknown role.
+4. **Role extensibility — ACCEPTED.** The base specification defines a small core vocabulary. Additional roles MUST use namespaced identifiers and MUST be defined by a profile or extension specification; implementations MUST NOT infer authority from an unknown role.
 5. **Operational status — scoped observations.** Status is reported for a Node and a function, role, or interaction. A global summary may be derived for convenience but cannot replace the scoped observations.
-6. **Retirement and retention — minimal permanent tombstone, bounded metadata.** A deployment should retain a minimal non-sensitive tombstone sufficient to prevent Node ID reuse and explain revocation/retirement. Personal inventory and detailed operational metadata follow an explicit retention policy and may be deleted when no longer required. No universal retention duration is imposed.
+6. **Retirement and retention — ACCEPTED.** The administrative domain MUST retain a minimal, non-sensitive identity tombstone sufficient to prevent Node ID reuse. Personal inventory and detailed operational metadata MUST follow an explicit retention policy and MAY be deleted when no longer required. No universal retention duration is imposed.
 7. **Enrollment recovery — proof or new identity.** Reuse the existing Node ID only when continuity is established through a valid recovery credential or an explicitly authorized, auditable administrative recovery process. If continuity cannot be established, enroll a new Node with a new ID; do not merge based on hostname, address, or asset label. Exact proof mechanisms belong to the Security Specification.
 8. **Compatibility negotiation — Communication owns the exchange.** Node Specification defines the compatibility information and failure semantics; Communication Specification defines when and how versions are exchanged and negotiated.
 
-### 16.1 Remaining review points
+### 16.1 Review status
 
-The draft now gives explicit proposed answers to the following points, but owner acceptance is still required:
+The four owner review points are **resolved and accepted as design decisions**:
 
-- **Node-as-policy-boundary:** applies to both a single-process Worker and a multi-service Control Plane. Co-resident Nodes must not inherit authority implicitly; actual isolation strength is a Security/deployment concern.
-- **Service and client principals:** service-level and Agent/client principals belong to the Security Specification unless they independently require Node enrollment, lifecycle, and Node-level policy.
-- **Tombstone:** retain only the minimum non-sensitive identity tombstone needed to prevent ID reuse and explain lifecycle disposition; delete personal inventory and detailed operational metadata under an explicit retention policy.
-- **Role extensions:** use namespaced, profile-defined extensions; unknown roles never imply authority.
+- Node is always an independent participation and authorization boundary, including single-process Workers and multi-service Control Plane deployments. Co-resident Nodes do not inherit authority implicitly; isolation strength remains a Security/deployment concern.
+- Service principals and Agent/client principals are defined by the Security Specification, not modeled as child Nodes by default.
+- A minimal non-sensitive identity tombstone is retained to prevent Node ID reuse; personal inventory and detailed operational metadata follow explicit retention policy.
+- Role extensions use namespaced identifiers defined by profiles or extension specifications; unknown roles confer no authority.
 
-These are still review proposals, not accepted product decisions.
+Acceptance of these four decisions does **not** mean the full Node Specification has been accepted. Its normative requirements remain Draft pending full specification review.
 
 ## 17. Acceptance checklist
 
