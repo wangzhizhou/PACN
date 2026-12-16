@@ -5,7 +5,7 @@
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
-- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.1
+- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.2
 - Method: Normative text, scenario tables, acceptance checklists, requirement traceability, semantic vectors, and existing review records. No Runtime or executable fixture was run.
 
 ## 1. Decision summary
@@ -19,7 +19,7 @@ This assessment does not reject the designs. It separates what is already specif
 | Node v0.1.13 | L1 candidate; targeted closure review required | Not demonstrated | Pending |
 | Capability v0.1.8 | L1 candidate; targeted test-precision review required | Not demonstrated | Pending |
 | Task v0.1.10 | L1 candidate; targeted profile-boundary review required | Not demonstrated | Pending |
-| Common Error Model v0.1.1 | L1 candidate; mapping precision review required | Not demonstrated | Pending |
+| Common Error Model v0.1.2 | L1 candidate; mapping precision review required | Not demonstrated | Pending |
 
 No Specification is promoted to L1 or L2 by this assessment. The L1 candidate label means the document has the expected design structure and coherent semantics in the reviewed areas; it is not a formal level award.
 
@@ -104,7 +104,7 @@ Required L2 checks:
 
 Preliminary disposition: Claim/Lease review is closed at the semantic level, but system-contract hand-offs and the MVP profile minimum need explicit bounded definitions before L2.
 
-### 4.4 Common Error Model v0.1.1
+### 4.4 Common Error Model v0.1.2
 
 Strengths:
 - Error categories are distinct from Task/Attempt result outcomes.
