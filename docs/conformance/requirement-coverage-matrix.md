@@ -1,0 +1,405 @@
+# PACN Core Requirement Coverage Matrix
+
+- Document ID: PACN-REQUIREMENT-COVERAGE
+- Version: 0.1.0
+- Status: **Draft — generated review artifact**
+- Date: 2026-12-16
+- Source contracts: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
+- Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
+
+## 1. Purpose
+
+This matrix joins normative requirement IDs to their specification conformance scenarios and the current human-readable semantic vectors. It makes coverage gaps explicit for independent implementers and conformance-suite development.
+
+This matrix is generated from the current specification traceability tables and vector requirement references. It is not itself proof that a requirement is fully tested or that an implementation conforms.
+
+## 2. Coverage summary
+
+| Measure | Current value |
+|---|---:|
+| Normative requirements | 366 |
+| Requirements with at least one conformance scenario | 260 |
+| Requirements referenced by at least one semantic vector | 65 |
+| Requirements without a current semantic vector | 301 |
+| Semantic vector reference coverage | 17.8% |
+
+A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
+
+## 3. Requirement-level matrix
+
+| Requirement | Conformance scenarios | Semantic vectors | Current fixture status |
+|---|---|---|---|
+| CAP-REQ-001 | CAP-CONF-001 | — | Scenario only |
+| CAP-REQ-002 | CAP-CONF-001 | CAP-V-026 | Human-readable vector |
+| CAP-REQ-003 | CAP-CONF-001 | — | Scenario only |
+| CAP-REQ-004 | CAP-CONF-001 | — | Scenario only |
+| CAP-REQ-005 | CAP-CONF-001 | — | Scenario only |
+| CAP-REQ-006 | CAP-CONF-001 | — | Scenario only |
+| CAP-REQ-007 | CAP-CONF-001 | — | Scenario only |
+| CAP-REQ-008 | CAP-CONF-003 | — | Scenario only |
+| CAP-REQ-009 | CAP-CONF-003 | — | Scenario only |
+| CAP-REQ-010 | CAP-CONF-003 | — | Scenario only |
+| CAP-REQ-011 | CAP-CONF-003 | — | Scenario only |
+| CAP-REQ-012 | CAP-CONF-003 | — | Scenario only |
+| CAP-REQ-013 | CAP-CONF-003 | — | Scenario only |
+| CAP-REQ-014 | CAP-CONF-003 | — | Scenario only |
+| CAP-REQ-015 | CAP-CONF-006 | CAP-V-001, CAP-V-021 | Human-readable vector |
+| CAP-REQ-016 | CAP-CONF-006 | CAP-V-002, CAP-V-003 | Human-readable vector |
+| CAP-REQ-017 | CAP-CONF-006 | — | Scenario only |
+| CAP-REQ-018 | CAP-CONF-006 | — | Scenario only |
+| CAP-REQ-019 | CAP-CONF-006 | CAP-V-014 | Human-readable vector |
+| CAP-REQ-020 | CAP-CONF-006 | — | Scenario only |
+| CAP-REQ-021 | CAP-CONF-006 | — | Scenario only |
+| CAP-REQ-022 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-023 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-024 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-025 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-026 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-027 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-028 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-029 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-030 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-031 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-016, CAP-V-017 | Human-readable vector |
+| CAP-REQ-032 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-018 | Human-readable vector |
+| CAP-REQ-033 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | — | Scenario only |
+| CAP-REQ-034 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | — | Scenario only |
+| CAP-REQ-035 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | — | Scenario only |
+| CAP-REQ-036 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-037 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-038 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-039 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-040 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-020 | Human-readable vector |
+| CAP-REQ-041 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-019 | Human-readable vector |
+| CAP-REQ-042 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-043 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-044 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-045 | CAP-CONF-010 | — | Scenario only |
+| CAP-REQ-046 | CAP-CONF-010 | — | Scenario only |
+| CAP-REQ-047 | CAP-CONF-010 | — | Scenario only |
+| CAP-REQ-048 | CAP-CONF-010 | CAP-V-022, CAP-V-023, CAP-V-024 | Human-readable vector |
+| CAP-REQ-049 | CAP-CONF-010 | — | Scenario only |
+| CAP-REQ-050 | CAP-CONF-010 | — | Scenario only |
+| CAP-REQ-051 | CAP-CONF-010 | — | Scenario only |
+| CAP-REQ-052 | CAP-CONF-010 | — | Scenario only |
+| CAP-REQ-053 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
+| CAP-REQ-054 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
+| CAP-REQ-055 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
+| CAP-REQ-056 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
+| CAP-REQ-057 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
+| CAP-REQ-058 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
+| CAP-REQ-059 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
+| CAP-REQ-060 | CAP-CONF-014 | — | Scenario only |
+| CAP-REQ-061 | CAP-CONF-014 | — | Scenario only |
+| CAP-REQ-062 | CAP-CONF-014 | — | Scenario only |
+| CAP-REQ-063 | CAP-CONF-014 | — | Scenario only |
+| CAP-REQ-064 | CAP-CONF-014 | — | Scenario only |
+| CAP-REQ-065 | CAP-CONF-004 | — | Scenario only |
+| CAP-REQ-066 | CAP-CONF-004 | — | Scenario only |
+| CAP-REQ-067 | CAP-CONF-004 | — | Scenario only |
+| CAP-REQ-068 | CAP-CONF-004 | — | Scenario only |
+| CAP-REQ-069 | CAP-CONF-004 | — | Scenario only |
+| CAP-REQ-070 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-071 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-072 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-073 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-074 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-075 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-076 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | CAP-V-025 | Human-readable vector |
+| CAP-REQ-077 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-078 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | — | Scenario only |
+| CAP-REQ-079 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | — | Scenario only |
+| CAP-REQ-080 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | — | Scenario only |
+| CAP-REQ-081 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | CAP-V-015 | Human-readable vector |
+| CAP-REQ-082 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | — | Scenario only |
+| CAP-REQ-083 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-004, CAP-V-005, CAP-V-006, CAP-V-007 | Human-readable vector |
+| CAP-REQ-084 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | — | Scenario only |
+| CAP-REQ-085 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-013 | Human-readable vector |
+| CAP-REQ-086 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-008, CAP-V-009, CAP-V-010, CAP-V-011, CAP-V-012 | Human-readable vector |
+| CAP-REQ-087 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | — | Scenario only |
+| CAP-REQ-088 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | — | Scenario only |
+| CAP-REQ-089 | CAP-CONF-045, CAP-CONF-046, CAP-CONF-047 | — | Scenario only |
+| CAP-REQ-090 | CAP-CONF-045, CAP-CONF-046, CAP-CONF-047 | CAP-V-027 | Human-readable vector |
+| CAP-REQ-091 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-028, CAP-V-032 | Human-readable vector |
+| CAP-REQ-092 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-031 | Human-readable vector |
+| CAP-REQ-093 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-029 | Human-readable vector |
+| CAP-REQ-094 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-030 | Human-readable vector |
+| CAP-REQ-095 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | — | Scenario only |
+| CAP-REQ-096 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | — | Scenario only |
+| CAP-REQ-097 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-033 | Human-readable vector |
+| CAP-REQ-098 | CAP-CONF-055 | — | Scenario only |
+| ERR-REQ-001 | ERR-CONF-009 | ERR-V-012 | Human-readable vector |
+| ERR-REQ-002 | ERR-CONF-009 | — | Scenario only |
+| ERR-REQ-003 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-001 | Human-readable vector |
+| ERR-REQ-004 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | — | Scenario only |
+| ERR-REQ-005 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-002, ERR-V-003 | Human-readable vector |
+| ERR-REQ-006 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-004, ERR-V-005 | Human-readable vector |
+| ERR-REQ-007 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-006 | Human-readable vector |
+| ERR-REQ-008 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-007 | Human-readable vector |
+| ERR-REQ-009 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-009 | Human-readable vector |
+| ERR-REQ-010 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | — | Scenario only |
+| ERR-REQ-011 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-010 | Human-readable vector |
+| ERR-REQ-012 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | — | Scenario only |
+| ERR-REQ-013 | ERR-CONF-007 | — | Scenario only |
+| ERR-REQ-014 | ERR-CONF-007 | — | Scenario only |
+| ERR-REQ-015 | ERR-CONF-007 | — | Scenario only |
+| ERR-REQ-016 | ERR-CONF-001, ERR-CONF-002, ERR-CONF-003, ERR-CONF-004 | — | Scenario only |
+| ERR-REQ-017 | ERR-CONF-001, ERR-CONF-002, ERR-CONF-003, ERR-CONF-004 | — | Scenario only |
+| ERR-REQ-018 | ERR-CONF-009 | ERR-V-008 | Human-readable vector |
+| ERR-REQ-019 | ERR-CONF-009 | — | Scenario only |
+| ERR-REQ-020 | ERR-CONF-009 | — | Scenario only |
+| ERR-REQ-021 | ERR-CONF-012 | ERR-V-011 | Human-readable vector |
+| ERR-REQ-022 | ERR-CONF-012 | — | Scenario only |
+| NODE-REQ-001 | — | NODE-V-001 | Human-readable vector |
+| NODE-REQ-002 | — | — | Scenario only |
+| NODE-REQ-003 | — | NODE-V-007 | Human-readable vector |
+| NODE-REQ-004 | — | — | Scenario only |
+| NODE-REQ-005 | — | — | Scenario only |
+| NODE-REQ-006 | — | — | Scenario only |
+| NODE-REQ-007 | — | — | Scenario only |
+| NODE-REQ-008 | — | NODE-V-002 | Human-readable vector |
+| NODE-REQ-009 | — | — | Scenario only |
+| NODE-REQ-010 | — | NODE-V-003 | Human-readable vector |
+| NODE-REQ-011 | — | — | Scenario only |
+| NODE-REQ-012 | — | — | Scenario only |
+| NODE-REQ-013 | — | — | Scenario only |
+| NODE-REQ-014 | — | — | Scenario only |
+| NODE-REQ-015 | — | — | Scenario only |
+| NODE-REQ-016 | — | — | Scenario only |
+| NODE-REQ-017 | — | — | Scenario only |
+| NODE-REQ-018 | — | — | Scenario only |
+| NODE-REQ-019 | — | — | Scenario only |
+| NODE-REQ-020 | — | — | Scenario only |
+| NODE-REQ-021 | — | — | Scenario only |
+| NODE-REQ-022 | — | — | Scenario only |
+| NODE-REQ-023 | — | — | Scenario only |
+| NODE-REQ-024 | — | — | Scenario only |
+| NODE-REQ-025 | — | — | Scenario only |
+| NODE-REQ-026 | — | — | Scenario only |
+| NODE-REQ-027 | — | — | Scenario only |
+| NODE-REQ-028 | — | NODE-V-006 | Human-readable vector |
+| NODE-REQ-029 | — | — | Scenario only |
+| NODE-REQ-030 | — | — | Scenario only |
+| NODE-REQ-031 | — | — | Scenario only |
+| NODE-REQ-032 | — | — | Scenario only |
+| NODE-REQ-033 | — | — | Scenario only |
+| NODE-REQ-034 | — | — | Scenario only |
+| NODE-REQ-035 | — | — | Scenario only |
+| NODE-REQ-036 | — | — | Scenario only |
+| NODE-REQ-037 | — | — | Scenario only |
+| NODE-REQ-038 | — | — | Scenario only |
+| NODE-REQ-039 | — | — | Scenario only |
+| NODE-REQ-040 | — | NODE-V-004 | Human-readable vector |
+| NODE-REQ-041 | — | NODE-V-005 | Human-readable vector |
+| NODE-REQ-042 | — | — | Scenario only |
+| NODE-REQ-043 | — | — | Scenario only |
+| NODE-REQ-044 | — | — | Scenario only |
+| NODE-REQ-045 | — | NODE-V-009 | Human-readable vector |
+| NODE-REQ-046 | — | — | Scenario only |
+| NODE-REQ-047 | — | — | Scenario only |
+| NODE-REQ-048 | — | — | Scenario only |
+| NODE-REQ-049 | — | — | Scenario only |
+| NODE-REQ-050 | — | — | Scenario only |
+| NODE-REQ-051 | — | — | Scenario only |
+| NODE-REQ-052 | — | — | Scenario only |
+| NODE-REQ-053 | — | — | Scenario only |
+| NODE-REQ-054 | — | — | Scenario only |
+| NODE-REQ-055 | — | — | Scenario only |
+| NODE-REQ-056 | — | — | Scenario only |
+| NODE-REQ-057 | — | — | Scenario only |
+| NODE-REQ-058 | — | — | Scenario only |
+| NODE-REQ-059 | — | — | Scenario only |
+| NODE-REQ-060 | — | — | Scenario only |
+| NODE-REQ-061 | — | — | Scenario only |
+| NODE-REQ-062 | — | — | Scenario only |
+| NODE-REQ-063 | — | — | Scenario only |
+| NODE-REQ-064 | — | — | Scenario only |
+| NODE-REQ-065 | — | — | Scenario only |
+| NODE-REQ-066 | — | — | Scenario only |
+| NODE-REQ-067 | — | — | Scenario only |
+| NODE-REQ-068 | — | — | Scenario only |
+| NODE-REQ-069 | — | — | Scenario only |
+| NODE-REQ-070 | — | — | Scenario only |
+| NODE-REQ-071 | — | — | Scenario only |
+| NODE-REQ-072 | — | — | Scenario only |
+| NODE-REQ-073 | — | — | Scenario only |
+| NODE-REQ-074 | — | — | Scenario only |
+| NODE-REQ-075 | — | — | Scenario only |
+| NODE-REQ-076 | — | NODE-V-008 | Human-readable vector |
+| NODE-REQ-077 | — | — | Scenario only |
+| NODE-REQ-078 | — | — | Scenario only |
+| NODE-REQ-079 | — | — | Scenario only |
+| NODE-REQ-080 | — | — | Scenario only |
+| NODE-REQ-081 | — | — | Scenario only |
+| NODE-REQ-082 | — | — | Scenario only |
+| NODE-REQ-083 | — | — | Scenario only |
+| NODE-REQ-084 | — | — | Scenario only |
+| NODE-REQ-085 | — | — | Scenario only |
+| NODE-REQ-086 | — | — | Scenario only |
+| NODE-REQ-087 | — | — | Scenario only |
+| NODE-REQ-088 | — | — | Scenario only |
+| NODE-REQ-089 | — | — | Scenario only |
+| NODE-REQ-090 | — | — | Scenario only |
+| NODE-REQ-091 | — | — | Scenario only |
+| NODE-REQ-092 | — | — | Scenario only |
+| NODE-REQ-093 | — | — | Scenario only |
+| NODE-REQ-094 | — | — | Scenario only |
+| NODE-REQ-095 | — | — | Scenario only |
+| NODE-REQ-096 | — | NODE-V-010 | Human-readable vector |
+| NODE-REQ-097 | — | — | Scenario only |
+| NODE-REQ-098 | — | — | Scenario only |
+| NODE-REQ-099 | — | — | Scenario only |
+| NODE-REQ-100 | — | — | Scenario only |
+| NODE-REQ-101 | — | NODE-V-011 | Human-readable vector |
+| NODE-REQ-102 | — | NODE-V-012, NODE-V-013 | Human-readable vector |
+| NODE-REQ-103 | — | NODE-V-014 | Human-readable vector |
+| NODE-REQ-104 | — | NODE-V-015 | Human-readable vector |
+| NODE-REQ-105 | — | NODE-V-016 | Human-readable vector |
+| NODE-REQ-106 | — | — | Scenario only |
+| TASK-REQ-001 | TASK-CONF-001 | — | Scenario only |
+| TASK-REQ-002 | TASK-CONF-001 | TASK-V-025 | Human-readable vector |
+| TASK-REQ-003 | TASK-CONF-001 | TASK-V-026 | Human-readable vector |
+| TASK-REQ-004 | TASK-CONF-001 | — | Scenario only |
+| TASK-REQ-005 | TASK-CONF-001 | TASK-V-027 | Human-readable vector |
+| TASK-REQ-006 | TASK-CONF-001 | — | Scenario only |
+| TASK-REQ-007 | TASK-CONF-001 | — | Scenario only |
+| TASK-REQ-008 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-009 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-010 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-011 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-012 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-013 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-014 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-015 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-016 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-017 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-018 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-019 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-020 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | — | Scenario only |
+| TASK-REQ-021 | TASK-CONF-002 | — | Scenario only |
+| TASK-REQ-022 | TASK-CONF-002 | — | Scenario only |
+| TASK-REQ-023 | TASK-CONF-002 | — | Scenario only |
+| TASK-REQ-024 | TASK-CONF-002 | — | Scenario only |
+| TASK-REQ-025 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | — | Scenario only |
+| TASK-REQ-026 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | — | Scenario only |
+| TASK-REQ-027 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | — | Scenario only |
+| TASK-REQ-028 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | — | Scenario only |
+| TASK-REQ-029 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | — | Scenario only |
+| TASK-REQ-030 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | — | Scenario only |
+| TASK-REQ-031 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | — | Scenario only |
+| TASK-REQ-032 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | — | Scenario only |
+| TASK-REQ-033 | TASK-CONF-009 | — | Scenario only |
+| TASK-REQ-034 | TASK-CONF-009 | — | Scenario only |
+| TASK-REQ-035 | TASK-CONF-009 | — | Scenario only |
+| TASK-REQ-036 | TASK-CONF-009 | — | Scenario only |
+| TASK-REQ-037 | TASK-CONF-009 | — | Scenario only |
+| TASK-REQ-038 | TASK-CONF-009 | — | Scenario only |
+| TASK-REQ-039 | TASK-CONF-009 | — | Scenario only |
+| TASK-REQ-040 | TASK-CONF-009 | — | Scenario only |
+| TASK-REQ-041 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-042 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-043 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-044 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-045 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-046 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-047 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-048 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-049 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-050 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-051 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-052 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-053 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-054 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | — | Scenario only |
+| TASK-REQ-055 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-056 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-057 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-058 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-059 | TASK-CONF-016 | TASK-V-008 | Human-readable vector |
+| TASK-REQ-060 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-061 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-062 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-063 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-064 | TASK-CONF-016 | — | Scenario only |
+| TASK-REQ-065 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | — | Scenario only |
+| TASK-REQ-066 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | — | Scenario only |
+| TASK-REQ-067 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | — | Scenario only |
+| TASK-REQ-068 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | — | Scenario only |
+| TASK-REQ-069 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | — | Scenario only |
+| TASK-REQ-070 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | — | Scenario only |
+| TASK-REQ-071 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | — | Scenario only |
+| TASK-REQ-072 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | — | Scenario only |
+| TASK-REQ-073 | TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-074 | TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-075 | TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-076 | TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-077 | TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-078 | TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-079 | TASK-CONF-022 | — | Scenario only |
+| TASK-REQ-080 | TASK-CONF-006 | — | Scenario only |
+| TASK-REQ-081 | TASK-CONF-006 | — | Scenario only |
+| TASK-REQ-082 | TASK-CONF-006 | — | Scenario only |
+| TASK-REQ-083 | TASK-CONF-006 | — | Scenario only |
+| TASK-REQ-084 | TASK-CONF-005 | — | Scenario only |
+| TASK-REQ-085 | TASK-CONF-005 | — | Scenario only |
+| TASK-REQ-086 | TASK-CONF-005 | — | Scenario only |
+| TASK-REQ-087 | TASK-CONF-005 | — | Scenario only |
+| TASK-REQ-088 | TASK-CONF-005 | — | Scenario only |
+| TASK-REQ-089 | TASK-CONF-005 | — | Scenario only |
+| TASK-REQ-090 | TASK-CONF-005 | — | Scenario only |
+| TASK-REQ-091 | TASK-CONF-005 | — | Scenario only |
+| TASK-REQ-092 | TASK-CONF-004 | — | Scenario only |
+| TASK-REQ-093 | TASK-CONF-004 | — | Scenario only |
+| TASK-REQ-094 | TASK-CONF-004 | — | Scenario only |
+| TASK-REQ-095 | TASK-CONF-004 | — | Scenario only |
+| TASK-REQ-096 | TASK-CONF-004 | — | Scenario only |
+| TASK-REQ-097 | TASK-CONF-004 | — | Scenario only |
+| TASK-REQ-098 | TASK-CONF-041 | — | Scenario only |
+| TASK-REQ-099 | TASK-CONF-041 | — | Scenario only |
+| TASK-REQ-100 | TASK-CONF-041 | — | Scenario only |
+| TASK-REQ-101 | TASK-CONF-043 | TASK-V-001, TASK-V-002, TASK-V-003, TASK-V-004 | Human-readable vector |
+| TASK-REQ-102 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-005 | Human-readable vector |
+| TASK-REQ-103 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-022, TASK-V-024 | Human-readable vector |
+| TASK-REQ-104 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | — | Scenario only |
+| TASK-REQ-105 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | — | Scenario only |
+| TASK-REQ-106 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | — | Scenario only |
+| TASK-REQ-107 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-019 | Human-readable vector |
+| TASK-REQ-108 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | — | Scenario only |
+| TASK-REQ-109 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-006, TASK-V-007 | Human-readable vector |
+| TASK-REQ-110 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | — | Scenario only |
+| TASK-REQ-111 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | — | Scenario only |
+| TASK-REQ-112 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | — | Scenario only |
+| TASK-REQ-113 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | — | Scenario only |
+| TASK-REQ-114 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | — | Scenario only |
+| TASK-REQ-115 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-009, TASK-V-016 | Human-readable vector |
+| TASK-REQ-116 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-010 | Human-readable vector |
+| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-011, TASK-V-017 | Human-readable vector |
+| TASK-REQ-118 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-018, TASK-V-020 | Human-readable vector |
+| TASK-REQ-119 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-012, TASK-V-013 | Human-readable vector |
+| TASK-REQ-120 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-014, TASK-V-015 | Human-readable vector |
+| TASK-REQ-121 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | — | Scenario only |
+| TASK-REQ-122 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | — | Scenario only |
+| TASK-REQ-123 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | — | Scenario only |
+| TASK-REQ-124 | TASK-CONF-063 | — | Scenario only |
+| TASK-REQ-125 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | TASK-V-021, TASK-V-023 | Human-readable vector |
+| TASK-REQ-126 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | — | Scenario only |
+| TASK-REQ-127 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | — | Scenario only |
+| TASK-REQ-128 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | — | Scenario only |
+| TASK-REQ-129 | TASK-CONF-069 | — | Scenario only |
+| TASK-REQ-130 | TASK-CONF-069 | — | Scenario only |
+| TASK-REQ-131 | TASK-CONF-071, TASK-CONF-072, TASK-CONF-073, TASK-CONF-074 | — | Scenario only |
+| TASK-REQ-132 | TASK-CONF-071, TASK-CONF-072, TASK-CONF-073, TASK-CONF-074 | — | Scenario only |
+| TASK-REQ-133 | TASK-CONF-071, TASK-CONF-072, TASK-CONF-073, TASK-CONF-074 | — | Scenario only |
+| TASK-REQ-134 | TASK-CONF-071, TASK-CONF-072, TASK-CONF-073, TASK-CONF-074 | — | Scenario only |
+| TASK-REQ-135 | TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080 | TASK-V-028, TASK-V-029, TASK-V-030 | Human-readable vector |
+| TASK-REQ-136 | TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080 | TASK-V-033 | Human-readable vector |
+| TASK-REQ-137 | TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080 | TASK-V-031 | Human-readable vector |
+| TASK-REQ-138 | TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080 | — | Scenario only |
+| TASK-REQ-139 | TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080 | TASK-V-032 | Human-readable vector |
+| TASK-REQ-140 | TASK-CONF-081 | — | Scenario only |
+
+## 4. Completion criteria
+
+- Every normative requirement MUST retain at least one conformance scenario.
+- Every mandatory requirement in a claimed conformance profile MUST have at least one executable fixture.
+- A human-readable vector MUST NOT be counted as an executed fixture.
+- Missing vector or fixture coverage MUST be reported as incomplete, never as pass.
+- Regenerate and review this matrix whenever a specification requirement, scenario, or semantic vector changes.
