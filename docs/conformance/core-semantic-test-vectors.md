@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.3.0
+- Version: 0.4.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
-- Applies to: Node v0.1.9, Capability v0.1.4, Task v0.1.5
+- Applies to: Node v0.1.10, Capability v0.1.5, Task v0.1.6
 
 ## 1. Purpose and execution model
 
@@ -46,6 +46,7 @@ The same identifier grammar applies to Node roles, capability identifiers, task 
 | NODE-V-007 | A retired Node ID is presented for enrollment by a replacement participant | ID reuse is rejected; replacement requires a new Node ID | NODE-REQ-003, 032, 085 |
 | NODE-V-008 | Two logical Nodes share one physical host but have independent enrollment and policy boundaries | They remain separate Node identities and authorization boundaries | NODE-REQ-076–079 |
 | NODE-V-009 | One Node is assigned Gateway and Relay | Both roles remain separate exact identifiers and require separate assignment/authorization | NODE-REQ-045–048, 087 |
+| NODE-V-010 | Two domains use the same bare Node ID in a portable reference | NodeRefs remain distinct because the Administrative Domain IDs differ | NODE-REQ-096–099 |
 
 ## 4. Capability matching and freshness vectors
 
@@ -78,6 +79,8 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | CAP-V-023 | Subject range is (10, 20]; requirement asks whether point 10 is within it | Lower endpoint exclusive | `no_match` | CAP-REQ-048, 087 |
 | CAP-V-024 | Subject set is {h264, hevc}; requirement uses `contains_all` for {h264, av1} | Exact set semantics | `no_match` | CAP-REQ-048, 085 |
 | CAP-V-025 | Two independent implementations evaluate identical accepted definitions, evidence, predicate, and decision instant | Same semantic input | Same semantic outcome | CAP-REQ-076, 088 |
+| CAP-V-026 | Capability assertion subject is a Node with a NodeRef containing domain ID and Node ID | Portable subject identity is preserved without implicit domain context | CAP-REQ-002, 089 |
+| CAP-V-027 | Capability scope identifies one GPU under a Node subject | GPU scope remains subordinate to the NodeRef; no new Node/principal is inferred | CAP-REQ-090 |
 
 ## 5. Task lifecycle, attempt, and reconciliation vectors
 
@@ -107,6 +110,9 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | TASK-V-022 | Attempt event sequence 3 arrives before sequence 2 | Sequence 3 is buffered; no state change until sequence 2 arrives | TASK-REQ-103, 112, 125 |
 | TASK-V-023 | Worker restarts while an Attempt is active but cannot prove the previous event sequence | Worker does not reset sequence or emit a conflicting terminal outcome; Attempt becomes lost/uncertain for reconciliation | TASK-REQ-125, 129, 130 |
 | TASK-V-024 | Task-authority events and Worker-originated Attempt events interleave | Separate Task and Attempt sequence domains are preserved; wall-clock timestamps do not order them | TASK-REQ-103, 112, 129 |
+| TASK-V-025 | Same bare Task ID is used in two Administrative Domains | TaskRefs remain distinct because both include the Administrative Domain ID | TASK-REQ-002, 006, 131 |
+| TASK-V-026 | Submitter principal and Worker Node share the same textual identifier | PrincipalRef and NodeRef remain distinct typed references and cannot be coerced | TASK-REQ-003, 004, 132, 133 |
+| TASK-V-027 | Attempt ID is reused under a different TaskRef | AttemptRefs remain distinct because they are scoped by TaskRef | TASK-REQ-005, 134 |
 
 ## 6. Vector governance
 
