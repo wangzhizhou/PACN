@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.11
+- Version: 0.1.12
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -186,6 +186,10 @@ The targeted review linked the previously unreferenced Node scenarios to existin
 ### 5.8 Capability scenario-to-vector classification — CORE-L2-14 partial closure
 
 The nine Capability scenarios previously lacking explicit vector references are now linked to vectors whose semantic inputs already cover them: inventory provenance (CAP-CONF-002), unknown namespaced identifiers (005), scoped observations (015), conflicting provenance (016), publication vs permission (017), ineligible Node lifecycle (021), insufficient/conflicting evidence (023), private topology disclosure (025), and role/capability separation (026). No new vectors were added because the existing vector bodies already exercise these behaviors. The remaining Task scenario-only cases still require review; CORE-L2-14 remains open.
+
+### 5.9 Task scenario-to-vector classification — CORE-L2-14 partial closure
+
+The 17 Task scenarios that lacked explicit vector references are now linked to existing semantic vectors covering idempotency conflicts, result redaction/output distinctions/Artifact references, unenforceable controls, authorization revocation before retry, unknown mandatory semantics, event ordering and terminal immutability, error categories, submitter-local filesystem paths, concurrency aggregation, unresolved retry blocking, and separation of result outcomes from error categories. TASK-V-038 and TASK-V-046 were tightened to make the lost → running rejection, running-plus-unresolved aggregation, and no-exception enforcement failure explicit. All 221 scenarios now have at least one vector reference; the remaining gate is semantic quality review of the vectors and scenario text, not link coverage.
 
 ## 6. Minimal closure plan
 
