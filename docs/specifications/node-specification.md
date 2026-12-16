@@ -1,0 +1,433 @@
+# PACN Node Specification
+
+- Specification ID: PACN-NODE
+- Version: 0.1.0
+- Status: **Draft — not accepted**
+- Document class: Normative draft
+- Date: 2026-12-16
+- Depends on: Design Foundation v1.0
+- Related specifications: Capability Specification (planned), Task Specification (planned)
+
+> This document is a reviewable design draft. It does not authorize runtime implementation and does not freeze a wire format, schema language, transport, database, operating system, or implementation technology. Normative requirements below are proposed for owner review; they become binding only after explicit acceptance.
+
+## 1. Purpose and scope
+
+This specification defines the meaning, identity, registration, administrative lifecycle, operational status, roles, trust boundaries, and compatibility behavior of a PACN Node.
+
+A Node is a logical participant in a PACN administrative domain. It is not synonymous with a physical computer, virtual machine, process, network address, inventory record, or Worker process.
+
+The specification is intended to allow independently developed implementations to identify and manage Nodes consistently, even when those implementations use different programming languages, operating systems, databases, transports, and deployment topologies.
+
+### 1.1 In scope
+
+- Logical Node identity and identity provenance.
+- Registration, enrollment, activation, suspension, revocation, retirement, and recovery.
+- Separation of administrative lifecycle from observed operational status.
+- Node roles and role assignment.
+- Discovery, authentication, trust, and authorization boundaries.
+- Node metadata boundaries and references to Capability and Task contracts.
+- Version compatibility and externally observable errors.
+- Initial conformance requirements and test scenarios.
+
+### 1.2 Out of scope
+
+- Detailed capability identifiers, values, freshness, and resource measurements; these belong to the Capability Specification.
+- Task submission, claiming, execution, cancellation, and recovery; these belong to the Task Specification.
+- Scheduling algorithms, wire protocols, transport selection, cryptographic algorithms, storage schemas, and deployment-specific service topology.
+- A requirement that every Node run a standard Worker process.
+- A requirement that every Node be continuously online or directly reachable.
+- A particular inventory provider or device catalogue.
+
+## 2. Normative language
+
+The terms **MUST**, **MUST NOT**, **REQUIRED**, **SHOULD**, **SHOULD NOT**, and **MAY** are to be interpreted as normative requirement levels.
+
+Each normative requirement has a stable identifier. Implementations claiming conformance MUST identify the specification version and applicable requirements they implement.
+
+## 3. Terminology
+
+| Term | Definition |
+|---|---|
+| Administrative domain | A PACN deployment boundary within which Node identity, policy, and lifecycle are administered. |
+| Node | A logical participant registered or recognized in an administrative domain. |
+| Node ID | An opaque, stable identifier for a logical Node within its identity scope. |
+| Node agent | An implementation component that represents or manages a Node. It may be a process, service, embedded component, or remote adapter. |
+| Enrollment | The controlled process by which a candidate Node establishes an identity relationship with an administrative domain. |
+| Registration | Recording a Node identity and its administrative metadata in the domain. Registration alone does not authorize execution. |
+| Trust | An administrative assessment that an identity and its credentials are acceptable for specified interactions. |
+| Authorization | A policy decision permitting a specific principal to perform a specific action on a specific resource. |
+| Role | An assigned responsibility or participation category for a Node. |
+| Administrative lifecycle | The control-plane-managed state describing whether a Node is pending, active, suspended, revoked, or retired. |
+| Operational status | A time-sensitive observation of whether a Node is reachable or functioning for a particular purpose. |
+| Inventory fact | User- or administrator-maintained information about an asset; not proof of current runtime state. |
+
+## 4. Node conceptual model
+
+### 4.1 Logical identity
+
+**NODE-REQ-001** A Node MUST have a stable Node ID within its administrative identity scope.
+
+**NODE-REQ-002** A Node ID MUST be opaque. Consumers MUST NOT infer hardware model, owner, network address, operating system, role, or permissions from the identifier.
+
+**NODE-REQ-003** A Node ID MUST NOT be reused for a different logical Node after retirement or revocation.
+
+**NODE-REQ-004** Implementations MUST distinguish a logical Node identity from the physical asset, process instance, network endpoint, and credentials used by that Node.
+
+**NODE-REQ-005** A restart, network-address change, operating-system update, or credential rotation MUST NOT by itself create a new logical Node identity.
+
+**NODE-REQ-006** If an implementation cannot establish whether a reappearing participant is the previously registered Node or a different participant, it MUST treat identity continuity as unverified and MUST NOT silently merge the identities.
+
+### 4.2 Identity scope and uniqueness
+
+Node IDs are scoped to an administrative domain unless a future federation specification explicitly defines cross-domain identity.
+
+**NODE-REQ-007** Within one administrative domain, two distinct active or retained Node records MUST NOT share the same Node ID.
+
+**NODE-REQ-008** Implementations that support federation MUST preserve the originating identity scope when exchanging Node references; they MUST NOT assume that a bare Node ID is globally unique.
+
+**NODE-REQ-009** Implementations MUST NOT require a particular identifier algorithm, textual encoding, or identifier authority as a condition of conformance, provided the identity requirements above are met.
+
+### 4.3 Identity provenance
+
+**NODE-REQ-010** A conforming implementation MUST be able to distinguish an identity that was enrolled through an authorized process from an identity merely observed through discovery or inventory import.
+
+**NODE-REQ-011** An implementation MUST retain sufficient provenance to explain how a Node identity was created or admitted, at least at the level of enrollment method or administrative action category and time.
+
+**NODE-REQ-012** Imported inventory identifiers MUST NOT automatically be treated as authenticated Node IDs.
+
+## 5. Node record boundaries
+
+A Node record is a logical collection of identity and administrative information. This specification does not mandate a serialized record format.
+
+A conforming implementation SHOULD represent, directly or by reference, the following conceptual information:
+
+| Concept | Meaning | Authority |
+|---|---|---|
+| Node ID | Stable logical identity | Administrative domain |
+| Identity scope | Domain that issued or recognizes the identity | Administrative domain |
+| Display label | Human-readable label | Administrator or Node policy |
+| Enrollment provenance | How the identity was admitted | Enrollment process |
+| Administrative lifecycle | Pending, active, suspended, revoked, retired | Control plane / administrator |
+| Assigned roles | Responsibilities permitted for this Node | Policy authority |
+| Trust assessment | Whether credentials and identity are trusted for defined interactions | Security policy |
+| Protocol compatibility | Supported Node contract versions | Node implementation |
+| Created / updated times | Administrative record timestamps | Recording authority |
+| Last observed time | Most recent authenticated operational observation | Observation source |
+
+**NODE-REQ-013** Implementations MUST distinguish authoritative administrative fields from self-reported or externally imported metadata.
+
+**NODE-REQ-014** A Node record MUST NOT treat a network address, hostname, MAC address, hardware serial number, or device fingerprint as the Node's stable identity.
+
+**NODE-REQ-015** A Node record MUST NOT require disclosure of personal inventory data that is irrelevant to Node identity, lifecycle, role, or authorization.
+
+**NODE-REQ-016** A conforming implementation MUST support a Node being represented without exposing private network topology or sensitive hardware identifiers to ordinary clients.
+
+## 6. Discovery, enrollment, registration, trust, and authorization
+
+These are separate operations and MUST NOT be conflated.
+
+1. **Discovery** observes a potential participant or learns that a candidate exists.
+2. **Enrollment** establishes an identity relationship through an approved admission procedure.
+3. **Registration** records the admitted identity and its administrative metadata.
+4. **Trust assessment** evaluates whether the identity and its credentials are acceptable.
+5. **Authorization** decides whether a particular action is permitted.
+
+**NODE-REQ-017** Discovery MUST NOT create execution authority.
+
+**NODE-REQ-018** Inventory presence MUST NOT create execution authority.
+
+**NODE-REQ-019** Network reachability or membership in a private network MUST NOT, by itself, establish trust or authorize task execution.
+
+**NODE-REQ-020** Registration MUST NOT, by itself, grant permission to execute tasks, access artifacts, administer other Nodes, or modify policy.
+
+**NODE-REQ-021** Authorization MUST be evaluated for the requested action and relevant resource or scope; a generic “trusted Node” flag MUST NOT be treated as unrestricted authority.
+
+**NODE-REQ-022** Implementations MUST provide a way for an administrator or policy authority to reject or suspend an enrollment attempt.
+
+**NODE-REQ-023** Enrollment and credential proof MUST be bound to the Node identity being admitted; credentials for one Node MUST NOT silently authenticate another Node.
+
+**NODE-REQ-024** An implementation MUST be able to invalidate or withdraw a Node's credentials or trust relationship without relying on the Node being online.
+
+**NODE-REQ-025** A Node whose identity is revoked MUST NOT regain active status merely by reconnecting with previously issued credentials.
+
+The exact authentication mechanism, credential format, enrollment UX, and cryptographic protocol are defined by later security and communication specifications or by a deployment profile.
+
+## 7. Administrative lifecycle
+
+Administrative lifecycle describes the domain's decision about the Node. It is independent of whether the Node is currently reachable.
+
+### 7.1 States
+
+| State | Meaning | May receive new work? |
+|---|---|---|
+| Pending | Identity or enrollment is recorded but admission is incomplete | No |
+| Active | Admitted and administratively enabled | Only if role, trust, capability, availability, and task policy also permit |
+| Suspended | Temporarily disabled by an authorized policy or administrator | No |
+| Revoked | Identity or trust relationship has been withdrawn; re-enrollment is required | No |
+| Retired | Node has been administratively removed from service; identity is retained to prevent reuse | No |
+
+### 7.2 State transitions
+
+Permitted transitions:
+
+- Pending → Active
+- Pending → Suspended
+- Pending → Revoked
+- Active → Suspended
+- Active → Revoked
+- Active → Retired
+- Suspended → Active
+- Suspended → Revoked
+- Suspended → Retired
+
+Revoked and Retired are terminal for that Node ID. A replacement participant MUST enroll as a new logical Node with a new Node ID.
+
+**NODE-REQ-026** Implementations MUST enforce the permitted administrative lifecycle transitions.
+
+**NODE-REQ-027** Every administrative lifecycle transition MUST be attributable to an authorized actor or documented automated policy.
+
+**NODE-REQ-028** A transition to Suspended, Revoked, or Retired MUST prevent new task assignments to that Node.
+
+**NODE-REQ-029** A transition to Suspended, Revoked, or Retired MUST NOT be represented as proof that already-running processes have stopped.
+
+**NODE-REQ-030** Implementations MUST preserve sufficient transition history to explain the current lifecycle state and its cause.
+
+**NODE-REQ-031** Reactivation from Suspended MUST require an authorized action and MUST NOT bypass any required credential or trust revalidation.
+
+**NODE-REQ-032** Revoked or Retired Node IDs MUST NOT be reactivated.
+
+### 7.3 Recovery and replacement
+
+A Node may restart, lose connectivity, reinstall its agent, rotate credentials, or move to a different network endpoint.
+
+**NODE-REQ-033** A Node that returns after a temporary outage MAY resume its existing identity only when identity continuity can be established and its administrative lifecycle remains eligible.
+
+**NODE-REQ-034** A Node reinstall or agent replacement MUST use an explicit recovery or re-enrollment procedure when the previous identity credentials are unavailable.
+
+**NODE-REQ-035** Implementations MUST NOT infer that a Node is safe to reactivate solely because it presents a previously known display name, hostname, or network address.
+
+## 8. Operational status and availability
+
+Operational status describes observations, not administrative permission. It is time-sensitive and may differ by purpose: a Node may be reachable for status reporting but unavailable for execution, or available for storage while not eligible as a Worker.
+
+Suggested generic status values:
+
+| Status | Meaning |
+|---|---|
+| Unknown | No sufficiently fresh observation is available |
+| Online | A recent valid observation indicates the Node is responsive for the reported interaction |
+| Degraded | The Node responds but reports or exhibits a limitation |
+| Unavailable | A current observation or policy indicates it cannot serve the relevant interaction |
+| Maintenance | The Node is intentionally unavailable for normal operations |
+
+**NODE-REQ-036** Implementations MUST represent operational status separately from administrative lifecycle.
+
+**NODE-REQ-037** Absence of a recent heartbeat MUST NOT be interpreted as proof that the Node or its running processes have stopped.
+
+**NODE-REQ-038** Operational observations MUST include or be associated with an observation time and source.
+
+**NODE-REQ-039** Implementations MUST be able to represent status as Unknown when evidence is absent, stale, contradictory, or insufficient.
+
+**NODE-REQ-040** Implementations MUST NOT treat Online as equivalent to trusted, authorized, capable, or eligible to execute a task.
+
+**NODE-REQ-041** Availability MUST be evaluated for the requested interaction or role where the implementation supports differentiated availability.
+
+**NODE-REQ-042** Heartbeat expiry and freshness thresholds MUST be configurable by implementation or deployment profile; no universal timing value is mandated by this specification.
+
+**NODE-REQ-043** A status change MUST NOT silently alter the Node's administrative lifecycle or assigned roles.
+
+**NODE-REQ-044** An implementation MUST expose enough information to distinguish an explicit administrative disablement from a transient communication failure.
+
+## 9. Node roles
+
+A role describes a Node's assigned responsibility. A role is not a hardware class, operating system, capability declaration, or security credential.
+
+Initial role vocabulary:
+
+| Role | Responsibility |
+|---|---|
+| Control Plane | Hosts or participates in coordination functions such as registry, gateway, or scheduling |
+| Worker | Can be considered for approved task execution, subject to capability and execution policy |
+| Storage Endpoint | Exposes explicitly authorized artifact or data storage operations |
+| Client | Submits or observes work but is not thereby an execution Node |
+| Gateway / Relay | Provides a bounded communication or protocol mediation function |
+
+Roles may be extended by future specifications or deployment profiles. The vocabulary above does not require every implementation to support every role.
+
+**NODE-REQ-045** A Node MAY have more than one role when each role is explicitly assigned and authorized.
+
+**NODE-REQ-046** Role assignment MUST be controlled by an administrative authority or policy; a Node MUST NOT grant itself additional roles solely by self-declaration.
+
+**NODE-REQ-047** A role MUST NOT imply capabilities that have not been independently established.
+
+**NODE-REQ-048** A Worker role MUST NOT, by itself, authorize arbitrary task execution. Task class, executor, resource limits, and principal authorization remain separate policy decisions.
+
+**NODE-REQ-049** A Storage Endpoint role MUST NOT imply permission to execute tasks.
+
+**NODE-REQ-050** A Client role MUST NOT imply permission to administer Nodes or change domain policy.
+
+**NODE-REQ-051** Implementations MUST be able to remove or suspend an individual role without necessarily deleting the Node identity.
+
+**NODE-REQ-052** Role names and meanings MUST be distinguishable from capability identifiers. Roles express responsibility; capabilities express what the Node can provide.
+
+## 10. Node and physical asset relationship
+
+A physical asset may host multiple logical Nodes or expose multiple roles. A logical Node may also be implemented by a distributed or virtualized component, provided its identity and authority boundaries remain explicit.
+
+**NODE-REQ-053** Implementations MUST NOT assume a one-to-one relationship between a physical device and a logical Node.
+
+**NODE-REQ-054** Implementations MUST NOT require a physical asset identifier to be disclosed as part of the portable Node identity contract.
+
+**NODE-REQ-055** If multiple logical Nodes share one host, implementations SHOULD support policy boundaries that prevent one Node's authority from being silently inherited by another.
+
+**NODE-REQ-056** Inventory records MAY be associated with Node records through an optional adapter or administrative mapping, but inventory records MUST NOT be treated as authenticated runtime identity.
+
+**NODE-REQ-057** PACN core operation MUST remain possible without an external inventory provider.
+
+## 11. Node compatibility and versioning
+
+Node compatibility is about contract behavior, not implementation language or platform.
+
+**NODE-REQ-058** A Node implementation MUST declare the Node Specification version or compatible version range it supports during enrollment or protocol negotiation.
+
+**NODE-REQ-059** Implementations MUST NOT assume that matching software version strings imply protocol compatibility.
+
+**NODE-REQ-060** If a required Node contract version cannot be negotiated, the interaction MUST fail explicitly with a compatibility error; it MUST NOT silently downgrade to an incompatible behavior.
+
+**NODE-REQ-061** Additive optional metadata MAY be ignored by implementations that do not understand it, provided doing so does not change required semantics or weaken security.
+
+**NODE-REQ-062** Unknown mandatory fields, unsupported required semantics, and incompatible major versions MUST be handled explicitly rather than silently misinterpreted.
+
+**NODE-REQ-063** A conforming implementation MUST distinguish unsupported protocol behavior from an unavailable Node or a denied authorization request.
+
+No programming language, schema format, serialization, API style, transport, database, or operating system is mandated.
+
+## 12. Errors and failure semantics
+
+Implementations SHOULD expose structured errors with a stable machine-readable category and a human-readable explanation. The exact envelope is defined by a later communication specification.
+
+At minimum, implementations MUST be able to distinguish:
+
+- Invalid or malformed Node identity.
+- Unknown Node ID.
+- Duplicate identity or identity collision.
+- Enrollment required or enrollment rejected.
+- Authentication failure.
+- Trust not established or trust withdrawn.
+- Authorization denied.
+- Invalid lifecycle transition.
+- Node suspended, revoked, or retired.
+- Operational status unknown or stale.
+- Protocol version incompatible.
+- Required role not assigned.
+
+**NODE-REQ-064** An error MUST NOT reveal credentials, private keys, sensitive inventory data, or unnecessary private topology.
+
+**NODE-REQ-065** Authentication failure MUST NOT be reported as successful enrollment or authorization.
+
+**NODE-REQ-066** An implementation MUST NOT convert an unknown Node, stale status, or missing trust evidence into an implicit allow decision.
+
+**NODE-REQ-067** An implementation MUST provide a distinguishable outcome when a request is denied because of lifecycle state versus role assignment versus action-specific authorization.
+
+## 13. Security and privacy requirements
+
+**NODE-REQ-068** Node identity credentials MUST be protected against unauthorized disclosure and use.
+
+**NODE-REQ-069** Implementations SHOULD support credential rotation and MUST support credential invalidation.
+
+**NODE-REQ-070** Node identity and administrative metadata MUST be disclosed only to principals authorized to access them.
+
+**NODE-REQ-071** Implementations MUST minimize collection and publication of asset metadata to what is needed for the declared PACN function.
+
+**NODE-REQ-072** Private network addresses, serial numbers, hardware fingerprints, personal inventory records, and credentials MUST NOT be required fields in the portable Node contract.
+
+**NODE-REQ-073** Node enrollment, role changes, suspension, revocation, and retirement MUST be auditable.
+
+**NODE-REQ-074** Audit records MUST avoid storing secrets and MUST apply an explicit retention policy.
+
+**NODE-REQ-075** A Node MUST NOT gain authority merely by advertising a role, capability, hostname, or inventory attribute.
+
+## 14. Cross-specification boundaries
+
+The following responsibilities are deliberately deferred:
+
+| Concern | Owning specification | Node Specification responsibility |
+|---|---|---|
+| Capability names, values, provenance, freshness and confidence | Capability | Identify the Node to which observations belong; do not define the capability vocabulary |
+| Task envelope, requirements, claims, leases, execution and results | Task | Define whether the Node is administratively eligible for a role; do not define task state |
+| Placement and ranking | Scheduling | Provide identity, roles, lifecycle and status inputs |
+| Authentication protocol, credential format and cryptographic details | Security / Communication | Require separation of identity, trust and authorization |
+| Artifact access and storage semantics | Artifact | Define Storage Endpoint as a role only |
+| Wire format and transport | Communication | Remain transport-independent |
+
+A Capability record MUST be attributable to a Node identity, but the Capability Specification defines the record's semantics. A Task may reference a Node as submitter, selected Worker, or result source, but the Task Specification defines those relationships.
+
+## 15. Conformance requirements
+
+An implementation claiming conformance to PACN-NODE 0.1 MUST:
+
+1. Implement the applicable normative requirements in this document.
+2. Publish or provide its supported Node Specification version.
+3. Demonstrate the positive, negative, boundary, and failure scenarios below.
+4. Preserve the separation between identity, lifecycle, operational status, roles, trust, and authorization.
+5. Document any explicitly unsupported optional roles or capabilities without claiming those roles.
+
+Conformance MUST be determined through externally observable behavior. Internal unit tests alone are insufficient.
+
+### 15.1 Initial conformance scenarios
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| NODE-CONF-001 | Enroll a new candidate using an authorized process | A unique Node ID is established and provenance is recorded |
+| NODE-CONF-002 | Discover a candidate without enrollment | Candidate may be observed, but no trusted or executable Node is created |
+| NODE-CONF-003 | Import an inventory record | Inventory identity is not treated as authenticated Node identity |
+| NODE-CONF-004 | Register a Node without assigning Worker role | Node is registered but cannot receive Worker tasks |
+| NODE-CONF-005 | Attempt to reuse an existing Node ID for a different identity | Request is rejected or identity collision is explicitly surfaced |
+| NODE-CONF-006 | Restart a valid Node with the same identity credentials | Existing identity is retained if continuity is established |
+| NODE-CONF-007 | Return with invalidated credentials after revocation | Node remains revoked; prior credentials do not reactivate it |
+| NODE-CONF-008 | Suspend an active Worker | New task assignments are denied; running-process termination is not falsely assumed |
+| NODE-CONF-009 | Report a heartbeat timeout | Operational status becomes stale/Unknown or unavailable according to policy; administrative lifecycle is unchanged |
+| NODE-CONF-010 | Node is Online but lacks Worker role | It remains ineligible for Worker task assignment |
+| NODE-CONF-011 | Node advertises a role not assigned by policy | Advertisement does not grant the role |
+| NODE-CONF-012 | Assign Worker and Storage Endpoint roles to one Node | Both roles are represented independently with separate permissions |
+| NODE-CONF-013 | Remove Storage Endpoint role while retaining Node identity | Storage role is removed without requiring identity deletion |
+| NODE-CONF-014 | Attempt an invalid lifecycle transition | Transition is rejected with a distinguishable error |
+| NODE-CONF-015 | Negotiate an incompatible mandatory Node contract version | Interaction fails explicitly; no silent incompatible downgrade occurs |
+| NODE-CONF-016 | Query a Node without permission to view sensitive inventory metadata | Sensitive metadata is not disclosed |
+| NODE-CONF-017 | Reconnect using a changed hostname or network address | Identity is not silently replaced or merged based on endpoint metadata |
+| NODE-CONF-018 | Retire a Node and attempt to reuse its Node ID | Reuse is rejected |
+
+### 15.2 Conformance evidence
+
+A future conformance suite SHOULD include language-neutral test vectors and observable request/response expectations. Test vectors MUST avoid requiring a specific transport or serialization until the Communication Specification selects a portable test binding.
+
+## 16. Open design questions
+
+These questions are intentionally unresolved in this draft and require review before acceptance:
+
+1. **Identity scope:** Is one administrative domain the correct default identity scope for V1, and should cross-domain federation remain explicitly deferred?
+2. **Node versus service identity:** Should a single host running separate independently authorized services expose multiple logical Nodes, or should a host-level Node contain separately identified services? The current draft permits multiple Nodes but does not define a service sub-identity model.
+3. **Control Plane role multiplicity:** Should Control Plane be a role on a Node, or should control-plane components have a separate logical identity model?
+4. **Role extensibility:** Should custom roles be namespaced and registered, or should extensions be defined only by profiles?
+5. **Operational status granularity:** Is the generic status vocabulary sufficient, or should availability be modeled only as observations scoped to a role/interaction?
+6. **Retirement and retention:** What minimum identity and audit retention is required after retirement, subject to deployment privacy policy?
+7. **Enrollment recovery:** What minimum proof is required to recover an existing Node identity after loss of local credentials?
+8. **Compatibility negotiation:** Should version ranges be negotiated by Node identity exchange, or be owned entirely by the later Communication Specification?
+
+## 17. Acceptance checklist
+
+- [ ] Node is defined as a logical participant, not a physical device.
+- [ ] Identity is stable, opaque, scoped, and distinct from credentials/endpoints.
+- [ ] Discovery, enrollment, registration, trust, and authorization are separate.
+- [ ] Administrative lifecycle is separate from operational status.
+- [ ] Roles are policy-assigned responsibilities, not capabilities or hardware classes.
+- [ ] Multiple roles and multiple logical Nodes per physical asset are addressed.
+- [ ] Inventory, runtime observations, and execution policy are not conflated.
+- [ ] Security, privacy, recovery, and compatibility behavior are testable.
+- [ ] Requirements have stable IDs and map to conformance scenarios.
+- [ ] Cross-specification boundaries do not preempt Capability or Task design.
+- [ ] Open questions are resolved or explicitly deferred by the project owner.
+
+## 18. Change control
+
+This draft MUST remain Draft until explicitly accepted by the project owner. Changes to normative behavior after acceptance require a reviewed specification revision and corresponding conformance updates. Implementation-specific choices belong in deployment profiles or implementation ADRs and MUST NOT silently alter this contract.
