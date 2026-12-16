@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.13.0
+- Version: 1.14.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
@@ -999,11 +999,16 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### ERR-V-014
 
 - Requirements: ERR-REQ-010, ERR-REQ-012, ERR-REQ-013, ERR-REQ-014, ERR-REQ-015
-- Conformance scenarios: ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006, ERR-CONF-007
-- Fixed evaluation context: 2026-01-01T12:00:00.000Z; phase precedence is evaluated from the defined operation phase order.
-- Initial state: A request can fail in multiple validation phases and can produce Capability outcomes.
-- Input: Cause A occurs during authentication, cause B during authorization, cause C during execution; separately expose Capability match, no_match, and not_authorized outcomes.
-- Expected result: Primary cause comes from earliest blocking phase; later-phase cause cannot override it. Capability match/no_match is not an error unless it blocks a required operation. Capability not_authorized maps to the applicable Security-owned denial category without mutating stored evidence. Cross-spec mappings remain stable.
+- Conformance scenarios: ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-010
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z; use the ordered validation phases in Common Error Model §6; all cases are evaluated independently.
+- Initial state: Each request has multiple independently detected causes, and each cause is assigned to the stated validation phase.
+- Input:
+  - Case A: unauthenticated at authentication; node_not_found at identity_resolution_enrollment.
+  - Case B: role_not_assigned at node_eligibility; capability_unsatisfied at capability_evaluation.
+  - Case C: resource_unavailable at resource_admission; executor_unavailable at executor_preparation.
+  - Case D: claim_conflict at claim_validation; execution_failed at execution.
+  - Case E: A required Capability predicate returns match; Case F: it returns no_match but is only an optional preference; Case G: it returns no_match for a mandatory candidate requirement; Case H: it returns not_authorized.
+- Expected result: Cases A–D select respectively unauthenticated, role_not_assigned, resource_unavailable, and claim_conflict; later-phase causes cannot override them. Case E is not an error. Case F is not an error. Case G maps to capability_unsatisfied because it blocks a required candidate. Case H maps to the applicable Security-owned authorization_denied or policy_denied decision without mutating stored Capability evidence.
 
 ### ERR-V-015
 
