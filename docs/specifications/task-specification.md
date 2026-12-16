@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.8
+- Version: 0.1.9
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -608,6 +608,21 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-140** Every externally observable Task error MUST use the Common Error Model categories, phase ordering, and primary/secondary cause selection; Task result outcomes MUST remain separate from error categories.
 
+
+The claim lease uses a strict, authority-ordered validity interval. A lease expiry is a semantic boundary, not a transport timeout.
+
+**TASK-REQ-141** Each Attempt's claims MUST be governed by one Claim Authority designated by the applicable Scheduling profile. Claim issuance, renewal, revocation, and supersession for that Attempt MUST be serialized in one authoritative per-Attempt ordering domain. The profile MUST identify the Claim Authority and the authoritative decision-time source; message arrival order at other components MUST NOT establish claim ordering.
+
+**TASK-REQ-142** A claim lease MUST define a validity interval with an explicit start instant and expiry instant. The interval MUST be interpreted as half-open: the claim is valid only when the authoritative decision instant is greater than or equal to its start instant and strictly earlier than its expiry instant. At the exact expiry instant, the claim is expired and MUST NOT authorize a new execution start or renewal.
+
+**TASK-REQ-143** A renewal MUST be accepted only if its linearization point at the Claim Authority occurs strictly before the current claim expiry and the same claim generation remains current, unrevoked, and unsuperseded at that point. A request sent or received by an intermediary before expiry MUST NOT be treated as renewed unless the Claim Authority accepts it before expiry. An accepted renewal MUST atomically publish its resulting expiry under the same claim authority ordering domain.
+
+**TASK-REQ-144** Renewal, revocation, and supersession races MUST be resolved by the Claim Authority's per-Attempt ordering. If renewal is accepted before a subsequent revocation or supersession, the subsequent operation MUST invalidate the renewed lease. If revocation or supersession is ordered first, renewal MUST be rejected. If expiry occurs before the renewal linearization point, renewal MUST be rejected and MUST NOT revive that generation. Equal wall-clock timestamps MUST be disambiguated by the authority's ordering identity; timestamps alone MUST NOT select a winner.
+
+**TASK-REQ-145** Before an executor is launched, the Worker MUST establish that the claim is valid at the launch decision point using the validity evidence and time/authority rules defined by the applicable profile. A Worker MUST NOT infer validity from an unsynchronized local wall clock or from a previously valid observation. If validity cannot be established within the profile's declared time-uncertainty bounds, the Worker MUST fail closed and MUST NOT start execution.
+
+**TASK-REQ-146** A profile-defined grace period MUST NOT extend claim validity, permit renewal after expiry, or authorize execution start after expiry. A grace period MAY govern recovery, reassignment delay, or uncertainty handling only, and its effect MUST be explicitly declared without changing claim-generation fencing or the expiry boundary.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
@@ -616,7 +631,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 | Capability identifiers, values, freshness, matching outcomes | Capability | Express requirements and preserve indeterminate/no-match distinctions |
 | Task identity, submission, attempts, state and results | Task | Normative authority |
 | Principal taxonomy, PrincipalRef, authentication, authorization, credentials | Security | Preserve Security-defined submitter PrincipalRef; do not invent principal classes |
-| Candidate selection, ranking, fairness and queue policy | Scheduling | Consume admission/eligibility inputs; do not change task semantics |
+| Candidate selection, ranking, fairness, queue policy, and Claim Authority designation | Scheduling | Designate one per-Attempt Claim Authority and its decision-time/ordering profile; enforce claim operations using Task's normative lease semantics |
 | Executor catalogue, sandbox, resource enforcement and process lifecycle | Execution | Declare requirements and report enforcement outcomes |
 | Message exchange, replay protection and version negotiation | Communication | Require stable IDs and explicit duplicate/failure semantics |
 | Input/output object lifecycle and integrity | Artifact | Reference typed artifacts without assuming shared filesystems |
@@ -719,6 +734,13 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-080 | Task-class versions `1.10` and `1.9` are compared without an explicit ordering scheme | No lexical or numeric ordering is inferred; exact version identity applies |
 | TASK-CONF-081 | Task request fails due to role denial, policy denial, capability indeterminate, or resource shortage | Each maps to its distinct Common Error Model category |
 | TASK-CONF-082 | Task result is cancelled or unknown | Result outcome remains separate from error category; cancellation is not mislabeled as an error |
+| TASK-CONF-083 | Claim decision occurs immediately before, exactly at, and immediately after expiry | Claim is valid only before expiry; equality is expired |
+| TASK-CONF-084 | Renewal is linearized before expiry although the request reaches an intermediary before or after expiry | Only Claim Authority acceptance before expiry renews the lease; intermediary arrival time is irrelevant |
+| TASK-CONF-085 | Renewal races with revocation or supersession in both authority orderings | The first serialized operation determines the result; later revocation invalidates any renewed lease |
+| TASK-CONF-086 | Worker cannot establish lease validity at launch within the profile's time-uncertainty bounds | Worker fails closed and does not start execution |
+| TASK-CONF-087 | Profile defines a grace period after expiry | Grace period cannot extend validity, permit renewal, or authorize new execution start |
+| TASK-CONF-088 | Renewal and expiry share an equal timestamp but distinct authority ordering identities | Authority ordering identity resolves the race; timestamps alone do not |
+
 
 ### 15.1 Requirement traceability
 
@@ -749,6 +771,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-131–134 | TASK-CONF-071–074 |
 | TASK-REQ-135–139 | TASK-CONF-075–080 |
 | TASK-REQ-140 | TASK-CONF-081, 082 |
+| TASK-REQ-141–146 | TASK-CONF-083–088 |
 
 ## 16. Open decisions and acceptance checklist
 
@@ -758,6 +781,7 @@ The following require explicit review and must not be inferred from a reference 
 - Whether task-class definitions are maintained in the core specification repository or separate extension packages.
 - Canonical resource budget dimensions and the distinction between requested, reserved, and enforced values.
 - Cross-specification interaction between in-flight Task attempts, deadline enforcement, Node revocation, and execution shutdown; Security and Execution specifications MUST define the enforcement/authority boundary without changing the Task event semantics.
+- The concrete Claim Authority and time/ordering mechanism are Scheduling-profile decisions; the portable per-Attempt serialization, half-open expiry boundary, renewal/revocation precedence, launch validation, and grace-period constraints are fixed by TASK-REQ-141–146.
 - The implementation/profile mechanism used to preserve Worker Attempt event sequence continuity across restart; the portable continuity requirement is fixed by TASK-REQ-130.
 - Idempotency retention requirements and key length/character constraints.
 - Reconciliation authority and evidence requirements for unknown outcomes, which must be defined by the Security contract and applicable task-class evidence rules.
