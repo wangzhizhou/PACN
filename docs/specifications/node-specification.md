@@ -99,6 +99,10 @@ Node IDs are scoped to an administrative domain. Cross-domain federation is expl
 
 **NODE-REQ-079** A service or process requiring an independently authenticated principal without an independent Node lifecycle MUST be modeled by the Security Specification, not by inventing an additional Node identity.
 
+**NODE-REQ-083** Node identity MUST be distinct from Agent/client identity and service-principal identity. A client principal MUST NOT be treated as a Node solely because it submits tasks to the domain.
+
+**NODE-REQ-084** Credentials or authentication evidence issued for a client principal or service principal MUST NOT be accepted as proof of a Node identity unless an explicit, separately authorized identity binding is established.
+
 
 
 
@@ -274,10 +278,10 @@ Initial role vocabulary:
 | Control Plane | Hosts or participates in coordination functions such as registry, gateway, or scheduling |
 | Worker | Can be considered for approved task execution, subject to capability and execution policy |
 | Storage Endpoint | Exposes explicitly authorized artifact or data storage operations |
-| Client | Submits or observes work but is not thereby an execution Node |
+| *(No core Client role)* | A submitting Agent or API client is a principal, not necessarily a Node; it is modeled separately from Node identity. |
 | Gateway / Relay | Provides a bounded communication or protocol mediation function |
 
-Roles may be extended by future specifications or deployment profiles. The vocabulary above does not require every implementation to support every role.
+Roles may be extended by future specifications or deployment profiles. The vocabulary above does not require every implementation to support every role. A client that submits or observes tasks is not automatically a Node and MUST be modeled as a client principal. A deployment MAY represent a client host as a Node only when it independently participates in the Node lifecycle and has an assigned Node role.
 
 **NODE-REQ-045** A Node MAY have more than one role when each role is explicitly assigned and authorized.
 
@@ -289,7 +293,7 @@ Roles may be extended by future specifications or deployment profiles. The vocab
 
 **NODE-REQ-049** A Storage Endpoint role MUST NOT imply permission to execute tasks.
 
-**NODE-REQ-050** A Client role MUST NOT imply permission to administer Nodes or change domain policy.
+**NODE-REQ-050** If a deployment defines a Client role as an extension, that role MUST NOT imply permission to administer Nodes or change domain policy.
 
 **NODE-REQ-051** Implementations MUST be able to remove or suspend an individual role without necessarily deleting the Node identity.
 
@@ -424,6 +428,8 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-019 | Run multiple services under one Node identity | Services share the Node identity unless independently enrolled with separate Node lifecycle and policy boundaries |
 | NODE-CONF-020 | Host two independently enrolled Nodes on one physical asset | Each Node retains its own identity, lifecycle, roles, and authorization boundary |
 | NODE-CONF-021 | Report one Node as responsive for status but unavailable for Worker execution | Scoped observations remain distinct; a derived aggregate does not incorrectly imply global availability |
+| NODE-CONF-022 | Submit a task using a client principal that is not enrolled as a Node | The client may be authenticated as a client, but is not misidentified as a Worker or Node |
+| NODE-CONF-023 | Present client or service credentials as proof of a different Node identity | Authentication is rejected unless an explicit, separately authorized identity binding exists |
 
 ### 15.2 Conformance evidence
 
@@ -434,7 +440,7 @@ A future conformance suite SHOULD include language-neutral test vectors and obse
 The following resolutions are recommended for the initial PACN Node contract. They clarify the current model without selecting implementation technologies. They remain proposals until the project owner accepts this specification.
 
 1. **Identity scope — domain-scoped.** A Node ID is unique within one administrative domain. Cross-domain federation is deferred to a future specification. This keeps the initial trust and identity model bounded.
-2. **Node versus service identity — Node is the policy boundary.** A Node represents one independently administered PACN participation boundary. Multiple processes and services may belong to one Node. Create multiple Nodes on one host only when each requires independent enrollment, lifecycle, and Node-level authorization. A service that needs a separate principal but not a separate Node lifecycle belongs in the Security Specification.
+2. **Node versus service and client identity — Node is the participation boundary.** A Node represents one independently administered PACN participation boundary. Multiple processes and services may belong to one Node. Create multiple Nodes on one host only when each requires independent enrollment, lifecycle, and Node-level authorization. A service that needs a separate principal but not a separate Node lifecycle belongs in the Security Specification. An Agent or API client that submits tasks is a client principal, not a Node by default.
 3. **Control Plane — a Node role.** Control Plane is an assigned Node role, not a separate identity class. Individual control-plane services may have their own service principals under the Security Specification. This permits a single Node to host several control-plane functions without multiplying Node identities.
 4. **Role extensibility — namespaced extensions.** The base specification defines a small core vocabulary. Additional roles should be namespaced and defined by a profile or extension specification; implementations must not infer authority from an unknown role.
 5. **Operational status — scoped observations.** Status is reported for a Node and a function, role, or interaction. A global summary may be derived for convenience but cannot replace the scoped observations.
@@ -445,7 +451,7 @@ The following resolutions are recommended for the initial PACN Node contract. Th
 ### 16.1 Remaining review points
 
 - Confirm whether the proposed Node-as-policy-boundary model covers both single-process Workers and multi-service Control Plane deployments.
-- Confirm that service-level principals should be deferred to the Security Specification rather than modeled as child Nodes.
+- Confirm that service-level principals and Agent/client principals should be deferred to the Security Specification rather than modeled as child Nodes.
 - Confirm the minimal tombstone principle is acceptable for preventing identity reuse while allowing personal metadata deletion.
 - Confirm namespaced role extensions are preferable to unrestricted implementation-defined roles.
 
@@ -457,7 +463,7 @@ The following resolutions are recommended for the initial PACN Node contract. Th
 - [ ] Administrative lifecycle is separate from operational status.
 - [ ] Roles are policy-assigned responsibilities, not capabilities or hardware classes.
 - [ ] Multiple roles and multiple logical Nodes per physical asset are addressed.
-- [ ] Node identity represents an independent participation and policy boundary; service/process identities are not conflated with Node identities.
+- [ ] Node identity represents an independent participation and policy boundary; service/process and Agent/client identities are not conflated with Node identities.
 - [ ] Operational status is scoped to the function or interaction observed.
 - [ ] Retirement prevents ID reuse while allowing unnecessary personal metadata to be deleted.
 - [ ] Inventory, runtime observations, and execution policy are not conflated.
