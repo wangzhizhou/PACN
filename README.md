@@ -2,7 +2,7 @@
 
 PACN (Personal AI Compute Network) is a general-purpose, private, extensible heterogeneous compute network. It connects independently operated nodes and exposes their capabilities through stable, implementation-independent contracts, so authorized clients—including AI Agent systems—can request work without knowing which machine executes it.
 
-**Current status: Design Foundation v1.0 accepted. Core specifications are next; runtime implementation is not authorized.**
+**Current status: Design Foundation v1.0 accepted. Node v0.1.7, Capability v0.1.0 and Task v0.1.0 are Draft contracts under cross-specification review; runtime implementation is not authorized.**
 
 ## Goals
 
@@ -34,7 +34,7 @@ This is a logical architecture, not a technology mandate. Network transport, pol
 
 - `docs/design/`: accepted product principles and design governance.
 - `docs/architecture/`: logical system boundaries and informative lifecycle proposals.
-- `docs/specifications/` (to be developed): normative, versioned interoperability contracts.
+- `docs/specifications/`: normative, versioned interoperability contracts (currently Draft; see [specification index](docs/specifications/README.md)).
 - `docs/adr/`: accepted and proposed architecture decisions.
 - `docs/roadmap/`: phased validation and delivery plan.
 - `AGENTS.md`: mandatory collaboration rules for AI coding agents.
@@ -58,8 +58,8 @@ Every entry in this table is a candidate for one reference implementation only. 
 
 ## Start here
 
-1. Read [Architecture](docs/architecture/overview.md).
-2. Read [Task lifecycle and contract](docs/architecture/task-lifecycle.md).
+1. Read [Design Foundation](docs/design/design-foundation-v1.0.md) and [Architecture](docs/architecture/overview.md).
+2. Read the [Node](docs/specifications/node-specification.md), [Capability](docs/specifications/capability-specification.md) and [Task](docs/specifications/task-specification.md) specifications. The older [Task lifecycle proposal](docs/architecture/task-lifecycle.md) is informative only.
 3. Review [ADRs](docs/adr/).
 4. Follow the [phase plan](docs/roadmap/phase-plan.md).
 5. All AI agents must follow [AGENTS.md](AGENTS.md).
