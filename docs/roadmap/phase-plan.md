@@ -1,125 +1,171 @@
-# PACN Delivery Plan — Validation Before Implementation
+# PACN Design-First Roadmap
 
 - Baseline date: 2026-12-16
-- Current phase: Phase 0 — project and architecture validation
-- Runtime implementation: not yet authorized
+- Design Foundation: v1.0 Accepted
+- Current phase: Phase 1 — Core Specifications
+- Runtime implementation: **not authorized**
 
 ## Delivery principles
 
-- Issues are the execution units for humans and AI Agents.
-- Research and validation precede runtime code.
-- Each phase has an explicit gate.
-- A phase is not complete because documents were written; evidence must satisfy acceptance criteria.
-- The project owner approves changes to scope, ADR status and phase transitions.
+- PACN is a general-purpose private heterogeneous compute network.
+- Design artifacts and normative Specifications are the primary product outputs; implementations validate them.
+- Specifications define the contracts independent implementations must follow.
+- A reference implementation is replaceable and must conform to the Specifications.
+- Conformance Tests validate observable behavior and interoperability, not merely internal unit tests.
+- Security, trust, privacy and failure semantics are cross-cutting design concerns from the beginning.
+- Issues are bounded units of work; research, specification design, deployment validation and implementation must be clearly distinguished.
+- Phase transitions require evidence and explicit project-owner approval.
 
-## Phase 0 — Repository and collaboration baseline
+## Phase 0 — Design Foundation (Accepted)
+
+Completed:
+- Product positioning and implementation independence confirmed.
+- Specifications established as the primary normative contracts.
+- Conformance-based interoperability requirement confirmed.
+- Core specification sequence Node → Capability → Task confirmed.
+- Design Foundation v1.0 accepted and repository governance alignment applied.
+
+Exit status: **Accepted**. This does not accept ADRs or authorize runtime implementation.
+
+## Phase 1 — Core Specifications
+
+Design, review and publish the following normative specifications in dependency order:
+
+1. **Node Specification**
+   - Node identity, registration and onboarding.
+   - Roles, lifecycle, status and availability.
+   - Node policy boundaries and identity provenance.
+2. **Capability Specification**
+   - Extensible capability identifiers and value semantics.
+   - Static facts versus dynamic observations.
+   - Provenance, freshness, confidence and state distinctions.
+   - Resource and specialized capability representation.
+3. **Task Specification**
+   - Task envelope, requirements, inputs and outputs.
+   - Task lifecycle and state transition rules.
+   - Errors, cancellation, idempotency, retries and uncertain outcomes.
+   - Compatibility/version negotiation requirements.
 
 Deliverables:
-- Project README and architecture overview.
-- ADR set with Proposed status.
-- AI Agent collaboration contract.
-- Issue plan with dependencies and acceptance criteria.
+- Three reviewed, versioned normative specification drafts.
+- Requirement identifiers and traceability.
+- Initial schemas/IDLs only where semantics are sufficiently stable.
+- Edge cases, failure scenarios and acceptance criteria.
 
 Exit gate:
-- Owner confirms scope, ADRs and issue plan are an acceptable baseline.
+- Owner accepts all three specifications.
+- Cross-specification dependencies and terminology are consistent.
+- No unresolved ambiguity blocks independent implementations.
+- Conformance scenarios are defined for the core contracts.
 
-## Phase 1 — Environment and network feasibility
+## Phase 2 — System Specifications and Cross-Cutting Design
 
-Questions:
-- What are the actual CPU/RAM/GPU/storage/OS/toolchain and specialized capabilities of each candidate asset?
-- Can device inventory be consumed through an optional read-only provider without coupling the PACN core to a private repository or fixed device list?
-- Which assets are Workers, specialized endpoints, storage-only, control-plane candidates or excluded?
-- Which nodes are always-on, intermittent or unsafe to operate?
-- Can Tailscale connect every intended node?
-- What are real LAN/overlay latency and transfer characteristics?
-- What access policies prevent lateral movement?
+Design the supporting contracts after the core vocabulary is stable:
 
-Exit gate:
-- A generic node-role and capability model validated across multiple hardware/OS families.
-- A deployment-specific inventory report with source/provenance and freshness; private inventory contents stay outside the PACN repository unless explicitly approved.
-- Optional inventory-provider contract and manual-onboarding fallback.
-- Network topology and connectivity matrix.
-- Connectivity matrix and least-privilege policy proposal.
-- Decision whether Pi 4 is suitable as the control-plane host.
+- Scheduling Specification.
+- Execution Specification.
+- Communication Specification.
+- Security and Trust Specification.
+- Artifact and Observability Specifications.
+- Agent Client / Adapter integration contract.
 
-## Phase 2 — Security and execution feasibility
+Security and trust are reviewed throughout Phase 1 and Phase 2; this phase consolidates them into explicit normative requirements.
 
-Questions:
-- Which task types are allowed?
-- How are untrusted repositories and Agent-generated inputs isolated?
-- What identity authorizes a task?
-- How are credentials supplied without leaking to task logs?
-- What are output, time, memory, disk and concurrency limits?
+Deliverables:
+- System-level specifications and linked schemas.
+- Threat model, authorization model and execution policy.
+- Failure, recovery and compatibility matrices.
+- Updated ADRs with explicit product/design versus implementation-profile classification.
 
 Exit gate:
-- Threat model and approved execution policy.
-- Explicitly documented unsupported/high-risk cases.
-- ADR 0004 security implications accepted.
+- Owner accepts the required system specifications.
+- Critical security requirements are normative and testable.
+- End-to-end logical flows and failure behavior are defined.
 
-## Phase 3 — Protocol and reliability design
+## Phase 3 — Conformance and Interoperability
 
-Questions:
-- What is the minimum portable task envelope and extensible capability model, including specialized accelerators and non-compute endpoints?
-- How are claims, leases, heartbeats, cancellation and UNKNOWN outcomes handled?
-- What retry semantics are safe?
-- How are source trees and artifacts transferred?
-- Can SQLite meet measured workload and recovery requirements?
+Define how independent implementations prove compatibility.
 
-Exit gate:
-- Versioned protocol specification.
-- State-transition table and failure matrix.
-- Backup/restore and artifact strategy.
-- ADRs 0003 and 0005 accepted or revised.
+Scope:
+- Specification, role and optional profile conformance levels.
+- Positive, negative, boundary and failure test vectors.
+- Protocol/schema compatibility and version negotiation.
+- Cross-language and cross-platform interoperability scenarios.
+- Reference test harness requirements without binding the product to one language.
 
-## Phase 4 — Agent integration feasibility
-
-Questions:
-- What is the smallest common interface for Orca, Herdr and Pi Agent?
-- Which tasks should be submitted to PACN versus remain local to an Agent?
-- How are client identity and permissions represented?
-- Can adapters be added without changing upstream Agent cores?
+Representative validation scenarios:
+- Independently implemented Control Plane and Worker.
+- Different programming languages and runtime environments.
+- Windows, macOS and Linux; x86-64 and ARM64.
+- Partial/unknown capability data and stale observations.
+- Worker disconnect, duplicate delivery, cancellation and uncertain completion.
+- Authorization denial and untrusted task inputs.
 
 Exit gate:
-- Adapter boundary and API contract.
-- At least one documented end-to-end workflow design.
-- ADR 0006 accepted.
+- Conformance requirements are accepted.
+- Independent implementations can be tested without relying on reference-implementation internals.
+- At least one independent interoperability exercise is specified; actual execution requires a later approved validation plan.
 
-## Phase 5 — Authorized technical spike
+## Phase 4 — Reference Profile and Deployment Validation
 
-Only after the owner approves the phase transition:
-- Build a minimal local Worker/Gateway vertical slice.
-- Use non-sensitive, allowlisted test tasks.
-- Validate registration, capability filtering, task claim, execution, logs, result and failure recovery.
-- Do not add production deployment or broad executor support in this phase.
+Select and validate one or more concrete deployment profiles without changing PACN's generic contracts.
+
+Deployment-specific research may include:
+- Node inventory and suitability (Issue #2).
+- Network overlay and connectivity options (Issue #3).
+- Control-plane host, database durability and artifact storage (Issue #6).
+- Agent integration feasibility and adapter options (Issue #7).
+
+Technology choices such as Tailscale, Python/FastAPI, SQLite, psutil, polling, containers or a particular host belong here or in implementation-profile ADRs. They are not universal product requirements.
 
 Exit gate:
-- All spike acceptance tests pass on selected Windows/macOS/Linux nodes.
-- Security review and operational runbook completed.
-- Owner explicitly authorizes broader implementation.
+- A documented reference profile satisfies the accepted Specifications.
+- Deployment-specific constraints and unsupported cases are explicit.
+- Security, operations, backup/restore and rollback plans are reviewed.
 
-## Phase 6 — Incremental V1 implementation
+## Phase 5 — Explicitly Authorized Technical Spike
 
-Potential sequence:
-1. Protocol models and conformance tests.
-2. Worker registration and heartbeat.
-3. Task submission and persistent queue.
-4. Capability-aware scheduler.
-5. Approved executors and isolated workspaces.
-6. Logs, results, cancellation and reconciliation.
-7. Agent adapters.
-8. Monitoring, backup and deployment packaging.
+Issue #8 may propose a minimal vertical slice only after Phases 1–4 have sufficient approved design and validation evidence.
 
-Each item requires a separate implementation Issue and review.
+A spike requires a separate explicit owner go/no-go decision and must define:
+- Allowlisted non-sensitive task and test environment.
+- Exact platforms and components in scope.
+- Measurable pass/fail criteria.
+- Security boundaries, logs/artifacts and failure injection.
+- Cleanup and rollback.
+
+This roadmap does not itself authorize the spike.
+
+## Phase 6 — Reference Implementation
+
+Only after a separate implementation authorization:
+1. Implement protocol models and conformance tests.
+2. Implement selected control-plane and Worker roles.
+3. Implement scheduling and task lifecycle behavior.
+4. Add approved executors and isolation.
+5. Add artifact, observability and recovery behavior.
+6. Add optional Agent adapters and deployment packaging.
+
+Each implementation increment requires a bounded issue linked to the applicable Specification and conformance tests.
+
+## Issue mapping and sequencing
+
+- **#1** Design Foundation review — accepted by owner; repository alignment completed.
+- **#2** Generic node roles and optional inventory onboarding — deployment-profile evidence, not a prerequisite for the generic Node/Capability specifications.
+- **#3** Private network connectivity — implementation-profile validation; does not define the mandatory PACN transport.
+- **#4** Threat model and safe task execution — cross-cutting design input for the core and system specifications; continue before any execution implementation.
+- **#5** Task protocol/capability/lifecycle — redesign its deliverable around the Node, Capability and Task Specifications and their conformance scenarios.
+- **#6** Control-plane host, SQLite and artifact strategy — reference-profile validation, not product architecture authority.
+- **#7** Agent integration boundary — optional client/adapter system specification and reference integration research.
+- **#8** Technical spike — blocked until design, conformance, security and deployment gates are satisfied and owner approval is explicit.
 
 ## Phase transition rule
 
 A phase transition requires:
-- Linked issues accepted by the owner.
-- Evidence attached to issues or docs.
-- Relevant ADRs updated and accepted.
-- Remaining risks listed with explicit owner decision.
+- Linked deliverables reviewed and accepted by the owner.
+- Evidence and unresolved assumptions recorded.
+- Relevant Specifications and ADRs updated without conflating their authority.
+- Conformance criteria defined for externally observable behavior.
+- Remaining risks listed with an explicit owner decision.
 - No unresolved critical security blocker.
-
-## Initial GitHub Issue sequence
-
-See the open Issues created with this baseline. Issues are deliberately research/validation oriented; they do not authorize runtime implementation.
+- Explicit owner authorization for any technical spike, infrastructure change or runtime implementation.
