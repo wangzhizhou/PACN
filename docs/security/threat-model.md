@@ -5,7 +5,7 @@
 - Status: **Draft — not accepted**
 - Document class: Cross-cutting security design
 - Date: 2026-12-16
-- Inputs: Design Foundation v1.0; Node Specification v0.1.9 Draft; Capability Specification v0.1.4 Draft; Task Specification v0.1.3 Draft; Issue #4; ADR 0004 (Proposed)
+- Inputs: Design Foundation v1.0; Node Specification v0.1.9 Draft; Capability Specification v0.1.4 Draft; Task Specification v0.1.4 Draft; Issue #4; ADR 0004 (Proposed)
 
 > This document is a reviewable threat-model and policy draft. It does not authorize runtime implementation, remote execution, credential distribution, host configuration changes, or a technical spike. Proposed controls become normative only through owner acceptance and the applicable Specifications.
 
