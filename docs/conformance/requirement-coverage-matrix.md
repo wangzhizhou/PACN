@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.11
+- Version: 0.1.12
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.12, Capability v0.1.7, Task v0.1.9, Common Error Model v0.1.0
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.1
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
