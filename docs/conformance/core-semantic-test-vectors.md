@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.15.0
+- Version: 1.16.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
@@ -429,7 +429,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### CAP-V-037
 
 - Requirements: CAP-REQ-022, CAP-REQ-023, CAP-REQ-024, CAP-REQ-025, CAP-REQ-026, CAP-REQ-027, CAP-REQ-028, CAP-REQ-029, CAP-REQ-075, CAP-REQ-084
-- Conformance scenarios: CAP-CONF-009, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031, CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044
+- Conformance scenarios: CAP-CONF-009, CAP-CONF-015, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031, CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
 - Initial state: A dynamic capability observation has observed_at, received_at, stored_at, source, scope, and a freshness rule.
 - Input: Use a stale observation, a future-dated observation, and a resource value that changed after scheduling but before launch; also provide confidence metadata with no declared probability semantics.
@@ -438,7 +438,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### CAP-V-038
 
 - Requirements: CAP-REQ-033, CAP-REQ-034, CAP-REQ-035, CAP-REQ-063, CAP-REQ-064, CAP-REQ-071, CAP-REQ-078, CAP-REQ-079, CAP-REQ-080
-- Conformance scenarios: CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031, CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036
+- Conformance scenarios: CAP-CONF-002, CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014, CAP-CONF-017, CAP-CONF-023, CAP-CONF-026, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031, CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
 - Initial state: Capability assertions can originate from inventory import, administrator, subject, or a derivation process.
 - Input: Test not_authorized visibility, invalid assertions, unsupported/unavailable/unknown states, a role/hardware label used to infer support, and a derived assertion referencing source assertions.
@@ -456,7 +456,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### CAP-V-040
 
 - Requirements: CAP-REQ-042, CAP-REQ-043, CAP-REQ-044, CAP-REQ-072, CAP-REQ-073
-- Conformance scenarios: CAP-CONF-007, CAP-CONF-008, CAP-CONF-009, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031
+- Conformance scenarios: CAP-CONF-007, CAP-CONF-008, CAP-CONF-009, CAP-CONF-016, CAP-CONF-021, CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
 - Initial state: A subject/capability/version/scope has accepted assertion revision 8 and the Node lifecycle is Active.
 - Input: Deliver delayed revision 7, conflicting assertions from sources without authority precedence, then suspend/revoke the Node and expire/withdraw one assertion.
@@ -483,7 +483,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### CAP-V-043
 
 - Requirements: CAP-REQ-060, CAP-REQ-061, CAP-REQ-062
-- Conformance scenarios: CAP-CONF-014
+- Conformance scenarios: CAP-CONF-014, CAP-CONF-025
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
 - Initial state: Capability values and telemetry are used internally for placement and may include precise device identifiers and private topology.
 - Input: An unauthorized requester asks for values that influenced placement; an authorized decision-maker requests only the minimum detail required to audit the decision.
@@ -492,7 +492,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### CAP-V-044
 
 - Requirements: CAP-REQ-065, CAP-REQ-066, CAP-REQ-067, CAP-REQ-068, CAP-REQ-069
-- Conformance scenarios: CAP-CONF-004, CAP-CONF-024
+- Conformance scenarios: CAP-CONF-004, CAP-CONF-005, CAP-CONF-024
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
 - Initial state: An implementation supports Capability Specification v1 and selected versioned capability definitions.
 - Input: Interact with a peer using an unknown optional capability identifier and an unknown mandatory capability requirement; claim an extension not implemented; attempt to change an existing definition's type/unit/operator without version change.
