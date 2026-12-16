@@ -115,7 +115,14 @@ Minimum conceptual fields:
 - cpu_model (optional), logical_cpu_count.
 - memory_total_bytes, memory_available_bytes.
 - filesystems: approved work root capacity/free bytes.
-- gpu_devices: vendor, model, memory_total/free, driver/runtime (when discoverable).
+- `capabilities`: extensible namespaced capability identifiers with structured values, source, version, observed_at and confidence where applicable.
+- `gpu_devices`: vendor, model, memory_total/free, driver/runtime (when discoverable).
+- `accelerators`: optional non-GPU accelerators and platform-specific compute devices.
+- `media`: supported hardware decode/encode formats, profiles, resolutions and concurrency (when discoverable).
+- `storage_endpoints`: explicitly granted artifact read/write capabilities, protocol and limits; storage does not imply task-execution permission.
+- `network`: reachable control-plane/peer paths and observed properties; avoid publishing sensitive topology to clients.
+- `power_thermal`: power mode, thermal state and throttling indicators where supported.
+- `availability`: online/intermittent/scheduled/disabled policy plus last observed time; do not infer always-on from registration.
 - tools: name, version, capabilities.
 - supported_task_types and executor IDs.
 - concurrency_limit, active_tasks.
@@ -163,3 +170,6 @@ Cancellation is a request, not a guarantee of immediate termination:
 - Whether Agent runtimes should be task executors in V1 or a later phase.
 
 These questions are tracked in GitHub Issues. Do not freeze this contract until the validation issues are complete.
+
+
+Capability identifiers must be portable and extensible; do not make hardware model names the scheduler contract. Unknown, unsupported, unavailable and not-authorized are distinct states. Inventory-sourced static facts must be marked as such and reconciled with Worker observations. External inventory providers are optional, read-only inputs and never a prerequisite for protocol operation.
