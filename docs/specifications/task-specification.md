@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.7
+- Version: 0.1.8
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -455,22 +455,30 @@ The following semantic categories are required. Implementations may define local
 
 | Category | Meaning | Typical handling |
 |---|---|---|
-| invalid_request | Malformed envelope or invalid field | Correct request; do not retry unchanged |
-| unsupported_contract | Required Task/class/executor semantics unsupported | Negotiate or use a supported contract |
-| unauthorized | Principal lacks permission | Do not retry without authorization change |
-| forbidden_policy | Request violates domain or execution policy | Do not retry unchanged |
-| node_ineligible | Node lifecycle, role, or trust state disallows assignment | Select another eligible Node or resolve policy |
-| capability_unsatisfied | Valid evidence proves requirements are not met | Select another Worker or revise requirements |
-| capability_indeterminate | Evidence missing, stale, conflicting, or insufficient | Refresh evidence; do not treat as match |
-| resource_unavailable | Required resource cannot currently be reserved or enforced | Retry only under declared policy |
-| claim_conflict | Claim is invalid, expired, superseded, or owned by another Worker | Do not execute |
-| executor_unavailable | Required executor/version is absent or disabled | Use supported executor or reject |
-| input_invalid | Input or Artifact violates task-class contract | Correct input |
-| execution_failed | Executor reports a definitive failure | Apply task-class retry policy |
-| execution_timed_out | Enforced execution limit expired | Apply declared retry policy |
-| cancelled | Cancellation was confirmed | Terminal unless a new Task is submitted |
-| outcome_unknown | Execution or side effects may have occurred but cannot be established | Reconcile; no blind retry |
-| internal_error | Unexpected implementation failure | Retry only if operation is idempotent and policy permits |
+| `invalid_request` | Malformed request or invalid field | Correct request; do not retry unchanged |
+| `unsupported_contract` | Required Task/class/executor semantics unsupported | Negotiate or use a supported contract |
+| `unauthenticated` | Authentication evidence absent or invalid | Obtain valid authentication |
+| `authorization_denied` | Principal lacks permission for the requested action | Do not retry without authorization change |
+| `policy_denied` | Request violates domain or execution policy | Do not retry unchanged |
+| `node_not_found` | Worker Node reference does not resolve in its domain | Correct the reference or enrollment |
+| `node_lifecycle_denied` | Node lifecycle prevents assignment | Select another eligible Node or resolve policy |
+| `role_not_assigned` | Required Worker role is absent | Select another eligible Node or assign role |
+| `trust_not_established` | Required trust relationship is absent or withdrawn | Resolve trust under Security policy |
+| `node_unavailable` | Scoped operational observation says Worker cannot serve the request | Refresh status or select another Worker |
+| `capability_unsatisfied` | Valid evidence proves required predicate false | Select another Worker or revise requirements |
+| `capability_indeterminate` | Capability evidence is missing, stale, conflicting, or insufficient | Refresh evidence; do not treat as match |
+| `invalid_requirement` | Capability predicate or mandatory requirement is malformed/unsupported | Correct or support the requirement |
+| `resource_unavailable` | Required resource cannot currently be reserved or enforced | Retry only under declared policy |
+| `claim_conflict` | Claim is invalid, expired, superseded, or owned by another Worker | Do not execute |
+| `executor_unavailable` | Required executor/version is absent or disabled | Use supported executor or reject |
+| `input_invalid` | Input or Artifact violates task-class contract | Correct input |
+| `execution_failed` | Executor reports a definitive failure | Apply task-class retry policy |
+| `execution_timed_out` | Enforced execution limit expired | Apply declared retry policy |
+| `outcome_unknown` | Execution or side effects may have occurred but cannot be established | Reconcile; no blind retry |
+| `state_conflict` | State/event history prevents a safe transition | Reconcile or resolve authoritative history |
+| `internal_error` | Unexpected implementation failure | Retry only if operation is idempotent and policy permits |
+
+A Task or Attempt result outcome (`succeeded`, `failed`, `cancelled`, `timed_out`, `rejected`, or `unknown`) is separate from its error category. Error categories and primary/secondary cause precedence MUST follow the [Common Error Model](common-error-model.md).
 
 **TASK-REQ-080** Externally observable failures MUST map to a stable semantic error category.
 
@@ -598,6 +606,8 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-139** Executor version comparison MUST follow the version scheme declared by that executor definition; implementations MUST NOT infer ordering or compatibility through lexical comparison unless the declared scheme explicitly defines it.
 
+**TASK-REQ-140** Every externally observable Task error MUST use the Common Error Model categories, phase ordering, and primary/secondary cause selection; Task result outcomes MUST remain separate from error categories.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
@@ -707,6 +717,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-078 | Submission omits task-class version and exactly one domain default is configured | Accepted Task records and exposes that exact selected version |
 | TASK-CONF-079 | Submission omits task-class version while multiple versions exist and no default is configured | Admission fails; implementation does not choose arbitrarily |
 | TASK-CONF-080 | Task-class versions `1.10` and `1.9` are compared without an explicit ordering scheme | No lexical or numeric ordering is inferred; exact version identity applies |
+| TASK-CONF-081 | Task request fails due to role denial, policy denial, capability indeterminate, or resource shortage | Each maps to its distinct Common Error Model category |
+| TASK-CONF-082 | Task result is cancelled or unknown | Result outcome remains separate from error category; cancellation is not mislabeled as an error |
 
 ### 15.1 Requirement traceability
 
