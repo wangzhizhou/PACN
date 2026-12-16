@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.11
+- Version: 0.1.12
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -255,6 +255,10 @@ A Node may restart, lose connectivity, reinstall its agent, rotate credentials, 
 
 **NODE-REQ-035** Implementations MUST NOT infer that a Node is safe to reactivate solely because it presents a previously known display name, hostname, or network address.
 
+### 7.4 Lifecycle event ordering
+
+Each authoritative administrative lifecycle transition MUST be represented by a domain-authorized event with a stable event ID and a monotonically increasing revision scoped to the NodeRef. A transition MUST identify the revision it follows. An event whose predecessor revision is missing MUST be buffered and MUST NOT change the current lifecycle state until the gap is resolved. An event older than the current accepted revision MUST NOT roll back state. Reuse of an event ID or revision with different semantic content MUST be surfaced as `state_conflict`.
+
 ## 8. Operational status and availability
 
 Operational status describes observations, not administrative permission. It is time-sensitive and MUST be scoped to the interaction or function being observed. A Node may be reachable for status reporting but unavailable for execution, or available for storage while not eligible as a Worker. A single domain-wide status MAY be exposed as a derived summary, but MUST NOT erase the underlying scope of observations. A policy decision that denies an action, or the absence of a required role or authorization, MUST NOT by itself be represented as an operational status of Unavailable; operational status and policy eligibility are separate facts.
@@ -295,6 +299,12 @@ Suggested observation values:
 
 
 
+
+### 8.1 Operational observation ordering
+
+An operational status observation MUST identify its source, NodeRef, scope, observation time, lifecycle revision, and a monotonically increasing sequence within that source and scope. Sequence order, not receive order or wall-clock arrival time, determines which observation supersedes another from the same source and scope. Missing sequence predecessors MUST be buffered; an older observation MUST NOT overwrite a newer accepted observation.
+
+Sequence values from different sources MUST NOT be compared. If sources disagree and no explicit profile defines an authoritative source precedence, the effective status for that scope MUST be Unknown. A status observation tied to an earlier lifecycle revision MUST NOT establish current availability after the Node lifecycle changes; a fresh observation associated with the current lifecycle revision is required.
 
 ## 9. Node roles
 
@@ -352,6 +362,10 @@ The `pacn:` namespace is reserved for the five core role identifiers defined in 
 **NODE-REQ-052** Role names and meanings MUST be distinguishable from capability identifiers. Roles express responsibility; capabilities express what the Node can provide.
 
 **NODE-REQ-087** Implementations MUST use the exact stable identifiers defined in Section 9.1 for the five core roles. Display names MUST NOT be used as protocol identifiers, and Gateway and Relay MUST remain distinct role values.
+
+### 9.2 Role assignment ordering
+
+Role assignment and removal are authoritative policy events, not operational status observations. Each role assignment record MUST carry a stable event ID and a monotonically increasing revision scoped to the pair (NodeRef, role identifier). A newer accepted revision supersedes an older revision for that same pair. A delayed older assignment MUST NOT restore a role after a newer removal. Reuse of an event ID or revision with different semantic content MUST be surfaced as `state_conflict`. Authority to assign or remove a role remains governed by the Security and administrative policy contracts.
 
 ## 10. Node and physical asset relationship
 
@@ -542,6 +556,12 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-050 | A local API receives a bare Node ID while the domain context is explicit and unambiguous | Local lookup may resolve it only within that domain; exported references include both components |
 | NODE-CONF-051 | Two components exchange the same Administrative Domain ID and Node ID | Both resolve the same Node identity; no display label or endpoint participates in identity |
 | NODE-CONF-052 | Node request fails due to authentication, lifecycle, missing role, authorization, or scoped availability | Each condition maps to its distinct Common Error Model category |
+| NODE-CONF-053 | Lifecycle event revision 3 arrives before revision 2 | Revision 3 is buffered; no lifecycle change is applied until the missing predecessor is resolved |
+| NODE-CONF-054 | Role removal revision 8 is accepted, then delayed assignment revision 7 arrives | Role remains removed; older assignment cannot restore it |
+| NODE-CONF-055 | Same role revision/event ID is reused with different content | state_conflict is surfaced; no last-write-wins behavior |
+| NODE-CONF-056 | Status observation sequence 3 arrives before sequence 2 from the same source/scope | Sequence 3 is buffered; older observations cannot roll back newer state |
+| NODE-CONF-057 | Two status sources disagree and no source precedence is defined | Effective status is Unknown for the affected scope |
+| NODE-CONF-058 | Node is suspended and reactivated while an older Online observation remains within its nominal freshness window | Old lifecycle-revision observation cannot establish current availability; a fresh observation is required |
 
 ### 15.3 Requirement-to-conformance traceability
 
@@ -578,6 +598,7 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-095 | CONF-038, 047 |
 | NODE-REQ-096–099 | CONF-048–051 |
 | NODE-REQ-100 | CONF-052 |
+| NODE-REQ-101–106 | CONF-053–058 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
 
