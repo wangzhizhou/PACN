@@ -1,7 +1,7 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.2
+- Version: 0.1.3
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
 - Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
@@ -96,10 +96,10 @@ The main blockers are semantic contradictions and under-specified shared decisio
 
 ### MAJOR-10 — Domain and subject identity references need one common semantic structure
 
-- Evidence: Node requires administrative scope + Node ID; Capability supports “Nodes and other explicitly typed subjects”; Task uses domain-scoped Task IDs and principal references, but no shared reference tuple is fully defined for all subject kinds.
-- Impact: Independent implementations may use different subject-kind, issuer/domain, and identifier comparisons.
-- Required resolution: Define the abstract reference tuple (identity namespace/domain, subject kind, opaque ID) and explicitly limit v1 core Node subjects to Node references. Security owns principal references; Task and Capability must not invent competing identity classes.
-- Conformance needed: same bare ID in different domains, Node versus service principal with same textual ID, unsupported subject kind.
+- Evidence: Node required domain scope plus Node ID, but did not define a portable NodeRef tuple; Capability allowed extension subject kinds without a core v1 restriction; Task did not define TaskRef/AttemptRef or require Security PrincipalRef preservation.
+- Impact: Independent implementations could conflate identical bare IDs across domains or treat a principal, Node, executor, and Attempt as interchangeable references.
+- Required resolution: Define Administrative Domain ID, NodeRef, TaskRef, AttemptRef, and the Security-owned PrincipalRef boundary. Restrict core v1 Capability subjects to NodeRef; scope remains a subresource, not a new principal.
+- Conformance needed: same bare ID in different domains; same textual ID for Node and principal; unsupported subject kind; Attempt ID reused under different TaskRefs.
 
 ### MAJOR-11 — Error semantics are locally defined but cross-specification precedence is not
 
@@ -177,9 +177,20 @@ Task v0.1.5 Draft closes BLOCKER-08 by replacing implementation-defined race pre
 
 Task v0.1.5 now has 130 normative requirements and 70 conformance scenarios. Worker Attempt event sequencing is explicitly separated from Task-authority event sequencing, and sequence continuity must survive Worker restart or fail closed. This closes the identified Task state/attempt blockers at the semantic-contract level, subject to review and conformance testing.
 
+## 3.5 Follow-up review — shared identity references
+
+Node v0.1.10, Capability v0.1.5, and Task v0.1.6 Drafts resolve MAJOR-10 at the semantic-reference level:
+- Node defines an opaque, stable Administrative Domain ID and NodeRef = (Administrative Domain ID, Node ID).
+- Capability core v1 subjects are NodeRefs; device/service/executor scopes remain subresources. New subject kinds require a versioned extension contract.
+- Task defines TaskRef = (Administrative Domain ID, Task ID), AttemptRef = (TaskRef, Attempt ID), and requires Worker references to use NodeRef.
+- Submitter identity remains a Security-defined PrincipalRef; Task does not define principal categories or coerce principal references into Node references.
+- Added NODE-REQ-096–099 / NODE-CONF-048–051, CAP-REQ-089–090 / CAP-CONF-045–047, TASK-REQ-131–134 / TASK-CONF-071–074, plus semantic vectors NODE-V-010, CAP-V-026–027 and TASK-V-025–027.
+
+These rules define semantic identity tuples only; no wire format or serialization is mandated. The owner must review the Draft changes.
+
 ## 4. Suggested order of closure
 
-1. Unify identity references, error causes, and version compatibility: MAJOR-10 through MAJOR-12.
+1. Unify cross-specification error causes and definition-version compatibility: MAJOR-11 and MAJOR-12.
 2. Define Node role/status event ordering semantics: MAJOR-13.
 3. Complete language-neutral test vectors and define the conformance harness contract: MAJOR-14.
 4. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability contracts needed for deployed interoperability.
