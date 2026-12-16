@@ -1,8 +1,11 @@
 # PACN Architecture Overview
 
-- Status: Proposed baseline for feasibility validation
-- Version: V1
+- Status: Accepted logical architecture baseline; detailed protocol contracts remain to be specified
+- Document class: Mixed (logical architecture is governing; technology examples are informative)
+- Version: 1.0
 - Last reviewed: 2026-12-16
+
+> PACN is a general-purpose private heterogeneous compute network. This document describes logical responsibilities and boundaries, not a required implementation stack. The accepted Design Foundation and future versioned Specifications are the interoperability authority. Tailscale, Python/FastAPI, SQLite, psutil, polling and other concrete choices mentioned below are provisional reference-profile candidates only.
 
 ## 1. Problem statement
 
@@ -50,8 +53,8 @@ PACN provides a stable compute interface over a set of independently operating h
                          |
        +-----------------+------------------+
        |                 |                  |
- Windows Worker      macOS Worker       Linux Worker
- native tasks        Xcode / native     services / scripts
+ Worker A            Worker B           Worker C
+ capabilities       capabilities       capabilities
        |                 |                  |
        +-----------------+------------------+
                          |
@@ -82,7 +85,7 @@ Responsibilities:
 - Requeue only when retry policy and execution semantics permit it.
 - Explain placement or rejection decisions.
 
-V1 uses deterministic rules, not an LLM-based scheduler.
+A reference scheduler may begin with deterministic rules. Scheduling behavior and policy semantics will be defined by a separate specification; no particular algorithm is mandated by this overview.
 
 ### 5.3 Resource Registry
 
@@ -103,7 +106,7 @@ Resource reports are hints with timestamps, not guarantees. The Worker must re-c
 
 Stores task specification, state transitions, claim owner, lease expiry, retry count, timestamps, result metadata and audit events.
 
-SQLite is the provisional V1 choice for a single control-plane instance. Do not place its live database on SMB/NFS. Validate write concurrency, backup and restore before relying on it.
+For one candidate reference profile, SQLite may be evaluated for a single control-plane instance. This is not a product requirement; any metadata store is acceptable if the implementation satisfies the relevant durability, consistency and recovery specifications. Do not infer a protocol dependency on SQLite.
 
 ### 5.5 Worker Runtime
 
@@ -168,7 +171,7 @@ Worker implementations may differ by platform. A device that cannot run the stan
 
 ## 7. Network model
 
-- Tailscale is the proposed private overlay for remote access and node-to-node connectivity.
+- A private authenticated network path is required by the security and communication design. Tailscale is one proposed reference-profile option, not a PACN requirement.
 - Validate actual client support on every target OS/device before standardizing.
 - LAN access may be used for local NAS traffic; overlay traffic should not be forced through a remote relay unnecessarily.
 - Use device identity and least-privilege access policies; do not rely on network membership alone as authorization.
@@ -245,9 +248,13 @@ Every Worker should expose:
 
 ## 13. Deployment shape
 
-V1 target is one control-plane instance and multiple independent Workers. The control-plane host is selected per deployment from validated candidates; no specific hardware model is a product assumption. The control plane should be deployable on another supported host without changing the public task contract.
+A deployment may begin with one control-plane instance and multiple independent Workers. This is a deployment profile, not a universal topology requirement. The control-plane host and topology are selected per deployment and must not change the public contracts.
 
-## 14. Decision gates before implementation
+## 14. Design and implementation boundary
+
+The logical components and interactions above are architecture-level guidance. They do not freeze wire formats, APIs, state machines or technology choices. Node, Capability and Task Specifications are the next normative design deliverables. Scheduling, execution, communication, security and artifact specifications follow. Independent implementations must validate against published conformance requirements.
+
+## 15. Decision gates before implementation
 
 Do not begin runtime implementation until these are answered:
 1. Actual node inventory and availability/sleep constraints.
