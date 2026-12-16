@@ -36,7 +36,7 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 | Runtime implementation conformance runs | 0 |
 | Independent implementation pairs tested | 0 |
 
-The matrix proves reference traceability only. The 187 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
+The matrix proves reference traceability only. The 188 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
 
 ## 3. Six-dimension assessment
 
@@ -146,7 +146,7 @@ No normative contradiction is declared by this assessment. The findings are evid
 This review does not claim:
 - 372 requirements have been independently validated.
 - 213 scenarios are all sufficiently precise.
-- 187 vectors are executable.
+- 188 vectors are executable.
 - Any implementation conforms.
 - Any two implementations interoperate.
 - The four core Specifications are Accepted.
