@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.10.0
+- Version: 1.11.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.11, Common Error Model v0.1.2
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.12, Common Error Model v0.1.2
 
 ## 1. Purpose and execution model
 
@@ -765,7 +765,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A lost Attempt has uncertain side effects and a reconciliation authority can append evidence.
 - Input: Test each reconciliation outcome, unsupported proof of confirmed_not_started, conflicting/superseding records, retry-safe evidence, and aggregation with another active Attempt.
-- Expected result: Use only confirmed_succeeded, confirmed_failed, confirmed_cancelled, confirmed_not_started, unresolved; confirmed_not_started requires authoritative proof execution and side effects did not start. Records are append-only; superseding record identifies prior record, authority, reason, and evidence. Task returns to queued only when accepted reconciliation proves retry safe and current retry policy allows it. Unresolved/contradictory evidence remains unknown/manual_review. Apply aggregate-state precedence consistently.
+- Expected result: Use only confirmed_succeeded, confirmed_failed, confirmed_cancelled, confirmed_timed_out, confirmed_not_started, unresolved; confirmed_not_started requires authoritative proof execution and side effects did not start. Records are append-only; superseding record identifies prior record, authority, reason, and evidence. Task returns to queued only when accepted reconciliation proves retry safe and current retry policy allows it. Unresolved/contradictory evidence remains unknown/manual_review. Apply aggregate-state precedence consistently.
 
 ### TASK-V-050
 
@@ -875,6 +875,33 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: Task T-1 is admitted and Worker W-1 is selected; no Attempt has started execution.
 - Input: Case A creates Attempt A-1 in created. Case B advances A-1 to claimed with a valid claim. Case C advances A-1 to preparing. Case D advances A-1 to running. Case E marks A-1 lost with unresolved outcome.
 - Expected result: Cases A, B, and C yield Task state assigned, not queued or running. Case D yields running. Case E yields unknown. A pre-execution Attempt does not imply that the Executor has started; aggregate state follows the Attempt lifecycle and the specified precedence.
+
+### TASK-V-062
+
+- Requirements: TASK-REQ-117, TASK-REQ-124
+- Conformance scenarios: TASK-CONF-063, TASK-CONF-094
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z; aggregate state is evaluated after each authoritative Attempt event.
+- Initial state: Task T-1 has Attempt A-1 in lost with unresolved outcome and no accepted terminal reconciliation; no other Attempt is active.
+- Input: Case A evaluates T-1 with only A-1. Case B adds Attempt A-2 in running while A-1 remains lost. Case C changes A-2 to failed while A-1 remains unresolved.
+- Expected result: Case A is unknown, not running, because a lost Attempt is not counted as an Attempt in running even though its process may still be executing. Case B is running, but terminal success/failure/cancellation/timeout is blocked by A-1. Case C returns to unknown because no Attempt remains in running and A-1 remains unresolved.
+
+### TASK-V-063
+
+- Requirements: TASK-REQ-033, TASK-REQ-124
+- Conformance scenarios: TASK-CONF-055, TASK-CONF-095
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z; retry policy maximum attempts is 1 and the only Attempt has a definitive pre-execution rejection.
+- Initial state: Task T-1 is assigned to Worker W-1; Attempt A-1 is rejected before Executor start; no other Attempt exists.
+- Input: Evaluate aggregate state after the rejection is accepted and retry policy is evaluated.
+- Expected result: Task transitions from assigned to failed because no retry remains authorized and the unsuccessful outcome is definitive. It does not remain assigned, become unknown, or claim execution occurred.
+
+### TASK-V-064
+
+- Requirements: TASK-REQ-033, TASK-REQ-121, TASK-REQ-124
+- Conformance scenarios: TASK-CONF-064, TASK-CONF-096
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z; the task-class execution limit is 60,000 ms from Executor start and the Worker has authoritative evidence of enforcement and process stop.
+- Initial state: Task T-1 is unknown; Attempt A-1 is lost; no other Attempt is active.
+- Input: An authorized reconciliation authority submits a record with outcome confirmed_timed_out, evidence of the enforced limit, executor stop, and task-class side-effect certainty.
+- Expected result: The record is accepted only if the evidence satisfies the task-class contract. The Attempt remains historically lost, while its effective reconciled outcome is timed out. The Task transitions to timed_out only when no other Attempt remains active or unresolved; otherwise it remains running or unknown according to Section 7.4.
 
 ## 10. Common Error Model semantic vectors
 
