@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.12
+- Version: 0.1.13
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -197,6 +197,22 @@ The 17 Task scenarios that initially lacked explicit vector references are now l
 ### 5.7 Scenario-to-vector coverage — CORE-L2-14 structural portion closed
 
 The initial audit found 169/221 scenarios linked to vectors. Subsequent review linked the remaining Node, Capability, and Task scenarios to existing or newly instantiated vectors. The current vector package references all 221 defined scenarios; no scenario is left without a vector reference. This closes the structural linkage portion of CORE-L2-14. Structural validation also confirms that all 105 detailed vector blocks contain Requirements, Conformance scenarios, Fixed evaluation context, Initial state, Input, and Expected result; all 104 compact vector rows contain input, expected result, and requirement IDs. This does not establish that every vector contains sufficient semantic detail, negative cases, or cross-implementation assertions; semantic quality dispositions remain 0/221 and must still be completed.
+
+### 5.10 Minimum system-contract hand-offs required before core L2
+
+A reference to a future specification is not, by itself, a complete hand-off. For L2, the referenced contract must define the minimum externally observable inputs, decisions, authority, failure behavior, and evidence that the core specification consumes. The implementation mechanism may remain profile-defined.
+
+| Core dependency | Owning contract | Minimum behavior that must be bounded | L2 status |
+|---|---|---|---|
+| Principal identity, authentication, authorization, administrative authority, revocation, reconciliation authority, disclosure | Security | Domain-scoped PrincipalRef and principal kinds; authentication vs trust vs authorization; action/resource/scope decision; allow/deny/indeterminate behavior; decision freshness/revocation; actor authority for Node/role changes and Reconciliation Records; redaction without changing primary error category | Blocking |
+| Executor lifecycle, process identity, isolation, resource enforcement, timeout, stop evidence, side-effect certainty | Execution | Stable executor/version and execution-instance identity; authoritative start/stop evidence; enforced-timeout proof; required-control enforcement result; resource/isolation budget outcome; safe treatment of unknown side effects and partitioned processes | Blocking |
+| Task input/output references and stored results | Artifact | Typed ArtifactRef identity; content integrity/digest; immutable/version semantics; access control; visibility; retention and deletion; result reference validation | Blocking for Task IO/result semantics |
+| Claim/Lease authority and Worker selection | Scheduling | Exactly one designated Claim Authority per Attempt; atomic ordering for claim/renew/revoke/supersede; monotonic generation; explicit authority failure behavior; profile-defined time/ordering mechanism preserving Task invariants; deterministic MVP eligibility/selection inputs | Blocking until a minimal profile contract is fixed |
+| Message envelopes, version negotiation, delivery, authentication binding, error serialization | Communication | Language-neutral message identity and version negotiation; authenticated peer binding; duplicate/reorder handling; error envelope preserving category/phase; transport failure semantics | MVP end-to-end dependency; not a reason to mandate a transport in core L2 |
+
+The core specifications MUST continue to own their semantic rules. These system contracts MUST NOT redefine Node identity, Capability matching, Task state/lease semantics, or Common Error Model precedence. No specific language, database, transport, scheduler algorithm, or deployment topology is required by this hand-off table.
+
+**L2 gate:** A core specification may be assessed L2 only when every dependency it normatively consumes is either (a) defined in an accepted normative contract, or (b) bounded by a complete, implementation-neutral interface contract with deterministic conformance cases. A placeholder such as “defined by Security later” is not sufficient by itself.
 
 ## 6. Minimal closure plan
 
