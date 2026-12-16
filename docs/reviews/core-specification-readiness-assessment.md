@@ -1,11 +1,11 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.6
+- Version: 0.1.7
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
-- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.12, Common Error Model v0.1.2
+- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
 - Method: Normative text, scenario tables, acceptance checklists, requirement traceability, semantic vectors, and existing review records. No Runtime or executable fixture was run.
 
 ## 1. Decision summary
