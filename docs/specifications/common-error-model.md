@@ -1,7 +1,7 @@
 # PACN Common Error Model
 
 - Specification ID: PACN-ERROR
-- Version: 0.1.1
+- Version: 0.1.2
 - Status: **Draft — not accepted**
 - Document class: Normative cross-cutting core contract
 - Date: 2026-12-16
@@ -216,7 +216,7 @@ Core categories are reserved and MUST NOT be redefined. An extension MAY add a n
 | ERR-REQ-001–002 | ERR-CONF-009 |
 | ERR-REQ-003–008 | ERR-CONF-005–009, 012 |
 | ERR-REQ-009–012 | ERR-CONF-003–006, 010, 011 |
-| ERR-REQ-013–015 | ERR-CONF-007 |
+| ERR-REQ-013–015 | ERR-CONF-002, ERR-CONF-007 |
 | ERR-REQ-016–017 | ERR-CONF-001–004 |
 | ERR-REQ-018–020 | ERR-CONF-009 |
 | ERR-REQ-021–022 | ERR-CONF-012 |
