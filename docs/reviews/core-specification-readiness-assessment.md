@@ -1,0 +1,152 @@
+# PACN Core Specification Readiness Assessment
+
+- Review ID: PACN-CORE-READINESS-2026-12-17
+- Version: 0.1.0
+- Date: 2026-12-17
+- Status: **Initial evidence-based assessment — owner review pending**
+- Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
+- Scope: Node v0.1.12, Capability v0.1.7, Task v0.1.9, Common Error Model v0.1.0
+- Method: Normative text, scenario tables, acceptance checklists, requirement traceability, semantic vectors, and existing review records. No Runtime or executable fixture was run.
+
+## 1. Decision summary
+
+The four core Specifications form a coherent semantic design baseline and have broad requirement-to-scenario traceability. They are **not yet demonstrated to be L2 Independent Implementation Ready**.
+
+This assessment does not reject the designs. It separates what is already specified from what still needs evidence before the owner should freeze the contracts.
+
+| Specification | Design assessment | L2 assessment | Owner acceptance |
+|---|---|---|---|
+| Node v0.1.12 | L1 candidate; targeted closure review required | Not demonstrated | Pending |
+| Capability v0.1.7 | L1 candidate; targeted test-precision review required | Not demonstrated | Pending |
+| Task v0.1.9 | L1 candidate; targeted profile-boundary review required | Not demonstrated | Pending |
+| Common Error Model v0.1.0 | L1 candidate; mapping precision review required | Not demonstrated | Pending |
+
+No Specification is promoted to L1 or L2 by this assessment. The L1 candidate label means the document has the expected design structure and coherent semantics in the reviewed areas; it is not a formal level award.
+
+## 2. Evidence baseline
+
+| Measure | Current evidence |
+|---|---:|
+| Normative requirements | 372 |
+| Specification conformance scenarios | 213 |
+| Human-readable semantic vectors | 187 |
+| Requirements with scenario references | 372 / 372 |
+| Requirements with vector references in the matrix | 372 / 372 |
+| Machine-executable fixtures demonstrated by this review | 0 |
+| Runtime implementation conformance runs | 0 |
+| Independent implementation pairs tested | 0 |
+
+The matrix proves reference traceability only. The 187 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
+
+## 3. Six-dimension assessment
+
+| Dimension | Node | Capability | Task | Common Error |
+|---|---|---|---|---|
+| Scope and authority | PASS candidate | PASS candidate | PASS candidate | PASS candidate |
+| Semantic determinism | Targeted review | Targeted review | Targeted review | Targeted review |
+| Lifecycle and failure | Targeted review | Targeted review | Targeted review | Targeted review |
+| Security and privacy | Cross-contract hand-off review | Disclosure/matching boundary review | Authorization/retry/reconciliation hand-off review | Cause disclosure/redaction review |
+| Conformance verifiability | Scenario precision audit | Scenario precision audit | Scenario precision audit | Scenario precision audit |
+| Implementation independence | PASS candidate | PASS candidate | PASS candidate | PASS candidate |
+
+"Targeted review" means evidence is present but not yet checked requirement-by-requirement against the scenario quality rules in the governance document. It is not a pass.
+
+## 4. Specification-specific observations
+
+### 4.1 Node v0.1.12
+
+Strengths:
+- Logical Node identity is clearly separated from physical assets, processes, endpoints, credentials, and principals.
+- Administrative lifecycle is separated from operational status.
+- Role assignment, scoped status, identity tombstones, and recovery boundaries are described.
+- 106 requirements and 58 scenarios have traceability; the G1 review found no new cross-contract contradiction.
+
+Required L2 checks:
+- Audit every lifecycle and role transition for actor/authority, precondition, ordering token, resulting state, and rejection behavior.
+- Verify stale lifecycle/role/status events and concurrent administrative changes have complete, independently testable outcomes.
+- Verify recovery paths distinguish continuity proof from creation of a new Node identity.
+- Ensure all scenarios that mention profile-defined role behavior state the profile preconditions and do not imply unknown roles grant authority.
+- Review the complete acceptance checklist against actual requirement and scenario evidence; checked design decisions in §16 are not acceptance of the whole Specification.
+
+Preliminary disposition: no specific new blocker identified in this pass; L2 remains unproven pending the targeted audit.
+
+### 4.2 Capability v0.1.7
+
+Strengths:
+- Inventory facts, runtime observations, and execution policy are separate semantic classes.
+- Capability evidence is not authorization or reservation.
+- Provenance, typed values, state/absence distinctions, freshness, matching, namespace ownership, and definition-version compatibility are covered.
+- 98 requirements and 55 scenarios are traceable.
+
+Required L2 checks:
+- Audit every base predicate/operator and value type for exact inputs, type/unit behavior, boundary values, and deterministic result.
+- Audit freshness rules for fixed decision instants, expiry equality, missing timestamps, clock uncertainty, and stale evidence. CAP-REQ-024's implementation-defined freshness option is acceptable only where the observation is explicitly unsuitable for bounded-freshness decisions.
+- Confirm every \`unknown\`, \`unsupported\`, \`unavailable\`, \`invalid\`, \`indeterminate\`, and \`not_authorized\` path remains distinguishable and maps consistently to Common Error Model.
+- Confirm conflicts among provenance/authority sources have deterministic or explicitly indeterminate outcomes.
+- Separate catalogue/namespace governance questions that can be deferred from any unresolved behavior that affects core matching.
+
+Preliminary disposition: no contradiction identified in the reviewed structure; objective test precision and edge-case coverage still require audit.
+
+### 4.3 Task v0.1.9
+
+Strengths:
+- Task and Attempt identities and lifecycles are separate.
+- Submission idempotency, event ordering, cancellation/completion races, retry constraints, lost-attempt reconciliation, unknown outcomes, and Claim/Lease semantics are explicit.
+- Claim expiry uses the half-open interval \`[start, expiry)\`; renewal and revocation are serialized by one Claim Authority; launch validation fails closed under declared time uncertainty.
+- 146 requirements and 88 scenarios are traceable.
+
+Required L2 checks:
+- Resolve the minimum MVP profile contract for resource budgets, requested/reserved/enforced values, deadline defaults, and idempotency retention without adding a general-purpose resource model.
+- Define the minimum reconciliation authority/evidence contract with Security and Execution; until then, unknown outcomes must remain unknown and unsafe retries must remain prohibited.
+- Audit all Task/Attempt aggregate transitions and multi-attempt combinations against exact event sequences and terminal outcomes.
+- Verify the profile-defined Claim Authority/time mechanism preserves the normative linearization and expiry invariants.
+- Check cancellation, revocation, process termination, and external side-effect boundaries against the forthcoming Execution/Security contracts.
+
+Preliminary disposition: Claim/Lease review is closed at the semantic level, but system-contract hand-offs and the MVP profile minimum need explicit bounded definitions before L2.
+
+### 4.4 Common Error Model v0.1.0
+
+Strengths:
+- Error categories are distinct from Task/Attempt result outcomes.
+- Primary-cause precedence, phase ordering, extension preservation, retryability separation, and privacy redaction are addressed.
+- 22 requirements and 12 scenarios are traceable.
+
+Required L2 checks:
+- Resolve each source-contract operation to one exact primary category; scenario wording must not leave alternatives unless the source contract explicitly selects the branch.
+- Verify the validation-phase ordering and same-phase tie-break are complete for every MVP operation, including the later Security, Scheduling, Execution, Communication, and Artifact boundaries.
+- Ensure error detail/secondary-cause redaction never leaks protected existence or data and does not change the primary semantic category.
+- Review every error category for a deterministic distinction from neighboring categories under identical supplied evidence.
+- Check retryability is never inferred from category alone and \`outcome_unknown\` never acts as an automatic retry signal.
+
+Preliminary disposition: coherent initial taxonomy; final mapping precision depends on the five system Specifications and targeted scenario review.
+
+## 5. Cross-contract findings to close before L2
+
+| ID | Finding | Required evidence | Severity |
+|---|---|---|---|
+| CORE-L2-01 | Some scenario tables are concise summaries rather than fully instantiated test cases | Scenario audit identifies where fixed inputs, state, ordering, and forbidden outcomes are needed; complex cases have vectors | Major until audited |
+| CORE-L2-02 | System-contract hand-offs are intentionally deferred but not yet all bounded by an accepted MVP profile | Security/Scheduling/Execution/Communication/Artifact contracts define the minimum authority and failure boundaries without changing core semantics | Major for end-to-end MVP; not a reason to block a core-only L2 rule whose hand-off is already explicit |
+| CORE-L2-03 | Coverage matrix records references, not test quality or execution | Add a separate scenario-quality disposition; preserve distinct reference/design/fixture/execution measures | Major for claiming L2 based only on matrix |
+| CORE-L2-04 | Error mappings will gain new cases as system contracts are written | Cross-contract mapping table and exact expected category for each mandatory operation | Major for the complete MVP contract set |
+
+No normative contradiction is declared by this assessment. The findings are evidence and completeness gates, not instructions to expand the architecture.
+
+## 6. Minimal closure plan
+
+1. Audit the existing 213 scenarios against the scenario-quality checklist. Do not rewrite scenarios that are already objective.
+2. Audit semantic vectors only for high-risk rules: identity/revocation, capability freshness/matching, task races/claims/recovery, error precedence, and cross-contract authority.
+3. Record only concrete gaps as findings. Do not create new requirements merely to make counts larger.
+4. Close the minimum profile decisions needed for the single-domain MVP; keep catalogue choices, wire encoding, database, transport, and deployment details out of core Specifications unless they change observable semantics.
+5. Once the targeted audits pass, submit each exact core Specification version for owner acceptance and record its L1/L2 result separately.
+6. Then proceed with the five minimal system Specifications. Do not start Runtime, Runner, or Adapter implementation under this review.
+
+## 7. Explicit non-claims
+
+This review does not claim:
+- 372 requirements have been independently validated.
+- 213 scenarios are all sufficiently precise.
+- 187 vectors are executable.
+- Any implementation conforms.
+- Any two implementations interoperate.
+- The four core Specifications are Accepted.
+- Runtime or test-harness implementation is authorized.
