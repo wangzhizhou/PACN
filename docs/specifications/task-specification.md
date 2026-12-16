@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -132,7 +132,11 @@ Conceptual task request information:
 
 **TASK-REQ-020** A Task MUST be rejected before execution when required task-class semantics, mandatory executor constraints, or mandatory capability definitions are unsupported.
 
-### 5.1 Idempotent submission
+### 5.1 Identifier syntax
+
+Task class and executor identifiers MUST use the shared PACN identifier syntax: `namespace:local-name`, where the namespace is `pacn` or a controlled/delegated reverse-domain namespace; local-name is one or more lowercase ASCII segments separated by dots, with letters, digits, hyphens, and underscores permitted after the first character of each segment. Identifiers MUST be at most 255 ASCII bytes, contain no whitespace, and be compared exactly without normalization. The `pacn` namespace is reserved to PACN. Extension task classes and executors MUST use a namespace controlled by or explicitly delegated to their defining authority.
+
+### 5.2 Idempotent submission
 
 The idempotency key is scoped to the submitter principal and administrative domain. It prevents accidental creation of multiple logical tasks when a submission is retried due to lost responses; it does not make execution itself exactly-once.
 
@@ -244,6 +248,23 @@ An attempt has its own state independent of the logical Task:
 **TASK-REQ-043** A Worker MUST report whether execution started, whether side effects may have occurred, and whether the outcome is known.
 
 **TASK-REQ-044** A Task with multiple attempts MUST preserve the history and result of every attempt; a later attempt MUST NOT erase an earlier uncertain or side-effecting attempt.
+
+### 7.3 Attempt transition rules
+
+The attempt lifecycle is distinct from the logical Task lifecycle. The normal path is:
+
+```text
+created → claimed → preparing → running → succeeded
+                                  ├──→ failed
+                                  ├──→ cancelled
+                                  ├──→ timed_out
+                                  └──→ lost
+created ──→ rejected
+claimed ──→ rejected | lost
+preparing ──→ rejected | lost
+```
+
+A Worker rejection is valid only before the executor starts. Once execution may have started, loss of contact or lease expiry MUST be represented as `lost`/uncertain, not as a pre-execution rejection. An attempt in `lost` requires reconciliation and MUST NOT be silently reset to `created`.
 
 ## 8. Assignment, claim, and lease
 
@@ -409,6 +430,28 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-097** A Task MUST remain interpretable using the contract version under which it was admitted for its entire lifecycle, including retries and reconciliation.
 
+**TASK-REQ-098** Task class and executor identifiers MUST conform to the identifier syntax in Section 5.1; implementations MUST NOT normalize or alias identifiers.
+
+**TASK-REQ-099** An admitted Task MUST identify the Task Specification version and task-class definition version under which it was validated.
+
+**TASK-REQ-100** An accepted Task record MUST preserve the semantic fields required by Section 5, including task class/version, submitter reference, requirements, inputs/parameters, resource budget, side-effect declaration, retry policy, and idempotency scope; optional fields MUST be explicitly distinguishable from omitted required fields.
+
+**TASK-REQ-101** Attempt state transitions MUST follow the attempt lifecycle: created → claimed → preparing → running → succeeded | failed | cancelled | timed_out | lost; created MAY transition to rejected, and claimed or preparing MAY transition to rejected or lost only with an explicit reason. Invalid transitions MUST be rejected.
+
+**TASK-REQ-102** Each claim generation MUST have a unique, non-reusable fencing value or equivalent. A superseded or expired claim MUST NOT start or renew an attempt or commit a new authoritative Task state.
+
+**TASK-REQ-103** Task and attempt events MUST have an unambiguous ordering identity within their scope so duplicate and delayed events can be detected without relying solely on wall-clock timestamps.
+
+**TASK-REQ-104** A result MUST be bound to the exact Task ID, attempt ID, Worker Node reference, and claim generation that produced it; a result from a superseded claim MUST NOT silently overwrite a newer authoritative result.
+
+**TASK-REQ-105** An idempotency comparison MUST include all task-class-affecting semantic fields and MUST exclude transport-only metadata; reuse with a different semantic request MUST be an explicit conflict.
+
+**TASK-REQ-106** Before each retry, the implementation MUST re-evaluate current Node lifecycle, role, authorization, task policy, and required capability/resource evidence; prior admission or assignment MUST NOT be treated as continuing authorization.
+
+**TASK-REQ-107** An implementation MUST define which attempt events are authoritative for cancellation/completion races and MUST expose a conflict when no safe ordering can be established.
+
+**TASK-REQ-108** A Task class definition MUST state which side effects are possible and the evidence required to classify side-effect certainty for its result.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
@@ -472,6 +515,15 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-039 | Task references a filesystem path that exists only on the submitter's host | Request is rejected or requires an explicit Artifact/input transfer reference |
 | TASK-CONF-040 | Worker attempts to start without valid claim or authorization | Execution is denied |
 
+
+| TASK-CONF-041 | Submit task-class or executor identifiers with invalid namespace syntax or normalization variants | Invalid identifiers are rejected; exact identifier identity is preserved |
+| TASK-CONF-042 | Compare two submissions with the same idempotency key but a changed task-class-affecting field | An idempotency conflict is returned |
+| TASK-CONF-043 | Attempt an invalid Attempt transition, including lost → running | Transition is rejected; uncertain state is not silently cleared |
+| TASK-CONF-044 | A Worker attempts to start or renew using a superseded claim generation | Operation is rejected; stale claim cannot regain authority |
+| TASK-CONF-045 | A delayed result arrives from an old claim after a newer attempt/result is authoritative | Old result is retained for audit but cannot overwrite current state |
+| TASK-CONF-046 | Retry after Node suspension or authorization revocation | Current eligibility and authorization are re-evaluated; retry is denied when no longer permitted |
+| TASK-CONF-047 | Two implementations process the same ordered Task/Attempt event sequence with duplicates and delays | Both converge on the same semantic state or surface the same unresolved conflict |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -489,6 +541,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-080–083 | TASK-CONF-006, 010–013, 038 |
 | TASK-REQ-084–091 | TASK-CONF-005, 008, 012, 019, 021, 029, 032–034, 040 |
 | TASK-REQ-092–097 | TASK-CONF-004, 006, 007, 035 |
+| TASK-REQ-098–108 | TASK-CONF-041–047 |
 
 ## 16. Open decisions and acceptance checklist
 
