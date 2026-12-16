@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.5.0
+- Version: 0.6.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
-- Applies to: Node v0.1.10, Capability v0.1.6, Task v0.1.7
+- Applies to: Node v0.1.11, Capability v0.1.7, Task v0.1.8
 
 ## 1. Purpose and execution model
 
@@ -125,6 +125,18 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | TASK-V-031 | Task class version 1.2 is requested but only version 1.3 is supported | Admission returns unsupported_contract; no lexical fallback | TASK-REQ-137, 138 |
 | TASK-V-032 | Executor versions 1.10 and 1.9 are compared without a declared ordering scheme | No lexical ordering is inferred | TASK-REQ-139 |
 | TASK-V-033 | Task-class versions 1.10 and 1.9 are compared without a declared ordering scheme | No lexical or numeric ordering is inferred; exact identity applies | TASK-REQ-136, 138 |
+| ERR-V-001 | Malformed request is processed by two implementations | Both report invalid_request | ERR-REQ-003, 009 |
+| ERR-V-002 | Authentication fails before a protected Node lookup | Primary is unauthenticated; Node existence is not disclosed | ERR-REQ-005, 009–012 |
+| ERR-V-003 | Authenticated principal lacks action permission | authorization_denied, distinct from policy_denied | ERR-REQ-005, 009 |
+| ERR-V-004 | Node is suspended but has Worker role | node_lifecycle_denied, not role_not_assigned | ERR-REQ-006, 015 |
+| ERR-V-005 | Node is active but Worker role is absent | role_not_assigned, not node_unavailable | ERR-REQ-006, 015 |
+| ERR-V-006 | Capability evidence is stale versus valid evidence proving no match | capability_indeterminate versus capability_unsatisfied | ERR-REQ-007, 013–015 |
+| ERR-V-007 | Required resource is unavailable while executor exists | resource_unavailable, not executor_unavailable | ERR-REQ-008, 015 |
+| ERR-V-008 | Worker disconnects after side effect may have occurred | outcome_unknown; no blind retry | ERR-REQ-018, 019 |
+| ERR-V-009 | Multiple causes occur in different validation phases | Earliest failing phase determines primary cause | ERR-REQ-009–012 |
+| ERR-V-010 | Multiple causes occur in the same earliest phase | Lexicographically smallest core category is primary; secondary causes are sorted | ERR-REQ-011 |
+| ERR-V-011 | Extension error includes unknown local detail code | Core primary category remains interpretable | ERR-REQ-021, 022 |
+| ERR-V-012 | Task result is cancelled | cancelled is a result outcome, not an error category | ERR-REQ-001, 002 |
 
 ## 6. Vector governance
 
