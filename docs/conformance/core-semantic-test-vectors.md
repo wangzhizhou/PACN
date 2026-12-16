@@ -105,6 +105,8 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | TASK-V-020 | Worker confirms executor stopped and emits a valid cancelled terminal event | Attempt is cancelled; Task aggregation waits for all relevant Attempts | TASK-REQ-118, 126, 127 |
 | TASK-V-021 | Same terminal event is delivered twice with identical ID/content, then a conflicting terminal event arrives | Duplicate is idempotent; conflicting terminal evidence is preserved and requires reconciliation | TASK-REQ-125–127 |
 | TASK-V-022 | Attempt event sequence 3 arrives before sequence 2 | Sequence 3 is buffered; no state change until sequence 2 arrives | TASK-REQ-103, 112, 125 |
+| TASK-V-023 | Worker restarts while an Attempt is active but cannot prove the previous event sequence | Worker does not reset sequence or emit a conflicting terminal outcome; Attempt becomes lost/uncertain for reconciliation | TASK-REQ-125, 129, 130 |
+| TASK-V-024 | Task-authority events and Worker-originated Attempt events interleave | Separate Task and Attempt sequence domains are preserved; wall-clock timestamps do not order them | TASK-REQ-103, 112, 129 |
 
 ## 6. Vector governance
 
