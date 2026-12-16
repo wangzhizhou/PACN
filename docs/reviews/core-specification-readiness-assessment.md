@@ -1,11 +1,11 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.2
+- Version: 0.1.3
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
-- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.2
+- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.11, Common Error Model v0.1.2
 - Method: Normative text, scenario tables, acceptance checklists, requirement traceability, semantic vectors, and existing review records. No Runtime or executable fixture was run.
 
 ## 1. Decision summary
@@ -27,11 +27,11 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 
 | Measure | Current evidence |
 |---|---:|
-| Normative requirements | 372 |
-| Specification conformance scenarios | 213 |
-| Human-readable semantic vectors | 189 |
-| Requirements with scenario references | 372 / 372 |
-| Requirements with vector references in the matrix | 372 / 372 |
+| Normative requirements | 376 |
+| Specification conformance scenarios | 217 |
+| Human-readable semantic vectors | 193 |
+| Requirements with scenario references | 376 / 376 |
+| Requirements with vector references in the matrix | 376 / 376 |
 | Machine-executable fixtures demonstrated by this review | 0 |
 | Runtime implementation conformance runs | 0 |
 | Independent implementation pairs tested | 0 |
@@ -87,7 +87,7 @@ Required L2 checks:
 
 Preliminary disposition: no contradiction identified in the reviewed structure; objective test precision and edge-case coverage still require audit.
 
-### 4.3 Task v0.1.10
+### 4.3 Task v0.1.11
 
 Strengths:
 - Task and Attempt identities and lifecycles are separate.
@@ -99,10 +99,11 @@ Required L2 checks:
 - Resolve the minimum MVP profile contract for resource budgets, requested/reserved/enforced values, deadline defaults, and idempotency retention without adding a general-purpose resource model.
 - Define the minimum reconciliation authority/evidence contract with Security and Execution; until then, unknown outcomes must remain unknown and unsafe retries must remain prohibited.
 - Audit all Task/Attempt aggregate transitions and multi-attempt combinations against exact event sequences and terminal outcomes.
+- Define deterministic acceptance ordering and supersession for reconciliation records, including duplicate identity/content conflicts, concurrent successors, and late Worker evidence.
 - Verify the profile-defined Claim Authority/time mechanism preserves the normative linearization and expiry invariants.
 - Check cancellation, revocation, process termination, and external side-effect boundaries against the forthcoming Execution/Security contracts.
 
-Preliminary disposition: Claim/Lease review is closed at the semantic level, but system-contract hand-offs and the MVP profile minimum need explicit bounded definitions before L2.
+Preliminary disposition: Claim/Lease review is closed at the semantic level. Reconciliation record ordering/supersession is now specified in Task v0.1.11 and covered by TASK-V-057–060; Security must still define the authorized reconciliation principals and Task authority admission boundary. System-contract hand-offs and the MVP profile minimum remain L2 gates.
 
 ### 4.4 Common Error Model v0.1.2
 
@@ -134,6 +135,12 @@ Preliminary disposition: coherent initial taxonomy; final mapping precision depe
 
 Two concrete scenario-level ambiguities were found and corrected in the revised contract versions. No remaining normative contradiction is declared by this targeted pass. The findings are evidence and completeness gates, not instructions to expand the architecture.
 
+### 5.1 Task reconciliation finding — CORE-L2-08
+
+The prior Task contract required append-only reconciliation records with revision/sequence and supersession references, but did not define a single effective-head rule for concurrent supersession, conflicting record-ID/sequence reuse, or late Worker evidence that contradicts an accepted reconciliation decision. Two independent implementations could therefore derive different effective outcomes.
+
+**Disposition:** Closed at the Task semantic-contract level in Task v0.1.11. The Task authority now assigns a strictly increasing per-Attempt accepted-record sequence; duplicate identity/content semantics are explicit; supersession must extend the current head as one linear chain; stale/forked successors are rejected; late Worker events are evidence only and require an authorized superseding record to change the conclusion. TASK-CONF-089–092 and TASK-V-057–060 provide exact cases. Security-owned authority authorization remains a cross-specification dependency and is not claimed closed.
+
 ## 6. Minimal closure plan
 
 1. Audit the existing 213 scenarios against the scenario-quality checklist. Do not rewrite scenarios that are already objective.
@@ -146,9 +153,9 @@ Two concrete scenario-level ambiguities were found and corrected in the revised 
 ## 7. Explicit non-claims
 
 This review does not claim:
-- 372 requirements have been independently validated.
-- 213 scenarios are all sufficiently precise.
-- 188 vectors are executable.
+- 376 requirements have been independently validated.
+- 217 scenarios are all sufficiently precise.
+- 193 human-readable vectors have not been executed as fixtures.
 - Any implementation conforms.
 - Any two implementations interoperate.
 - The four core Specifications are Accepted.
