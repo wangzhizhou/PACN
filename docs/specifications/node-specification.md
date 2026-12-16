@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.7
+- Version: 0.1.8
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -289,6 +289,9 @@ Gateway and Relay are distinct roles and MUST NOT be treated as synonyms. A Node
 
 There is no core Client role. A submitting Agent or API client is a principal, not necessarily a Node; it is modeled separately from Node identity.
 
+
+Core and extension role identifiers MUST use the shared PACN identifier syntax: `namespace:local-name`. The namespace is `pacn` or a controlled/delegated reverse-domain namespace; the local name consists of lowercase ASCII segments separated by dots, with letters, digits, hyphens and underscores permitted. Identifiers MUST be no longer than 255 ASCII bytes, contain no whitespace, and be compared exactly without normalization. The `pacn` namespace remains reserved for the five core roles in this specification.
+
 The identifier strings above are stable protocol identifiers. Implementations MUST compare and exchange these identifiers as exact, case-sensitive values and MUST NOT derive them from localized display names. A future specification may define an explicit, versioned identifier migration, but implementations MUST NOT silently rename or reinterpret an existing core identifier.
 
 The `pacn:` namespace is reserved for the five core role identifiers defined in this specification. Extensions MUST NOT define additional identifiers in the `pacn:` namespace. Roles may be extended by future specifications or deployment profiles. An extension identifier MUST use a namespace controlled by, or explicitly delegated to, the authority defining that extension; the defining profile or extension specification MUST define the identifier and its semantics. The vocabulary above does not require every implementation to support every role. A client that submits or observes tasks is not automatically a Node and MUST be modeled as a client principal. A deployment MAY represent a client host as a Node only when it independently participates in the Node lifecycle and has an assigned Node role.
@@ -418,6 +421,8 @@ A Capability record MUST be attributable to a Node identity, but the Capability 
 
 **NODE-REQ-094** When a Node becomes Suspended, Revoked, or Retired, no new Task attempt may be assigned or launched on it; this MUST NOT be represented as proof that an already-running attempt or its side effects have stopped.
 
+**NODE-REQ-095** Core and extension role identifiers MUST conform to the identifier syntax defined in Section 9.1; implementations MUST reject malformed identifiers and MUST NOT normalize or alias them.
+
 ## 15. Conformance requirements
 
 An implementation claiming conformance to PACN-NODE 0.1.7 MUST:
@@ -487,6 +492,7 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-044 | A client principal submits a Task and is referenced as submitter | It remains a client principal, not a Node, unless independently enrolled as a Node |
 | NODE-CONF-045 | A Task attempt references a Worker and executor | Worker Node identity and executor identity remain separate and domain-scoped |
 | NODE-CONF-046 | A Node is suspended while an attempt may already be running | New assignment/launch is blocked; the existing attempt is not falsely reported as stopped and must follow Task reconciliation semantics |
+| NODE-CONF-047 | Exchange role identifiers with malformed syntax or case/normalization variants | Invalid identifiers are rejected; core identifiers are preserved exactly |
 
 ### 15.3 Requirement-to-conformance traceability
 
@@ -520,6 +526,7 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-092 | CONF-045 |
 | NODE-REQ-093 | CONF-040, 042, 043 |
 | NODE-REQ-094 | CONF-046 |
+| NODE-REQ-095 | CONF-038, 047 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
 
