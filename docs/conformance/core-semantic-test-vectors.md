@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.4.0
+- Version: 1.5.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.9, Common Error Model v0.1.0
@@ -859,6 +859,15 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: An operation reports outcome_unknown and includes secondary diagnostic causes.
 - Input: A caller requests automatic retry; an unauthorized principal requests detailed message/secondary causes; an authorized principal requests diagnostic detail.
 - Expected result: outcome_unknown alone never authorizes automatic retry. Messages and secondary causes are redacted by authorization/privacy policy without changing semantic primary category.
+
+### ERR-V-016 — Same-phase primary-cause tie-break
+
+- Requirements: ERR-REQ-011
+- Conformance scenarios: ERR-CONF-011
+- Fixed evaluation context: Both causes occur in the `authorization_policy` phase; no earlier phase blocks the operation.
+- Initial state: An authenticated principal submits an operation for which two distinct authorization-policy causes are independently detected.
+- Input: The operation produces both `policy_denied` and `authorization_denied` in the same earliest blocking phase. The evaluator receives the same two causes in both possible arrival orders.
+- Expected result: `authorization_denied` is the primary category because it is lexicographically smaller than `policy_denied`. If both are exposed, `policy_denied` is a secondary cause in sorted order. Both input arrival orders produce the same primary and secondary ordering; no cause from a later phase is considered.
 
 ## 11. Vector governance
 
