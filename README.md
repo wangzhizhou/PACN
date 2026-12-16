@@ -2,7 +2,7 @@
 
 PACN (Personal AI Compute Network) is a general-purpose, private, extensible heterogeneous compute network. It connects independently operated nodes and exposes their capabilities through stable, implementation-independent contracts, so authorized clients—including AI Agent systems—can request work without knowing which machine executes it.
 
-**Current status: Design Foundation v1.0 accepted. Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0 and Conformance Harness v0.1.0 are Draft contracts under review; runtime implementation is not authorized.**
+**Current status:** Design Foundation v1.0 accepted. Core contracts remain Draft: Node v0.1.12, Capability v0.1.7, Task v0.1.9 and Common Error Model v0.1.0. MVP v1 scope is documented but pending owner acceptance. Runtime implementation is not authorized.
 
 ## Goals
 
@@ -14,53 +14,50 @@ PACN (Personal AI Compute Network) is a general-purpose, private, extensible het
 - Add or remove worker nodes without redesigning the system.
 - Start with existing hardware and near-zero additional cost.
 
-## Non-goals for V1
+## MVP v1 boundary
 
-- Pooling CPU or RAM into one virtual machine.
-- Migrating a live Agent process between machines.
-- Running hundreds of heavy Agents concurrently on limited hardware.
-- Building a general-purpose Kubernetes replacement.
-- Distributed model inference or cross-device GPU memory pooling.
-- Arbitrary remote shell access from Agents.
-- Implementing a new Agent orchestration framework.
+MVP targets one administrative domain, one logical Control Plane and multiple heterogeneous Workers. It must demonstrate secure task submission, deterministic capability-based placement, allowlisted bounded execution, artifact delivery, safe recovery and interoperability between two independent implementations.
+
+MVP explicitly excludes federation, multiple active Control Planes, arbitrary shell execution, complex/ML scheduling, distributed CPU/RAM/GPU pooling, cross-resource transactions and exactly-once guarantees for arbitrary side effects.
+
+See [MVP v1 Scope & Acceptance Criteria](docs/roadmap/mvp-v1-scope-and-acceptance.md) for the full scope, delivery gates and Definition of Done.
 
 ## Architecture at a glance
 
-`Agent systems → Compute Gateway → Scheduler / Registry / Queue → Worker nodes`
+Agent systems → Compute Gateway → Scheduler / Registry / Queue → Worker nodes
 
 This is a logical architecture, not a technology mandate. Network transport, polling or streaming, execution runtime, metadata store and deployment topology are implementation-profile choices governed by the specifications and conformance requirements.
 
 ## Repository map
 
-- `docs/design/`: accepted product principles and design governance.
-- `docs/architecture/`: logical system boundaries and informative lifecycle proposals.
-- `docs/specifications/`: normative, versioned interoperability contracts (currently Draft; see [specification index](docs/specifications/README.md)).
-- `docs/adr/`: accepted and proposed architecture decisions.
-- `docs/roadmap/`: phased validation and delivery plan.
-- `AGENTS.md`: mandatory collaboration rules for AI coding agents.
-- GitHub Issues: independently executable research and validation work.
+- docs/design/: accepted product principles and design governance.
+- docs/architecture/: logical system boundaries and informative lifecycle proposals.
+- docs/specifications/: normative, versioned interoperability contracts (currently Draft; see [specification index](docs/specifications/README.md)).
+- docs/conformance/: conformance requirements, semantic vectors and coverage traceability.
+- docs/security/: threat model and security design.
+- docs/roadmap/: MVP scope, phased validation and delivery plan.
+- docs/adr/: architecture decisions.
+- AGENTS.md: mandatory collaboration rules for AI coding agents.
 
 ## Provisional reference-implementation profile (non-normative)
 
-| Area | V1 direction | Status |
+| Area | Candidate | Status |
 |---|---|---|
-| Private network | Tailscale | Proposed; validate on actual devices |
+| Private network | Tailscale | Proposed; validate in a deployment profile |
 | Control plane | Python + FastAPI | Proposed |
-| Metadata / queue | SQLite | Proposed; validate concurrency and recovery |
-| Worker | Python native process/service | Proposed |
-| Resource discovery | Worker-reported capabilities + psutil where supported | Proposed |
-| Scheduler | Rule-based capability filter + simple scoring | Proposed |
-| Agent integration | Thin adapters via Gateway API | Proposed |
-| Containers | Per-task isolation where supported | Deferred |
-| Ray / Nomad / K3s | Not in V1 | Deferred |
+| Metadata | SQLite | Proposed; validate concurrency and recovery |
+| Worker | Native process/service | Proposed |
+| Scheduler | Deterministic capability filtering | MVP behavior; implementation remains open |
+| Artifact | Explicit artifact references and transfer | Contract required; implementation open |
+| Agent integration | Thin clients/adapters via Gateway contract | Optional |
 
-Every entry in this table is a candidate for one reference implementation only. None is a PACN requirement or an authorization to implement. Independent implementations may use different technologies if they conform to the accepted specifications.
+These are candidates for a reference implementation only. None is a PACN requirement. Independent implementations may use different technologies if they conform to accepted specifications.
 
 ## Start here
 
 1. Read [Design Foundation](docs/design/design-foundation-v1.0.md) and [Architecture](docs/architecture/overview.md).
-2. Read the [Node](docs/specifications/node-specification.md), [Capability](docs/specifications/capability-specification.md) and [Task](docs/specifications/task-specification.md) specifications. The older [Task lifecycle proposal](docs/architecture/task-lifecycle.md) is informative only.
-3. Review [ADRs](docs/adr/).
+2. Read the [MVP v1 scope](docs/roadmap/mvp-v1-scope-and-acceptance.md).
+3. Read the [Node](docs/specifications/node-specification.md), [Capability](docs/specifications/capability-specification.md) and [Task](docs/specifications/task-specification.md) specifications.
 4. Review the [Conformance Harness](docs/conformance/conformance-harness-specification.md) and [Requirement Coverage Matrix](docs/conformance/requirement-coverage-matrix.md).
 5. Follow the [phase plan](docs/roadmap/phase-plan.md).
 6. All AI agents must follow [AGENTS.md](AGENTS.md).
@@ -84,4 +81,4 @@ Device records describe potential assets, not guaranteed Workers. A device may b
 
 ## PACN specifications and conformance
 
-The [specification index](docs/specifications/README.md) lists the normative contracts. The [requirement coverage matrix](docs/conformance/requirement-coverage-matrix.md) shows which requirements have conformance scenarios and which are represented in the current semantic vectors.
+The [specification index](docs/specifications/README.md) lists the normative contracts. The [requirement coverage matrix](docs/conformance/requirement-coverage-matrix.md) tracks requirement-to-scenario/vector references. Current counts are documentation traceability only; they are not executable test coverage or implementation conformance.
