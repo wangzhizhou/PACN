@@ -1,11 +1,11 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.5
+- Version: 0.1.6
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
-- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.11, Common Error Model v0.1.2
+- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.12, Common Error Model v0.1.2
 - Method: Normative text, scenario tables, acceptance checklists, requirement traceability, semantic vectors, and existing review records. No Runtime or executable fixture was run.
 
 ## 1. Decision summary
@@ -28,8 +28,8 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 | Measure | Current evidence |
 |---|---:|
 | Normative requirements | 377 |
-| Specification conformance scenarios | 218 |
-| Human-readable semantic vectors | 194 |
+| Specification conformance scenarios | 221 |
+| Human-readable semantic vectors | 197 |
 | Requirements with scenario references | 377 / 377 |
 | Requirements with vector references in the matrix | 377 / 377 |
 | Machine-executable fixtures demonstrated by this review | 0 |
@@ -147,6 +147,12 @@ A separate aggregate-state audit found that Task exposed an `assigned` state but
 
 **Disposition:** Closed at the Task semantic-contract level. Task v0.1.11 now defines the `assigned` aggregate condition and precedence, with TASK-REQ-151, TASK-CONF-093 and TASK-V-061. The Task state is assigned until an Attempt may be executing; unresolved Attempts and higher-precedence conditions retain their defined precedence.
 
+### 5.3 Task aggregate terminal-evidence finding — CORE-L2-10
+
+The aggregate review found that `running` could be read as including a lost Attempt whose process might still be executing, while `unknown` was intended for a lost Attempt with unresolved outcome. It also found that the reconciliation outcome set could not express a lost Attempt later proven to have ended through an enforced execution timeout, and the transition table omitted assigned → failed after definitive pre-execution rejection with retries exhausted.
+
+**Disposition:** Closed at the Task semantic-contract level in Task v0.1.12. `running` now means an Attempt remains in the `running` state; lost-only uncertainty yields `unknown`; an accepted `confirmed_timed_out` record has an explicit evidence contract; and the missing assigned → failed and unknown/manual_review → timed_out transitions are defined. Added TASK-CONF-094–096 and TASK-V-062–064. These remain human-readable vectors, not executed fixtures.
+
 ## 6. Minimal closure plan
 
 1. Audit the existing 218 scenarios against the scenario-quality checklist. Do not rewrite scenarios that are already objective.
@@ -160,8 +166,8 @@ A separate aggregate-state audit found that Task exposed an `assigned` state but
 
 This review does not claim:
 - 377 requirements have been independently validated.
-- 218 scenarios are all sufficiently precise.
-- 194 human-readable vectors have not been executed as fixtures.
+- 221 scenarios are all sufficiently precise.
+- 197 human-readable vectors have not been executed as fixtures.
 - Any implementation conforms.
 - Any two implementations interoperate.
 - The four core Specifications are Accepted.
