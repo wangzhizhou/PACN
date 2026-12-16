@@ -747,7 +747,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-125–128 | TASK-CONF-065–068 |
 | TASK-REQ-129–130 | TASK-CONF-069, 070 |
 | TASK-REQ-131–134 | TASK-CONF-071–074 |
-| TASK-REQ-135–139 | TASK-CONF-075–079 |
+| TASK-REQ-135–139 | TASK-CONF-075–080 |
+| TASK-REQ-140 | TASK-CONF-081, 082 |
 
 ## 16. Open decisions and acceptance checklist
 
