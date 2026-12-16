@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.12
+- Version: 0.1.13
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.1
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.2
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
@@ -22,7 +22,7 @@ This matrix is generated from the current specification traceability tables and 
 | Requirements referenced by at least one semantic vector | 372 |
 | Requirements without a current semantic vector | 0 |
 | Semantic vector reference coverage | 100.0% |
-| Human-readable semantic vectors | 188 |
+| Human-readable semantic vectors | 189 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
@@ -123,7 +123,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | CAP-REQ-091 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-028, CAP-V-032 | Human-readable vector |
 | CAP-REQ-092 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-031 | Human-readable vector |
 | CAP-REQ-093 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-029 | Human-readable vector |
-| CAP-REQ-094 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-030 | Human-readable vector |
+| CAP-REQ-094 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-030, ERR-V-017 | Human-readable vector |
 | CAP-REQ-095 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-047 | Human-readable vector |
 | CAP-REQ-096 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-047 | Human-readable vector |
 | CAP-REQ-097 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-033 | Human-readable vector |
@@ -142,7 +142,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | ERR-REQ-012 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-014, XSP-V-004 | Human-readable vector |
 | ERR-REQ-013 | ERR-CONF-007 | ERR-V-014 | Human-readable vector |
 | ERR-REQ-014 | ERR-CONF-007 | ERR-V-014 | Human-readable vector |
-| ERR-REQ-015 | ERR-CONF-007 | ERR-V-014 | Human-readable vector |
+| ERR-REQ-015 | ERR-CONF-002, ERR-CONF-007 | ERR-V-014, ERR-V-017 | Human-readable vector |
 | ERR-REQ-016 | ERR-CONF-001, ERR-CONF-002, ERR-CONF-003, ERR-CONF-004 | ERR-V-013 | Human-readable vector |
 | ERR-REQ-017 | ERR-CONF-001, ERR-CONF-002, ERR-CONF-003, ERR-CONF-004 | ERR-V-013 | Human-readable vector |
 | ERR-REQ-018 | ERR-CONF-009 | ERR-V-008 | Human-readable vector |
