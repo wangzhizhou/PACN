@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.7.0
+- Version: 0.8.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
 - Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -54,7 +54,128 @@ The same identifier grammar applies to Node roles, capability identifiers, task 
 | NODE-V-015 | Two status sources disagree with no precedence rule | Effective status is Unknown for that scope | NODE-REQ-104 |
 | NODE-V-016 | Node is suspended/reactivated but only pre-transition Online status exists | Old lifecycle-revision observation is insufficient; fresh status is required | NODE-REQ-105 |
 
-## 4. Capability matching and freshness vectors
+## 4. Additional Node identity, admission, and privacy vectors
+
+The following vectors expand requirement coverage with explicit initial state, input, fixed evaluation context, expected result, normative requirement IDs, and corresponding specification conformance scenarios. They remain human-readable semantic vectors, not machine-executable fixtures.
+
+### NODE-V-017
+
+- Requirements: NODE-REQ-002
+- Conformance scenarios: NODE-CONF-001
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: A registered Node exists with an opaque Node ID.
+- Input: A consumer attempts to infer hardware model, owner, address, OS, role, or permission from the ID.
+- Expected result: Reject all such inference; the ID is used only as an opaque identity token.
+
+### NODE-V-018
+
+- Requirements: NODE-REQ-004
+- Conformance scenarios: NODE-CONF-001
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: One logical Node is represented by a host, two process instances, a changing endpoint, and rotated credentials.
+- Input: All representations refer to the same enrolled logical participant.
+- Expected result: Retain one Node identity; asset, process, endpoint, and credentials remain separate concepts.
+
+### NODE-V-019
+
+- Requirements: NODE-REQ-005
+- Conformance scenarios: NODE-CONF-001
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: An enrolled Node restarts, changes IP address, upgrades its OS, and rotates credentials in separate events.
+- Input: Identity continuity is independently proven for each event.
+- Expected result: No event alone creates a new Node ID; preserve the existing logical identity.
+
+### NODE-V-020
+
+- Requirements: NODE-REQ-006
+- Conformance scenarios: NODE-CONF-001
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: A returning participant presents a known display label and endpoint but cannot prove continuity with the retained Node credentials.
+- Input: Identity evidence is insufficient; a similarly named candidate also exists.
+- Expected result: Mark continuity unverified; do not merge, reactivate, or overwrite either identity.
+
+### NODE-V-021
+
+- Requirements: NODE-REQ-007
+- Conformance scenarios: NODE-CONF-005
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: Two distinct active or retained Node records in one Administrative Domain propose the same Node ID.
+- Input: Domain-local uniqueness check runs before either record is accepted.
+- Expected result: Reject the conflicting registration; retained/revoked identities continue reserving the ID.
+
+### NODE-V-022
+
+- Requirements: NODE-REQ-009
+- Conformance scenarios: NODE-CONF-005
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: Two independent implementations use different identifier-generation algorithms and textual encodings for otherwise valid opaque Node IDs.
+- Input: Both satisfy stability, uniqueness, opacity, and scope rules.
+- Expected result: Both are conformant; no specific algorithm, encoding, or issuing authority is required.
+
+### NODE-V-023
+
+- Requirements: NODE-REQ-011
+- Conformance scenarios: NODE-CONF-001
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: A Node is admitted through an administrator-approved enrollment flow.
+- Input: Fixed audit context: 2026-01-01T00:00:00Z; enrollment method and administrative action category are known.
+- Expected result: Retain provenance sufficient to explain admission, including method/action category and time.
+
+### NODE-V-024
+
+- Requirements: NODE-REQ-012
+- Conformance scenarios: NODE-CONF-001
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: An inventory adapter imports an asset record containing a serial-like identifier and hostname.
+- Input: No enrollment or authenticated identity proof exists.
+- Expected result: Keep the record as inventory/candidate data; do not create or authenticate a Node ID from it.
+
+### NODE-V-025
+
+- Requirements: NODE-REQ-013, NODE-REQ-014
+- Conformance scenarios: NODE-CONF-016
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: A Node record contains administrator-assigned lifecycle/role fields plus self-reported hostname, MAC address, serial number, and device fingerprint.
+- Input: The same values are submitted by an untrusted metadata source.
+- Expected result: Preserve authority/provenance distinctions; none of the network or hardware attributes becomes stable Node identity.
+
+### NODE-V-026
+
+- Requirements: NODE-REQ-015, NODE-REQ-016
+- Conformance scenarios: NODE-CONF-016
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: An ordinary client requests a Node representation for a routine task-selection view.
+- Input: The implementation has private inventory and network-topology data that are irrelevant to the request.
+- Expected result: Return the Node representation without requiring or disclosing irrelevant personal inventory, sensitive hardware identifiers, or private topology.
+
+### NODE-V-027
+
+- Requirements: NODE-REQ-017, NODE-REQ-018, NODE-REQ-019, NODE-REQ-020
+- Conformance scenarios: NODE-CONF-002
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: A candidate is discoverable, present in inventory, reachable on a private network, and registered, but has not passed trust and action authorization checks.
+- Input: Request attempts task execution, artifact access, Node administration, and policy modification.
+- Expected result: None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization.
+
+### NODE-V-028
+
+- Requirements: NODE-REQ-021
+- Conformance scenarios: NODE-CONF-002
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: A principal is marked generally trusted but requests several actions across different resources and scopes.
+- Input: Only one action/resource pair has an explicit allow decision.
+- Expected result: Evaluate authorization per requested action and resource/scope; do not treat a generic trusted flag as unrestricted authority.
+
+### NODE-V-029
+
+- Requirements: NODE-REQ-022, NODE-REQ-023, NODE-REQ-024, NODE-REQ-025
+- Conformance scenarios: NODE-CONF-002
+- Fixed evaluation context: 2026-01-01T00:00:00Z; no local clock sampling is permitted.
+- Initial state: An enrollment is rejected or suspended; a credential for Node A is presented for Node B; an administrator then withdraws Node A trust while Node A is offline; the old credential is later replayed.
+- Input: The control plane can act without contacting the Node; credential-to-identity binding is explicit.
+- Expected result: Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential.
+
+## 5. Capability matching and freshness vectors
 
 Unless otherwise stated, the assertion is valid, supported, in scope, authorized for inspection, and has the required definition version.
 
@@ -94,7 +215,7 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | CAP-V-032 | Compare opaque tokens 1.10 and 1.9 | No lexical/numeric ordering is inferred | CAP-REQ-091, 095 |
 | CAP-V-033 | Extension declares compatibility for exact pair 1.2 → 1.3 | Only that exact pair and its declared semantics are accepted | CAP-REQ-097 |
 
-## 5. Task lifecycle, attempt, and reconciliation vectors
+## 6. Task lifecycle, attempt, and reconciliation vectors
 
 | Vector | Current state / input | Expected | Requirements |
 |---|---|---|---|
@@ -144,7 +265,7 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | ERR-V-011 | Extension error includes unknown local detail code | Core primary category remains interpretable | ERR-REQ-021, 022 |
 | ERR-V-012 | Task result is cancelled | cancelled is a result outcome, not an error category | ERR-REQ-001, 002 |
 
-## 6. Vector governance
+## 7. Vector governance
 
 - Vector IDs are stable within this document. Changed expected outcomes require a reviewed vector revision.
 - Every vector MUST cite the normative requirement(s) it verifies.
