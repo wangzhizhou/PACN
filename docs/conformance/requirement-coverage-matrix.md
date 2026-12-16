@@ -22,7 +22,7 @@ This matrix is generated from the current specification traceability tables and 
 | Requirements referenced by at least one semantic vector | 372 |
 | Requirements without a current semantic vector | 0 |
 | Semantic vector reference coverage | 100.0% |
-| Human-readable semantic vectors | 187 |
+| Human-readable semantic vectors | 188 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
@@ -138,7 +138,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | ERR-REQ-008 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-007, XSP-V-002 | Human-readable vector |
 | ERR-REQ-009 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-009, XSP-V-004 | Human-readable vector |
 | ERR-REQ-010 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-014, XSP-V-004 | Human-readable vector |
-| ERR-REQ-011 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-010, XSP-V-004 | Human-readable vector |
+| ERR-REQ-011 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-016XSP-V-004 | Human-readable vector |
 | ERR-REQ-012 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-014, XSP-V-004 | Human-readable vector |
 | ERR-REQ-013 | ERR-CONF-007 | ERR-V-014 | Human-readable vector |
 | ERR-REQ-014 | ERR-CONF-007 | ERR-V-014 | Human-readable vector |
