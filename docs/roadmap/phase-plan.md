@@ -29,7 +29,7 @@ Exit status: **Accepted**. This does not accept ADRs or authorize runtime implem
 
 ## Phase 1 — Core Specifications
 
-**Current repository evidence (2026-12-16):** Node v0.1.10 Draft (99 requirements / 51 scenarios), Capability v0.1.6 Draft (97 requirements / 54 scenarios), and Task v0.1.7 Draft (139 requirements / 80 scenarios) have been created. All remain subject to cross-specification review and explicit owner acceptance.
+**Current repository evidence (2026-12-16):** Node v0.1.11 Draft (100 requirements / 52 scenarios), Capability v0.1.7 Draft (98 requirements / 55 scenarios), and Task v0.1.8 Draft (140 requirements / 82 scenarios) have been created. All remain subject to cross-specification review and explicit owner acceptance.
 
 Design, review and publish the following normative specifications in dependency order:
 
