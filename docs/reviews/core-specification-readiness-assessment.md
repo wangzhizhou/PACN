@@ -10,7 +10,7 @@
 
 ## 1. Decision summary
 
-The four core Specifications form a coherent semantic design baseline and have broad requirement-to-scenario traceability. They are **not yet demonstrated to be L2 Independent Implementation Ready**.
+The four core Specifications form a coherent semantic design baseline with complete structural requirement/scenario/vector traceability. Their scenario semantics, cross-contract authority hand-offs, and security boundaries are **not yet demonstrated to meet L2 Independent Implementation Ready**.
 
 This assessment does not reject the designs. It separates what is already specified from what still needs evidence before the owner should freeze the contracts.
 
@@ -33,6 +33,9 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 | Requirements with scenario references | 377 / 377 |
 | Requirements with vector references in the matrix | 377 / 377 |
 | Scenarios referenced by at least one semantic vector | 221 / 221 |
+| Detailed vector blocks with all six structural fields | 105 / 105 |
+| Compact vector rows with input, expected result, and requirement IDs | 104 / 104 |
+| Scenario semantic-quality dispositions completed | 0 / 221 |
 | Scenarios not yet referenced by a semantic vector | 0 |
 | Machine-executable fixtures demonstrated by this review | 0 |
 | Runtime implementation conformance runs | 0 |
@@ -193,11 +196,11 @@ The 17 Task scenarios that initially lacked explicit vector references are now l
 
 ### 5.7 Scenario-to-vector coverage — CORE-L2-14 structural portion closed
 
-The initial audit found 169/221 scenarios linked to vectors. Subsequent review linked the remaining Node, Capability, and Task scenarios to existing or newly instantiated vectors. The current vector package references all 221 defined scenarios; no scenario is left without a vector reference. This closes the structural linkage portion of CORE-L2-14 only. It does not establish that every vector contains sufficient fixed inputs, expected outputs, negative cases, or cross-implementation assertions; those still require semantic quality review.
+The initial audit found 169/221 scenarios linked to vectors. Subsequent review linked the remaining Node, Capability, and Task scenarios to existing or newly instantiated vectors. The current vector package references all 221 defined scenarios; no scenario is left without a vector reference. This closes the structural linkage portion of CORE-L2-14. Structural validation also confirms that all 105 detailed vector blocks contain Requirements, Conformance scenarios, Fixed evaluation context, Initial state, Input, and Expected result; all 104 compact vector rows contain input, expected result, and requirement IDs. This does not establish that every vector contains sufficient semantic detail, negative cases, or cross-implementation assertions; semantic quality dispositions remain 0/221 and must still be completed.
 
 ## 6. Minimal closure plan
 
-1. Audit the existing 221 scenarios against the scenario-quality checklist. Do not rewrite scenarios that are already objective.
+1. Complete semantic quality dispositions for all 221 scenarios against the scenario-quality checklist; structural vector linkage is already 221/221. Do not rewrite scenarios that are already objective.
 2. Audit semantic vectors only for high-risk rules: identity/revocation, capability freshness/matching, task races/claims/recovery, error precedence, and cross-contract authority.
 3. Record only concrete gaps as findings. Do not create new requirements merely to make counts larger.
 4. Close the minimum profile decisions needed for the single-domain MVP; keep catalogue choices, wire encoding, database, transport, and deployment details out of core Specifications unless they change observable semantics.
