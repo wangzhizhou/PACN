@@ -1,7 +1,9 @@
-# PACN Task Lifecycle and Protocol (V1 proposal)
+# PACN Task Lifecycle and Protocol (Informative legacy proposal)
 
-- Status: Draft for validation
-- Scope: logical contract only; not an implementation specification frozen for coding
+- Status: **Informative — superseded as a contract by PACN Task Specification v0.1.x**
+- Scope: historical design source only; do not implement this document as a protocol contract
+
+> The normative Task contract is [docs/specifications/task-specification.md](../specifications/task-specification.md). Capability semantics are defined in [capability-specification.md](../specifications/capability-specification.md). This file is retained for design history; where it differs, the Specifications take precedence.
 
 ## 1. Design goals
 
