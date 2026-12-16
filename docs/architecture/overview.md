@@ -1,0 +1,240 @@
+# PACN Architecture Overview
+
+- Status: Proposed baseline for feasibility validation
+- Version: V1
+- Last reviewed: 2026-12-16
+
+## 1. Problem statement
+
+Personal AI workflows increasingly need more than one machine: macOS-only build tools, Windows-specific tests, Linux services, CPU/GPU workloads and always-on control services. Existing Agent orchestrators manage reasoning and workflows, but they should not need to know host addresses, operating systems, resource state or execution details.
+
+PACN provides a stable compute interface over a set of independently operating heterogeneous nodes.
+
+## 2. Product goals
+
+1. **Heterogeneous connectivity:** connect Windows, macOS, Linux/ARM and optional cloud nodes.
+2. **Capability-aware placement:** select a node based on OS, architecture, installed tools, resource constraints and availability.
+3. **Remote task lifecycle:** submit, queue, claim, heartbeat, stream status/logs, cancel and collect results.
+4. **Extensibility:** onboard a new Worker using a documented registration and execution contract.
+5. **Agent neutrality:** expose a stable API; keep Orca, Herdr, Pi Agent, Codex and future orchestrators behind adapters.
+6. **Low operating cost:** reuse existing hardware and avoid a heavyweight cluster platform in V1.
+7. **Safe execution:** explicit task permissions, isolation boundaries, quotas and auditable outcomes.
+
+## 3. Non-goals
+
+- Transparent aggregation of RAM/CPU into one host.
+- Live migration of Agent processes or arbitrary process checkpointing.
+- Guaranteed execution of hundreds of compute-heavy Agents on current hardware.
+- General-purpose orchestration of every system service.
+- Distributed storage or distributed filesystem in V1.
+- Cross-device GPU memory pooling or model parallel inference in V1.
+- Replacing Orca/Herdr or implementing an LLM Agent runtime.
+- Public multi-tenant compute marketplace.
+
+## 4. Conceptual architecture
+
+```text
+ Agent systems (Orca / Herdr / Pi Agent / future clients)
+                         |
+                 Agent adapters (optional)
+                         |
+                 Compute Gateway API
+                         |
+       +-----------------+------------------+
+       |                 |                  |
+   Scheduler         Registry          Task Store
+       |                 |                  |
+       +-----------------+------------------+
+                         |
+                Private overlay network
+                         |
+       +-----------------+------------------+
+       |                 |                  |
+ Windows Worker      macOS Worker       Linux Worker
+ native tasks        Xcode / native     services / scripts
+       |                 |                  |
+       +-----------------+------------------+
+                         |
+              Results / logs / artifacts
+                         |
+                Optional NAS storage
+```
+
+The control plane is logically centralized in V1. Workers are independent and communicate with it over an authenticated private network. A control-plane outage may pause new task assignment, but should not corrupt completed results or silently duplicate side effects.
+
+## 5. Logical components
+
+### 5.1 Compute Gateway
+
+Responsibilities:
+- Authenticated API for task submission, inspection and cancellation.
+- Stable API versioning and request validation.
+- Agent/client identity and authorization.
+- Task status and result retrieval.
+- No direct shell execution and no scheduler-specific behavior exposed to clients.
+
+### 5.2 Scheduler
+
+Responsibilities:
+- Filter eligible Workers by required capabilities and policy.
+- Apply resource thresholds, concurrency limits, priority and affinity.
+- Create a time-bounded claim/lease for a Worker.
+- Requeue only when retry policy and execution semantics permit it.
+- Explain placement or rejection decisions.
+
+V1 uses deterministic rules, not an LLM-based scheduler.
+
+### 5.3 Resource Registry
+
+A Worker reports:
+- Stable node ID and display name.
+- OS, OS version, architecture.
+- CPU logical count and observed load.
+- Memory total/available.
+- Filesystem capacity and free space for approved work roots.
+- GPU vendor/model/VRAM when discoverable.
+- Installed tool capabilities (e.g. Xcode version, compiler, SDK).
+- Worker version, supported task types and configured concurrency.
+- Last heartbeat and current active task count.
+
+Resource reports are hints with timestamps, not guarantees. The Worker must re-check hard requirements immediately before execution.
+
+### 5.4 Task Store / Queue
+
+Stores task specification, state transitions, claim owner, lease expiry, retry count, timestamps, result metadata and audit events.
+
+SQLite is the provisional V1 choice for a single control-plane instance. Do not place its live database on SMB/NFS. Validate write concurrency, backup and restore before relying on it.
+
+### 5.5 Worker Runtime
+
+A Worker is a host-local service or process that:
+- Registers and sends heartbeats.
+- Advertises capabilities.
+- Pulls/claims eligible tasks.
+- Validates task policy and requirements locally.
+- Creates a bounded execution workspace.
+- Executes an approved task type.
+- Reports state, logs and result metadata.
+- Cleans up temporary data according to retention policy.
+
+Workers should initiate outbound connections. Do not expose an unauthenticated inbound command port.
+
+### 5.6 Artifact handling
+
+Task metadata and small status payloads may pass through the Gateway. Large source trees, build outputs and model files should not be embedded in SQLite rows or repeated in API payloads.
+
+V1 must validate a simple artifact strategy before implementation:
+- Git clone/worktree for repository-based tasks.
+- Optional NAS SMB share for durable home-network artifacts.
+- Explicit upload/download mechanism for cloud or remote nodes.
+- Per-task workspace and retention rules.
+
+NAS availability must not be a prerequisite for basic task execution.
+
+## 6. Initial node roles (provisional; validate actual hardware)
+
+| Node | Proposed role | Constraints / validation |
+|---|---|---|
+| Raspberry Pi 4B | Candidate always-on control plane | Confirm RAM, storage health, power/network stability and backup path first |
+| Windows 11 laptop | General Windows Worker; possible GPU Worker | Inventory CPU, GPU, VRAM, RAM, thermals and sleep behavior |
+| MacBook Air M1 8GB | macOS native Worker | Limit concurrency and memory; Xcode availability/version to verify |
+| MacBook Pro 2015 16GB | Optional legacy macOS Worker | Do not use until swollen battery is safely addressed |
+| Raspberry Pi 3B 1GB | Optional low-resource utility node | Not a default compute Worker |
+| Synology DS218play | Optional artifact/backup storage | Validate supported protocols and throughput; not a compute node |
+| Aliyun ECS | Optional remote control/relay/Worker | Decide only after connectivity, cost and trust-boundary validation |
+
+No device is assumed to be permanently online. Availability is dynamic.
+
+## 7. Network model
+
+- Tailscale is the proposed private overlay for remote access and node-to-node connectivity.
+- Validate actual client support on every target OS/device before standardizing.
+- LAN access may be used for local NAS traffic; overlay traffic should not be forced through a remote relay unnecessarily.
+- Use device identity and least-privilege access policies; do not rely on network membership alone as authorization.
+- No Gateway or Worker service is exposed directly to the public Internet.
+- If a device cannot run Tailscale, evaluate a narrowly scoped subnet-router or gateway path; do not silently widen LAN access.
+
+## 8. Task classes
+
+V1 candidate task types:
+- `script`: predefined, reviewed script entry point.
+- `build`: build a known project/toolchain.
+- `test`: run a known test suite.
+- `agent_run`: launch an approved Agent runtime in a bounded workspace (deferred until security and lifecycle model are validated).
+- `compute`: bounded CPU/GPU workload with explicit resource request.
+
+The task type selects a registered executor. It does not grant arbitrary shell access.
+
+## 9. Scheduling model
+
+First filter by hard constraints:
+- OS / architecture.
+- Required capabilities and tool versions.
+- Available memory/disk thresholds.
+- Worker online state and policy authorization.
+- Per-node and per-identity concurrency limits.
+
+Then rank eligible nodes using transparent factors:
+- Current load and available resources.
+- Queue depth / estimated wait.
+- Data locality and workspace cache.
+- Power/thermal/availability policy.
+- User-defined preference and task affinity.
+
+A deterministic score is sufficient for V1. Hard requirements must never be traded away by a score.
+
+## 10. Reliability model
+
+- Worker heartbeat establishes liveness, not proof that a task process is alive.
+- Claims use leases with renewal.
+- Task states and transitions are persisted.
+- Retry policy is explicit per task type.
+- At-least-once delivery may occur; exactly-once execution is not promised.
+- Side-effecting tasks require idempotency keys or an explicit no-retry policy.
+- When a Worker disappears during execution, mark the outcome as uncertain until reconciliation; do not blindly rerun side effects.
+- Cancellation is cooperative first, followed by bounded process termination where supported.
+
+## 11. Security model
+
+- Separate node identity, Agent/client identity and task authorization.
+- Use authenticated transport and short-lived or rotatable credentials.
+- Do not accept arbitrary shell strings as the default task API.
+- Use allowlisted executors and parameterized inputs.
+- Run tasks under a least-privilege OS account and isolated workspace.
+- Containers/sandboxes are preferred for untrusted code where the host supports them; native macOS tasks need a separate reviewed isolation strategy.
+- Redact secrets from logs; never pass long-lived credentials in task payloads.
+- Define resource quotas, timeout, output limits and cleanup policy.
+- Treat task source code, repositories, artifacts and Agent-generated inputs as untrusted.
+
+## 12. Observability
+
+Every task should expose:
+- task ID, submitter, type, priority and timestamps.
+- selected Worker and placement rationale.
+- state transitions and lease renewals.
+- bounded stdout/stderr or structured logs.
+- exit status, result summary and artifact references.
+- retry/cancel/uncertain outcome information.
+
+Every Worker should expose:
+- last heartbeat, version and health.
+- capabilities and resource snapshot timestamp.
+- active task count and failures.
+- host-side service status.
+
+## 13. Deployment shape
+
+V1 target is one control-plane instance and multiple independent Workers. Raspberry Pi 4 is a candidate, not a final decision. A laptop or ECS may be used temporarily for experiments. The control plane should be deployable on another Linux host without changing the public task contract.
+
+## 14. Decision gates before implementation
+
+Do not begin runtime implementation until these are answered:
+1. Actual node inventory and availability/sleep constraints.
+2. Private network connectivity and access policy.
+3. Threat model and permitted task execution model.
+4. Task protocol and state/lease semantics.
+5. Artifact transfer and workspace strategy.
+6. Control-plane host and SQLite backup/recovery suitability.
+7. Agent integration boundary and required authentication.
+
+See GitHub Issues linked from the project roadmap.
