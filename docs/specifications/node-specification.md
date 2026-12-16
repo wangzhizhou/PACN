@@ -290,7 +290,18 @@ Gateway and Relay are distinct roles and MUST NOT be treated as synonyms. A Node
 There is no core Client role. A submitting Agent or API client is a principal, not necessarily a Node; it is modeled separately from Node identity.
 
 
-Core and extension role identifiers MUST use the shared PACN identifier syntax: `namespace:local-name`. The namespace is `pacn` or a controlled/delegated reverse-domain namespace; the local name consists of lowercase ASCII segments separated by dots, with letters, digits, hyphens and underscores permitted. Identifiers MUST be no longer than 255 ASCII bytes, contain no whitespace, and be compared exactly without normalization. The `pacn` namespace remains reserved for the five core roles in this specification.
+Core and extension role identifiers MUST use the following shared PACN identifier syntax:
+
+```text
+identifier  = namespace ":" local-name
+namespace   = "pacn" / reverse-domain
+reverse-domain = label "." label *("." label)
+local-name  = segment *("." segment)
+segment     = lowercase-letter *(lowercase-letter / digit / "-" / "_")
+label       = lowercase-letter-or-digit *(lowercase-letter-or-digit / "-")
+```
+
+Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved for the five core roles in this specification. Extension namespaces MUST use a reverse-domain name controlled by the defining authority or explicitly delegated by that authority. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime.
 
 The identifier strings above are stable protocol identifiers. Implementations MUST compare and exchange these identifiers as exact, case-sensitive values and MUST NOT derive them from localized display names. A future specification may define an explicit, versioned identifier migration, but implementations MUST NOT silently rename or reinterpret an existing core identifier.
 
@@ -425,7 +436,7 @@ A Capability record MUST be attributable to a Node identity, but the Capability 
 
 ## 15. Conformance requirements
 
-An implementation claiming conformance to PACN-NODE 0.1.7 MUST:
+An implementation claiming conformance to PACN-NODE 0.1.8 MUST:
 
 1. Implement the applicable normative requirements in this document.
 2. Publish or provide its supported Node Specification version.
