@@ -47,6 +47,8 @@ An implementation claiming conformance MUST state the exact specification versio
 | Term | Definition |
 |---|---|
 | Subject | A Node identified by a NodeRef as defined by the Node Specification. Other subject kinds require an explicit extension contract. |
+| NodeRef | The exact pair of Administrative Domain ID and Node ID defined by the Node Specification. |
+| Scope | A subresource or interaction within the referenced Node; not a separate identity or principal. |
 | Capability definition | The stable meaning and value contract associated with a capability identifier. |
 | Capability assertion | A statement that a subject supports, has, or exposes a capability. |
 | Observation | A time-bounded measurement or report about a dynamic property or resource. |
