@@ -6,7 +6,8 @@ PACN is a self-hosted, extensible compute fabric for personal AI workflows. It c
 
 ## Goals
 
-- Connect heterogeneous Windows, macOS, Linux/ARM and optional cloud nodes.
+- Support heterogeneous household devices through capability-based onboarding, including Windows, macOS, Linux/ARM, optional cloud nodes and specialized endpoints.
+- Keep PACN generic: no specific household inventory, device model or personal topology is part of the product contract.
 - Discover node capabilities and availability.
 - Submit, schedule, execute, observe, cancel and recover tasks through a stable contract.
 - Keep agent orchestration (Orca, Herdr, Pi Agent and others) independent from compute infrastructure.
@@ -69,3 +70,9 @@ Nothing in this table authorizes implementation by itself. See the ADRs and GitH
 - Make security boundaries explicit; do not expose unrestricted command execution.
 - Every implementation issue must have measurable acceptance criteria.
 - No silent scope expansion. Update an ADR before changing a frozen decision.
+
+## Device inventory boundary
+
+PACN does not own a user's personal device catalogue. A deployment may provide inventory through a local file, a private repository, an inventory service or manual onboarding. Such sources are read-only inputs to discovery/onboarding; they are not runtime dependencies and must not be copied into the PACN source repository by default. PACN Workers independently probe and report current capabilities and availability, then reconcile them with user policy. The same PACN release must remain usable without any particular inventory provider.
+
+Device records describe potential assets, not guaranteed Workers. A device may be storage-only, a specialized capability endpoint, an intermittent Worker, a control-plane candidate or excluded. Eligibility is decided by PACN policy and live Worker checks—not by the fact that a device appears in an inventory.
