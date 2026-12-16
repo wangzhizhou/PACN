@@ -1,12 +1,12 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.6
+- Version: 0.1.7
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
 - Depends on: Design Foundation v1.0
-- Related specifications: Capability Specification (planned), Task Specification (planned)
+- Related specifications: Capability Specification v0.1.0 Draft; Task Specification v0.1.0 Draft
 
 > This document is a reviewable design draft. It does not authorize runtime implementation and does not freeze a wire format, schema language, transport, database, operating system, or implementation technology. Normative requirements below are proposed for owner review; they become binding only after explicit acceptance.
 
@@ -403,9 +403,24 @@ The following responsibilities are deliberately deferred:
 
 A Capability record MUST be attributable to a Node identity, but the Capability Specification defines the record's semantics. A Task may reference a Node as submitter, selected Worker, or result source, but the Task Specification defines those relationships.
 
+
+**NODE-REQ-088** A Node reference exchanged through a Capability assertion or Task record MUST preserve both the administrative identity scope and the Node ID; a bare Node ID MUST NOT be assumed globally unique.
+
+**NODE-REQ-089** Capability assertions MUST NOT create, remove, or modify Node identity, assigned roles, administrative lifecycle, trust, or authorization.
+
+**NODE-REQ-090** Capability assertions from a Suspended, Revoked, or Retired Node MUST NOT be treated as current evidence that the Node is eligible to receive or start new Worker tasks.
+
+**NODE-REQ-091** A Task submitter reference MUST identify the principal category and identity scope defined by the Security contract; a client/Agent principal MUST NOT be represented as a Node unless it independently satisfies Node enrollment and identity requirements.
+
+**NODE-REQ-092** A Task's selected Worker reference MUST identify the administrative domain and Node ID of the assigned Worker; executor identity MUST remain distinct from Worker Node identity.
+
+**NODE-REQ-093** Implementations MUST preserve separate decisions for Node lifecycle eligibility, assigned role, scoped operational status, capability matching, and task-specific authorization; a combined readiness value MUST NOT erase the underlying decision outcomes.
+
+**NODE-REQ-094** When a Node becomes Suspended, Revoked, or Retired, no new Task attempt may be assigned or launched on it; this MUST NOT be represented as proof that an already-running attempt or its side effects have stopped.
+
 ## 15. Conformance requirements
 
-An implementation claiming conformance to PACN-NODE 0.1 MUST:
+An implementation claiming conformance to PACN-NODE 0.1.7 MUST:
 
 1. Implement the applicable normative requirements in this document.
 2. Publish or provide its supported Node Specification version.
@@ -465,6 +480,14 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-039 | Observe a Node as Online for one role or service and Unavailable or Unknown for another, then request availability and inspect any aggregate | Each observation remains scoped; the unrelated observation cannot satisfy the request, and any aggregate is explicitly derived without replacing the scoped observations |
 | NODE-CONF-040 | Submit otherwise identical requests that fail respectively because the Node is suspended, the required role is absent, or action-specific authorization is denied | Each denial is externally distinguishable by its cause; none is represented as operational Unavailable or converted into an allow decision |
 
+
+| NODE-CONF-041 | Exchange a Node reference through Capability or Task data across two administrative domains with colliding bare Node IDs | The domain scope remains part of the reference; the two Nodes are not conflated |
+| NODE-CONF-042 | A Node publishes a capability value that resembles a Worker role or permission | Capability publication does not mutate Node role, lifecycle, trust, or authorization |
+| NODE-CONF-043 | A suspended/revoked Node retains previously published positive capability assertions | Assertions remain historical evidence only and cannot make the Node eligible for new Worker work |
+| NODE-CONF-044 | A client principal submits a Task and is referenced as submitter | It remains a client principal, not a Node, unless independently enrolled as a Node |
+| NODE-CONF-045 | A Task attempt references a Worker and executor | Worker Node identity and executor identity remain separate and domain-scoped |
+| NODE-CONF-046 | A Node is suspended while an attempt may already be running | New assignment/launch is blocked; the existing attempt is not falsely reported as stopped and must follow Task reconciliation semantics |
+
 ### 15.3 Requirement-to-conformance traceability
 
 Every normative requirement in this draft is covered by at least one scenario. The grouped ranges below are inclusive; each identifier within a range has the listed verification coverage.
@@ -490,6 +513,13 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-085 | CONF-018, 035 |
 | NODE-REQ-086 | CONF-011, 030, 036, 038 |
 | NODE-REQ-087 | CONF-011, 012, 037 |
+| NODE-REQ-088 | CONF-041, 045 |
+| NODE-REQ-089 | CONF-042 |
+| NODE-REQ-090 | CONF-043 |
+| NODE-REQ-091 | CONF-044 |
+| NODE-REQ-092 | CONF-045 |
+| NODE-REQ-093 | CONF-040, 042, 043 |
+| NODE-REQ-094 | CONF-046 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
 
