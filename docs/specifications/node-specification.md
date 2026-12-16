@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.10
+- Version: 0.1.11
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -412,6 +412,11 @@ At minimum, implementations MUST be able to distinguish:
 
 **NODE-REQ-067** An implementation MUST provide a distinguishable outcome when a request is denied because of lifecycle state versus role assignment versus action-specific authorization.
 
+The semantic categories and primary/secondary cause precedence for Node failures MUST follow the [Common Error Model](common-error-model.md). Node-specific conditions map as follows: unknown Node → `node_not_found`; identity collision/continuity conflict → `node_identity_conflict`; enrollment required/rejected → `enrollment_required`/`enrollment_rejected`; authentication failure → `unauthenticated`; trust absent/withdrawn → `trust_not_established`; action permission denied → `authorization_denied`; lifecycle denial → `node_lifecycle_denied`; missing role → `role_not_assigned`; scoped operational unavailability → `node_unavailable`; incompatible required protocol → `unsupported_contract`; invalid lifecycle transition → `state_conflict`.
+
+**NODE-REQ-100** Every externally observable Node error MUST use the Common Error Model category and phase semantics; implementations MUST preserve distinct outcomes for lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped operational unavailability.
+
+
 ## 13. Security and privacy requirements
 
 **NODE-REQ-068** Node identity credentials MUST be protected against unauthorized disclosure and use.
@@ -536,6 +541,7 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-049 | A portable NodeRef omits Administrative Domain ID | Reference is rejected as incomplete; no implicit domain is guessed |
 | NODE-CONF-050 | A local API receives a bare Node ID while the domain context is explicit and unambiguous | Local lookup may resolve it only within that domain; exported references include both components |
 | NODE-CONF-051 | Two components exchange the same Administrative Domain ID and Node ID | Both resolve the same Node identity; no display label or endpoint participates in identity |
+| NODE-CONF-052 | Node request fails due to authentication, lifecycle, missing role, authorization, or scoped availability | Each condition maps to its distinct Common Error Model category |
 
 ### 15.3 Requirement-to-conformance traceability
 
@@ -571,6 +577,7 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-094 | CONF-046 |
 | NODE-REQ-095 | CONF-038, 047 |
 | NODE-REQ-096–099 | CONF-048–051 |
+| NODE-REQ-100 | CONF-052 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
 
