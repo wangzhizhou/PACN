@@ -4,7 +4,7 @@ This file is mandatory for every AI agent, coding agent, research agent and huma
 
 ## 1. Project phase and authority
 
-PACN is currently in **architecture and feasibility validation**.
+PACN Design Foundation v1.0 is accepted. The current phase is **core specification design**; runtime implementation remains unauthorized.
 
 - Do not write runtime code, install services, change network settings, provision infrastructure or execute remote commands unless a GitHub Issue explicitly authorizes that exact activity.
 - Do not treat a proposed ADR as accepted.
