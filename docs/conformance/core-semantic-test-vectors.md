@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.7.0
+- Version: 1.8.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.2
@@ -566,7 +566,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 | CAP-V-027 | Capability scope identifies one GPU under a Node subject | GPU scope remains subordinate to the NodeRef; no new Node/principal is inferred | CAP-REQ-090 |
 | CAP-V-028 | Definition version token is empty, contains whitespace, or exceeds 128 ASCII characters | Token is rejected; no normalization occurs | CAP-REQ-091 |
 | CAP-V-029 | Requirement pins version 1.2 while assertion carries version 1.3 | Result is indeterminate unless an exact compatibility pair is explicitly declared | CAP-REQ-093–095 |
-| CAP-V-030 | Evaluator does not support the required definition version | Result is invalid_requirement | CAP-REQ-094 |
+| CAP-V-030 | Requirement pins definition version 1.2; evaluator supports only 1.3, which is available as a newer alternative | Result is invalid_requirement; do not fall back to 1.3 | CAP-REQ-094 |
 | CAP-V-031 | Assertions for definition versions 1.2 and 1.3 coexist for the same subject/key | Versions remain separate; no silent merge | CAP-REQ-092, 096 |
 | CAP-V-032 | Compare opaque tokens 1.10 and 1.9 | No lexical/numeric ordering is inferred | CAP-REQ-091, 095 |
 | CAP-V-033 | Extension declares compatibility for exact pair 1.2 → 1.3 | Only that exact pair and its declared semantics are accepted | CAP-REQ-097 |
