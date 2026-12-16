@@ -41,15 +41,15 @@ Current baseline:
 |---|---:|---|---:|---:|
 | Node | 0.1.13 | Draft | 106 | 58 |
 | Capability | 0.1.8 | Draft | 98 | 55 |
-| Task | 0.1.11 | Draft | 151 | 93 |
+| Task | 0.1.13 | Draft | 151 | 96 |
 | Common Error Model | 0.1.2 | Draft | 22 | 12 |
-| **Total** | | | **377** | **218** |
+| **Total** | | | **377** | **221** |
 
-The semantic vector package currently contains 194 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
+The semantic vector package currently contains 197 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
 
 Work:
 1. Apply the readiness governance and review record for each exact Specification version.
-2. Audit the existing 218 scenarios for objective setup, inputs, ordering, expected observable outcomes, and failure behavior.
+2. Audit the existing 221 scenarios for objective setup, inputs, ordering, expected observable outcomes, and failure behavior.
 3. Audit high-risk vectors for identity/revocation, capability freshness/matching, Task races/claims/recovery, error precedence, and cross-contract authority.
 4. Close only concrete semantic gaps; preserve bounded implementation freedom and avoid adding requirements for count growth.
 5. Review Node, Capability, Task and Common Error Model as a coherent contract set, then record each L1/L2 disposition with evidence.
