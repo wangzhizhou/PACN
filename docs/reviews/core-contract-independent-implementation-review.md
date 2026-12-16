@@ -1,7 +1,7 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.3
+- Version: 0.1.4
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
 - Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
@@ -110,10 +110,10 @@ The main blockers are semantic contradictions and under-specified shared decisio
 
 ### MAJOR-12 — Capability definition version and matching contract needs more exact compatibility rules
 
-- Evidence: Capability requires definition_version and versioned semantics but does not define version syntax, comparison, coexistence, or when a definition version is compatible for predicate evaluation.
-- Impact: Implementations may compare or accept incompatible definitions differently.
-- Required resolution: Define semantic versioning or an explicitly opaque version plus exact compatibility declaration. Do not infer compatibility from lexical ordering.
-- Conformance needed: same major compatible minor; incompatible definition revision; unknown required version; simultaneous old/new assertions.
+- Evidence: Previous drafts required definition_version but did not define its token identity, ordering, exact-match behavior, or compatibility semantics.
+- Impact: Independent implementations could compare or accept incompatible definitions differently.
+- Required resolution: Use opaque, case-sensitive definition-version tokens; require exact version match in core v1; make unsupported required versions and mismatched assertion versions produce distinct deterministic outcomes; prohibit inferred lexical/numeric compatibility.
+- Conformance needed: malformed version token; exact match; mismatched version; unsupported required version; coexisting versions; exact-pair extension compatibility.
 
 ### MAJOR-13 — Node role assignment and status observation records lack portable change/event semantics
 
@@ -138,7 +138,7 @@ The following direct contradictions have been corrected in the follow-up drafts;
 - BLOCKER-07: Node v0.1.9, Capability v0.1.4 and Task v0.1.3 use the same tightened identifier grammar, including leading/trailing character constraints.
 - BLOCKER-05 and BLOCKER-06: Capability v0.1.4 defines base predicate operators, composition outcomes, decision reference time, and deterministic freshness boundaries. Shared vectors are published in [core-semantic-test-vectors.md](../conformance/core-semantic-test-vectors.md).
 
-The remaining MAJOR findings concerning identity reference structure, cross-specification error precedence, definition-version compatibility, Node event ordering, and a full conformance harness remain open. Task multi-attempt aggregation, lost-attempt reconciliation, and cancellation/completion ordering have proposed resolutions in Task v0.1.5 Draft. The new vectors are an initial subset, not full conformance.
+The remaining MAJOR findings concern cross-specification error precedence, Node role/status event ordering, and the full conformance harness. Shared identity references and definition-version compatibility have proposed resolutions in current Drafts. Task multi-attempt aggregation, lost-attempt reconciliation, and cancellation/completion ordering have proposed resolutions in Task v0.1.5 Draft. The new vectors are an initial subset, not full conformance.
 
 ## 3.2 Follow-up review — Task multi-attempt semantics
 
@@ -187,9 +187,22 @@ Node v0.1.10, Capability v0.1.5, and Task v0.1.6 Drafts resolve MAJOR-10 at the 
 
 These rules define semantic identity tuples only; no wire format or serialization is mandated. The owner must review the Draft changes.
 
+## 3.6 Follow-up review — definition version semantics
+
+Capability v0.1.6 and Task v0.1.7 Drafts resolve MAJOR-12 with a deliberately conservative core-v1 rule:
+- Definition version identifiers are opaque, bounded, case-sensitive tokens; they are not assumed to be semantic versions or ordered numbers.
+- A definition identifier/version pair is immutable. Normative semantic changes require a new version.
+- Capability matching requires exact assertion/requirement definition-version equality. Unsupported required versions are invalid requirements; mismatched assertion versions are indeterminate.
+- Task admission pins an exact task-class definition version. Omission is resolved only by one explicit domain default; no implicit latest-version fallback is allowed.
+- Executor version comparison follows the executor's declared version scheme; lexical comparison is not assumed.
+- Any future cross-version compatibility must declare exact version pairs and deterministic semantics.
+- Added CAP-REQ-091–097 / CAP-CONF-048–054 and TASK-REQ-135–139 / TASK-CONF-075–079, with CAP-V-028–033 and TASK-V-028–032.
+
+These rules define identity and compatibility semantics without mandating a version-control tool, registry implementation, or wire encoding. The owner must review the Draft changes.
+
 ## 4. Suggested order of closure
 
-1. Unify cross-specification error causes and definition-version compatibility: MAJOR-11 and MAJOR-12.
+1. Unify cross-specification error causes: MAJOR-11.
 2. Define Node role/status event ordering semantics: MAJOR-13.
 3. Complete language-neutral test vectors and define the conformance harness contract: MAJOR-14.
 4. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability contracts needed for deployed interoperability.
