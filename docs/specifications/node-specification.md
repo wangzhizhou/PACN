@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.8
+- Version: 0.1.9
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -298,10 +298,11 @@ namespace   = "pacn" / reverse-domain
 reverse-domain = label "." label *("." label)
 local-name  = segment *("." segment)
 segment     = lowercase-letter *(lowercase-letter / digit / "-" / "_")
-label       = lowercase-letter-or-digit *(lowercase-letter-or-digit / "-")
+label       = alnum / (alnum *(alnum / "-") alnum)
+alnum       = lowercase-letter / digit
 ```
 
-Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved for the five core roles in this specification. Extension namespaces MUST use a reverse-domain name controlled by the defining authority or explicitly delegated by that authority. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime.
+Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved for the five core roles in this specification. Extension namespaces MUST use a reverse-domain name controlled by the defining authority or explicitly delegated by that authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
 
 The identifier strings above are stable protocol identifiers. Implementations MUST compare and exchange these identifiers as exact, case-sensitive values and MUST NOT derive them from localized display names. A future specification may define an explicit, versioned identifier migration, but implementations MUST NOT silently rename or reinterpret an existing core identifier.
 
@@ -436,7 +437,7 @@ A Capability record MUST be attributable to a Node identity, but the Capability 
 
 ## 15. Conformance requirements
 
-An implementation claiming conformance to PACN-NODE 0.1.8 MUST:
+An implementation claiming conformance to PACN-NODE 0.1.9 MUST:
 
 1. Implement the applicable normative requirements in this document.
 2. Publish or provide its supported Node Specification version.
