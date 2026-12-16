@@ -8,9 +8,9 @@ This directory contains the normative protocol contracts for independent PACN im
 
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
-| [Node](node-specification.md) | 0.1.8 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
-| [Capability](capability-specification.md) | 0.1.2 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
-| [Task](task-specification.md) | 0.1.2 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
+| [Node](node-specification.md) | 0.1.9 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
+| [Capability](capability-specification.md) | 0.1.4 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
+| [Task](task-specification.md) | 0.1.3 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
 
 ## Dependency and authority
 
@@ -52,6 +52,10 @@ The dependency order expresses semantic prerequisites; cross-cutting security re
 No specification requires a programming language, database, serialization format, transport, API framework, operating system, container runtime, or deployment topology. Any future machine-readable schema or protocol binding is subordinate to the normative semantics here.
 
 Independent implementations must demonstrate conformance through externally observable behavior and interoperability tests. Passing private unit tests of one reference implementation is insufficient.
+
+## Initial semantic vectors
+
+[Core semantic conformance vectors](../conformance/core-semantic-test-vectors.md) provide language-neutral examples for shared identifiers, Capability predicate/freshness evaluation, and Task Attempt transitions. They are Draft fixtures, not yet the complete accepted conformance suite.
 
 ## Review status and acceptance
 
