@@ -519,7 +519,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-048 | Definition version token is empty, contains whitespace, or exceeds 128 ASCII characters | Token is rejected; no normalization occurs |
 | CAP-CONF-049 | Same capability ID and definition version are published with different value/operator semantics | Conflicting definition is rejected; semantic changes require a new version |
 | CAP-CONF-050 | Requirement pins version 1.2 while assertion carries version 1.3 | Matching is indeterminate unless an explicit future compatibility extension applies |
-| CAP-CONF-051 | Evaluator does not support the required definition version | Requirement returns invalid_requirement/unsupported mandatory semantics |
+| CAP-CONF-051 | Evaluate a requirement using a capability definition version the evaluator does not support | Matching returns `invalid_requirement` as required by CAP-REQ-094; it does not return `unsupported_contract` or `indeterminate` |
 | CAP-CONF-052 | Assertions for versions 1.2 and 1.3 coexist for the same Node and capability ID | They remain distinct and are not silently merged |
 | CAP-CONF-053 | Two implementations compare opaque versions 1.10 and 1.9 | Neither infers ordering; exact identity and explicit compatibility rules govern |
 | CAP-CONF-054 | An extension declares compatibility for one exact pair of versions | Only that pair and the declared semantics are accepted; no neighboring version is inferred |
