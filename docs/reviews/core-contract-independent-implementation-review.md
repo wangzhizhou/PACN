@@ -154,9 +154,9 @@ These are proposed normative semantics in a Draft revision. The owner must revie
 
 ## 3.3 Remaining independent-implementation blockers
 
-The remaining conformance gate is **MAJOR-14 — Full fixture coverage and execution**. The [Conformance Harness Specification](../conformance/conformance-harness-specification.md) defines package structure, test adapter operations, runner behavior, profile claims, result reporting, and the distinction between semantic and pairwise interoperability testing. The current vector package is v1.3.0 with 181 human-readable vectors; all 366 normative requirements have at least one vector reference (100% reference coverage). This does not mean every requirement is exhaustively tested or that any vector has been executed. The [requirement coverage matrix](../conformance/requirement-coverage-matrix.md) records requirement-to-scenario and requirement-to-vector references. Full conformance remains incomplete until mandatory requirements have executable fixtures and the adapter/runner are implemented and tested.
+The remaining conformance gate is **MAJOR-14 — Full fixture coverage and execution**. The [Conformance Harness Specification](../conformance/conformance-harness-specification.md) defines package structure, test adapter operations, runner behavior, profile claims, result reporting, and the distinction between semantic and pairwise interoperability testing. As of 2026-12-17, the vector package contains 187 human-readable vectors and references all 372 normative requirements. This is requirement-reference coverage, not executable fixture coverage or an execution result. The [requirement coverage matrix](../conformance/requirement-coverage-matrix.md) records requirement-to-scenario and requirement-to-vector references. Full conformance remains incomplete until MVP MUST requirements have executable fixtures and the adapter/runner are implemented and tested.
 
-The three core contracts are still **not yet ready for end-to-end independent interoperability implementation**. Security, Communication, Execution, Artifact, Scheduling, and Observability contracts remain necessary for a complete deployed PACN interaction.
+The core contracts are **not yet ready for end-to-end independent interoperability implementation**. The five MVP system contracts—Security, Scheduling, Execution, Communication and Artifact—remain necessary. Observability stays minimal and embedded in those contracts; it is not a separate MVP specification.
 
 
 ## 3.4 Follow-up review — canonical Task event ordering
@@ -232,9 +232,10 @@ MAJOR-14 is therefore partially resolved as a design contract. Full conformance 
 
 ## 4. Suggested order of closure
 
-1. Expand executable semantic fixtures to cover all mandatory requirements and validate the test adapter/runner against independent implementations.
-2. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability specifications required for deployed interoperability.
-3. Define and run pairwise interoperability fixtures after the Communication Specification is accepted; only then evaluate implementation readiness.
+1. Complete the core-contract cross-specification review and obtain explicit owner acceptance of Node, Capability, Task and Common Error Model.
+2. Draft only the five MVP system contracts: Security, Scheduling, Execution, Communication and Artifact. Keep Observability embedded and defer non-MVP concerns.
+3. Define executable MVP fixtures and the smallest runner/adapter contract after the normative system contracts and common profile are stable.
+4. Run pairwise interoperability fixtures against two independently developed implementations only after the Communication and other required system contracts are accepted.
 
 ## 5. Independent implementation readiness gates
 
