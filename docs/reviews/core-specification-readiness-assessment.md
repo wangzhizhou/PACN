@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.4
+- Version: 0.1.5
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -18,7 +18,7 @@ This assessment does not reject the designs. It separates what is already specif
 |---|---|---|---|
 | Node v0.1.13 | L1 candidate; targeted closure review required | Not demonstrated | Pending |
 | Capability v0.1.8 | L1 candidate; targeted test-precision review required | Not demonstrated | Pending |
-| Task v0.1.10 | L1 candidate; targeted profile-boundary review required | Not demonstrated | Pending |
+| Task v0.1.11 | L1 candidate; targeted profile-boundary review required | Not demonstrated | Pending |
 | Common Error Model v0.1.2 | L1 candidate; mapping precision review required | Not demonstrated | Pending |
 
 No Specification is promoted to L1 or L2 by this assessment. The L1 candidate label means the document has the expected design structure and coherent semantics in the reviewed areas; it is not a formal level award.
@@ -36,7 +36,7 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 | Runtime implementation conformance runs | 0 |
 | Independent implementation pairs tested | 0 |
 
-The matrix proves reference traceability only. The 189 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
+The matrix proves reference traceability only. The 194 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
 
 ## 3. Six-dimension assessment
 
@@ -149,7 +149,7 @@ A separate aggregate-state audit found that Task exposed an `assigned` state but
 
 ## 6. Minimal closure plan
 
-1. Audit the existing 213 scenarios against the scenario-quality checklist. Do not rewrite scenarios that are already objective.
+1. Audit the existing 218 scenarios against the scenario-quality checklist. Do not rewrite scenarios that are already objective.
 2. Audit semantic vectors only for high-risk rules: identity/revocation, capability freshness/matching, task races/claims/recovery, error precedence, and cross-contract authority.
 3. Record only concrete gaps as findings. Do not create new requirements merely to make counts larger.
 4. Close the minimum profile decisions needed for the single-domain MVP; keep catalogue choices, wire encoding, database, transport, and deployment details out of core Specifications unless they change observable semantics.
@@ -159,9 +159,9 @@ A separate aggregate-state audit found that Task exposed an `assigned` state but
 ## 7. Explicit non-claims
 
 This review does not claim:
-- 376 requirements have been independently validated.
-- 217 scenarios are all sufficiently precise.
-- 193 human-readable vectors have not been executed as fixtures.
+- 377 requirements have been independently validated.
+- 218 scenarios are all sufficiently precise.
+- 194 human-readable vectors have not been executed as fixtures.
 - Any implementation conforms.
 - Any two implementations interoperate.
 - The four core Specifications are Accepted.
