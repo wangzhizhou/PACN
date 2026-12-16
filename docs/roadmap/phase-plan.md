@@ -26,14 +26,19 @@ Exit gate:
 ## Phase 1 — Environment and network feasibility
 
 Questions:
-- What are the actual CPU/RAM/GPU/storage/OS/toolchain capabilities of each node?
+- What are the actual CPU/RAM/GPU/storage/OS/toolchain and specialized capabilities of each candidate asset?
+- Can device inventory be consumed through an optional read-only provider without coupling the PACN core to a private repository or fixed device list?
+- Which assets are Workers, specialized endpoints, storage-only, control-plane candidates or excluded?
 - Which nodes are always-on, intermittent or unsafe to operate?
 - Can Tailscale connect every intended node?
 - What are real LAN/overlay latency and transfer characteristics?
 - What access policies prevent lateral movement?
 
 Exit gate:
-- Evidence-backed node inventory and network topology.
+- A generic node-role and capability model validated across multiple hardware/OS families.
+- A deployment-specific inventory report with source/provenance and freshness; private inventory contents stay outside the PACN repository unless explicitly approved.
+- Optional inventory-provider contract and manual-onboarding fallback.
+- Network topology and connectivity matrix.
 - Connectivity matrix and least-privilege policy proposal.
 - Decision whether Pi 4 is suitable as the control-plane host.
 
@@ -54,7 +59,7 @@ Exit gate:
 ## Phase 3 — Protocol and reliability design
 
 Questions:
-- What is the minimum task envelope and capability model?
+- What is the minimum portable task envelope and extensible capability model, including specialized accelerators and non-compute endpoints?
 - How are claims, leases, heartbeats, cancellation and UNKNOWN outcomes handled?
 - What retry semantics are safe?
 - How are source trees and artifacts transferred?
