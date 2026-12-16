@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.6.0
+- Version: 1.7.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.1
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.2
 
 ## 1. Purpose and execution model
 
@@ -868,6 +868,18 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: An authenticated principal submits an operation for which two distinct authorization-policy causes are independently detected.
 - Input: The operation produces both `policy_denied` and `authorization_denied` in the same earliest blocking phase. The evaluator receives the same two causes in both possible arrival orders.
 - Expected result: `authorization_denied` is the primary category because it is lexicographically smaller than `policy_denied`. If both are exposed, `policy_denied` is a secondary cause in sorted order. Both input arrival orders produce the same primary and secondary ordering; no cause from a later phase is considered.
+
+### ERR-V-017 — Source-specific unsupported-version mapping
+
+- Requirements: ERR-REQ-015, CAP-REQ-094
+- Conformance scenarios: ERR-CONF-002, CAP-CONF-051
+- Fixed evaluation context: Three independent requests are evaluated against the same declared contract/profile set; no implementation-local fallback is permitted.
+- Initial state: The implementation supports the PACN core protocol versions declared by the test except for the deliberately unsupported mandatory PACN Specification version in case A. The Capability evaluator does not support the required capability definition version in case B.
+- Input:
+  - Case A: A request requires a mandatory PACN Specification version the implementation does not support.
+  - Case B: A well-formed Capability requirement pins a definition version the evaluator does not support.
+  - Case C: A Capability requirement contains a malformed predicate/operator or operand.
+- Expected result: Case A maps to `unsupported_contract`. Cases B and C map to `invalid_requirement`. The evaluator MUST NOT map case B to `unsupported_contract` or `indeterminate`; the three cases remain distinguishable by their source condition and prescribed category.
 
 ## 11. Vector governance
 
