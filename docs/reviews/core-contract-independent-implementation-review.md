@@ -140,7 +140,7 @@ The next implementation-blocking Task gaps have been addressed in Task v0.1.4 Dr
 - **MAJOR-08 (multi-attempt aggregation):** default sequential execution is now explicit. Concurrent attempts require a versioned task-class declaration of bounded concurrency, side-effect safety, and deterministic aggregation. A success cannot hide an unresolved attempt unless the class contract proves the aggregate safe.
 - **MAJOR-09 (lost-attempt reconciliation):** a lost Attempt remains an immutable `lost` record. Resolution is represented by append-only Reconciliation Records with explicit outcomes, authority, evidence, side-effect certainty, and supersession history. The logical Task state is derived from all attempts and accepted reconciliation records.
 - Task state transitions now permit `unknown → queued` only when an accepted reconciliation establishes retry safety and the retry policy permits another attempt.
-- Added TASK-REQ-115–123, TASK-CONF-055–062, and semantic vectors TASK-V-009–016.
+- Added TASK-REQ-115–124, TASK-CONF-055–064, and semantic vectors TASK-V-009–018. Aggregate-state precedence is explicit for overlapping active, unresolved, cancellation, and timeout conditions.
 - Removed a duplicate traceability row for TASK-REQ-101 and split the requirement range so every Task requirement has one unambiguous traceability entry.
 
 These are proposed normative semantics in a Draft revision. The owner must review them before acceptance.
