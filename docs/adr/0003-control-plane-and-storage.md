@@ -16,7 +16,7 @@ Candidate V1 stack:
 - A background scheduler within the control plane initially.
 - Worker polling rather than requiring a message broker.
 
-Raspberry Pi 4 is the preferred candidate host, not yet approved. Validate actual memory, storage medium, reliability, power and backup/restore. SQLite must not be hosted on an SMB/NFS share.
+No hardware model is preferred by the PACN product architecture. Each deployment selects a control-plane host from its own inventory using explicit criteria: supported OS/runtime, sufficient memory and CPU headroom, durable local storage, stable power/network, security posture, maintainability and tested backup/restore. A small SBC may be suitable for low-volume use, while a desktop, mini-PC or cloud VM may be more appropriate in other deployments. SQLite must not be hosted on an SMB/NFS share.
 
 ## Consequences
 
@@ -36,4 +36,5 @@ Trade-offs:
 - Test concurrent API and Worker polling patterns.
 - Test process restart, power-loss recovery assumptions and backup restore.
 - Decide WAL mode, busy timeout, transaction boundaries and backup procedure.
-- Confirm Pi 4 storage health and write endurance.
+- Confirm the selected deployment host's local storage health and write endurance.
+- Compare at least two plausible host classes so the recommendation does not become a model-specific product assumption.
