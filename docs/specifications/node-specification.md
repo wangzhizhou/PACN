@@ -6,7 +6,7 @@
 - Document class: Normative draft
 - Date: 2026-12-16
 - Depends on: Design Foundation v1.0
-- Related specifications: Capability Specification v0.1.4 Draft; Task Specification v0.1.3 Draft
+- Related specifications: Capability Specification v0.1.7 Draft; Task Specification v0.1.8 Draft
 
 > This document is a reviewable design draft. It does not authorize runtime implementation and does not freeze a wire format, schema language, transport, database, operating system, or implementation technology. Normative requirements below are proposed for owner review; they become binding only after explicit acceptance.
 
