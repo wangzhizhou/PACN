@@ -2,7 +2,7 @@
 
 This directory contains the normative protocol contracts for independent PACN implementations.
 
-**Current status:** Node, Capability, Task, and the shared Common Error Model are Draft and are not yet accepted. They are review baselines, not authorization to implement runtime services.
+**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
 
 ## Core specifications
 
@@ -13,6 +13,18 @@ This directory contains the normative protocol contracts for independent PACN im
 | [Task](task-specification.md) | 0.1.9 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
 | [Common Error Model](common-error-model.md) | 0.1.0 | Draft | Shared error categories, validation phases, and primary/secondary cause semantics |
 
+## Required MVP system specifications
+
+The following contracts are required by the proposed MVP scope. They are not yet published or accepted:
+
+1. Security — principals, authentication, authorization, credentials, revocation and audit.
+2. Scheduling — eligibility, deterministic placement, admission limits and Claim/Lease authority integration.
+3. Execution — Executor catalogue, validation, isolation, resource limits and recovery.
+4. Communication — message semantics, identity binding, compatibility, integrity and replay/duplicate handling.
+5. Artifact — artifact references, integrity, access control, transfer and retention.
+
+Observability requirements remain deliberately minimal and are embedded in the relevant contracts. Agent integration is a generic client boundary, not a required framework-specific system contract.
+
 ## Conformance specifications
 
 | Specification | Version | Status | Responsibility |
@@ -20,59 +32,43 @@ This directory contains the normative protocol contracts for independent PACN im
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
 | [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.10 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
+[Core semantic conformance vectors v1.4.0](../conformance/core-semantic-test-vectors.md) currently contains 187 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
+
 ## Dependency and authority
 
-```text
 Design Foundation v1.0 (Accepted)
-             |
-             v
-      Node Specification
-             |
-             v
-   Capability Specification
-             |
-             v
-      Task Specification
-             |
-             v
- System Specifications (Security, Scheduling, Execution,
- Communication, Artifact, Observability)
-             |
-             v
- Conformance and Interoperability Specifications
-```
+→ Node / Capability / Task / Common Error Model
+→ Security / Scheduling / Execution / Communication / Artifact
+→ Executable Conformance
+→ Independent Interoperability
 
-The dependency order expresses semantic prerequisites; cross-cutting security review applies to all three specifications. The specifications are mutually consistent contracts, not three independent silos.
+The sequence expresses semantic dependencies. Security review is cross-cutting. Specifications define portable behavior; architecture and deployment profiles must not override them.
 
 ## Contract boundaries
 
-- **Node** is authoritative for domain-scoped Node identity, assigned roles, administrative lifecycle and scoped operational observations.
-- **Capability** is authoritative for capability identifiers, value semantics, provenance, freshness and matching outcomes. Capability claims never grant authority.
-- **Task** is authoritative for logical task identity, submission semantics, attempts, claims, state transitions, retry safety, cancellation, errors and results.
-- **Security** will define principal taxonomy, authentication, credential lifecycle and authorization decisions. These core specifications reference those decisions without inventing a competing security model.
-- **Scheduling** will define candidate selection and ranking. Capability match and Node eligibility are inputs, not scheduling algorithms.
-- **Execution** will define executor catalogues, isolation and enforcement mechanisms. Task contracts declare requirements and observable outcomes.
-- **Communication** will bind these semantics to message exchange, version negotiation and replay protection without changing their meaning.
-- **Artifact** will define artifact storage, transfer, access, integrity and retention.
+- Node defines domain-scoped Node identity, assigned roles, administrative lifecycle and scoped operational observations.
+- Capability defines identifiers, value semantics, provenance, freshness and matching outcomes. Capability claims never grant authority.
+- Task defines logical task identity, submission semantics, attempts, claims/leases, state transitions, retry safety, cancellation, errors and results.
+- Security defines principal taxonomy, authentication, credential lifecycle and authorization decisions.
+- Scheduling defines candidate selection and ranking. Capability match and Node eligibility are inputs, not scheduling algorithms.
+- Execution defines executor catalogues, isolation and enforcement mechanisms. Task contracts declare requirements and observable outcomes.
+- Communication binds semantics to message exchange, version negotiation and replay protection without changing their meaning.
+- Artifact defines artifact storage, transfer, access, integrity and retention.
 
 ## Implementation independence
 
-No specification requires a programming language, database, serialization format, transport, API framework, operating system, container runtime, or deployment topology. Any future machine-readable schema or protocol binding is subordinate to the normative semantics here.
+No specification requires a programming language, database, serialization format, transport, API framework, operating system, container runtime or deployment topology. Any future machine-readable schema or protocol binding is subordinate to normative semantics.
 
 Independent implementations must demonstrate conformance through externally observable behavior and interoperability tests. Passing private unit tests of one reference implementation is insufficient.
 
-## Initial semantic vectors
+## Active adversarial review
 
-[Core semantic conformance vectors v1.4.0](../conformance/core-semantic-test-vectors.md) provide 187 human-readable language-neutral cases across the current Node, Capability, Task, and Common Error Model drafts, including Claim/Lease expiry and renewal races. They are review vectors, not machine-executable fixtures or proof of implementation conformance. They are Draft fixtures, not yet the complete accepted conformance suite.
+[Claim, Worker Recovery, and External Resource Fencing Review](../reviews/claim-recovery-and-external-fencing-review.md) records cross-domain authority, partition recovery and downstream resource-fencing gaps. These are handled within the relevant future system contracts; they do not silently expand the MVP into federation or universal external fencing.
 
-## Active adversarial design review
+## Review and acceptance
 
-[Claim, Worker Recovery, and External Resource Fencing Review](../reviews/claim-recovery-and-external-fencing-review.md) records the current cross-domain authority, partition recovery, and downstream resource-fencing gaps. These are follow-up system-contract topics; they do not silently extend the current Task lease contract.
-
-## Review status and acceptance
-
-- Draft requirements are proposals until the project owner explicitly accepts the relevant specification.
-- Acceptance of individual design decisions does not accept an entire specification.
-- A specification may not be treated as stable implementation authority while unresolved ambiguity blocks independent implementations.
-- Requirement IDs and conformance scenario IDs are stable review references; revisions must preserve traceability.
+- Draft requirements are proposals until explicitly accepted by the project owner.
+- Acceptance of an individual design decision does not accept an entire specification.
+- A specification is not stable implementation authority while unresolved ambiguity blocks independent implementations.
+- Requirement and scenario IDs are stable review references; revisions must preserve traceability.
 - Runtime implementation, device/network changes and technical spikes require separate authorization.
