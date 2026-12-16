@@ -284,3 +284,16 @@ Six human-readable vectors TASK-V-051–056 and six conformance scenarios TASK-C
 
 The concrete Claim Authority and time/ordering mechanism remain Scheduling-profile decisions. This is intentional implementation freedom, not an unresolved semantic ambiguity. No Runtime, Runner, Adapter, service, device, or network change was made.
 
+
+
+## 3.12 Cross-domain authority, Worker recovery, and external resource fencing — 2026-12-17
+
+The follow-up design review is recorded in [Claim, Worker Recovery, and External Resource Fencing Review](claim-recovery-and-external-fencing-review.md).
+
+The review identifies three distinct authority/enforcement boundaries that must not be collapsed:
+
+- **Administrative-domain authority:** the current core contracts scope Node, Task, Attempt, and Claim references to a domain. They do not define federation or cross-domain delegation. A remote domain MUST NOT be assumed to share the home domain's Claim Authority or authorization state.
+- **Worker process recovery:** lease expiry, Node revocation, and rejection of stale Attempt events protect control-plane state; none proves that an isolated executor process has terminated. Execution lifecycle and containment evidence belong to the Execution contract.
+- **External resource fencing:** a per-Attempt Claim Generation is not automatically a fencing token understood by a storage system, device, deployment target, or other external resource. A resource can reject stale operations only when its enforcement point validates and atomically remembers an appropriately scoped fencing value.
+
+No new normative Task requirements are introduced in this review. The current Task semantics remain unchanged. The follow-up system specifications must define the missing contracts before PACN can claim safe cross-domain execution or end-to-end fencing for side-effecting tasks.
