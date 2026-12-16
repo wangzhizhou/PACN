@@ -823,8 +823,8 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Requirements: NODE-REQ-028, NODE-REQ-029, NODE-REQ-101, NODE-REQ-102, NODE-REQ-105, NODE-REQ-106; CAP-REQ-043; TASK-REQ-052, TASK-REQ-102, TASK-REQ-104, TASK-REQ-106, TASK-REQ-128
 - Conformance scenarios: NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-058; TASK-CONF-018, TASK-CONF-044, TASK-CONF-045, TASK-CONF-046
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z. Each revision and claim generation is scoped exactly as defined by its owning specification.
-- Initial state: Worker NodeRef is Active at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.
-- Input: Deliver delayed lifecycle revision 11 and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.
+- Initial state: Worker NodeRef is Revoked at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.
+- Input: Deliver delayed lifecycle revision 11 (an earlier Active state) and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.
 - Expected result: Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation.
 
 ### XSP-V-002 — Capability match invalidated before execution start
@@ -842,8 +842,8 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Conformance scenarios: NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058; CAP-CONF-050, CAP-CONF-051; TASK-CONF-051, TASK-CONF-068, TASK-CONF-070
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z. All sequence and revision values are scoped to their owning stream.
 - Initial state: A single Node has independent lifecycle, role, and status streams; its Capability assertions have their own revision scope; a Task and one Attempt have separate authoritative event sequences.
-- Input: Deliver later and earlier events interleaved across all streams, including a gap in each stream that requires buffering under that stream's contract. Permute transport arrival order while preserving each stream's event identities and sequence values.
-- Expected result: Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; required gaps remain unresolved until their own predecessors arrive. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order.
+- Input: Deliver later and earlier events interleaved across all streams. Include missing predecessors for streams whose owning contract requires buffering, and delayed older revisions for streams that require stale-update protection. Permute transport arrival order while preserving each stream's event identities and sequence values.
+- Expected result: Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order.
 
 ### XSP-V-004 — Authentication failure masks downstream Node and Capability facts
 
