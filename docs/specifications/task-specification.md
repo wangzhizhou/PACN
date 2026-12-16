@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.11
+- Version: 0.1.12
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -228,11 +228,11 @@ Allowed logical transitions:
 
 - submitted → queued | rejected
 - queued → assigned | cancel_requested | expired
-- assigned → queued | running | cancel_requested | unknown
+- assigned → queued | running | failed | cancel_requested | unknown
 - running → succeeded | failed | cancel_requested | timed_out | unknown
 - cancel_requested → cancelled | succeeded | failed | timed_out | unknown
-- unknown → queued | succeeded | failed | cancelled | manual_review
-- manual_review → queued | succeeded | failed | cancelled (only through an authorized, auditable resolution)
+- unknown → queued | succeeded | failed | cancelled | timed_out | manual_review
+- manual_review → queued | succeeded | failed | cancelled | timed_out (only through an authorized, auditable resolution)
 
 Terminal states MUST NOT transition to a different terminal state. A new execution after a terminal result requires a new Task, linked by an explicit relationship if needed.
 
@@ -302,20 +302,23 @@ The logical Task state is an aggregate over its attempts and accepted reconcilia
 
 | Task state | Required aggregate condition |
 |---|---|
-| cancel_requested | Cancellation has been accepted but all relevant Attempts are not yet confirmed stopped or reconciled |\n| running | At least one Attempt may currently be executing |
-| assigned | At least one current Attempt is created, claimed, or preparing; no Attempt may be executing and no Attempt is unresolved |
-| unknown | At least one Attempt has unresolved execution or side-effect uncertainty and no stronger safe aggregate outcome is established |
+| cancel_requested | Cancellation has been accepted but all relevant Attempts are not yet confirmed stopped or reconciled |
+| running | At least one Attempt remains in the `running` state with no authoritative terminal outcome accepted |
+| assigned | At least one current Attempt is `created`, `claimed`, or `preparing`; no Attempt is `running` or unresolved |
+| unknown | No Attempt remains in `running`, and at least one Attempt is `lost` or otherwise has unresolved execution or side-effect uncertainty |
 | succeeded | A valid success satisfies the task-class result contract, and no other Attempt remains unresolved in a way that could invalidate the result or violate side-effect policy |
 | failed | No Attempt is active or unresolved, no retry remains authorized, and the Task has a definitive unsuccessful outcome |
 | cancelled | Cancellation is confirmed for every Attempt that could still execute; no unresolved Attempt may still produce effects |
 | queued | No Attempt is active or unresolved in a way that blocks retry, and another Attempt is permitted by the retry policy |
-| timed_out | The deadline or enforced limit has a known outcome and no Attempt remains active or unresolved |\n| expired | The Task expired before any Attempt began |\n| manual_review | Conflicting evidence or policy makes automated aggregation unsafe |
+| timed_out | The deadline or enforced limit has a known outcome and no Attempt remains active or unresolved |
+| expired | The Task expired before any Attempt began |
+| manual_review | Conflicting evidence or policy makes automated aggregation unsafe |
 
 For a Task with concurrent Attempts, a successful Attempt MUST NOT by itself make the Task succeeded while another Attempt remains unresolved, unless the task-class definition explicitly defines an aggregation rule that proves the unresolved Attempt cannot invalidate the Task outcome or violate its side-effect contract. A task class that permits concurrent attempts MUST define how partial success, duplicate effects, cancellation, and conflicting results are aggregated.
 
 A Task MUST NOT become cancelled merely because a cancellation request was accepted. All Attempts that could still execute MUST be confirmed stopped or otherwise safely reconciled. A Task MUST NOT become failed, succeeded, or timed_out while unresolved side effects could invalidate that outcome, except where an explicit task-class aggregation contract defines a safe result.
 
-When aggregate conditions overlap, implementations MUST apply this precedence: manual_review for conflicting evidence; cancel_requested while an accepted cancellation remains unresolved; running while any Attempt may still be executing; unknown when no Attempt may be executing but at least one Attempt remains unresolved; assigned when at least one current Attempt is in created, claimed, or preparing and no higher-precedence condition applies; queued only when no current Attempt is active or unresolved and retry is permitted. A Task may become timed_out only when the deadline/limit outcome is known and no Attempt remains active or unresolved; expired applies only before any Attempt begins.
+When aggregate conditions overlap, implementations MUST apply this precedence: manual_review for conflicting evidence; cancel_requested while an accepted cancellation remains unresolved; running while at least one Attempt remains in the `running` state; unknown when no Attempt remains in `running` but at least one Attempt is lost or unresolved; assigned when at least one current Attempt is in `created`, `claimed`, or `preparing` and no higher-precedence condition applies; queued only when no current Attempt is active or unresolved and retry is permitted. A lost Attempt is not counted as `running` merely because its process may still be executing; that uncertainty is represented by Task state `unknown` unless another Attempt remains `running`. A Task may become timed_out only when the deadline/limit outcome is known and no Attempt remains active or unresolved; expired applies only before any Attempt begins.
 
 ### 7.5 Attempt event ordering and cancellation/completion races
 
@@ -351,7 +354,7 @@ Each Attempt's accepted Reconciliation Records MUST form one linear append-only 
 
 A record ID and its sequence MUST each be unique within the Attempt. Redelivery of the same record ID with identical semantic content MUST be idempotent and MUST NOT append another record. Reuse of a record ID with different semantic content, or reuse of a sequence for a different record, MUST be surfaced as a conflict and MUST NOT alter the accepted chain. The semantic content comparison MUST include the Task/Attempt/Worker/claim references, authority, outcome, side-effect certainty, evidence references, and supersession reference; transport-only metadata and delivery timestamps are excluded.
 
-A `confirmed_not_started` outcome requires authoritative evidence that the executor never started and no task side effect occurred. A `confirmed_succeeded`, `confirmed_failed`, or `confirmed_cancelled` outcome requires evidence sufficient for the task-class result contract. If evidence conflicts or is insufficient, the outcome MUST remain `unresolved` and the Task MUST remain `unknown` or enter `manual_review`. A late Worker event, including one from an expired or superseded claim, is evidence only; it MUST NOT directly replace an accepted reconciliation outcome. Any changed conclusion MUST be recorded through a valid superseding record with additional or corrected evidence.
+A `confirmed_not_started` outcome requires authoritative evidence that the executor never started and no task side effect occurred. A `confirmed_timed_out` outcome requires authoritative evidence that the declared execution time limit was enforced and the executor stopped, plus evidence sufficient for the task-class result and side-effect certainty contract. A `confirmed_succeeded`, `confirmed_failed`, or `confirmed_cancelled` outcome requires evidence sufficient for the task-class result contract. If evidence conflicts or is insufficient, the outcome MUST remain `unresolved` and the Task MUST remain `unknown` or enter `manual_review`. A late Worker event, including one from an expired or superseded claim, is evidence only; it MUST NOT directly replace an accepted reconciliation outcome. Any changed conclusion MUST be recorded through a valid superseding record with additional or corrected evidence.
 
 A reconciled Attempt remains `lost`; its effective outcome is obtained from the single latest accepted record in the ordered chain. A Task MAY transition from `unknown` to `queued` only when that effective record establishes that retry is safe and the current retry policy permits another Attempt. A Task MAY transition to a final state only when the aggregate conditions in Section 7.4 are satisfied.
 
@@ -573,13 +576,13 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-120** A Reconciliation Record MUST identify the Task, Attempt, Worker Node, claim generation, reconciliation authority, decision time, outcome, side-effect certainty, and supporting evidence references.
 
-**TASK-REQ-121** Reconciliation outcomes MUST use the defined values `confirmed_succeeded`, `confirmed_failed`, `confirmed_cancelled`, `confirmed_not_started`, or `unresolved`; `confirmed_not_started` MUST be supported by authoritative evidence that execution and task side effects did not start.
+**TASK-REQ-121** Reconciliation outcomes MUST use the defined values `confirmed_succeeded`, `confirmed_failed`, `confirmed_cancelled`, `confirmed_timed_out`, `confirmed_not_started`, or `unresolved`; `confirmed_not_started` MUST be supported by authoritative evidence that execution and task side effects did not start. `confirmed_timed_out` MUST be supported by authoritative evidence that the declared execution time limit was enforced, the executor stopped, and the task-class result contract's outcome and side-effect certainty requirements are satisfied.
 
 **TASK-REQ-122** Reconciliation Records MUST be append-only; a superseding record MUST identify the prior record, issuing authority, reason, and additional or corrected evidence.
 
 **TASK-REQ-123** A Task MAY transition from unknown to queued only when an accepted Reconciliation Record establishes that retry is safe and the current retry policy permits another Attempt; unresolved or contradictory evidence MUST keep the Task unknown or require manual review.
 
-**TASK-REQ-124** Implementations MUST apply the aggregate-state precedence and terminal-state evidence rules in Section 7.4 consistently; an active Attempt with another unresolved Attempt keeps the Task running but blocks terminal success/failure/cancellation/timeout, while no active Attempt plus unresolved evidence yields unknown unless manual_review or cancel_requested takes precedence.
+**TASK-REQ-124** Implementations MUST apply the aggregate-state precedence and terminal-state evidence rules in Section 7.4 consistently. An Attempt in `running` keeps the Task running even if another Attempt is lost or unresolved, but blocks terminal success/failure/cancellation/timeout unless the task-class aggregation contract proves safety. If no Attempt remains in `running` and any Attempt is lost or unresolved, the Task is unknown unless manual_review or cancel_requested takes precedence. Attempts in `created`, `claimed`, or `preparing` yield assigned only when no unresolved Attempt or higher-precedence state applies.
 
 **TASK-REQ-125** Every protocol-visible Attempt event MUST carry a stable event ID and a contiguous, monotonically increasing Attempt-local sequence; consumers MUST buffer out-of-order events and MUST NOT apply an event while a preceding sequence value is missing.
 
@@ -760,6 +763,9 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-091 | Two superseding records concurrently name the same prior effective record | At most one append advances the chain; the other is rejected as stale, and no branched history or last-write-wins outcome is created |
 | TASK-CONF-092 | A late Worker event contradicts an accepted reconciliation outcome | The event is retained as evidence only; the accepted outcome changes only through an authorized superseding record with additional or corrected evidence |
 | TASK-CONF-093 | A current Attempt is created, claimed, or preparing but its Executor has not started | Task aggregate state is assigned; it changes to running only when execution may be occurring and does not remain queued |
+| TASK-CONF-094 | One Attempt is lost and unresolved, with no Attempt in running; compare with a second Attempt in running | Lost-only uncertainty yields unknown; a separate Attempt in running keeps the Task running while blocking terminalization |
+| TASK-CONF-095 | All Attempts have definitive pre-execution rejection and retry is exhausted | Task transitions from assigned to failed; it does not remain assigned or become unknown |
+| TASK-CONF-096 | A lost Attempt is later proven to have ended through an enforced execution timeout | An accepted confirmed_timed_out reconciliation outcome permits Task timed_out only after all Attempts are terminal and no unresolved evidence remains |
 
 
 ### 15.1 Requirement traceability
