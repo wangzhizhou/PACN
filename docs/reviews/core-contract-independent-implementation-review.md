@@ -1,7 +1,7 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.4
+- Version: 0.1.5
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
 - Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
@@ -138,7 +138,7 @@ The following direct contradictions have been corrected in the follow-up drafts;
 - BLOCKER-07: Node v0.1.9, Capability v0.1.4 and Task v0.1.3 use the same tightened identifier grammar, including leading/trailing character constraints.
 - BLOCKER-05 and BLOCKER-06: Capability v0.1.4 defines base predicate operators, composition outcomes, decision reference time, and deterministic freshness boundaries. Shared vectors are published in [core-semantic-test-vectors.md](../conformance/core-semantic-test-vectors.md).
 
-The remaining MAJOR findings concern cross-specification error precedence, Node role/status event ordering, and the full conformance harness. Shared identity references and definition-version compatibility have proposed resolutions in current Drafts. Task multi-attempt aggregation, lost-attempt reconciliation, and cancellation/completion ordering have proposed resolutions in Task v0.1.5 Draft. The new vectors are an initial subset, not full conformance.
+The remaining MAJOR findings concern Node role/status event ordering and the full conformance harness. Shared identity references, definition-version compatibility, and error-cause semantics have proposed resolutions in current Drafts. Task multi-attempt aggregation, lost-attempt reconciliation, and cancellation/completion ordering have proposed resolutions in Task v0.1.5 Draft. The new vectors are an initial subset, not full conformance.
 
 ## 3.2 Follow-up review — Task multi-attempt semantics
 
@@ -156,7 +156,6 @@ These are proposed normative semantics in a Draft revision. The owner must revie
 
 The following earlier findings remain open and should be addressed in this order:
 
-1. **MAJOR-11 — Cross-specification error cause model:** define stable semantic causes and primary/secondary cause precedence across Node, Capability, and Task.
 2. **MAJOR-12 — Capability definition version compatibility:** define exact version identity and compatibility declarations without lexical comparison.
 3. **MAJOR-13 — Node role/status event ordering:** define effective ordering and stale-update behavior for role assignment and scoped operational observations.
 4. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
@@ -200,12 +199,23 @@ Capability v0.1.6 and Task v0.1.7 Drafts resolve MAJOR-12 with a deliberately co
 
 These rules define identity and compatibility semantics without mandating a version-control tool, registry implementation, or wire encoding. The owner must review the Draft changes.
 
+## 3.7 Follow-up review — shared error cause model
+
+The new [Common Error Model](../specifications/common-error-model.md) v0.1.0 Draft resolves MAJOR-11 at the semantic-classification level:
+- Defines one shared core category vocabulary across Node, Capability and Task.
+- Separates error categories from Task/Attempt result outcomes.
+- Defines ordered validation phases and deterministic primary/secondary cause selection.
+- Preserves distinct authentication, authorization, policy, Node lifecycle, role, trust, availability, capability, resource, executor, claim, execution and uncertain-outcome causes.
+- Keeps retryability under Task/task-class policy and leaves error envelopes/serialization to Communication.
+- Added ERR-REQ-001–022 and ERR-CONF-001–012; cross-references were added to all three core specifications.
+
+This is a shared normative Draft annex, not a wire protocol. Owner review is still required.
+
 ## 4. Suggested order of closure
 
-1. Unify cross-specification error causes: MAJOR-11.
-2. Define Node role/status event ordering semantics: MAJOR-13.
-3. Complete language-neutral test vectors and define the conformance harness contract: MAJOR-14.
-4. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability contracts needed for deployed interoperability.
+1. Define Node role/status event ordering semantics: MAJOR-13.
+2. Complete language-neutral test vectors and define the conformance harness contract: MAJOR-14.
+3. Complete the remaining Security, Communication, Execution, Artifact, Scheduling and Observability contracts needed for deployed interoperability.
 
 ## 5. Independent implementation readiness gates
 
