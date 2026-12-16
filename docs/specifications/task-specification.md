@@ -303,6 +303,7 @@ The logical Task state is an aggregate over its attempts and accepted reconcilia
 | Task state | Required aggregate condition |
 |---|---|
 | cancel_requested | Cancellation has been accepted but all relevant Attempts are not yet confirmed stopped or reconciled |\n| running | At least one Attempt may currently be executing |
+| assigned | At least one current Attempt is created, claimed, or preparing; no Attempt may be executing and no Attempt is unresolved |
 | unknown | At least one Attempt has unresolved execution or side-effect uncertainty and no stronger safe aggregate outcome is established |
 | succeeded | A valid success satisfies the task-class result contract, and no other Attempt remains unresolved in a way that could invalidate the result or violate side-effect policy |
 | failed | No Attempt is active or unresolved, no retry remains authorized, and the Task has a definitive unsuccessful outcome |
@@ -314,7 +315,7 @@ For a Task with concurrent Attempts, a successful Attempt MUST NOT by itself mak
 
 A Task MUST NOT become cancelled merely because a cancellation request was accepted. All Attempts that could still execute MUST be confirmed stopped or otherwise safely reconciled. A Task MUST NOT become failed, succeeded, or timed_out while unresolved side effects could invalidate that outcome, except where an explicit task-class aggregation contract defines a safe result.
 
-When aggregate conditions overlap, implementations MUST apply this precedence: manual_review for conflicting evidence; cancel_requested while an accepted cancellation remains unresolved; running while any Attempt may still be executing; unknown when no Attempt is active but at least one Attempt remains unresolved; queued only when no active or blocking unresolved Attempt remains and retry is permitted. A Task may become timed_out only when the deadline/limit outcome is known and no Attempt remains active or unresolved; expired applies only before any Attempt begins.
+When aggregate conditions overlap, implementations MUST apply this precedence: manual_review for conflicting evidence; cancel_requested while an accepted cancellation remains unresolved; running while any Attempt may still be executing; unknown when no Attempt may be executing but at least one Attempt remains unresolved; assigned when at least one current Attempt is in created, claimed, or preparing and no higher-precedence condition applies; queued only when no current Attempt is active or unresolved and retry is permitted. A Task may become timed_out only when the deadline/limit outcome is known and no Attempt remains active or unresolved; expired applies only before any Attempt begins.
 
 ### 7.5 Attempt event ordering and cancellation/completion races
 
@@ -635,6 +636,8 @@ The claim lease uses a strict, authority-ordered validity interval. A lease expi
 
 **TASK-REQ-150** A late Worker event MUST NOT directly replace an accepted Reconciliation Record or its effective outcome. Any changed reconciliation conclusion MUST be represented by an authorized superseding record with additional or corrected evidence; unresolved contradictory evidence MUST remain unknown or require manual review.
 
+**TASK-REQ-151** A Task MUST have aggregate state `assigned` when at least one current Attempt is in `created`, `claimed`, or `preparing`, no Attempt may currently be executing, no Attempt is unresolved, and no higher-precedence aggregate state applies. It MUST NOT remain `queued` while such a current pre-execution Attempt exists.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
@@ -756,6 +759,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-090 | A reconciliation record is redelivered identically, then its ID or sequence is reused with different semantic content | Identical redelivery is idempotent; conflicting ID/sequence reuse is rejected and does not alter the accepted history |
 | TASK-CONF-091 | Two superseding records concurrently name the same prior effective record | At most one append advances the chain; the other is rejected as stale, and no branched history or last-write-wins outcome is created |
 | TASK-CONF-092 | A late Worker event contradicts an accepted reconciliation outcome | The event is retained as evidence only; the accepted outcome changes only through an authorized superseding record with additional or corrected evidence |
+| TASK-CONF-093 | A current Attempt is created, claimed, or preparing but its Executor has not started | Task aggregate state is assigned; it changes to running only when execution may be occurring and does not remain queued |
 
 
 ### 15.1 Requirement traceability
@@ -789,6 +793,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-140 | TASK-CONF-081, 082 |
 | TASK-REQ-141–146 | TASK-CONF-083–088 |
 | TASK-REQ-147–150 | TASK-CONF-089–092 |
+| TASK-REQ-151 | TASK-CONF-055, TASK-CONF-093 |
 
 ## 16. Open decisions and acceptance checklist
 
