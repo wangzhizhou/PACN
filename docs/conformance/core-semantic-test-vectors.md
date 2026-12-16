@@ -99,6 +99,8 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | TASK-V-014 | Two reconciliation records conflict or evidence is insufficient | Outcome remains `unresolved`; Task remains `unknown` or enters `manual_review` | TASK-REQ-120–123 |
 | TASK-V-015 | Same reconciliation record is delivered more than once | Duplicate is idempotent; no duplicate decision or Task transition | TASK-REQ-120, 122 |
 | TASK-V-016 | Retry is requested while a prior Attempt remains unresolved and no safe concurrency/aggregation contract exists | Retry is blocked; Task remains `unknown` or enters `manual_review` | TASK-REQ-115–118, 123 |
+| TASK-V-017 | One Attempt is active while another Attempt is lost and unresolved | Task remains `running`; terminal outcome is blocked until the unresolved Attempt is reconciled | TASK-REQ-117, 118, 124 |
+| TASK-V-018 | Deadline expires while a lost Attempt may still have produced side effects | Task remains `unknown`/`manual_review`, not `timed_out`, until reconciliation | TASK-REQ-118, 124 |
 
 ## 6. Vector governance
 
