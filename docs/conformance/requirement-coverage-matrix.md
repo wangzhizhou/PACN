@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.13
+- Version: 0.1.14
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.2
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.11, Common Error Model v0.1.2
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
@@ -17,12 +17,12 @@ This matrix is generated from the current specification traceability tables and 
 
 | Measure | Current value |
 |---|---:|
-| Normative requirements | 372 |
-| Requirements with at least one conformance scenario | 372 |
-| Requirements referenced by at least one semantic vector | 372 |
+| Normative requirements | 376 |
+| Requirements with at least one conformance scenario | 376 |
+| Requirements referenced by at least one semantic vector | 376 |
 | Requirements without a current semantic vector | 0 |
 | Semantic vector reference coverage | 100.0% |
-| Human-readable semantic vectors | 189 |
+| Human-readable semantic vectors | 193 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
@@ -372,12 +372,12 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-114 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-048 | Human-readable vector |
 | TASK-REQ-115 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-009, TASK-V-016 | Human-readable vector |
 | TASK-REQ-116 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-010 | Human-readable vector |
-| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-011, TASK-V-017 | Human-readable vector |
+| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-092 | TASK-V-011, TASK-V-017, TASK-V-060 | Human-readable vector |
 | TASK-REQ-118 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-018, TASK-V-020 | Human-readable vector |
 | TASK-REQ-119 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-012, TASK-V-013 | Human-readable vector |
-| TASK-REQ-120 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-014, TASK-V-015 | Human-readable vector |
+| TASK-REQ-120 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-089, TASK-CONF-090, TASK-CONF-091, TASK-CONF-092 | TASK-V-014, TASK-V-015, TASK-V-057, TASK-V-058, TASK-V-059, TASK-V-060 | Human-readable vector |
 | TASK-REQ-121 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-049 | Human-readable vector |
-| TASK-REQ-122 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-049 | Human-readable vector |
+| TASK-REQ-122 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-089, TASK-CONF-090, TASK-CONF-091, TASK-CONF-092 | TASK-V-049, TASK-V-057, TASK-V-058, TASK-V-059, TASK-V-060 | Human-readable vector |
 | TASK-REQ-123 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-049 | Human-readable vector |
 | TASK-REQ-124 | TASK-CONF-063 | TASK-V-038, TASK-V-049 | Human-readable vector |
 | TASK-REQ-125 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | TASK-V-021, TASK-V-023, XSP-V-003 | Human-readable vector |
@@ -402,6 +402,10 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-144 | TASK-CONF-085, TASK-CONF-088 | TASK-V-054 | Human-readable vector |
 | TASK-REQ-145 | TASK-CONF-086 | TASK-V-055 | Human-readable vector |
 | TASK-REQ-146 | TASK-CONF-087 | TASK-V-056 | Human-readable vector |
+| TASK-REQ-147 | TASK-CONF-058, TASK-CONF-089 | TASK-V-057 | Human-readable vector |
+| TASK-REQ-148 | TASK-CONF-060, TASK-CONF-061, TASK-CONF-090 | TASK-V-058 | Human-readable vector |
+| TASK-REQ-149 | TASK-CONF-060, TASK-CONF-091 | TASK-V-059 | Human-readable vector |
+| TASK-REQ-150 | TASK-CONF-059, TASK-CONF-067, TASK-CONF-092 | TASK-V-060 | Human-readable vector |
 
 ## 4. Completion criteria
 
