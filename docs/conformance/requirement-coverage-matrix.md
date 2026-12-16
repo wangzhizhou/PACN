@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.10
+- Version: 0.1.11
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
 - Source contracts: Node v0.1.12, Capability v0.1.7, Task v0.1.9, Common Error Model v0.1.0
