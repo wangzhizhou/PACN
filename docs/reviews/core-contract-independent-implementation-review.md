@@ -1,7 +1,7 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.5
+- Version: 0.1.6
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
 - Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
@@ -138,7 +138,7 @@ The following direct contradictions have been corrected in the follow-up drafts;
 - BLOCKER-07: Node v0.1.9, Capability v0.1.4 and Task v0.1.3 use the same tightened identifier grammar, including leading/trailing character constraints.
 - BLOCKER-05 and BLOCKER-06: Capability v0.1.4 defines base predicate operators, composition outcomes, decision reference time, and deterministic freshness boundaries. Shared vectors are published in [core-semantic-test-vectors.md](../conformance/core-semantic-test-vectors.md).
 
-The remaining MAJOR findings concern Node role/status event ordering and the full conformance harness. Shared identity references, definition-version compatibility, and error-cause semantics have proposed resolutions in current Drafts. Task multi-attempt aggregation, lost-attempt reconciliation, and cancellation/completion ordering have proposed resolutions in Task v0.1.5 Draft. The new vectors are an initial subset, not full conformance.
+The remaining MAJOR finding is the full conformance harness contract. Shared identity references, definition-version compatibility, error-cause semantics, and Node role/status event ordering have proposed resolutions in current Drafts. Task multi-attempt aggregation, lost-attempt reconciliation, and cancellation/completion ordering have proposed resolutions in Task v0.1.5 Draft. The new vectors are an initial subset, not full conformance.
 
 ## 3.2 Follow-up review — Task multi-attempt semantics
 
@@ -157,8 +157,8 @@ These are proposed normative semantics in a Draft revision. The owner must revie
 The following earlier findings remain open and should be addressed in this order:
 
 2. **MAJOR-12 — Capability definition version compatibility:** define exact version identity and compatibility declarations without lexical comparison.
-1. **MAJOR-13 — Node role/status event ordering:** define effective ordering and stale-update behavior for role assignment and scoped operational observations.
-2. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
+1. **MAJOR-14 — Full conformance harness contract:** define effective ordering and stale-update behavior for role assignment and scoped operational observations.
+** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
 
 The three core contracts are still **not yet ready for end-to-end independent interoperability implementation**. Security, Communication, Execution, Artifact, Scheduling, and Observability contracts remain necessary for a complete deployed PACN interaction.
 
@@ -210,6 +210,18 @@ The new [Common Error Model](../specifications/common-error-model.md) v0.1.0 Dra
 - Added ERR-REQ-001–022 and ERR-CONF-001–012; cross-references were added to all three core specifications.
 
 This is a shared normative Draft annex, not a wire protocol. Owner review is still required.
+
+## 3.8 Follow-up review — Node event ordering
+
+Node v0.1.12 Draft resolves MAJOR-13 by defining three independent, monotonic event domains:
+- Administrative lifecycle revisions are scoped per NodeRef and require predecessor continuity.
+- Role assignment/removal revisions are scoped per (NodeRef, role ID); delayed old assignments cannot restore removed roles.
+- Operational status sequences are scoped per (NodeRef, source, status scope); cross-source sequence numbers are never compared.
+- Conflicting status sources without declared precedence yield Unknown; status observations from an earlier lifecycle revision cannot prove current availability after lifecycle change.
+- Event ID/revision reuse with changed content maps to state_conflict; receive order and wall-clock arrival do not determine authoritative state.
+- Added NODE-REQ-101–106, NODE-CONF-053–058, and NODE-V-011–016.
+
+These rules define semantic event ordering without mandating a database, event bus, or wire protocol. Owner review is still required.
 
 ## 4. Suggested order of closure
 
