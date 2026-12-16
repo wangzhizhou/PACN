@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.12
+- Version: 0.1.13
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -304,8 +304,8 @@ The logical Task state is an aggregate over its attempts and accepted reconcilia
 |---|---|
 | cancel_requested | Cancellation has been accepted but all relevant Attempts are not yet confirmed stopped or reconciled |
 | running | At least one Attempt remains in the `running` state with no authoritative terminal outcome accepted |
-| assigned | At least one current Attempt is `created`, `claimed`, or `preparing`; no Attempt is `running` or unresolved |
 | unknown | No Attempt remains in `running`, and at least one Attempt is `lost` or otherwise has unresolved execution or side-effect uncertainty |
+| assigned | At least one current Attempt is `created`, `claimed`, or `preparing`; no Attempt is `running` or unresolved |
 | succeeded | A valid success satisfies the task-class result contract, and no other Attempt remains unresolved in a way that could invalidate the result or violate side-effect policy |
 | failed | No Attempt is active or unresolved, no retry remains authorized, and the Task has a definitive unsuccessful outcome |
 | cancelled | Cancellation is confirmed for every Attempt that could still execute; no unresolved Attempt may still produce effects |
