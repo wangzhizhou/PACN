@@ -1,0 +1,148 @@
+# Independent Implementer Review — Core Contracts
+
+- Review ID: PACN-CORE-IIR
+- Version: 0.1.0
+- Status: **Draft — review findings, not an accepted specification**
+- Date: 2026-12-16
+- Scope: Node v0.1.8, Capability v0.1.2, Task v0.1.2
+- Method: adversarial desk review from the perspective of three independent implementations with no shared code, storage, or runtime.
+
+## 1. Review objective
+
+Determine whether independent developers can implement the same externally observable behavior using only the three core specifications, without copying a reference implementation or guessing unspecified semantics.
+
+This review is a design/documentation activity. It does not authorize runtime code, deployment changes, or acceptance of any Draft specification.
+
+## 2. Executive result
+
+**Result: NOT YET READY for independent interoperability implementation.**
+
+The three documents establish a strong domain model and many important safety invariants. They are sufficient to guide independent internal prototypes of Node identity, capability inventory, and task lifecycle concepts. They do not yet provide a complete, deterministic cross-implementation contract.
+
+The main blockers are semantic contradictions and under-specified shared decision rules—not language, database, or transport choices.
+
+## 3. Findings
+
+### BLOCKER-01 — Capability policy is both an assertion class and explicitly not an assertion
+
+- Evidence: Capability §7 lists `information_class = policy` as an assertion member; CAP-REQ-078 requires every assertion to carry an information class; CAP-REQ-081 says policy values MUST NOT be represented as subject capability assertions.
+- Impact: Implementations may model policy as a capability assertion or as a separate authorization/policy object. Their query and matching results will differ.
+- Required resolution: Remove `policy` from capability assertion information classes. Define assertions as inventory facts or observations; keep policy as a separately governed decision/evidence object. If policy needs to constrain matching, define the decision composition in Security/Task/Scheduling without converting policy into subject capability evidence.
+- Conformance needed: same subject assertion plus different requester policies; assertion identity remains unchanged while authorization outcome differs.
+
+### BLOCKER-02 — `not-authorized` is modeled as an assertion state although it is requester-dependent
+
+- Evidence: Capability §8 includes `not-authorized` in the six assertion states; CAP-REQ-031 requires preserving it as a state. The definition itself says the requester is not permitted to learn/use the capability.
+- Impact: The same stored assertion could need different states for different requesters, causing one implementation to mutate evidence while another returns an access decision.
+- Required resolution: Separate assertion validity/state from access-control outcome. Keep assertion states such as supported, unsupported, unavailable, unknown, invalid, and withdrawn/expired as evidence semantics; represent not-authorized only as a query/decision response governed by Security.
+- Conformance needed: two requesters with different visibility permissions query the same assertion; stored assertion state and provenance remain identical, while disclosure/decision differs.
+
+### BLOCKER-03 — Task Attempt transition rules contradict the explicit cancellation rule
+
+- Evidence: TASK-REQ-101 says claimed/preparing may transition to rejected or lost only; TASK-REQ-111 permits claimed/preparing → cancelled when the Worker confirms execution did not start; TASK-CONF-048 expects this transition.
+- Impact: A conforming implementation cannot satisfy both requirements literally.
+- Required resolution: Update TASK-REQ-101 and the state table to include the narrowly constrained pre-start cancellation transition, and define the evidence required to prove the executor did not start.
+- Conformance needed: claimed/preparing cancellation with confirmed no-start; same request without proof of no-start must remain uncertain/not confirmed cancelled.
+
+### BLOCKER-04 — Task-class side-effect/resource defaults have conflicting requirements
+
+- Evidence: TASK-REQ-108 requires every task class to state default resource and retry constraints; TASK-REQ-114 allows a task class to require those constraints in each submission instead of defining defaults.
+- Impact: One implementation may reject a class without defaults while another accepts explicit per-request limits.
+- Required resolution: Make TASK-REQ-108 and TASK-REQ-114 use the same alternatives: define safe defaults OR require explicit bounded values in each submission. Undeclared side effects remain conservatively treated as potentially side-effecting.
+- Conformance needed: task class with defaults; task class requiring explicit fields; submission omitting required fields.
+
+### BLOCKER-05 — Capability predicate semantics are not portable enough to evaluate
+
+- Evidence: Capability §10 requires typed predicates and deterministic outcomes (CAP-REQ-076), but the base operator vocabulary, boolean composition, missing-value behavior at expression level, numeric boundary behavior, and structured-value semantics are not fully enumerated. Task §5 delegates its requirements to those semantics.
+- Impact: Two developers may implement different predicate languages while both claim conformance.
+- Required resolution: Define a minimal semantic operator set and composition rules (at least equality, ordered numeric comparisons, set membership/containment, range overlap/containment, version comparison only where a declared scheme exists, AND/OR/NOT with explicit invalid/indeterminate propagation). Do not prescribe a wire encoding.
+- Conformance needed: normative language-neutral vectors for exact match, boundary, type mismatch, missing/stale evidence, unsupported operator, compound predicates, and version comparison.
+
+### BLOCKER-06 — Freshness evaluation lacks a deterministic decision reference
+
+- Evidence: Capability §§7–10 describe observation time, freshness policy, valid-until, and maximum freshness requirements, but do not fully define how a requirement expresses a freshness bound, what instant is used to evaluate it, or how future timestamps/clock skew are handled.
+- Impact: Identical evidence may match in one implementation and be indeterminate in another.
+- Required resolution: Define semantic freshness inputs (observation instant, optional expiry, maximum age, decision reference instant, and explicit clock-skew policy). Keep actual transport clock synchronization out of scope, but make the evaluation rule deterministic for a supplied decision instant.
+- Conformance needed: boundary-at-max-age, just-expired, future-dated, missing observation time, and explicit expiry cases.
+
+### BLOCKER-07 — Shared identifier grammar is not actually shared by all three contracts
+
+- Evidence: Node and Capability include a grammar; Task provides a prose paraphrase. The reverse-domain label grammar permits trailing hyphens and is not a precise DNS-style label rule.
+- Impact: Implementations may accept different task-class, executor, capability, or role identifiers.
+- Required resolution: Publish one identical normative grammar for all PACN machine identifiers and use it for role, capability, task-class, and executor identifiers. Explicitly constrain reverse-domain labels (no leading/trailing hyphen), ASCII length, and exact comparison.
+- Conformance needed: valid/invalid vectors shared across all three specifications.
+
+### MAJOR-08 — Task and Attempt aggregate-state semantics are incomplete for multiple attempts
+
+- Evidence: Task §7 allows multiple attempts and defines Task state `running` as at least one running attempt, while retries preserve earlier uncertain attempts. It does not fully define whether attempts may run concurrently or how a later success interacts with an earlier unresolved side-effecting attempt.
+- Impact: One implementation may allow parallel attempts and mark Task succeeded while another serializes attempts or holds the Task unknown.
+- Required resolution: Default to sequential attempts. Permit parallel attempts only when the task-class definition explicitly declares safe concurrency and aggregation semantics. Define how unresolved prior attempts constrain final Task success/cancellation.
+- Conformance needed: retry after uncertain attempt; two concurrent claims for distinct attempts; one success plus another uncertain side-effecting attempt.
+
+### MAJOR-09 — Lost Attempt reconciliation has no explicit outcome representation
+
+- Evidence: Attempt state `lost` is described as requiring reconciliation, but the Attempt state machine has no normative post-reconciliation representation or explicit immutable-loss-plus-reconciliation-result model.
+- Impact: Implementations may overwrite lost with succeeded/failed, add custom states, or only update the Task.
+- Required resolution: Choose one portable semantic model: either allow evidence-backed lost → reconciled outcome transitions, or keep Attempt state lost and attach an immutable reconciliation outcome record with evidence and authority. Define how this feeds the logical Task.
+- Conformance needed: late Worker result after lost; administrator reconciliation; contradictory evidence; duplicate reconciliation event.
+
+### MAJOR-10 — Domain and subject identity references need one common semantic structure
+
+- Evidence: Node requires administrative scope + Node ID; Capability supports “Nodes and other explicitly typed subjects”; Task uses domain-scoped Task IDs and principal references, but no shared reference tuple is fully defined for all subject kinds.
+- Impact: Independent implementations may use different subject-kind, issuer/domain, and identifier comparisons.
+- Required resolution: Define the abstract reference tuple (identity namespace/domain, subject kind, opaque ID) and explicitly limit v1 core Node subjects to Node references. Security owns principal references; Task and Capability must not invent competing identity classes.
+- Conformance needed: same bare ID in different domains, Node versus service principal with same textual ID, unsupported subject kind.
+
+### MAJOR-11 — Error semantics are locally defined but cross-specification precedence is not
+
+- Evidence: Node and Task contain overlapping error categories; Capability defines matching outcomes; Communication is expected to define an envelope later.
+- Impact: Same failure can surface as incompatible categories or be misclassified at subsystem boundaries.
+- Required resolution: Define a cross-spec semantic cause model (not wire envelope), precedence/primary-cause rules, and preservation of secondary causes. Communication later binds it to messages.
+- Conformance needed: lifecycle denial vs role denial vs authorization denial; capability indeterminate vs policy denial; executor unavailable vs resource unavailable.
+
+### MAJOR-12 — Capability definition version and matching contract needs more exact compatibility rules
+
+- Evidence: Capability requires definition_version and versioned semantics but does not define version syntax, comparison, coexistence, or when a definition version is compatible for predicate evaluation.
+- Impact: Implementations may compare or accept incompatible definitions differently.
+- Required resolution: Define semantic versioning or an explicitly opaque version plus exact compatibility declaration. Do not infer compatibility from lexical ordering.
+- Conformance needed: same major compatible minor; incompatible definition revision; unknown required version; simultaneous old/new assertions.
+
+### MAJOR-13 — Node role assignment and status observation records lack portable change/event semantics
+
+- Evidence: Node specifies role authority and scoped status but leaves record version/event ordering, role removal effective time, and stale observation supersession to later Communication/Observability work.
+- Impact: An independent implementation may continue using a stale Worker role or stale status observation.
+- Required resolution: Specify the semantic revision/effective-order rules for role assignment and status observations, while leaving message transport and persistence implementation-specific.
+- Conformance needed: delayed role removal; out-of-order status; old status after reactivation; duplicate administrative transition.
+
+### MAJOR-14 — No cross-spec golden test vectors or executable conformance package exists
+
+- Evidence: Each specification has scenario tables, but most scenarios are narrative and have no shared canonical input/evidence/expected-outcome fixtures.
+- Impact: “Same externally observable behavior” cannot yet be mechanically checked by independent implementations.
+- Required resolution: Create language-neutral semantic test vectors and a conformance profile describing fixtures, expected outcomes, versioning, and test coverage. A JSON fixture format may be used for the test package without making JSON the PACN wire protocol.
+- Conformance needed: cross-implementation test runner contract, deterministic fixture identifiers, expected semantic outcomes, and negative vectors.
+
+## 4. Suggested order of closure
+
+1. Fix the direct contradictions: BLOCKER-01 through BLOCKER-04 and BLOCKER-07.
+2. Specify portable Capability predicate and freshness semantics: BLOCKER-05 and BLOCKER-06.
+3. Resolve Task attempt concurrency and reconciliation: MAJOR-08 and MAJOR-09.
+4. Unify identity references, error causes, and version compatibility: MAJOR-10 through MAJOR-12.
+5. Define Node event ordering semantics: MAJOR-13.
+6. Build language-neutral test vectors and a conformance harness contract: MAJOR-14.
+
+## 5. Independent implementation readiness gates
+
+A core contract set is ready for independent implementation only when:
+
+- No normative requirements contradict one another.
+- Every field that affects a decision has stable semantic meaning.
+- Same supplied evidence and decision instant produce the same capability result.
+- Task and Attempt state transitions and races have deterministic outcomes.
+- Domain-scoped identity references are unambiguous.
+- Version compatibility and unsupported behavior are testable.
+- Each requirement has at least one scenario, and critical scenarios have concrete shared test vectors.
+- A separate implementation can pass the same conformance suite without implementation-specific exceptions.
+
+## 6. Review limitations
+
+This is a desk review of the current normative text, not a code execution, protocol interoperability test, formal verification, or external standards review. Findings should be verified against subsequent specification revisions before closure.
