@@ -1,7 +1,7 @@
 # PACN Capability Specification
 
 - Specification ID: PACN-CAPABILITY
-- Version: 0.1.3
+- Version: 0.1.4
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -272,6 +272,52 @@ An implementation MAY publish complete snapshots, incremental updates, or both. 
 
 A capability requirement is a typed predicate over one capability identifier and, where applicable, its value, scope, freshness, and provenance.
 
+### 10.1 Base predicate operators
+
+A capability definition MUST declare which operators are valid for its value type. The following semantic operators form the portable base vocabulary; a definition MAY support a subset but MUST NOT redefine an operator.
+
+| Operator | Operand type | Meaning |
+|---|---|---|
+| `equals` | Same declared type | Exact semantic equality; no implicit coercion |
+| `not_equals` | Same declared type | Logical inverse of exact semantic equality |
+| `greater_than`, `greater_than_or_equal`, `less_than`, `less_than_or_equal` | Integer, Decimal, Byte quantity; Version only with a declared ordered version scheme | Exact typed ordering |
+| `contains` | Set | The subject value contains the required member |
+| `contains_all`, `contains_any` | Set | The subject value contains all / at least one member of the required set |
+| `within` | Range-valued subject and point operand | The point is inside the subject range, respecting endpoint inclusivity |
+| `overlaps` | Range | The subject range and required range share at least one point, respecting endpoint inclusivity |
+
+String and enumeration values support exact equality unless their definition explicitly specifies another comparison rule. Version values MUST NOT be ordered unless their definition declares a comparison scheme. Object members participate in matching only when the capability definition explicitly identifies the member and its type/comparison semantics. No regular-expression, locale-sensitive, fuzzy, or implementation-defined operator is part of the base vocabulary.
+
+Numeric comparisons MUST use exact semantic values, not binary floating-point approximations. Byte quantities use integer bytes. Decimal precision and scale MUST be defined by the capability definition; implementations MUST NOT silently round before comparison. Range endpoints MUST declare inclusive or exclusive behavior.
+
+### 10.2 Predicate composition and evaluation
+
+A requirement MAY be one predicate or a composition using `and`, `or`, and `not`. The expression is an abstract semantic structure; this specification does not prescribe its wire encoding.
+
+- Every leaf MUST identify one capability definition/version, a supported operator, and a correctly typed operand.
+- `and` and `or` MUST have at least two child predicates; `not` MUST have exactly one.
+- An unknown operator, unsupported mandatory definition, malformed composition, or operand type mismatch produces `invalid_requirement`.
+- Evaluation MUST NOT coerce values or treat missing values as false evidence; missing, stale, conflicting, or insufficient evidence produces `indeterminate`.
+- For `and`: any `no_match` yields `no_match`; otherwise any `not_authorized` yields `not_authorized`; otherwise any `indeterminate` yields `indeterminate`; otherwise the result is `match`.
+- For `or`: any `match` yields `match`; otherwise any `not_authorized` yields `not_authorized`; otherwise any `indeterminate` yields `indeterminate`; otherwise the result is `no_match`.
+- For `not`: `match` and `no_match` are inverted; `indeterminate` and `not_authorized` remain unchanged. Invalid expressions are rejected before evaluation.
+
+The evaluation input MUST include a decision reference instant. Implementations MUST NOT independently substitute their local wall-clock time when comparing the same conformance vector.
+
+### 10.3 Deterministic freshness evaluation
+
+A freshness requirement MAY declare `max_age_ms`, a non-negative integer maximum age in milliseconds. A capability definition MAY declare a default maximum age for a dynamic observation. The assertion MAY declare `valid_until`, an absolute expiry instant.
+
+Given an assertion, its freshness policy, and a supplied decision reference instant:
+
+1. If the assertion lacks a required observation time, freshness is `indeterminate`.
+2. If `observed_at` is later than the decision reference instant, freshness is `indeterminate`; implementations MUST NOT silently clamp or reinterpret future-dated evidence.
+3. If `valid_until` is present and the decision reference instant is greater than or equal to it, the assertion is expired and freshness is `indeterminate`.
+4. If an applicable `max_age_ms` exists and the elapsed age is greater than that maximum, freshness is `indeterminate`. Equality with the maximum age remains fresh.
+5. If a decision requires bounded freshness but neither the requirement nor the definition supplies an applicable maximum age or expiry, freshness is `indeterminate`.
+
+If both maximum age and expiry are present, both MUST be satisfied. The decision reference instant and all assertion instants MUST be compared as unambiguous instants at the precision supplied; transport clock synchronization and timestamp encoding remain Communication/Profile concerns.
+
 The base matching outcomes are:
 
 - **match** — sufficient valid evidence satisfies the predicate.
@@ -367,6 +413,18 @@ Resource values are observations, not reservations. CPU count, free memory, free
 **CAP-REQ-082** Capability assertions MUST use only `inventory_fact` or `runtime_observation` as their information class. Policy decisions MUST be represented separately from subject assertions, even when a policy decision consumes capability evidence.
 
 
+**CAP-REQ-083** A capability matching evaluation MUST include a decision reference instant; conforming implementations MUST evaluate freshness against that supplied instant rather than an independently sampled local clock.
+
+**CAP-REQ-084** A freshness evaluation MUST apply the deterministic rules in Section 10.3, including maximum-age and explicit-expiry boundaries; future-dated observations MUST be indeterminate.
+
+**CAP-REQ-085** Capability definitions MUST declare the supported base predicate operators for each value type; implementations MUST reject unsupported operators and MUST NOT invent comparison behavior.
+
+**CAP-REQ-086** Predicate composition MUST follow the `and`, `or`, and `not` semantics in Section 10.2, including the defined propagation of no_match, indeterminate, not_authorized, and invalid_requirement.
+
+**CAP-REQ-087** Numeric and range comparisons MUST use exact declared semantics, units, precision, and endpoint inclusivity; implementations MUST NOT apply implicit coercion or rounding that changes the result.
+
+**CAP-REQ-088** A capability definition/version MUST define all value and comparison semantics needed by an independent implementation; an implementation-specific operator or comparison rule MUST NOT be treated as portable unless published by a controlled extension definition.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Capability contract |
@@ -427,6 +485,14 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-034 | Store a policy denial beside a supported capability assertion | Query and matching preserve policy and capability as separate facts |
 | CAP-CONF-035 | Two requesters with different visibility permissions query the same stored assertion | Stored assertion state remains unchanged; disclosure/access outcome follows requester policy |
 | CAP-CONF-036 | Attempt to publish a policy value as a capability assertion information class | Policy is rejected as an assertion class and remains a separate policy decision |
+| CAP-CONF-037 | Evaluate numeric predicates at, below, and above a threshold using exact values | Both implementations return identical boundary outcomes without floating-point drift |
+| CAP-CONF-038 | Evaluate `and`, `or`, and `not` over match, no_match, indeterminate, and not_authorized leaves | Outcomes follow the composition truth rules exactly |
+| CAP-CONF-039 | Evaluate an unknown operator or a type-incompatible operand | Requirement is invalid; no coercion or guessed operator semantics occur |
+| CAP-CONF-040 | Evaluate an observation exactly at max_age_ms and one unit beyond | Boundary equality is fresh; beyond-boundary evidence is indeterminate |
+| CAP-CONF-041 | Evaluate evidence with valid_until equal to or earlier than decision time | Evidence is expired and indeterminate |
+| CAP-CONF-042 | Evaluate evidence observed after the supplied decision reference instant | Evidence is indeterminate |
+| CAP-CONF-043 | Evaluate range predicates with inclusive and exclusive endpoints | Boundary and overlap results follow declared endpoint semantics |
+| CAP-CONF-044 | Two implementations evaluate the same predicate, evidence, freshness policy, and decision instant | Both return the same semantic outcome |
 
 ### 15.1 Requirement traceability
 
@@ -444,6 +510,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-REQ-065–069 | CAP-CONF-004, 005, 024 |
 | CAP-REQ-070–077 | CAP-CONF-027–031 |
 | CAP-REQ-078–082 | CAP-CONF-032–036 |
+| CAP-REQ-083–088 | CAP-CONF-037–044 |
 
 ## 16. Open decisions and acceptance checklist
 
