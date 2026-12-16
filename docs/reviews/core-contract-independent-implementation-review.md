@@ -1,7 +1,7 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.9
+- Version: 0.1.10
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
 - Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.5
@@ -255,7 +255,7 @@ This is a desk review of the current normative text, not a code execution, proto
 
 ## 3.10 Adversarial cross-specification review — 2026-12-16
 
-The expanded review compared the 176 existing human-readable vectors against the current Node, Capability, Task, and Common Error Model drafts, with emphasis on combinations that cross specification ownership boundaries.
+The expanded review compared the 181 existing human-readable vectors against the current Node, Capability, Task, and Common Error Model drafts, with emphasis on combinations that cross specification ownership boundaries.
 
 Five cross-specification vectors were added as XSP-V-001–005:
 - **Node eligibility versus Task retry:** delayed lifecycle/role events, retained Capability evidence, expired claims, and retry reauthorization are tested together.
@@ -266,7 +266,21 @@ Five cross-specification vectors were added as XSP-V-001–005:
 
 The review also identified an unresolved contract-design point:
 
-- **ADV-OPEN-01 — Claim/Lease expiry boundary and renewal race.** TASK-REQ-046, TASK-REQ-049, and TASK-REQ-054 require expiry/revocation and explicit, testable race behavior, but the core draft does not itself define a portable boundary rule for equality at expiry or a deterministic winner for renewal concurrent with expiry/revocation. Profiles may configure lease duration and renewal intervals, but each claimed profile needs an explicit decision instant, expiry boundary, renewal acceptance authority, and fencing outcome. Do not infer these from message arrival time or local clocks. This remains open for a normative clarification and dedicated vectors.
+- **ADV-OPEN-01 — CLOSED by Task Specification v0.1.9.** TASK-REQ-141–146 now define one Claim Authority and per-Attempt serialization, a half-open lease interval `[start, expiry)`, strict rejection at equality, renewal acceptance at the Claim Authority linearization point, deterministic renewal/revocation/supersession ordering, fail-closed launch validation under declared time uncertainty, and the non-authoritative role of grace periods. The concrete Claim Authority and time/ordering mechanism remain profile decisions; implementations may differ while preserving the same externally observable semantics. TASK-V-051–056 and TASK-CONF-083–088 exercise the boundary and races.
 
-No runtime, Runner, Adapter, service, device, or network changes were made. The five added vectors are human-readable review cases, not executable fixtures. The lease-race point remains open; the current specifications remain Draft and are not accepted by this review.
+No runtime, Runner, Adapter, service, device, or network changes were made. The five cross-specification vectors and six lease-boundary vectors are human-readable review cases, not executable fixtures. ADV-OPEN-01 is closed at the semantic-contract level; executable validation and independent runtime interoperability remain outstanding. The current specifications remain Draft and are not accepted by this review.
+
+## 3.11 Claim/Lease boundary and race review — 2026-12-17
+
+Task Specification v0.1.9 closes ADV-OPEN-01 without mandating a transport, database, consensus protocol, or specific clock implementation. It establishes the observable contract:
+- One profile-designated Claim Authority serializes claim operations per Attempt.
+- Lease validity is the half-open interval [start, expiry); equality with expiry is expired.
+- Renewal is accepted only at a Claim Authority linearization point strictly before expiry and only for the current, unrevoked, unsuperseded generation.
+- Renewal/revocation/supersession outcomes follow the authority's ordering identity, not wall-clock equality or message arrival order.
+- A Worker must establish validity at executor launch and fail closed when the profile's time-uncertainty bound cannot prove validity.
+- Grace periods cannot extend validity or permit post-expiry renewal/start.
+
+Six human-readable vectors TASK-V-051–056 and six conformance scenarios TASK-CONF-083–088 cover exact expiry, renewal arrival versus linearization, equality at expiry, renewal/revocation orderings, launch-time uncertainty, and grace-period behavior.
+
+The concrete Claim Authority and time/ordering mechanism remain Scheduling-profile decisions. This is intentional implementation freedom, not an unresolved semantic ambiguity. No Runtime, Runner, Adapter, service, device, or network change was made.
 
