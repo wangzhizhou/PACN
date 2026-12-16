@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.6
+- Version: 0.1.7
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -101,7 +101,7 @@ Conceptual task request information:
 
 | Member | Required semantics |
 |---|---|
-| task_class | Namespaced, policy-recognized kind of work |
+| task_class | Namespaced, policy-recognized kind of work |\n| task_class_version | Exact version of the immutable task-class definition used for admission and execution |
 | executor_constraint | Optional executor identifier and version/range constraints |
 | requirements | Capability predicates using Capability Specification semantics |
 | inputs | Typed values and/or authorized Artifact references |
@@ -164,6 +164,16 @@ The idempotency key is scoped to the submitter principal and administrative doma
 **TASK-REQ-023** Idempotency records MUST be retained for a declared period sufficient for the implementation's documented retry behavior; expiry behavior MUST be explicit.
 
 **TASK-REQ-024** A submitter MUST be able to distinguish a newly created Task from a previously accepted Task returned due to duplicate submission.
+
+### 5.3 Task-class definition version
+
+A task-class definition version is an opaque identity token, not an ordered version number. It MUST use the same token syntax as the Capability Specification: 1–128 ASCII characters from letters, digits, dot, underscore, hyphen, and plus; the first character MUST be a letter or digit; comparison is exact and case-sensitive.
+
+An accepted Task MUST pin one exact task-class definition version for its entire lifecycle, including retries and reconciliation. If a submission omits the version, the admission authority MAY resolve it only when the domain has one explicitly configured default for that task class; the accepted Task MUST expose the selected version. If no unique default exists, admission MUST fail rather than select an arbitrary or latest version.
+
+A task-class definition is immutable for a given identifier and version. Changes to required fields, defaults, input/output semantics, side effects, resource bounds, retry rules, or aggregation semantics require a new version. Core v1 requires exact version identity; implementations MUST NOT infer compatibility by lexical or numeric ordering. A future compatibility extension MUST declare exact compatible version pairs and deterministic semantic preservation rules.
+
+Executor versions are separate from task-class definition versions. An executor definition MUST declare its own version scheme and compatibility rules; implementations MUST NOT assume lexical ordering unless that scheme explicitly defines it.
 
 ## 6. Admission and eligibility
 
@@ -577,6 +587,16 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-134** An Attempt reference MUST be scoped by its TaskRef and Attempt ID; an Attempt ID alone MUST NOT be treated as globally unique.
 
+**TASK-REQ-135** Every admitted Task MUST pin an exact task-class definition version; omission MAY be resolved only through one explicitly configured domain default, which MUST be exposed in the accepted Task record.
+
+**TASK-REQ-136** Task-class definition version identifiers MUST use the opaque version-token syntax in Section 5.3 and MUST be compared exactly and case-sensitively.
+
+**TASK-REQ-137** A task-class identifier and definition-version pair MUST identify immutable semantics; normative changes to parameters, defaults, inputs/outputs, side effects, resource limits, retry, or aggregation require a new version.
+
+**TASK-REQ-138** Core v1 admission MUST require exact task-class definition-version identity; unsupported or mismatched mandatory versions MUST produce an explicit unsupported_contract outcome and MUST NOT silently fall back to another version.
+
+**TASK-REQ-139** Executor version comparison MUST follow the version scheme declared by that executor definition; implementations MUST NOT infer ordering or compatibility through lexical comparison unless the declared scheme explicitly defines it.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
@@ -680,6 +700,12 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-073 | Worker reference is exchanged with only a bare Node ID | Reference is rejected as incomplete; Worker identity requires NodeRef |
 | TASK-CONF-074 | Two Attempts use the same Attempt ID under different Tasks | AttemptRefs remain distinct because each includes its TaskRef |
 
+| TASK-CONF-075 | Task-class version token is malformed, empty, contains whitespace, or exceeds the defined length | Submission is rejected as invalid_request |
+| TASK-CONF-076 | Same task-class identifier and version are published with changed required fields or side-effect semantics | Definition conflict is rejected; a new version is required |
+| TASK-CONF-077 | Submission pins an unsupported task-class version while another version is available | Admission returns unsupported_contract; no silent latest-version fallback occurs |
+| TASK-CONF-078 | Submission omits task-class version and exactly one domain default is configured | Accepted Task records and exposes that exact selected version |
+| TASK-CONF-079 | Submission omits task-class version while multiple versions exist and no default is configured | Admission fails; implementation does not choose arbitrarily |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -707,6 +733,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-125–128 | TASK-CONF-065–068 |
 | TASK-REQ-129–130 | TASK-CONF-069, 070 |
 | TASK-REQ-131–134 | TASK-CONF-071–074 |
+| TASK-REQ-135–139 | TASK-CONF-075–079 |
 
 ## 16. Open decisions and acceptance checklist
 
