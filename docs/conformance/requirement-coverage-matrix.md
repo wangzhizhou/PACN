@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.19
+- Version: 0.1.20
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
@@ -175,13 +175,13 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | NODE-REQ-023 | NODE-CONF-002 | NODE-V-029 | Human-readable vector |
 | NODE-REQ-024 | NODE-CONF-002 | NODE-V-029 | Human-readable vector |
 | NODE-REQ-025 | NODE-CONF-002 | NODE-V-029 | Human-readable vector |
-| NODE-REQ-026 | NODE-CONF-008 | NODE-V-030 | Human-readable vector |
-| NODE-REQ-027 | NODE-CONF-008 | NODE-V-030 | Human-readable vector |
+| NODE-REQ-026 | NODE-CONF-008, NODE-CONF-014 | NODE-V-030, NODE-V-061 | Human-readable vector |
+| NODE-REQ-027 | NODE-CONF-008, NODE-CONF-027 | NODE-V-030, NODE-V-062 | Human-readable vector |
 | NODE-REQ-028 | NODE-CONF-008 | NODE-V-006, NODE-V-031, XSP-V-001, XSP-V-005 | Human-readable vector |
 | NODE-REQ-029 | NODE-CONF-008 | NODE-V-031, XSP-V-001, XSP-V-005 | Human-readable vector |
 | NODE-REQ-030 | NODE-CONF-008 | NODE-V-032 | Human-readable vector |
 | NODE-REQ-031 | NODE-CONF-008 | NODE-V-032 | Human-readable vector |
-| NODE-REQ-032 | NODE-CONF-008 | NODE-V-032 | Human-readable vector |
+| NODE-REQ-032 | NODE-CONF-008, NODE-CONF-014 | NODE-V-032, NODE-V-061 | Human-readable vector |
 | NODE-REQ-033 | NODE-CONF-006 | NODE-V-033 | Human-readable vector |
 | NODE-REQ-034 | NODE-CONF-006 | NODE-V-033 | Human-readable vector |
 | NODE-REQ-035 | NODE-CONF-006 | NODE-V-033 | Human-readable vector |
@@ -194,14 +194,14 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | NODE-REQ-042 | NODE-CONF-009 | NODE-V-036 | Human-readable vector |
 | NODE-REQ-043 | NODE-CONF-009 | NODE-V-037 | Human-readable vector |
 | NODE-REQ-044 | NODE-CONF-009 | NODE-V-037 | Human-readable vector |
-| NODE-REQ-045 | NODE-CONF-004 | NODE-V-009 | Human-readable vector |
-| NODE-REQ-046 | NODE-CONF-004 | NODE-V-038 | Human-readable vector |
+| NODE-REQ-045 | NODE-CONF-004, NODE-CONF-012 | NODE-V-009, NODE-V-060 | Human-readable vector |
+| NODE-REQ-046 | NODE-CONF-004, NODE-CONF-010, NODE-CONF-027 | NODE-V-038, NODE-V-062 | Human-readable vector |
 | NODE-REQ-047 | NODE-CONF-004 | NODE-V-038 | Human-readable vector |
 | NODE-REQ-048 | NODE-CONF-004 | NODE-V-039 | Human-readable vector |
 | NODE-REQ-049 | NODE-CONF-004 | NODE-V-039 | Human-readable vector |
 | NODE-REQ-050 | NODE-CONF-004 | NODE-V-040 | Human-readable vector |
-| NODE-REQ-051 | NODE-CONF-004 | NODE-V-040 | Human-readable vector |
-| NODE-REQ-052 | NODE-CONF-004 | NODE-V-040 | Human-readable vector |
+| NODE-REQ-051 | NODE-CONF-004, NODE-CONF-013 | NODE-V-040, NODE-V-060 | Human-readable vector |
+| NODE-REQ-052 | NODE-CONF-004, NODE-CONF-012, NODE-CONF-013 | NODE-V-040, NODE-V-060 | Human-readable vector |
 | NODE-REQ-053 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
 | NODE-REQ-054 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
 | NODE-REQ-055 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
