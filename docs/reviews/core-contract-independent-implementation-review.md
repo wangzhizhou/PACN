@@ -152,18 +152,6 @@ The next implementation-blocking Task gaps have been addressed in Task v0.1.4 Dr
 
 These are proposed normative semantics in a Draft revision. The owner must review them before acceptance.
 
-## 3.4 Follow-up review — canonical Task event ordering
-
-Task v0.1.5 Draft closes BLOCKER-08 by replacing implementation-defined race precedence with a shared semantic rule:
-- Attempt events have stable IDs and contiguous per-Attempt sequence values; consumers buffer gaps and apply events in order.
-- The Worker terminal event reports the actual Attempt outcome; a cancellation request alone is never terminal.
-- A confirmed stop may produce cancelled; a completed operation reports succeeded/failed; an unknown outcome remains lost/uncertain.
-- Duplicate identical events are idempotent; conflicting terminal events, event-ID reuse with changed content, and unresolved sequence gaps fail closed.
-- Superseded-claim events are evidence for reconciliation, not authority to mutate current state.
-- Added TASK-REQ-125–128, TASK-CONF-065–068, and TASK-V-019–022.
-
-Task v0.1.5 now has 130 normative requirements and 70 conformance scenarios. Worker Attempt event sequencing is explicitly separated from Task-authority event sequencing, and sequence continuity must survive Worker restart or fail closed. This closes the identified Task state/attempt blockers at the semantic-contract level, subject to review and conformance testing.
-
 ## 3.3 Remaining independent-implementation blockers
 
 The following earlier findings remain open and should be addressed in this order:
@@ -175,6 +163,19 @@ The following earlier findings remain open and should be addressed in this order
 5. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
 
 The three core contracts are still **not yet ready for end-to-end independent interoperability implementation**. Security, Communication, Execution, Artifact, Scheduling, and Observability contracts remain necessary for a complete deployed PACN interaction.
+
+
+## 3.4 Follow-up review — canonical Task event ordering
+
+Task v0.1.5 Draft closes BLOCKER-08 by replacing implementation-defined race precedence with a shared semantic rule:
+- Attempt events have stable IDs and contiguous per-Attempt sequence values; consumers buffer gaps and apply events in order.
+- The Worker terminal event reports the actual Attempt outcome; a cancellation request alone is never terminal.
+- A confirmed stop may produce cancelled; a completed operation reports succeeded/failed; an unknown outcome remains lost/uncertain.
+- Duplicate identical events are idempotent; conflicting terminal events, event-ID reuse with changed content, and unresolved sequence gaps fail closed.
+- Superseded-claim events are evidence for reconciliation, not authority to mutate current state.
+- Added TASK-REQ-125–128, TASK-CONF-065–068, and TASK-V-019–022.
+
+Task v0.1.5 now has 130 normative requirements and 70 conformance scenarios. Worker Attempt event sequencing is explicitly separated from Task-authority event sequencing, and sequence continuity must survive Worker restart or fail closed. This closes the identified Task state/attempt blockers at the semantic-contract level, subject to review and conformance testing.
 
 ## 4. Suggested order of closure
 
