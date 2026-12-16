@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.5
+- Version: 0.1.6
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-16
 - Source contracts: Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
@@ -19,10 +19,10 @@ This matrix is generated from the current specification traceability tables and 
 |---|---:|
 | Normative requirements | 366 |
 | Requirements with at least one conformance scenario | 366 |
-| Requirements referenced by at least one semantic vector | 158 |
-| Requirements without a current semantic vector | 208 |
-| Semantic vector reference coverage | 43.2% |
-| Human-readable semantic vectors | 141 |
+| Requirements referenced by at least one semantic vector | 235 |
+| Requirements without a current semantic vector | 131 |
+| Semantic vector reference coverage | 64.2% |
+| Human-readable semantic vectors | 156 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
@@ -30,104 +30,104 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 
 | Requirement | Conformance scenarios | Semantic vectors | Current fixture status |
 |---|---|---|---|
-| CAP-REQ-001 | CAP-CONF-001 | — | Scenario only |
+| CAP-REQ-001 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
 | CAP-REQ-002 | CAP-CONF-001 | CAP-V-026 | Human-readable vector |
-| CAP-REQ-003 | CAP-CONF-001 | — | Scenario only |
-| CAP-REQ-004 | CAP-CONF-001 | — | Scenario only |
-| CAP-REQ-005 | CAP-CONF-001 | — | Scenario only |
-| CAP-REQ-006 | CAP-CONF-001 | — | Scenario only |
-| CAP-REQ-007 | CAP-CONF-001 | — | Scenario only |
-| CAP-REQ-008 | CAP-CONF-003 | — | Scenario only |
-| CAP-REQ-009 | CAP-CONF-003 | — | Scenario only |
-| CAP-REQ-010 | CAP-CONF-003 | — | Scenario only |
-| CAP-REQ-011 | CAP-CONF-003 | — | Scenario only |
-| CAP-REQ-012 | CAP-CONF-003 | — | Scenario only |
-| CAP-REQ-013 | CAP-CONF-003 | — | Scenario only |
-| CAP-REQ-014 | CAP-CONF-003 | — | Scenario only |
+| CAP-REQ-003 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-004 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-005 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-006 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-007 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-008 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-009 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-010 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-011 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-012 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-013 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-014 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
 | CAP-REQ-015 | CAP-CONF-006 | CAP-V-001, CAP-V-021 | Human-readable vector |
 | CAP-REQ-016 | CAP-CONF-006 | CAP-V-002, CAP-V-003 | Human-readable vector |
-| CAP-REQ-017 | CAP-CONF-006 | — | Scenario only |
-| CAP-REQ-018 | CAP-CONF-006 | — | Scenario only |
+| CAP-REQ-017 | CAP-CONF-006 | CAP-V-036 | Human-readable vector |
+| CAP-REQ-018 | CAP-CONF-006 | CAP-V-036 | Human-readable vector |
 | CAP-REQ-019 | CAP-CONF-006 | CAP-V-014 | Human-readable vector |
-| CAP-REQ-020 | CAP-CONF-006 | — | Scenario only |
-| CAP-REQ-021 | CAP-CONF-006 | — | Scenario only |
-| CAP-REQ-022 | CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-023 | CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-024 | CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-025 | CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-026 | CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-027 | CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-028 | CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-029 | CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-030 | CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-020 | CAP-CONF-006 | CAP-V-036 | Human-readable vector |
+| CAP-REQ-021 | CAP-CONF-006 | CAP-V-036 | Human-readable vector |
+| CAP-REQ-022 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-023 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-024 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-025 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-026 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-027 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-028 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-029 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-030 | CAP-CONF-009 | CAP-V-034 | Human-readable vector |
 | CAP-REQ-031 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-016, CAP-V-017 | Human-readable vector |
 | CAP-REQ-032 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-018 | Human-readable vector |
-| CAP-REQ-033 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | — | Scenario only |
-| CAP-REQ-034 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | — | Scenario only |
-| CAP-REQ-035 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | — | Scenario only |
-| CAP-REQ-036 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-037 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-038 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-039 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
+| CAP-REQ-033 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-034 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-035 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-036 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-039 | Human-readable vector |
+| CAP-REQ-037 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-039 | Human-readable vector |
+| CAP-REQ-038 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-039 | Human-readable vector |
+| CAP-REQ-039 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-039 | Human-readable vector |
 | CAP-REQ-040 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-020 | Human-readable vector |
 | CAP-REQ-041 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-019 | Human-readable vector |
-| CAP-REQ-042 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-043 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-044 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | — | Scenario only |
-| CAP-REQ-045 | CAP-CONF-010 | — | Scenario only |
-| CAP-REQ-046 | CAP-CONF-010 | — | Scenario only |
-| CAP-REQ-047 | CAP-CONF-010 | — | Scenario only |
+| CAP-REQ-042 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-040 | Human-readable vector |
+| CAP-REQ-043 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-040 | Human-readable vector |
+| CAP-REQ-044 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-040 | Human-readable vector |
+| CAP-REQ-045 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-046 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-047 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
 | CAP-REQ-048 | CAP-CONF-010 | CAP-V-022, CAP-V-023, CAP-V-024 | Human-readable vector |
-| CAP-REQ-049 | CAP-CONF-010 | — | Scenario only |
-| CAP-REQ-050 | CAP-CONF-010 | — | Scenario only |
-| CAP-REQ-051 | CAP-CONF-010 | — | Scenario only |
-| CAP-REQ-052 | CAP-CONF-010 | — | Scenario only |
-| CAP-REQ-053 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
-| CAP-REQ-054 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
-| CAP-REQ-055 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
-| CAP-REQ-056 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
-| CAP-REQ-057 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
-| CAP-REQ-058 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
-| CAP-REQ-059 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | — | Scenario only |
-| CAP-REQ-060 | CAP-CONF-014 | — | Scenario only |
-| CAP-REQ-061 | CAP-CONF-014 | — | Scenario only |
-| CAP-REQ-062 | CAP-CONF-014 | — | Scenario only |
-| CAP-REQ-063 | CAP-CONF-014 | — | Scenario only |
-| CAP-REQ-064 | CAP-CONF-014 | — | Scenario only |
-| CAP-REQ-065 | CAP-CONF-004 | — | Scenario only |
-| CAP-REQ-066 | CAP-CONF-004 | — | Scenario only |
-| CAP-REQ-067 | CAP-CONF-004 | — | Scenario only |
-| CAP-REQ-068 | CAP-CONF-004 | — | Scenario only |
-| CAP-REQ-069 | CAP-CONF-004 | — | Scenario only |
+| CAP-REQ-049 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-050 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-051 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-052 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-053 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
+| CAP-REQ-054 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
+| CAP-REQ-055 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
+| CAP-REQ-056 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
+| CAP-REQ-057 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
+| CAP-REQ-058 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
+| CAP-REQ-059 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
+| CAP-REQ-060 | CAP-CONF-014 | CAP-V-043 | Human-readable vector |
+| CAP-REQ-061 | CAP-CONF-014 | CAP-V-043 | Human-readable vector |
+| CAP-REQ-062 | CAP-CONF-014 | CAP-V-043 | Human-readable vector |
+| CAP-REQ-063 | CAP-CONF-014 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-064 | CAP-CONF-014 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-065 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
+| CAP-REQ-066 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
+| CAP-REQ-067 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
+| CAP-REQ-068 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
+| CAP-REQ-069 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
 | CAP-REQ-070 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | ID-002, ID-003, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
-| CAP-REQ-071 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
-| CAP-REQ-072 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
-| CAP-REQ-073 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
-| CAP-REQ-074 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
-| CAP-REQ-075 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
+| CAP-REQ-071 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-072 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | CAP-V-040 | Human-readable vector |
+| CAP-REQ-073 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | CAP-V-040 | Human-readable vector |
+| CAP-REQ-074 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | CAP-V-039 | Human-readable vector |
+| CAP-REQ-075 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | CAP-V-037 | Human-readable vector |
 | CAP-REQ-076 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | CAP-V-025 | Human-readable vector |
-| CAP-REQ-077 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | — | Scenario only |
-| CAP-REQ-078 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | — | Scenario only |
-| CAP-REQ-079 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | — | Scenario only |
-| CAP-REQ-080 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | — | Scenario only |
+| CAP-REQ-077 | CAP-CONF-027, CAP-CONF-028, CAP-CONF-029, CAP-CONF-030, CAP-CONF-031 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-078 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-079 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-080 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | CAP-V-038 | Human-readable vector |
 | CAP-REQ-081 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | CAP-V-015 | Human-readable vector |
-| CAP-REQ-082 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | — | Scenario only |
+| CAP-REQ-082 | CAP-CONF-032, CAP-CONF-033, CAP-CONF-034, CAP-CONF-035, CAP-CONF-036 | CAP-V-034 | Human-readable vector |
 | CAP-REQ-083 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-004, CAP-V-005, CAP-V-006, CAP-V-007 | Human-readable vector |
-| CAP-REQ-084 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | — | Scenario only |
+| CAP-REQ-084 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-037, CAP-V-045 | Human-readable vector |
 | CAP-REQ-085 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-013 | Human-readable vector |
 | CAP-REQ-086 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-008, CAP-V-009, CAP-V-010, CAP-V-011, CAP-V-012 | Human-readable vector |
-| CAP-REQ-087 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | — | Scenario only |
-| CAP-REQ-088 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | — | Scenario only |
-| CAP-REQ-089 | CAP-CONF-045, CAP-CONF-046, CAP-CONF-047 | — | Scenario only |
+| CAP-REQ-087 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-045 | Human-readable vector |
+| CAP-REQ-088 | CAP-CONF-037, CAP-CONF-038, CAP-CONF-039, CAP-CONF-040, CAP-CONF-041, CAP-CONF-042, CAP-CONF-043, CAP-CONF-044 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-089 | CAP-CONF-045, CAP-CONF-046, CAP-CONF-047 | CAP-V-046 | Human-readable vector |
 | CAP-REQ-090 | CAP-CONF-045, CAP-CONF-046, CAP-CONF-047 | CAP-V-027 | Human-readable vector |
 | CAP-REQ-091 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-028, CAP-V-032 | Human-readable vector |
 | CAP-REQ-092 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-031 | Human-readable vector |
 | CAP-REQ-093 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-029 | Human-readable vector |
 | CAP-REQ-094 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-030 | Human-readable vector |
-| CAP-REQ-095 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | — | Scenario only |
-| CAP-REQ-096 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | — | Scenario only |
+| CAP-REQ-095 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-047 | Human-readable vector |
+| CAP-REQ-096 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-047 | Human-readable vector |
 | CAP-REQ-097 | CAP-CONF-048, CAP-CONF-049, CAP-CONF-050, CAP-CONF-051, CAP-CONF-052, CAP-CONF-053, CAP-CONF-054 | CAP-V-033 | Human-readable vector |
-| CAP-REQ-098 | CAP-CONF-055 | — | Scenario only |
+| CAP-REQ-098 | CAP-CONF-055 | CAP-V-048 | Human-readable vector |
 | ERR-REQ-001 | ERR-CONF-009 | ERR-V-012 | Human-readable vector |
 | ERR-REQ-002 | ERR-CONF-009 | — | Scenario only |
 | ERR-REQ-003 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-001 | Human-readable vector |
