@@ -22,6 +22,17 @@ Product positioning, implementation independence, specification authority, confo
 
 Exit status: **Accepted**. This does not accept Draft specifications or ADRs and does not authorize runtime implementation.
 
+## Specification readiness governance
+
+The readiness levels and acceptance rules are defined in [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md). The current evidence-based review is [Core Specification Readiness Assessment](../reviews/core-specification-readiness-assessment.md).
+
+Current disposition:
+- The four core contracts are L1 candidates, not formally awarded L1 and not demonstrated L2.
+- Owner acceptance remains pending for all four exact versions.
+- Requirement reference coverage (372/372) is not scenario-quality coverage, executable fixture coverage, implementation conformance, or interoperability.
+- The next work is a focused audit of the existing scenarios and high-risk vectors; do not inflate requirement counts or rewrite already-objective scenarios.
+- No Runtime, Runner, Adapter, or infrastructure implementation is authorized by this readiness process.
+
 ## Phase 1 — Core Specifications (in review)
 
 Current baseline:
@@ -37,11 +48,12 @@ Current baseline:
 The semantic vector package currently contains 187 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
 
 Work:
-1. Reconcile stale references and cross-spec terminology.
-2. Close independent-implementer and adversarial review findings.
-3. Review Node, Capability, Task and Common Error Model as a coherent contract set.
-4. Record the G1 desk-review result in [MVP v1 G1 Core Contract Review](../reviews/mvp-v1-g1-core-contract-review.md).
-5. Obtain explicit owner acceptance of each core contract before treating them as stable implementation authority.
+1. Apply the readiness governance and review record for each exact Specification version.
+2. Audit the existing 213 scenarios for objective setup, inputs, ordering, expected observable outcomes, and failure behavior.
+3. Audit high-risk vectors for identity/revocation, capability freshness/matching, Task races/claims/recovery, error precedence, and cross-contract authority.
+4. Close only concrete semantic gaps; preserve bounded implementation freedom and avoid adding requirements for count growth.
+5. Review Node, Capability, Task and Common Error Model as a coherent contract set, then record each L1/L2 disposition with evidence.
+6. Obtain explicit owner acceptance of each exact core contract before treating it as stable implementation authority.
 
 Exit gate:
 - No unresolved ambiguity blocks independent implementations.
