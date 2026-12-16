@@ -1,11 +1,11 @@
 # PACN Capability Specification
 
 - Specification ID: PACN-CAPABILITY
-- Version: 0.1.7
+- Version: 0.1.8
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
-- Depends on: Design Foundation v1.0; Node Specification v0.1.x
+- Depends on: Design Foundation v1.0; Node Specification v0.1.13
 - Related specifications: Task, Scheduling, Security, Communication, Execution, Artifact
 
 > This document defines portable capability semantics, not a wire format or implementation. Normative requirements are proposed until the project owner accepts this specification. Implementations may use any language, database, schema language, transport, or collection mechanism if externally observable behavior conforms.
