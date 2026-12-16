@@ -29,14 +29,14 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 |---|---:|
 | Normative requirements | 372 |
 | Specification conformance scenarios | 213 |
-| Human-readable semantic vectors | 188 |
+| Human-readable semantic vectors | 189 |
 | Requirements with scenario references | 372 / 372 |
 | Requirements with vector references in the matrix | 372 / 372 |
 | Machine-executable fixtures demonstrated by this review | 0 |
 | Runtime implementation conformance runs | 0 |
 | Independent implementation pairs tested | 0 |
 
-The matrix proves reference traceability only. The 188 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
+The matrix proves reference traceability only. The 189 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
 
 ## 3. Six-dimension assessment
 
