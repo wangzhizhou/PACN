@@ -99,7 +99,14 @@ An issue is done only when:
 - No unrelated changes remain.
 - The project owner can understand the result without reconstructing the Agent's work.
 
-## 9. Safety defaults
+## 9. External inventory and privacy
+
+- PACN must remain a generic project; do not hard-code the maintainer's personal device list, hardware models, private network topology or external inventory repository into core architecture or runtime contracts.
+- External device inventories are optional and read-only unless a separate explicit authorization says otherwise. Never write to an external inventory source as part of PACN work.
+- Do not copy personal serial numbers, private IPs, credentials, device fingerprints or other sensitive asset details into PACN issues, commits, logs or public documentation.
+- Distinguish inventory facts from live Worker observations and execution authorization. A listed device is not automatically an eligible Worker.
+
+## 10. Safety defaults
 
 - No public exposure of Gateway or Worker ports.
 - No unrestricted shell executor.
