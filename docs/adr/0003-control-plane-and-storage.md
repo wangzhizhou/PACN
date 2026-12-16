@@ -1,7 +1,10 @@
 # ADR 0003: Control Plane and Metadata Storage
 
 - Status: Proposed
+- Decision class: Implementation profile (control-plane and storage choices)
 - Date: 2026-12-16
+
+> This ADR remains Proposed. Its decision class distinguishes product-level design from replaceable implementation choices; it does not override accepted Specifications or make implementation technologies mandatory for PACN.
 
 ## Context
 
