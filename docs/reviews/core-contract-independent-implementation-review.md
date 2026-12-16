@@ -1,10 +1,10 @@
 # Independent Implementer Review — Core Contracts
 
 - Review ID: PACN-CORE-IIR
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: **Draft — review findings, not an accepted specification**
 - Date: 2026-12-16
-- Initial review baseline: Node v0.1.8, Capability v0.1.2, Task v0.1.2
+- Initial review baseline: Node v0.1.9, Capability v0.1.4, Task v0.1.3; follow-up: Task v0.1.4
 - Follow-up revisions: Node v0.1.9, Capability v0.1.4, Task v0.1.3
 - Method: adversarial desk review from the perspective of three independent implementations with no shared code, storage, or runtime.
 
@@ -131,7 +131,31 @@ The following direct contradictions have been corrected in the follow-up drafts;
 - BLOCKER-07: Node v0.1.9, Capability v0.1.4 and Task v0.1.3 use the same tightened identifier grammar, including leading/trailing character constraints.
 - BLOCKER-05 and BLOCKER-06: Capability v0.1.4 defines base predicate operators, composition outcomes, decision reference time, and deterministic freshness boundaries. Shared vectors are published in [core-semantic-test-vectors.md](../conformance/core-semantic-test-vectors.md).
 
-The remaining MAJOR findings concerning multi-attempt aggregation, lost-attempt reconciliation, identity reference structure, cross-specification error precedence, definition-version compatibility, Node event ordering, and a full conformance harness remain open. The new vectors are an initial subset, not full conformance.
+The remaining MAJOR findings concerning identity reference structure, cross-specification error precedence, definition-version compatibility, Node event ordering, and a full conformance harness remain open. The new vectors are an initial subset, not full conformance.
+
+## 3.2 Follow-up review — Task multi-attempt semantics
+
+The next implementation-blocking Task gaps have been addressed in Task v0.1.4 Draft:
+
+- **MAJOR-08 (multi-attempt aggregation):** default sequential execution is now explicit. Concurrent attempts require a versioned task-class declaration of bounded concurrency, side-effect safety, and deterministic aggregation. A success cannot hide an unresolved attempt unless the class contract proves the aggregate safe.
+- **MAJOR-09 (lost-attempt reconciliation):** a lost Attempt remains an immutable `lost` record. Resolution is represented by append-only Reconciliation Records with explicit outcomes, authority, evidence, side-effect certainty, and supersession history. The logical Task state is derived from all attempts and accepted reconciliation records.
+- Task state transitions now permit `unknown → queued` only when an accepted reconciliation establishes retry safety and the retry policy permits another attempt.
+- Added TASK-REQ-115–123, TASK-CONF-055–062, and semantic vectors TASK-V-009–016.
+- Removed a duplicate traceability row for TASK-REQ-101 and split the requirement range so every Task requirement has one unambiguous traceability entry.
+
+These are proposed normative semantics in a Draft revision. The owner must review them before acceptance.
+
+## 3.3 Remaining independent-implementation blockers
+
+The following earlier findings remain open and should be addressed in this order:
+
+1. **MAJOR-10 — Common identity reference structure:** define domain/namespace, subject kind, and opaque identifier semantics across Node, Capability, and Task, without inventing Security principal classes.
+2. **MAJOR-11 — Cross-specification error cause model:** define stable semantic causes and primary/secondary cause precedence across Node, Capability, and Task.
+3. **MAJOR-12 — Capability definition version compatibility:** define exact version identity and compatibility declarations without lexical comparison.
+4. **MAJOR-13 — Node role/status event ordering:** define effective ordering and stale-update behavior for role assignment and scoped operational observations.
+5. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
+
+The three core contracts are still **not yet ready for end-to-end independent interoperability implementation**. Security, Communication, Execution, Artifact, Scheduling, and Observability contracts remain necessary for a complete deployed PACN interaction.
 
 ## 4. Suggested order of closure
 
