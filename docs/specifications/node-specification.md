@@ -495,7 +495,7 @@ A Capability record MUST be attributable to a Node identity, but the Capability 
 
 ## 15. Conformance requirements
 
-An implementation claiming conformance to PACN-NODE 0.1.12 MUST:
+An implementation claiming conformance to PACN-NODE 0.1.13 MUST:
 
 1. Implement the applicable normative requirements in this document.
 2. Publish or provide its supported Node Specification version.
