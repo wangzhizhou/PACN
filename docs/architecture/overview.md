@@ -131,19 +131,40 @@ V1 must validate a simple artifact strategy before implementation:
 
 NAS availability must not be a prerequisite for basic task execution.
 
-## 6. Initial node roles (provisional; validate actual hardware)
+## 6. Generic device and node model
 
-| Node | Proposed role | Constraints / validation |
+PACN must not encode a single user's device list or assume a fixed home-lab topology. It must support onboarding devices from different vendors, architectures, operating systems, performance tiers and availability patterns. Device-specific examples belong in deployment-level inventory or research records, not in the portable core contract.
+
+Classify discovered assets by capability and policy rather than by product category alone:
+
+| Node role | Meaning | Typical suitability |
 |---|---|---|
-| Raspberry Pi 4B | Candidate always-on control plane | Confirm RAM, storage health, power/network stability and backup path first |
-| Windows 11 laptop | General Windows Worker; possible GPU Worker | Inventory CPU, GPU, VRAM, RAM, thermals and sleep behavior |
-| MacBook Air M1 8GB | macOS native Worker | Limit concurrency and memory; Xcode availability/version to verify |
-| MacBook Pro 2015 16GB | Optional legacy macOS Worker | Do not use until swollen battery is safely addressed |
-| Raspberry Pi 3B 1GB | Optional low-resource utility node | Not a default compute Worker |
-| Synology DS218play | Optional artifact/backup storage | Validate supported protocols and throughput; not a compute node |
-| Aliyun ECS | Optional remote control/relay/Worker | Decide only after connectivity, cost and trust-boundary validation |
+| Control-plane candidate | Runs Gateway, Registry, Scheduler and metadata store | Stable, trusted, low-maintenance host with durable local storage |
+| General Worker | Runs approved native tasks | Desktop/laptop/server with supported runtime and sufficient resources |
+| Specialized Worker | Exposes a bounded capability such as GPU compute, media encode/decode, cross-compilation or hardware access | Only tasks matching its declared capability and constraints |
+| Utility node | Runs lightweight, bounded tasks or network-side helpers | Low-power SBCs and embedded Linux devices |
+| Storage endpoint | Stores artifacts/backups but does not execute tasks | NAS or dedicated storage service |
+| Client / non-Worker endpoint | Inventory-visible device with no approved PACN execution role | TVs, appliances, peripherals or unsupported systems |
+| Excluded / unavailable | Unsafe, unsupported, offline or administratively disabled | Must not receive work |
 
-No device is assumed to be permanently online. Availability is dynamic.
+A single physical device may expose more than one role, but roles and permissions remain explicit. An asset being present in inventory does not make it an eligible Worker. No node is assumed permanently online; availability is dynamic and policy-controlled.
+
+### 6.1 Inventory provider boundary
+
+A deployment may maintain its own device inventory outside PACN—for example, in a private repository or asset-management system. PACN may consume that source through an optional, read-only inventory adapter or import process. The provider is not a PACN dependency, and PACN must remain fully usable with manual onboarding or no external inventory source.
+
+Separate three layers:
+1. **Inventory facts:** user-maintained identity, hardware profile, ownership, intended role and operational notes.
+2. **Observed capabilities:** Worker-reported OS/runtime/toolchain, current CPU/RAM/GPU/disk availability, health and heartbeat, each with a timestamp and provenance.
+3. **Execution policy:** whether a node is trusted, enabled, reachable, permitted to execute particular task classes and subject to what quotas.
+
+Inventory data is advisory. Live observations may override stale specifications for scheduling; policy always gates execution. Do not silently copy private inventory data into PACN's public repository or expose private topology in telemetry.
+
+### 6.2 Capability discovery and portability
+
+The protocol must represent capabilities in extensible, namespaced terms rather than hard-coded device models. Examples include `cpu.arch.arm64`, `gpu.vendor.nvidia`, `gpu.vram_bytes`, `media.decode.hevc`, `media.encode.h264`, `toolchain.xcode`, `storage.artifact.readwrite` and `network.overlay.reachable`. Capability values need source, version, observed time and confidence where appropriate. Unknown is distinct from unsupported.
+
+Worker implementations may differ by platform. A device that cannot run the standard Worker may still be represented as a storage endpoint, gateway-routed endpoint or specialized adapter, subject to a reviewed security boundary.
 
 ## 7. Network model
 
@@ -224,7 +245,7 @@ Every Worker should expose:
 
 ## 13. Deployment shape
 
-V1 target is one control-plane instance and multiple independent Workers. Raspberry Pi 4 is a candidate, not a final decision. A laptop or ECS may be used temporarily for experiments. The control plane should be deployable on another Linux host without changing the public task contract.
+V1 target is one control-plane instance and multiple independent Workers. The control-plane host is selected per deployment from validated candidates; no specific hardware model is a product assumption. The control plane should be deployable on another supported host without changing the public task contract.
 
 ## 14. Decision gates before implementation
 
