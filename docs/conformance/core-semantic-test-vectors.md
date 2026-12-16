@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.9.0
+- Version: 1.10.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.11, Common Error Model v0.1.2
@@ -866,6 +866,15 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: R-1 is the effective accepted reconciliation outcome; no superseding record exists.
 - Input: Deliver the late Worker event before and after consumers receive R-1.
 - Expected result: The late event is retained as conflicting evidence and does not directly replace R-1 or change the effective outcome. The Attempt remains historically lost. Until an authorized superseding record with additional or corrected evidence resolves the conflict, the Task remains unknown or enters manual_review; consumers do not choose by arrival time.
+
+### TASK-V-061
+
+- Requirements: TASK-REQ-033, TASK-REQ-117, TASK-REQ-124, TASK-REQ-151
+- Conformance scenarios: TASK-CONF-055, TASK-CONF-063, TASK-CONF-093
+- Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task aggregate state is evaluated after each accepted Attempt transition.
+- Initial state: Task T-1 is admitted and Worker W-1 is selected; no Attempt has started execution.
+- Input: Case A creates Attempt A-1 in created. Case B advances A-1 to claimed with a valid claim. Case C advances A-1 to preparing. Case D advances A-1 to running. Case E marks A-1 lost with unresolved outcome.
+- Expected result: Cases A, B, and C yield Task state assigned, not queued or running. Case D yields running. Case E yields unknown. A pre-execution Attempt does not imply that the Executor has started; aggregate state follows the Attempt lifecycle and the specified precedence.
 
 ## 10. Common Error Model semantic vectors
 
