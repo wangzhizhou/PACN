@@ -129,6 +129,8 @@ These items require separate product justification and design review; they are n
 - #7 Agent integration — optional generic client boundary; framework-specific research is not an MVP blocker.
 - #8 Technical spike — blocked until Phases 1–4 have evidence and separate explicit owner approval.
 - #9 Duplicate technical-spike issue — closed as duplicate of #8.
+- #10 Minimal MVP system specifications — five required contracts only; depends on #4 and #5.
+- #11 Executable conformance and interoperability baseline — depends on accepted core/system contracts and the MVP profile.
 
 ## Change and authorization rule
 
