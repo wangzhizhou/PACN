@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.16.0
+- Version: 1.17.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
@@ -635,7 +635,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### TASK-V-035
 
 - Requirements: TASK-REQ-008, TASK-REQ-009, TASK-REQ-010, TASK-REQ-011, TASK-REQ-012, TASK-REQ-013, TASK-REQ-014, TASK-REQ-015, TASK-REQ-016, TASK-REQ-017, TASK-REQ-018
-- Conformance scenarios: TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007
+- Conformance scenarios: TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-039
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A task class and executor are selected for a submitted Task.
 - Input: Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.
@@ -644,7 +644,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### TASK-V-036
 
 - Requirements: TASK-REQ-019, TASK-REQ-020, TASK-REQ-021, TASK-REQ-022, TASK-REQ-023, TASK-REQ-024, TASK-REQ-025, TASK-REQ-105, TASK-REQ-110
-- Conformance scenarios: TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-002, TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013, TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054
+- Conformance scenarios: TASK-CONF-002, TASK-CONF-003, TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013, TASK-CONF-042, TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A submitter sends a Task request with an idempotency key and a defined retention policy.
 - Input: Repeat the semantically identical request, reuse the key with changed task-affecting fields, omit the key, and retry after the declared idempotency retention expires.
@@ -662,16 +662,16 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### TASK-V-038
 
 - Requirements: TASK-REQ-033, TASK-REQ-034, TASK-REQ-035, TASK-REQ-036, TASK-REQ-037, TASK-REQ-038, TASK-REQ-039, TASK-REQ-040, TASK-REQ-112, TASK-REQ-124
-- Conformance scenarios: TASK-CONF-009, TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054, TASK-CONF-063
+- Conformance scenarios: TASK-CONF-009, TASK-CONF-036, TASK-CONF-037, TASK-CONF-043, TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054, TASK-CONF-056, TASK-CONF-057, TASK-CONF-063
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.
-- Input: Deliver delayed state events, attempt to transition from a terminal state, submit insufficient success evidence, disconnect a Worker after possible side effects, and interleave Task-level and Attempt-level sequences.
-- Expected result: Enforce permitted transitions and attributable/timed events. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: active Attempt plus unresolved Attempt remains running but blocks terminalization; no active Attempt plus unresolved evidence remains unknown unless higher-priority manual_review/cancel_requested applies.
+- Input: Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.
+- Expected result: Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies.
 
 ### TASK-V-039
 
 - Requirements: TASK-REQ-041, TASK-REQ-042, TASK-REQ-043, TASK-REQ-044, TASK-REQ-073, TASK-REQ-074, TASK-REQ-075, TASK-REQ-076, TASK-REQ-077, TASK-REQ-078, TASK-REQ-079, TASK-REQ-104
-- Conformance scenarios: TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022, TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047
+- Conformance scenarios: TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022, TASK-CONF-029, TASK-CONF-030, TASK-CONF-031, TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-056, TASK-CONF-057
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A Task has multiple Attempts with different execution outcomes and outputs.
 - Input: One Attempt is rejected before execution; another starts and may cause side effects; results include empty output, absent output, withheld output, usage metrics, and an output Artifact reference; a late result arrives from a superseded claim.
@@ -698,7 +698,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### TASK-V-042
 
 - Requirements: TASK-REQ-060, TASK-REQ-061, TASK-REQ-062, TASK-REQ-063, TASK-REQ-064
-- Conformance scenarios: TASK-CONF-016
+- Conformance scenarios: TASK-CONF-016, TASK-CONF-034, TASK-CONF-062
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A Task may have external side effects and an earlier Attempt has an uncertain outcome.
 - Input: Request automatic retry without a safety declaration; vary max attempts, eligible failure categories, backoff, and uncertainty policy; revoke authorization before retry; lose the submission response.
@@ -725,7 +725,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### TASK-V-045
 
 - Requirements: TASK-REQ-080, TASK-REQ-081, TASK-REQ-082, TASK-REQ-083, TASK-REQ-140
-- Conformance scenarios: TASK-CONF-006, TASK-CONF-081
+- Conformance scenarios: TASK-CONF-006, TASK-CONF-038, TASK-CONF-081, TASK-CONF-082
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A Task operation fails during admission, placement, execution, result reporting, or reconciliation.
 - Input: Inject authorization/policy denial, capability mismatch, resource shortage, executor failure, unavailability, and post-execution reporting failure; expose each to authorized and unauthorized principals.
@@ -734,16 +734,16 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### TASK-V-046
 
 - Requirements: TASK-REQ-084, TASK-REQ-085, TASK-REQ-086, TASK-REQ-087, TASK-REQ-088, TASK-REQ-089, TASK-REQ-090, TASK-REQ-091
-- Conformance scenarios: TASK-CONF-005
+- Conformance scenarios: TASK-CONF-005, TASK-CONF-032
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.
-- Input: Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, unsupported isolation/resource controls, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.
-- Expected result: Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; unsupported controls cause rejection or explicit reviewed exception. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped.
+- Input: Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.
+- Expected result: Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped.
 
 ### TASK-V-047
 
 - Requirements: TASK-REQ-092, TASK-REQ-093, TASK-REQ-094, TASK-REQ-095, TASK-REQ-096, TASK-REQ-097, TASK-REQ-099, TASK-REQ-100, TASK-REQ-138
-- Conformance scenarios: TASK-CONF-004, TASK-CONF-041, TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080
+- Conformance scenarios: TASK-CONF-004, TASK-CONF-035, TASK-CONF-041, TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A Task is admitted under a specific Task Specification, task-class, and executor definition version.
 - Input: Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.
