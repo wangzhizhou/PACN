@@ -1,7 +1,7 @@
 # PACN Capability Specification
 
 - Specification ID: PACN-CAPABILITY
-- Version: 0.1.4
+- Version: 0.1.5
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -12,9 +12,9 @@
 
 ## 1. Purpose and scope
 
-The Capability Specification defines how PACN describes, publishes, observes, queries, evaluates, and expires capabilities and resource observations associated with Nodes and other explicitly typed subjects.
+The Capability Specification defines how PACN describes, publishes, observes, queries, evaluates, and expires capabilities and resource observations associated with Nodes. In core v1, other subject identity kinds require a separately versioned extension contract.
 
-A capability is a machine-readable statement about a subject's supported function, resource, property, or constraint. Capability information is evidence for compatibility and placement decisions. It is not an authorization grant, a trust assertion, or a promise that a resource will remain available.
+A capability is a machine-readable statement about a Node's supported function, resource, property, or constraint. Capability information is evidence for compatibility and placement decisions. It is not an authorization grant, a trust assertion, or a promise that a resource will remain available. A capability's scope may identify a device, service, executor, or interaction within the Node; that scope does not create a new Node or principal identity.
 
 ### 1.1 In scope
 
@@ -46,7 +46,7 @@ An implementation claiming conformance MUST state the exact specification versio
 
 | Term | Definition |
 |---|---|
-| Subject | A Node or another subject type explicitly defined by an extension/profile. |
+| Subject | A Node identified by a NodeRef as defined by the Node Specification. Other subject kinds require an explicit extension contract. |
 | Capability definition | The stable meaning and value contract associated with a capability identifier. |
 | Capability assertion | A statement that a subject supports, has, or exposes a capability. |
 | Observation | A time-bounded measurement or report about a dynamic property or resource. |
@@ -70,7 +70,7 @@ These classes may be stored together or separately, but their authority and sema
 
 **CAP-REQ-001** An implementation MUST distinguish inventory facts, runtime observations, and execution policy.
 
-**CAP-REQ-002** A capability assertion MUST identify its subject; for Node-scoped assertions the subject MUST reference a Node identity defined by the Node Specification.
+**CAP-REQ-002** A capability assertion MUST identify its subject; for core v1 the subject kind MUST be `node` and the subject reference MUST be a NodeRef defined by the Node Specification.
 
 **CAP-REQ-003** A capability assertion MUST NOT by itself establish trust, role assignment, authorization, or permission to execute a task.
 
@@ -494,6 +494,10 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-043 | Evaluate range predicates with inclusive and exclusive endpoints | Boundary and overlap results follow declared endpoint semantics |
 | CAP-CONF-044 | Two implementations evaluate the same predicate, evidence, freshness policy, and decision instant | Both return the same semantic outcome |
 
+| CAP-CONF-045 | Publish a capability for a Node whose bare Node ID collides with a Node in another domain | NodeRef preserves both domain and Node ID; assertions are not conflated |
+| CAP-CONF-046 | Publish a capability with an unknown non-Node subject kind without an extension contract | Core v1 rejects or reports unsupported subject semantics; it does not coerce the subject to a Node |
+| CAP-CONF-047 | Publish a GPU/device-scoped capability under a Node subject | Scope remains a subresource of that Node and does not create a new principal or Node identity |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -511,6 +515,11 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-REQ-070–077 | CAP-CONF-027–031 |
 | CAP-REQ-078–082 | CAP-CONF-032–036 |
 | CAP-REQ-083–088 | CAP-CONF-037–044 |
+| CAP-REQ-089–090 | CAP-CONF-045–047 |
+
+**CAP-REQ-089** A core v1 capability assertion MUST identify its subject using a NodeRef containing both Administrative Domain ID and Node ID; a bare Node ID MUST NOT be used as a portable subject reference.
+
+**CAP-REQ-090** A capability scope MAY identify a device, service, executor, or interaction within its Node subject, but MUST NOT implicitly create or identify a separate Node or Security principal. Any non-Node subject kind requires a separately versioned extension specification defining its identity and reference semantics.
 
 ## 16. Open decisions and acceptance checklist
 
