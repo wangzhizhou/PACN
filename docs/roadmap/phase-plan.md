@@ -3,7 +3,7 @@
 - Baseline date: 2026-12-17
 - Design Foundation: v1.0 Accepted
 - MVP target: v1 (scope document proposed; owner acceptance pending)
-- Current work: core-contract review and MVP system-contract design
+- Current work: G1 core-contract desk review complete; explicit owner acceptance pending
 - Runtime implementation: **not authorized**
 
 ## Delivery principles
@@ -40,7 +40,8 @@ Work:
 1. Reconcile stale references and cross-spec terminology.
 2. Close independent-implementer and adversarial review findings.
 3. Review Node, Capability, Task and Common Error Model as a coherent contract set.
-4. Obtain explicit owner acceptance before treating them as stable implementation authority.
+4. Record the G1 desk-review result in [MVP v1 G1 Core Contract Review](../reviews/mvp-v1-g1-core-contract-review.md).
+5. Obtain explicit owner acceptance of each core contract before treating them as stable implementation authority.
 
 Exit gate:
 - No unresolved ambiguity blocks independent implementations.
