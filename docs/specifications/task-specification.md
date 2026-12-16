@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.4
+- Version: 0.1.5
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -298,6 +298,22 @@ A Task MUST NOT become cancelled merely because a cancellation request was accep
 
 When aggregate conditions overlap, implementations MUST apply this precedence: manual_review for conflicting evidence; cancel_requested while an accepted cancellation remains unresolved; running while any Attempt may still be executing; unknown when no Attempt is active but at least one Attempt remains unresolved; queued only when no active or blocking unresolved Attempt remains and retry is permitted. A Task may become timed_out only when the deadline/limit outcome is known and no Attempt remains active or unresolved; expired applies only before any Attempt begins.
 
+### 7.6 Attempt event ordering and cancellation/completion races
+
+An Attempt event is a protocol-visible fact that may affect Attempt or Task state. A Worker-originated Attempt event MUST be bound to the Task ID, Attempt ID, Worker Node reference, and claim generation.
+
+Each Attempt event stream MUST use a monotonically increasing sequence beginning at 1. Sequence values MUST be contiguous for emitted protocol-visible events. An event MUST also have a stable event ID. Event timestamps are diagnostic and MUST NOT determine event order.
+
+A consumer MUST apply events in sequence order. An event received with a sequence greater than the next expected sequence MUST be buffered; it MUST NOT change authoritative state until all preceding sequence values have been received. A repeated event with the same event ID and identical semantic content is a duplicate and MUST be idempotent. Reuse of an event ID with different semantic content is a conflict.
+
+A Worker MUST emit at most one authoritative terminal event for an Attempt. Its outcome MUST be one of succeeded, failed, cancelled, timed_out, or rejected. Rejected is valid only when execution is proven not to have started. Cancelled is valid only when the executor is confirmed stopped. Timed_out is valid only when an enforced execution time limit is confirmed. A terminal event MUST include the side-effect certainty and evidence required by the task-class result contract.
+
+A cancellation request is not a terminal event and MUST NOT itself determine the Attempt outcome. The Worker-reported terminal outcome is authoritative for what happened in that Attempt: if execution completed, the Worker reports succeeded or failed; if the executor was confirmed stopped before completion, it reports cancelled; if the outcome cannot be established, the Attempt is lost/uncertain. A control plane MUST NOT infer cancellation or completion from message arrival order, request acceptance time, or wall-clock timestamps.
+
+If two distinct terminal events for the same Attempt conflict, or an event sequence gap prevents establishing the terminal history, the consumer MUST preserve the evidence and mark the outcome unresolved; the logical Task MUST remain unknown or enter manual_review. It MUST NOT select the last-arriving event as authoritative.
+
+An event from a superseded or expired claim generation MUST NOT directly commit authoritative Attempt or Task state. It MAY be retained as evidence for a Reconciliation Record under Section 7.5.
+
 ### 7.5 Lost Attempt reconciliation
 
 An Attempt that enters `lost` remains in the `lost` state as an immutable historical execution state. Reconciliation does not rewrite the Attempt state; it appends a separate Reconciliation Record linked to the Task and Attempt.
@@ -498,7 +514,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-106** Before each retry, the implementation MUST re-evaluate current Node lifecycle, role, authorization, task policy, and required capability/resource evidence; prior admission or assignment MUST NOT be treated as continuing authorization.
 
-**TASK-REQ-107** An implementation MUST define which attempt events are authoritative for cancellation/completion races and MUST expose a conflict when no safe ordering can be established.
+**TASK-REQ-107** Attempt and Task state changes MUST follow the shared event-ordering and authority rules in Section 7.6; implementations MUST NOT define incompatible local cancellation/completion precedence.
 
 **TASK-REQ-108** A Task class definition MUST state which side effects are possible, either its default resource and retry constraints or the submission fields that MUST provide explicit bounded values, and the evidence required to classify side-effect certainty for its result. A task class with undeclared side effects MUST be treated as potentially side-effecting.
 
@@ -533,6 +549,14 @@ The Task contract assumes that task content and all externally supplied inputs a
 **TASK-REQ-123** A Task MAY transition from unknown to queued only when an accepted Reconciliation Record establishes that retry is safe and the current retry policy permits another Attempt; unresolved or contradictory evidence MUST keep the Task unknown or require manual review.
 
 **TASK-REQ-124** Implementations MUST apply the aggregate-state precedence and terminal-state evidence rules in Section 7.4 consistently; an active Attempt with another unresolved Attempt keeps the Task running but blocks terminal success/failure/cancellation/timeout, while no active Attempt plus unresolved evidence yields unknown unless manual_review or cancel_requested takes precedence.
+
+**TASK-REQ-125** Every protocol-visible Attempt event MUST carry a stable event ID and a contiguous, monotonically increasing Attempt-local sequence; consumers MUST buffer out-of-order events and MUST NOT apply an event while a preceding sequence value is missing.
+
+**TASK-REQ-126** A Worker MUST emit at most one authoritative terminal event per Attempt; identical duplicate delivery MUST be idempotent, while conflicting terminal events or reuse of an event ID with different semantic content MUST be surfaced as a conflict.
+
+**TASK-REQ-127** A cancellation request MUST NOT determine an Attempt's terminal outcome; only a valid Worker terminal event or accepted Reconciliation Record may establish succeeded, failed, cancelled, timed_out, or rejected, under the evidence rules in Section 7.6.
+
+**TASK-REQ-128** A terminal event from a superseded or expired claim generation MUST NOT directly mutate authoritative Attempt or Task state; it MAY be retained as evidence for reconciliation.
 
 ## 14. Cross-specification contract
 
@@ -626,6 +650,11 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-063 | One Attempt is active while another Attempt is lost and unresolved | Task remains running; terminal outcome is blocked until the unresolved Attempt is safely reconciled |
 | TASK-CONF-064 | Deadline expires while a lost Attempt may still have produced side effects | Task remains unknown/manual_review, not timed_out, until the outcome is reconciled |
 
+| TASK-CONF-065 | Cancellation request is accepted but Worker reports a valid succeeded/failed terminal event | Actual execution outcome wins; Task is not falsely marked cancelled |
+| TASK-CONF-066 | Worker confirms executor stopped before completion and emits a valid cancelled terminal event | Attempt is cancelled; Task becomes cancelled only when all relevant Attempts satisfy aggregate rules |
+| TASK-CONF-067 | Same terminal event is duplicated, or two distinct conflicting terminal events are received | Identical duplicate is idempotent; conflicting outcomes remain unresolved/manual_review |
+| TASK-CONF-068 | Attempt event sequence 3 arrives before sequence 2 | Event 3 is buffered; no authoritative state change occurs until the missing sequence is resolved |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -650,6 +679,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-115–118 | TASK-CONF-055–057, 062 |
 | TASK-REQ-119–123 | TASK-CONF-058–061 |
 | TASK-REQ-124 | TASK-CONF-063, 064 |
+| TASK-REQ-125–128 | TASK-CONF-065–068 |
 
 ## 16. Open decisions and acceptance checklist
 
