@@ -531,7 +531,7 @@ The owner-confirmed review points are **resolved and accepted as design decision
 - Role extensions use namespaced identifiers defined by profiles or extension specifications; unknown roles confer no authority.
 - The five core role identifiers are stable, case-sensitive protocol values; `pacn:gateway` and `pacn:relay` are distinct roles and may be assigned together only with separate authorization.
 
-Acceptance of these four decisions does **not** mean the full Node Specification has been accepted. Its normative requirements remain Draft pending full specification review.
+Acceptance of these five decisions does **not** mean the full Node Specification has been accepted. Its normative requirements remain Draft pending full specification review.
 
 ## 17. Acceptance checklist
 
