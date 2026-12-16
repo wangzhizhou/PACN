@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.4.0
+- Version: 0.5.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
-- Applies to: Node v0.1.10, Capability v0.1.5, Task v0.1.6
+- Applies to: Node v0.1.10, Capability v0.1.6, Task v0.1.7
 
 ## 1. Purpose and execution model
 
@@ -81,6 +81,12 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | CAP-V-025 | Two independent implementations evaluate identical accepted definitions, evidence, predicate, and decision instant | Same semantic input | Same semantic outcome | CAP-REQ-076, 088 |
 | CAP-V-026 | Capability assertion subject is a Node with a NodeRef containing domain ID and Node ID | Portable subject identity is preserved without implicit domain context | CAP-REQ-002, 089 |
 | CAP-V-027 | Capability scope identifies one GPU under a Node subject | GPU scope remains subordinate to the NodeRef; no new Node/principal is inferred | CAP-REQ-090 |
+| CAP-V-028 | Definition version token is empty, contains whitespace, or exceeds 128 ASCII characters | Token is rejected; no normalization occurs | CAP-REQ-091 |
+| CAP-V-029 | Requirement pins version 1.2 while assertion carries version 1.3 | Result is indeterminate unless an exact compatibility pair is explicitly declared | CAP-REQ-093–095 |
+| CAP-V-030 | Evaluator does not support the required definition version | Result is invalid_requirement | CAP-REQ-094 |
+| CAP-V-031 | Assertions for definition versions 1.2 and 1.3 coexist for the same subject/key | Versions remain separate; no silent merge | CAP-REQ-092, 096 |
+| CAP-V-032 | Compare opaque tokens 1.10 and 1.9 | No lexical/numeric ordering is inferred | CAP-REQ-091, 095 |
+| CAP-V-033 | Extension declares compatibility for exact pair 1.2 → 1.3 | Only that exact pair and its declared semantics are accepted | CAP-REQ-097 |
 
 ## 5. Task lifecycle, attempt, and reconciliation vectors
 
@@ -113,6 +119,11 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | TASK-V-025 | Same bare Task ID is used in two Administrative Domains | TaskRefs remain distinct because both include the Administrative Domain ID | TASK-REQ-002, 006, 131 |
 | TASK-V-026 | Submitter principal and Worker Node share the same textual identifier | PrincipalRef and NodeRef remain distinct typed references and cannot be coerced | TASK-REQ-003, 004, 132, 133 |
 | TASK-V-027 | Attempt ID is reused under a different TaskRef | AttemptRefs remain distinct because they are scoped by TaskRef | TASK-REQ-005, 134 |
+| TASK-V-028 | Task-class version token is malformed or over 128 ASCII characters | Submission is rejected as invalid_request | TASK-REQ-135, 136 |
+| TASK-V-029 | Task class version is omitted and exactly one domain default exists | Accepted Task exposes the selected exact version | TASK-REQ-135 |
+| TASK-V-030 | Task class version is omitted while multiple versions exist and no default is configured | Admission fails; no arbitrary version is selected | TASK-REQ-135, 138 |
+| TASK-V-031 | Task class version 1.2 is requested but only version 1.3 is supported | Admission returns unsupported_contract; no lexical fallback | TASK-REQ-137, 138 |
+| TASK-V-032 | Executor versions 1.10 and 1.9 are compared without a declared ordering scheme | No lexical ordering is inferred | TASK-REQ-139 |
 
 ## 6. Vector governance
 
