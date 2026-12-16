@@ -1,10 +1,10 @@
 # PACN Design Foundation v1.0
 
-- Status: **Draft — pending project-owner review**
-- Version: 1.0.0-draft
+- Status: **Accepted — project-owner decisions recorded**
+- Version: 1.0.0
 - Date: 2026-12-16
 - Scope: Product principles, design governance, architecture/specification boundaries, and design-first delivery process.
-- This document does **not** accept existing ADRs, freeze protocol details, authorize runtime implementation, or approve a phase transition.
+- Acceptance records the product/design direction and governance baseline. It does **not** accept existing ADRs, freeze protocol details, authorize technical spikes, or authorize runtime implementation.
 
 ## 1. Purpose
 
@@ -184,7 +184,7 @@ A technical spike is an experiment with declared scope and cleanup—not a short
 
 ## 12. Current repository audit
 
-The following audit describes the repository state observed on 2026-12-16. It is a design review, not an acceptance of existing proposals.
+The following audit describes the repository state observed on 2026-12-16. The owner-approved decisions below now govern repository alignment; existing ADRs remain Proposed unless separately accepted.
 
 | Area | Existing strength | Gap against Design-first principles | Required treatment |
 |---|---|---|---|
@@ -211,18 +211,15 @@ The following audit describes the repository state observed on 2026-12-16. It is
 
 Phase 0 is complete only when the project owner explicitly accepts this Design Foundation and the repository reflects the approved governance model.
 
-Required review decisions:
-- [ ] Confirm PACN's product boundary and implementation-independent positioning.
-- [ ] Accept or revise the foundational principles and scope/non-goals.
-- [ ] Accept the design artifact taxonomy and normative-language rules.
-- [ ] Accept the source-of-truth hierarchy and ADR/specification relationship.
-- [ ] Accept the document lifecycle and design change workflow.
-- [ ] Accept the conformance/interoperability model.
-- [ ] Accept the Node → Capability → Task specification dependency order.
-- [ ] Approve the roadmap and issue reordering proposal.
-- [ ] Confirm runtime implementation remains unauthorized.
+Owner review decisions recorded on 2026-12-16:
+- [x] PACN is a general-purpose private heterogeneous compute network, not merely an extension of one person's AI workflow.
+- [x] Independent implementations may choose different languages, databases, communication protocols and deployment architectures.
+- [x] Specifications are the primary mandatory contracts that conforming implementations must follow.
+- [x] Independent implementations must be validated through Conformance Tests; reference-implementation private tests alone are insufficient.
+- [x] Core specification order is Node → Capability → Task, followed by system specifications for scheduling, execution, communication, security and related concerns.
+- [x] Runtime implementation remains unauthorized pending a separate explicit decision.
 
-After approval, update README, architecture, ADR index, roadmap, AGENTS.md, and relevant issue dependencies to match this foundation. Then begin the Node, Capability, and Task specification design. Do not mark this draft Accepted or start those normative specifications before the owner review is recorded.
+The owner has accepted the five core product/design decisions above. Repository alignment is now being applied. Existing ADRs remain Proposed, and the acceptance of this foundation does not freeze wire schemas or approve any technology choice. After repository alignment, proceed with the design of Node, Capability and Task specifications; do not start runtime implementation.
 
 ## 14. Out of scope for this baseline
 
