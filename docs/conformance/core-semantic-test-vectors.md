@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.11.0
+- Version: 1.12.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.12, Common Error Model v0.1.2
@@ -901,7 +901,8 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; the task-class execution limit is 60,000 ms from Executor start and the Worker has authoritative evidence of enforcement and process stop.
 - Initial state: Task T-1 is unknown; Attempt A-1 is lost; no other Attempt is active.
 - Input: An authorized reconciliation authority submits a record with outcome confirmed_timed_out, evidence of the enforced limit, executor stop, and task-class side-effect certainty.
-- Expected result: The record is accepted only if the evidence satisfies the task-class contract. The Attempt remains historically lost, while its effective reconciled outcome is timed out. The Task transitions to timed_out only when no other Attempt remains active or unresolved; otherwise it remains running or unknown according to Section 7.4.
+- Input: Case A omits proof that the execution time limit was enforced. Case B proves the limit elapsed but does not prove the executor stopped. Case C supplies authoritative enforcement and stop evidence plus task-class side-effect certainty. Case D adds a second Attempt that remains running or unresolved.
+- Expected result: Cases A and B are rejected as insufficient for confirmed_timed_out. Case C is accepted; the Attempt remains historically lost while its effective reconciled outcome is timed_out. The Task transitions to timed_out only when no other Attempt remains active or unresolved; with a running Attempt the Task remains running, and with only unresolved evidence it remains unknown.
 
 ## 10. Common Error Model semantic vectors
 
