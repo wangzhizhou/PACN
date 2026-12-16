@@ -9,8 +9,8 @@ This directory contains the normative protocol contracts for independent PACN im
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Node](node-specification.md) | 0.1.8 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
-| [Capability](capability-specification.md) | 0.1.1 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
-| [Task](task-specification.md) | 0.1.1 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
+| [Capability](capability-specification.md) | 0.1.2 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
+| [Task](task-specification.md) | 0.1.2 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
 
 ## Dependency and authority
 
