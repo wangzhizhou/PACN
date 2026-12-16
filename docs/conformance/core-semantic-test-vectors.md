@@ -4,7 +4,7 @@
 - Version: 0.6.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
-- Applies to: Node v0.1.11, Capability v0.1.7, Task v0.1.8
+- Applies to: Node v0.1.11, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0
 
 ## 1. Purpose and execution model
 
