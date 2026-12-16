@@ -4,7 +4,7 @@
 - Version: 0.1.17
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.12, Common Error Model v0.1.2
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
