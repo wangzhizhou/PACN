@@ -1,12 +1,12 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.12
+- Version: 0.1.13
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
 - Depends on: Design Foundation v1.0
-- Related specifications: Capability Specification v0.1.7 Draft; Task Specification v0.1.9 Draft
+- Related specifications: Capability Specification v0.1.8 Draft; Task Specification v0.1.9 Draft
 
 > This document is a reviewable design draft. It does not authorize runtime implementation and does not freeze a wire format, schema language, transport, database, operating system, or implementation technology. Normative requirements below are proposed for owner review; they become binding only after explicit acceptance.
 
@@ -517,7 +517,7 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-006 | Restart a valid Node with the same identity credentials | Existing identity is retained if continuity is established |
 | NODE-CONF-007 | Return with invalidated credentials after revocation | Node remains revoked; prior credentials do not reactivate it |
 | NODE-CONF-008 | Suspend an active Worker | New task assignments are denied; running-process termination is not falsely assumed |
-| NODE-CONF-009 | Report a heartbeat timeout | Operational status becomes stale/Unknown or unavailable according to policy; administrative lifecycle is unchanged |
+| NODE-CONF-009 | The configured heartbeat freshness threshold is exceeded without a newer valid observation | Operational status becomes Unknown for the affected scope; administrative lifecycle is unchanged. Heartbeat absence alone MUST NOT be reported as Unavailable or as proof that the Node or its processes have stopped |
 | NODE-CONF-010 | Node is Online but lacks Worker role | It remains ineligible for Worker task assignment |
 | NODE-CONF-011 | Node advertises a role not assigned by policy | Advertisement does not grant the role |
 | NODE-CONF-012 | Assign Worker and Storage Endpoint roles to one Node | Both roles are represented independently with separate permissions |
