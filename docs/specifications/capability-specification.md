@@ -1,7 +1,7 @@
 # PACN Capability Specification
 
 - Specification ID: PACN-CAPABILITY
-- Version: 0.1.1
+- Version: 0.1.2
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -207,6 +207,20 @@ A capability assertion SHOULD be modeled conceptually with the following informa
 
 **CAP-REQ-030** Implementations MUST be able to identify the provenance class of inventory imports, administrator assertions, and subject-reported observations.
 
+### 7.1 Provenance categories
+
+The following provenance categories have shared semantics:
+
+| Category | Meaning |
+|---|---|
+| administrator_asserted | Set or attested by an authorized domain administrator or policy authority |
+| subject_reported | Reported by the subject's PACN component without independent measurement |
+| host_measured | Measured by a component with direct access to the relevant host/device resource |
+| inventory_imported | Imported from an external inventory source; not a runtime measurement |
+| derived | Computed from other assertions using a declared derivation |
+
+A source reference MAY be redacted from an unauthorized audience, but the effective provenance category MUST remain available to an authorized decision-maker. A derived assertion MUST identify its input assertions and derivation definition/version sufficiently to reproduce or audit the result.
+
 ## 8. Capability states and absence semantics
 
 The following states are distinct and MUST NOT be collapsed:
@@ -342,6 +356,15 @@ Resource values are observations, not reservations. CPU count, free memory, free
 
 **CAP-REQ-077** An extension definition MUST publish sufficient machine-readable or unambiguous normative information for an independent implementation to validate values and evaluate predicates without relying on the extension author's private implementation.
 
+**CAP-REQ-078** Every assertion MUST identify subject, capability identifier, definition version, information class, state, and provenance category; a supported assertion MUST also include a valid value.
+
+**CAP-REQ-079** Provenance categories MUST use the shared values defined in Section 7.1; implementations MAY add private metadata but MUST preserve the shared category.
+
+**CAP-REQ-080** A derived assertion MUST identify its source assertions and derivation definition/version sufficiently for an authorized consumer to audit the derivation.
+
+**CAP-REQ-081** An implementation MUST distinguish administrator policy from capability evidence in storage, query results, and matching decisions; policy values MUST NOT be represented as subject capability assertions.
+
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Capability contract |
@@ -396,6 +419,11 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-030 | Deliver assertions with out-of-order revision tokens | Older assertion does not overwrite a newer accepted assertion |
 | CAP-CONF-031 | Evaluate the same predicate and evidence in two independent implementations | Both produce the same semantic matching outcome |
 
+ 
+| CAP-CONF-032 | Publish assertions using each defined provenance category | Category semantics are preserved and remain distinguishable |
+| CAP-CONF-033 | Publish a derived capability without source or derivation information | Assertion is rejected or marked invalid for decisions requiring provenance |
+| CAP-CONF-034 | Store a policy denial beside a supported capability assertion | Query and matching preserve policy and capability as separate facts |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -411,6 +439,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-REQ-060–064 | CAP-CONF-014, 017, 025, 026 |
 | CAP-REQ-065–069 | CAP-CONF-004, 005, 024 |
 | CAP-REQ-070–077 | CAP-CONF-027–031 |
+| CAP-REQ-078–081 | CAP-CONF-032–034 |
 
 ## 16. Open decisions and acceptance checklist
 
