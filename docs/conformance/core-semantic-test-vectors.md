@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.12, Capability v0.1.7, Task v0.1.9, Common Error Model v0.1.0
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.10, Common Error Model v0.1.1
 
 ## 1. Purpose and execution model
 
