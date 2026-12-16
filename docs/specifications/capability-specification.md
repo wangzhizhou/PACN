@@ -1,7 +1,7 @@
 # PACN Capability Specification
 
 - Specification ID: PACN-CAPABILITY
-- Version: 0.1.6
+- Version: 0.1.7
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -443,6 +443,8 @@ Resource values are observations, not reservations. CPU count, free memory, free
 
 ## 14. Cross-specification contract
 
+Error categories, validation phases, and primary/secondary cause precedence are defined by the [Common Error Model](common-error-model.md). Capability outcomes such as match/no_match remain decision results; when they prevent a required operation, they map to the common capability error categories.
+
 | Concern | Authority | Capability contract |
 |---|---|---|
 | Subject identity, Node lifecycle and roles | Node | Reference stable subject identity; do not redefine it |
@@ -521,6 +523,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-CONF-052 | Assertions for versions 1.2 and 1.3 coexist for the same Node and capability ID | They remain distinct and are not silently merged |
 | CAP-CONF-053 | Two implementations compare opaque versions 1.10 and 1.9 | Neither infers ordering; exact identity and explicit compatibility rules govern |
 | CAP-CONF-054 | An extension declares compatibility for one exact pair of versions | Only that pair and the declared semantics are accepted; no neighboring version is inferred |
+| CAP-CONF-055 | Capability outcomes include no_match, indeterminate, not_authorized, or invalid_requirement | Each maps to its distinct Common Error Model meaning; stored evidence is not mutated |
 
 ### 15.1 Requirement traceability
 
@@ -541,6 +544,7 @@ A conforming implementation MUST implement all applicable normative requirements
 | CAP-REQ-083–088 | CAP-CONF-037–044 |
 | CAP-REQ-089–090 | CAP-CONF-045–047 |
 | CAP-REQ-091–097 | CAP-CONF-048–054 |
+| CAP-REQ-098 | CAP-CONF-055 |
 
 **CAP-REQ-089** A core v1 capability assertion MUST identify its subject using a NodeRef containing both Administrative Domain ID and Node ID; a bare Node ID MUST NOT be used as a portable subject reference.
 
@@ -559,6 +563,8 @@ A conforming implementation MUST implement all applicable normative requirements
 **CAP-REQ-096** Assertions for different definition versions MUST remain distinct and MUST NOT be merged as one assertion merely because their capability identifiers and scopes match.
 
 **CAP-REQ-097** Any future cross-version compatibility MUST be declared for an exact version pair by the definition authority and MUST specify deterministic value, scope, operator, freshness, and matching semantics; core v1 defines no implicit compatibility.
+
+**CAP-REQ-098** When a Capability outcome is exposed as an operation failure, implementations MUST map it to the Common Error Model without conflating `no_match`, `indeterminate`, `not_authorized`, or `invalid_requirement`.
 
 ## 16. Open decisions and acceptance checklist
 
