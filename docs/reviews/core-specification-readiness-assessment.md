@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.7
+- Version: 0.1.8
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -29,7 +29,7 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 |---|---:|
 | Normative requirements | 377 |
 | Specification conformance scenarios | 221 |
-| Human-readable semantic vectors | 197 |
+| Human-readable semantic vectors | 206 |
 | Requirements with scenario references | 377 / 377 |
 | Requirements with vector references in the matrix | 377 / 377 |
 | Machine-executable fixtures demonstrated by this review | 0 |
@@ -152,6 +152,14 @@ A separate aggregate-state audit found that Task exposed an `assigned` state but
 The aggregate review found that `running` could be read as including a lost Attempt whose process might still be executing, while `unknown` was intended for a lost Attempt with unresolved outcome. It also found that the reconciliation outcome set could not express a lost Attempt later proven to have ended through an enforced execution timeout, and the transition table omitted assigned → failed after definitive pre-execution rejection with retries exhausted.
 
 **Disposition:** Closed at the Task semantic-contract level in Task v0.1.12. `running` now means an Attempt remains in the `running` state; lost-only uncertainty yields `unknown`; an accepted `confirmed_timed_out` record has an explicit evidence contract; and the missing assigned → failed and unknown/manual_review → timed_out transitions are defined. Added TASK-CONF-094–096 and TASK-V-062–064. These remain human-readable vectors, not executed fixtures.
+
+### 5.4 Node event-ordering vector precision — CORE-L2-11
+
+The six Node event-ordering scenarios (lifecycle revision gaps, delayed role assignment, conflicting role event identity, status sequence gaps, cross-source conflict, and lifecycle-revision freshness) previously relied on broad vector references. Added NODE-V-054–059 with fixed NodeRef, role, revision/sequence, source/scope, event order, and expected state. The existing normative rules are unchanged; this closes the targeted vector-instantiation finding, not the full Node scenario audit.
+
+### 5.5 Capability predicate and freshness vector precision — CORE-L2-12
+
+The Capability contract already defines composition precedence and deterministic freshness boundaries, but the referenced vectors did not instantiate the full outcome precedence or exact time/value boundaries. Added CAP-V-049 for the complete and/or/not outcome table and child-order invariance, CAP-V-050 for fixed max-age/expiry/future-observation instants, and CAP-V-051 for exact decimal, byte, and range endpoint comparisons. Normative Capability semantics are unchanged; the targeted vector-precision finding is closed, not the full Capability scenario audit.
 
 ## 6. Minimal closure plan
 
