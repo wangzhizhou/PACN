@@ -2,16 +2,15 @@
 
 This directory contains the normative protocol contracts for independent PACN implementations.
 
-**Current status:** all three core specifications are Draft and are not yet accepted. They are review baselines, not authorization to implement runtime services.
+**Current status:** Node, Capability, Task, and the shared Common Error Model are Draft and are not yet accepted. They are review baselines, not authorization to implement runtime services.
 
 ## Core specifications
 
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
-| [Node](node-specification.md) | 0.1.10 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
-| [Capability](capability-specification.md) | 0.1.6 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
+| [Node](node-specification.md) | 0.1.11 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
+| [Capability](capability-specification.md) | 0.1.7 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
 | [Task](task-specification.md) | 0.1.8 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
-
 | [Common Error Model](common-error-model.md) | 0.1.0 | Draft | Shared error categories, validation phases, and primary/secondary cause semantics |
 
 ## Dependency and authority
