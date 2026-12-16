@@ -1,7 +1,7 @@
 # PACN Common Error Model
 
 - Specification ID: PACN-ERROR
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: **Draft — not accepted**
 - Document class: Normative cross-cutting core contract
 - Date: 2026-12-16
@@ -120,7 +120,9 @@ If multiple distinct causes are detected in the same earliest phase, the primary
 | Source condition / outcome | Common classification |
 |---|---|
 | Malformed Node, Capability, or Task reference | `invalid_request` |
-| Unsupported mandatory specification or definition version | `unsupported_contract` or `invalid_requirement` for a malformed Capability predicate |
+| Unsupported mandatory PACN Specification version | `unsupported_contract` |
+| Capability evaluator does not support a required capability definition version | `invalid_requirement` (per CAP-REQ-094) |
+| Malformed or unsupported Capability predicate/operator/operand | `invalid_requirement` |
 | Authentication proof fails | `unauthenticated` |
 | Authenticated principal lacks action permission | `authorization_denied` |
 | Domain or execution policy forbids the request | `policy_denied` |
@@ -195,7 +197,7 @@ Core categories are reserved and MUST NOT be redefined. An extension MAY add a n
 | ID | Scenario | Expected result |
 |---|---|---|
 | ERR-CONF-001 | Same malformed request is processed by two implementations | Both report `invalid_request` |
-| ERR-CONF-002 | Required protocol/definition version is unsupported | Both report `unsupported_contract` or `invalid_requirement` as specified by the source contract |
+| ERR-CONF-002 | Process an unsupported mandatory PACN Specification version, an unsupported required Capability definition version, and a malformed Capability predicate as separate cases | Return `unsupported_contract` for the unsupported PACN Specification version; return `invalid_requirement` for the unsupported required Capability definition version and malformed Capability predicate |
 | ERR-CONF-003 | Authentication fails before a protected Node lookup | Primary category is `unauthenticated`; Node existence is not disclosed |
 | ERR-CONF-004 | Authenticated principal lacks action permission | `authorization_denied`, distinct from `policy_denied` |
 | ERR-CONF-005 | Node is suspended while Worker role is present | `node_lifecycle_denied`, not `role_not_assigned` |
