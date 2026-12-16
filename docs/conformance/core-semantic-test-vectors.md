@@ -1,76 +1,110 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
-- Applies to: Node v0.1.9, Capability v0.1.4, Task v0.1.3
+- Applies to: Node v0.1.9, Capability v0.1.4, Task v0.1.4
 
-## 1. Purpose
+## 1. Purpose and execution model
 
-These language-neutral vectors translate selected normative rules into exact input/expected-outcome pairs. They are intended to be implemented independently in different languages and runtimes.
+These language-neutral vectors translate selected normative rules into exact semantic input/expected-outcome pairs. They are intended to be implemented independently in different languages and runtimes.
 
-The notation below describes semantic values, not a PACN wire format. Implementations MAY encode the same values using different schemas and transports. A future Conformance Specification will define machine-readable fixture packaging, harness exchange, and version negotiation.
+The notation describes semantic values, not a PACN wire format. Implementations MAY encode the same values using different schemas and transports. A future Conformance Specification will define machine-readable fixture packaging, harness exchange, and version negotiation.
 
-All timestamps are UTC instants. For freshness vectors, the evaluation receives the stated decision reference instant; it MUST NOT sample a local clock.
+All timestamps are UTC instants. Freshness evaluation receives the stated decision reference instant; it MUST NOT sample a local clock. Event sequence values are scoped as stated in the relevant vector; wall-clock timestamps are diagnostic and MUST NOT replace sequence ordering.
+
+Each vector identifies the principal normative requirements it exercises. Passing this initial vector set is not full PACN conformance.
 
 ## 2. Shared identifier vectors
 
 The same identifier grammar applies to Node roles, capability identifiers, task classes, and executor identifiers.
 
-| Vector | Identifier | Expected |
-|---|---|---|
-| ID-001 | `pacn:worker` | Valid |
-| ID-002 | `pacn:compute.cpu.arch` | Valid |
-| ID-003 | `com.vendor:compute.cuda` | Valid if namespace authority is controlled/delegated |
-| ID-004 | `Com.vendor:compute.cuda` | Invalid: uppercase |
-| ID-005 | `com.vendor-:compute.cuda` | Invalid: reverse-domain label ends with hyphen |
-| ID-006 | `com..vendor:compute.cuda` | Invalid: empty namespace label |
-| ID-007 | `com.vendor:2cuda` | Invalid: local segment does not begin with a lowercase letter |
-| ID-008 | `com.vendor:compute.cuda_` | Invalid: local segment ends with underscore |
-| ID-009 | `com.vendor:compute.cuda` followed by whitespace | Invalid: whitespace |
-| ID-010 | Any otherwise-valid identifier longer than 255 ASCII bytes | Invalid: length limit |
+| Vector | Identifier | Expected | Requirements |
+|---|---|---|---|
+| ID-001 | `pacn:worker` | Valid | NODE-REQ-095 |
+| ID-002 | `pacn:compute.cpu.arch` | Valid | CAP-REQ-070 |
+| ID-003 | `com.vendor:compute.cuda` | Valid if namespace authority is controlled/delegated | CAP-REQ-070; TASK-REQ-098 |
+| ID-004 | `Com.vendor:compute.cuda` | Invalid: uppercase | NODE-REQ-095; CAP-REQ-070; TASK-REQ-098 |
+| ID-005 | `com.vendor-:compute.cuda` | Invalid: reverse-domain label ends with hyphen | NODE-REQ-095; CAP-REQ-070; TASK-REQ-098 |
+| ID-006 | `com..vendor:compute.cuda` | Invalid: empty namespace label | NODE-REQ-095; CAP-REQ-070; TASK-REQ-098 |
+| ID-007 | `com.vendor:2cuda` | Invalid: local segment does not begin with a lowercase letter | NODE-REQ-095; CAP-REQ-070; TASK-REQ-098 |
+| ID-008 | `com.vendor:compute.cuda_` | Invalid: local segment ends with underscore | NODE-REQ-095; CAP-REQ-070; TASK-REQ-098 |
+| ID-009 | `com.vendor:compute.cuda` followed by whitespace | Invalid: whitespace | NODE-REQ-095; CAP-REQ-070; TASK-REQ-098 |
+| ID-010 | Any otherwise-valid identifier longer than 255 ASCII bytes | Invalid: length limit | NODE-REQ-095; CAP-REQ-070; TASK-REQ-098 |
 
-## 3. Capability matching vectors
+## 3. Node identity, lifecycle, and role vectors
+
+| Vector | Input / event sequence | Expected | Requirements |
+|---|---|---|---|
+| NODE-V-001 | Same enrolled Node restarts with valid identity continuity | Same Node ID remains; restart does not create a new Node | NODE-REQ-001, 005, 033 |
+| NODE-V-002 | Two domains each contain the same opaque bare Node ID | References remain distinct when paired with their administrative domain | NODE-REQ-008 |
+| NODE-V-003 | A discovered or inventory-imported candidate attempts to receive task authority without enrollment/authorization | Discovery/inventory alone grants no execution authority | NODE-REQ-010, 012, 017–021 |
+| NODE-V-004 | Node is Active and Online but lacks Worker role or task authorization | It is not eligible to execute; Online is not authorization | NODE-REQ-040, 045–048 |
+| NODE-V-005 | Node reports Worker scope Online and Storage scope Unavailable | Worker observation does not imply Storage availability, or vice versa | NODE-REQ-041, 080–082 |
+| NODE-V-006 | Node is suspended while a Task may already be running | New assignment/launch is blocked; existing execution is not falsely reported stopped | NODE-REQ-028, 029 |
+| NODE-V-007 | A retired Node ID is presented for enrollment by a replacement participant | ID reuse is rejected; replacement requires a new Node ID | NODE-REQ-003, 032, 085 |
+| NODE-V-008 | Two logical Nodes share one physical host but have independent enrollment and policy boundaries | They remain separate Node identities and authorization boundaries | NODE-REQ-076–079 |
+| NODE-V-009 | One Node is assigned Gateway and Relay | Both roles remain separate exact identifiers and require separate assignment/authorization | NODE-REQ-045–048, 087 |
+
+## 4. Capability matching and freshness vectors
 
 Unless otherwise stated, the assertion is valid, supported, in scope, authorized for inspection, and has the required definition version.
 
-| Vector | Evidence / requirement | Decision instant or context | Expected outcome |
+| Vector | Evidence / requirement | Decision instant or context | Expected outcome | Requirements |
+|---|---|---|---|---|
+| CAP-V-001 | String value `arm64`; operator `equals`; operand `arm64` | Same declared String type | `match` | CAP-REQ-015, 045 |
+| CAP-V-002 | Byte quantity 8,589,934,592; operator `greater_than_or_equal`; operand 8,589,934,592 | Exact integer-byte comparison | `match` | CAP-REQ-016, 047, 087 |
+| CAP-V-003 | Byte quantity 4,294,967,295; operator `greater_than_or_equal`; operand 4,294,967,296 | Exact integer-byte comparison | `no_match` | CAP-REQ-016, 047, 087 |
+| CAP-V-004 | Observation at 11:59:50.000Z; `max_age_ms=10000` | Decision at 12:00:00.000Z | Fresh; predicate may match | CAP-REQ-083, 084 |
+| CAP-V-005 | Observation at 11:59:49.999Z; `max_age_ms=10000` | Decision at 12:00:00.000Z | `indeterminate` due to stale evidence | CAP-REQ-083, 084 |
+| CAP-V-006 | `valid_until=12:00:00.000Z` | Decision at 12:00:00.000Z | `indeterminate` because expiry is effective at equality | CAP-REQ-083, 084 |
+| CAP-V-007 | Observation at 12:00:00.001Z | Decision at 12:00:00.000Z | `indeterminate` because observation is future-dated | CAP-REQ-083, 084 |
+| CAP-V-008 | `and(match, indeterminate)` | Valid expression | `indeterminate` | CAP-REQ-086 |
+| CAP-V-009 | `and(no_match, not_authorized)` | Valid expression | `no_match` | CAP-REQ-086 |
+| CAP-V-010 | `or(no_match, not_authorized)` | Valid expression | `not_authorized` | CAP-REQ-086 |
+| CAP-V-011 | `or(match, not_authorized)` | Valid expression | `match` | CAP-REQ-086 |
+| CAP-V-012 | `not(indeterminate)` | Valid expression | `indeterminate` | CAP-REQ-086 |
+| CAP-V-013 | Unknown operator `approximately_equal` | Any evidence | `invalid_requirement` | CAP-REQ-085 |
+| CAP-V-014 | Numeric operator applied to String value | Any evidence | `invalid_requirement` | CAP-REQ-019, 085, 087 |
+| CAP-V-015 | Policy denial submitted as a capability assertion | Assertion validation | Invalid assertion; policy remains a separate decision | CAP-REQ-081, 082 |
+| CAP-V-016 | Same stored assertion queried by requester A (authorized) and B (not authorized) | Same assertion identity and evidence | Stored state/provenance unchanged; B receives only the Security-governed access result | CAP-REQ-031, 033, 060–064 |
+| CAP-V-017 | Assertion state is `unsupported`; requirement asks for positive support | Valid requirement and scope | `no_match` | CAP-REQ-031, 035 |
+| CAP-V-018 | Required assertion is absent or `unknown` | Positive requirement | `indeterminate` | CAP-REQ-032, 046 |
+| CAP-V-019 | Two conflicting assertions exist with no declared authority precedence | Same subject, identifier, definition version, and scope | `indeterminate`; conflict remains observable to an authorized decision-maker | CAP-REQ-041, 072 |
+| CAP-V-020 | Revision 8 is accepted, then delayed revision 7 arrives | Same assertion key/scope | Revision 7 does not overwrite revision 8 | CAP-REQ-040, 042, 073 |
+| CAP-V-021 | Decimal value 0.30 compared with exact Decimal operand 0.3 | Definition declares exact decimal scale/semantics | `match`; no binary floating-point rounding changes the result | CAP-REQ-015, 019, 087 |
+| CAP-V-022 | Subject range is [10, 20]; requirement asks whether point 10 is within it | Lower endpoint inclusive | `match` | CAP-REQ-048, 087 |
+| CAP-V-023 | Subject range is (10, 20]; requirement asks whether point 10 is within it | Lower endpoint exclusive | `no_match` | CAP-REQ-048, 087 |
+| CAP-V-024 | Subject set is {h264, hevc}; requirement uses `contains_all` for {h264, av1} | Exact set semantics | `no_match` | CAP-REQ-048, 085 |
+| CAP-V-025 | Two independent implementations evaluate identical accepted definitions, evidence, predicate, and decision instant | Same semantic input | Same semantic outcome | CAP-REQ-076, 088 |
+
+## 5. Task lifecycle, attempt, and reconciliation vectors
+
+| Vector | Current state / input | Expected | Requirements |
 |---|---|---|---|
-| CAP-V-001 | String value `arm64`; operator `equals`; operand `arm64` | Same declared String type | `match` |
-| CAP-V-002 | Byte quantity 8,589,934,592; operator `greater_than_or_equal`; operand 8,589,934,592 | Exact integer-byte comparison | `match` |
-| CAP-V-003 | Byte quantity 4,294,967,295; operator `greater_than_or_equal`; operand 4,294,967,296 | Exact integer-byte comparison | `no_match` |
-| CAP-V-004 | Observation at 11:59:50.000Z; `max_age_ms=10000` | Decision at 12:00:00.000Z | Fresh; predicate may match |
-| CAP-V-005 | Observation at 11:59:49.999Z; `max_age_ms=10000` | Decision at 12:00:00.000Z | `indeterminate` due to stale evidence |
-| CAP-V-006 | `valid_until=12:00:00.000Z` | Decision at 12:00:00.000Z | `indeterminate` because expiry is effective at equality |
-| CAP-V-007 | Observation at 12:00:00.001Z | Decision at 12:00:00.000Z | `indeterminate` because observation is future-dated |
-| CAP-V-008 | `and(match, indeterminate)` | Valid expression | `indeterminate` |
-| CAP-V-009 | `and(no_match, not_authorized)` | Valid expression | `no_match` |
-| CAP-V-010 | `or(no_match, not_authorized)` | Valid expression | `not_authorized` |
-| CAP-V-011 | `or(match, not_authorized)` | Valid expression | `match` |
-| CAP-V-012 | `not(indeterminate)` | Valid expression | `indeterminate` |
-| CAP-V-013 | Unknown operator `approximately_equal` | Any evidence | `invalid_requirement` |
-| CAP-V-014 | Numeric operator applied to String value | Any evidence | `invalid_requirement` |
-| CAP-V-015 | Policy denial submitted as a capability assertion | Assertion validation | Invalid assertion; policy remains a separate decision |
-| CAP-V-016 | Same stored assertion queried by requester A (authorized) and B (not authorized) | Same assertion identity and evidence | Stored state/provenance unchanged; A may receive evidence, B receives policy-governed access result |
+| TASK-V-001 | `claimed`; cancel; Worker provides authoritative proof executor never started | Transition to `cancelled` is permitted | TASK-REQ-101, 111 |
+| TASK-V-002 | `preparing`; cancel; Worker provides authoritative proof executor never started | Transition to `cancelled` is permitted | TASK-REQ-101, 111 |
+| TASK-V-003 | `claimed` or `preparing`; cancel; only timeout or lost connection is known | Confirmed cancellation is not permitted; preserve uncertainty | TASK-REQ-101, 111 |
+| TASK-V-004 | `lost`; late event attempts transition to `running` | Reject; lost Attempt is not silently restarted | TASK-REQ-101, 119 |
+| TASK-V-005 | Any Attempt; result arrives with superseded claim generation | Retain as late evidence if appropriate; do not commit as authoritative current result | TASK-REQ-102, 104 |
+| TASK-V-006 | Task class declares bounded defaults; submission omits those fields | Apply versioned defaults and expose effective values | TASK-REQ-109, 114 |
+| TASK-V-007 | Task class requires explicit bounded fields; submission omits a required resource/retry field | Reject before execution | TASK-REQ-109, 114 |
+| TASK-V-008 | Attempt is uncertain and may have produced side effects; automatic retry requested without safe declaration or reconciliation | Deny or require reconciliation; no blind retry | TASK-REQ-059–062 |
+| TASK-V-009 | First Attempt is active; Task class has no concurrency declaration; a second Attempt is requested | Second Attempt is not started; default execution is sequential | TASK-REQ-115 |
+| TASK-V-010 | Task class requests concurrent Attempts but omits bounded concurrency or deterministic aggregation rules | Concurrent execution is rejected or held until the definition is complete | TASK-REQ-116 |
+| TASK-V-011 | One concurrent Attempt succeeds while another remains unresolved and may have produced side effects | Task remains `unknown` or `manual_review`; success cannot hide unresolved effects | TASK-REQ-117, 118 |
+| TASK-V-012 | Lost Attempt receives an accepted `confirmed_not_started` reconciliation; retry policy permits retry | Attempt remains `lost`; append reconciliation record; Task may become `queued` | TASK-REQ-119–123 |
+| TASK-V-013 | Lost Attempt receives a definitive late result supported by evidence | Result is represented by reconciliation; original Attempt state remains `lost` | TASK-REQ-119–122 |
+| TASK-V-014 | Two reconciliation records conflict or evidence is insufficient | Outcome remains `unresolved`; Task remains `unknown` or enters `manual_review` | TASK-REQ-120–123 |
+| TASK-V-015 | Same reconciliation record is delivered more than once | Duplicate is idempotent; no duplicate decision or Task transition | TASK-REQ-120, 122 |
+| TASK-V-016 | Retry is requested while a prior Attempt remains unresolved and no safe concurrency/aggregation contract exists | Retry is blocked; Task remains `unknown` or enters `manual_review` | TASK-REQ-115–118, 123 |
 
-## 4. Task attempt vectors
-
-| Vector | Current state | Event / evidence | Expected outcome |
-|---|---|---|---|
-| TASK-V-001 | `claimed` | Cancel; Worker provides authoritative proof executor never started | Transition to `cancelled` is permitted |
-| TASK-V-002 | `preparing` | Cancel; Worker provides authoritative proof executor never started | Transition to `cancelled` is permitted |
-| TASK-V-003 | `claimed` or `preparing` | Cancel; only timeout or lost connection is known | Confirmed cancellation is not permitted; preserve uncertainty |
-| TASK-V-004 | `lost` | Late event attempts transition to `running` | Reject; lost attempt is not silently restarted |
-| TASK-V-005 | Any attempt | Result arrives with superseded claim generation | Retain as late evidence if appropriate; do not commit as authoritative current result |
-| TASK-V-006 | Task class declares defaults | Submission omits those fields | Apply versioned defaults and expose effective values |
-| TASK-V-007 | Task class requires explicit bounded fields | Submission omits a required resource/retry field | Reject before execution |
-| TASK-V-008 | Attempt is uncertain and may have produced side effects | Automatic retry requested without a safe declaration or reconciliation | Deny or require reconciliation; no blind retry |
-
-## 5. Vector governance
+## 6. Vector governance
 
 - Vector IDs are stable within this document. Changed expected outcomes require a reviewed vector revision.
-- A vector MUST cite the normative requirement(s) it verifies when promoted into the accepted suite.
+- Every vector MUST cite the normative requirement(s) it verifies.
 - Implementations MUST report pass/fail per vector and the exact specification versions used.
 - A vector package MUST NOT require shared implementation code or a particular runtime.
+- These vectors are semantic fixtures, not a wire-format mandate.
 - Passing this initial vector set is not full PACN conformance; it covers only the listed semantics.
