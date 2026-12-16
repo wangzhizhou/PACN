@@ -9,8 +9,8 @@ This directory contains the normative protocol contracts for independent PACN im
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Node](node-specification.md) | 0.1.10 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
-| [Capability](capability-specification.md) | 0.1.5 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
-| [Task](task-specification.md) | 0.1.6 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
+| [Capability](capability-specification.md) | 0.1.6 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
+| [Task](task-specification.md) | 0.1.7 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
 
 ## Dependency and authority
 
@@ -55,7 +55,7 @@ Independent implementations must demonstrate conformance through externally obse
 
 ## Initial semantic vectors
 
-[Core semantic conformance vectors v0.4.0](../conformance/core-semantic-test-vectors.md) provide language-neutral examples for shared identifiers, domain-scoped Node/Task/Attempt references, Node identity/lifecycle/roles, Capability predicate/freshness evaluation, and Task Attempt concurrency/reconciliation semantics. They are Draft fixtures, not yet the complete accepted conformance suite.
+[Core semantic conformance vectors v0.5.0](../conformance/core-semantic-test-vectors.md) provide language-neutral examples for shared identifiers, domain-scoped Node/Task/Attempt references, Node identity/lifecycle/roles, Capability predicate/freshness evaluation, and Task Attempt concurrency/reconciliation semantics. They are Draft fixtures, not yet the complete accepted conformance suite.
 
 ## Review status and acceptance
 
