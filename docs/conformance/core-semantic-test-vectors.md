@@ -226,10 +226,10 @@ The following vectors expand requirement coverage with explicit initial state, i
 
 - Requirements: NODE-REQ-038, NODE-REQ-039
 - Conformance scenarios: NODE-CONF-009
-- Fixed evaluation context: 2026-01-01T00:00:00Z; event order is determined by the specified contract sequence, never by local wall-clock sampling.
-- Initial state: A Node receives observations from multiple sources at different times.
-- Input: One observation is stale, another is contradictory, and one lacks source/time provenance.
-- Expected result: Associate each observation with source and time; report Unknown when evidence is absent, stale, contradictory, or insufficient.
+- Fixed evaluation context: decision instant `2026-01-01T00:00:30.001Z`; configured heartbeat freshness threshold is `30000 ms`; no local clock sampling is permitted.
+- Initial state: The Node is administratively Active. Its last valid Online observation for the requested scope was recorded at `2026-01-01T00:00:00.000Z`.
+- Input: No newer valid observation is received before the decision instant; the configured freshness threshold has been exceeded by 1 ms.
+- Expected result: Report operational status `Unknown` for the affected scope; retain administrative lifecycle `Active`; do not infer `Unavailable` or process termination from heartbeat absence.
 
 ### NODE-V-036
 
