@@ -126,12 +126,12 @@ identifier  = namespace ":" local-name
 namespace   = "pacn" / reverse-domain
 reverse-domain = label "." label *("." label)
 local-name  = segment *("." segment)
-segment     = lowercase-letter *(lowercase-letter / digit / "-" / "_")
+segment     = lowercase-letter / (lowercase-letter *(lowercase-letter / digit / "-" / "_") (lowercase-letter / digit))
 label       = alnum / (alnum *(alnum / "-") alnum)
 alnum       = lowercase-letter / digit
 ```
 
-Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved to the PACN specification authority. Extension namespaces MUST use a reverse-domain name controlled by the defining authority (for example, `com.vendor:compute.cuda`) or explicitly delegated by that authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
+Identifiers MUST contain only lowercase ASCII characters, digits, dots, hyphens, underscores, and the single namespace separator colon; MUST NOT contain whitespace; and MUST NOT exceed 255 ASCII bytes. The `pacn` namespace is reserved to the PACN specification authority. Extension namespaces MUST use a reverse-domain name controlled by the defining authority (for example, `com.vendor:compute.cuda`) or explicitly delegated by that authority. Reverse-domain labels MUST begin and end with a lowercase letter or digit. Each local-name segment MUST begin with a lowercase letter and end with a lowercase letter or digit; hyphens and underscores MAY appear only internally. Implementations MUST compare identifiers exactly and MUST NOT lowercase, normalize, alias, or infer equivalence at runtime. Display labels are not identifiers.
 
 ### 5.2 Identifier and definition stability
 
@@ -398,7 +398,7 @@ Resource values are observations, not reservations. CPU count, free memory, free
 
 **CAP-REQ-075** An assertion's freshness evaluation MUST use its observation time and the capability definition or declared policy's freshness rule, not its receive or cache time.
 
-**CAP-REQ-076** Given the same accepted capability definition, assertion evidence, freshness policy, and requirement predicate, conforming implementations MUST produce the same semantic matching outcome, even if their internal representations differ.
+**CAP-REQ-076** Given the same accepted capability definition, assertion evidence, freshness policy, requirement predicate, and decision reference instant, conforming implementations MUST produce the same semantic matching outcome, even if their internal representations differ.
 
 **CAP-REQ-077** An extension definition MUST publish sufficient machine-readable or unambiguous normative information for an independent implementation to validate values and evaluate predicates without relying on the extension author's private implementation.
 
