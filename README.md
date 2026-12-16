@@ -2,7 +2,7 @@
 
 PACN (Personal AI Compute Network) is a general-purpose, private, extensible heterogeneous compute network. It connects independently operated nodes and exposes their capabilities through stable, implementation-independent contracts, so authorized clients—including AI Agent systems—can request work without knowing which machine executes it.
 
-**Current status: Design Foundation v1.0 accepted. Node v0.1.12, Capability v0.1.7 and Task v0.1.8 are Draft contracts under cross-specification review; runtime implementation is not authorized.**
+**Current status: Design Foundation v1.0 accepted. Node v0.1.12, Capability v0.1.7, Task v0.1.8, Common Error Model v0.1.0 and Conformance Harness v0.1.0 are Draft contracts under review; runtime implementation is not authorized.**
 
 ## Goals
 
@@ -61,8 +61,9 @@ Every entry in this table is a candidate for one reference implementation only. 
 1. Read [Design Foundation](docs/design/design-foundation-v1.0.md) and [Architecture](docs/architecture/overview.md).
 2. Read the [Node](docs/specifications/node-specification.md), [Capability](docs/specifications/capability-specification.md) and [Task](docs/specifications/task-specification.md) specifications. The older [Task lifecycle proposal](docs/architecture/task-lifecycle.md) is informative only.
 3. Review [ADRs](docs/adr/).
-4. Follow the [phase plan](docs/roadmap/phase-plan.md).
-5. All AI agents must follow [AGENTS.md](AGENTS.md).
+4. Review the [Conformance Harness](docs/conformance/conformance-harness-specification.md) and [Requirement Coverage Matrix](docs/conformance/requirement-coverage-matrix.md).
+5. Follow the [phase plan](docs/roadmap/phase-plan.md).
+6. All AI agents must follow [AGENTS.md](AGENTS.md).
 
 ## Project principles
 
