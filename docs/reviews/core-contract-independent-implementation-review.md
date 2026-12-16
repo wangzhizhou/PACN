@@ -162,7 +162,7 @@ Task v0.1.5 Draft closes BLOCKER-08 by replacing implementation-defined race pre
 - Superseded-claim events are evidence for reconciliation, not authority to mutate current state.
 - Added TASK-REQ-125–128, TASK-CONF-065–068, and TASK-V-019–022.
 
-Task v0.1.5 now has 128 normative requirements and 68 conformance scenarios. This closes the identified Task state/attempt blockers at the semantic-contract level, subject to review and conformance testing.
+Task v0.1.5 now has 130 normative requirements and 70 conformance scenarios. Worker Attempt event sequencing is explicitly separated from Task-authority event sequencing, and sequence continuity must survive Worker restart or fail closed. This closes the identified Task state/attempt blockers at the semantic-contract level, subject to review and conformance testing.
 
 ## 3.3 Remaining independent-implementation blockers
 
