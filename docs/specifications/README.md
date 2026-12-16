@@ -10,7 +10,7 @@ This directory contains the normative protocol contracts for independent PACN im
 |---|---:|---|---|
 | [Node](node-specification.md) | 0.1.9 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
 | [Capability](capability-specification.md) | 0.1.4 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
-| [Task](task-specification.md) | 0.1.4 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
+| [Task](task-specification.md) | 0.1.5 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
 
 ## Dependency and authority
 
@@ -55,7 +55,7 @@ Independent implementations must demonstrate conformance through externally obse
 
 ## Initial semantic vectors
 
-[Core semantic conformance vectors v0.2.0](../conformance/core-semantic-test-vectors.md) provide language-neutral examples for shared identifiers, Node identity/lifecycle/roles, Capability predicate/freshness evaluation, and Task Attempt concurrency/reconciliation semantics. They are Draft fixtures, not yet the complete accepted conformance suite.
+[Core semantic conformance vectors v0.3.0](../conformance/core-semantic-test-vectors.md) provide language-neutral examples for shared identifiers, Node identity/lifecycle/roles, Capability predicate/freshness evaluation, and Task Attempt concurrency/reconciliation semantics. They are Draft fixtures, not yet the complete accepted conformance suite.
 
 ## Review status and acceptance
 
