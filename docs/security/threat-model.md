@@ -5,7 +5,7 @@
 - Status: **Draft — not accepted**
 - Document class: Cross-cutting security design
 - Date: 2026-12-16
-- Inputs: Design Foundation v1.0; Node Specification v0.1.6 Draft; Issue #4; ADR 0004 (Proposed)
+- Inputs: Design Foundation v1.0; Node Specification v0.1.8 Draft; Capability Specification v0.1.1 Draft; Task Specification v0.1.1 Draft; Issue #4; ADR 0004 (Proposed)
 
 > This document is a reviewable threat-model and policy draft. It does not authorize runtime implementation, remote execution, credential distribution, host configuration changes, or a technical spike. Proposed controls become normative only through owner acceptance and the applicable Specifications.
 
@@ -200,8 +200,8 @@ The Security Specification must define access controls, integrity expectations, 
 | Specification | Security responsibility |
 |---|---|
 | Node | Stable identity, provenance, lifecycle, role assignment and independent participation boundary |
-| Capability | Provenance and freshness of observations; capability claims do not grant authority |
-| Task | Submitter identity reference, task authorization inputs, claim/lease, replay, idempotency and uncertain outcome |
+| Capability | Namespaced identifiers, typed values, provenance, freshness, matching and visibility; capability claims do not grant authority |
+| Task | Submitter identity reference, task/attempt lifecycle, claim fencing, idempotency, retry, cancellation, side-effect certainty and uncertain outcome |
 | Security and Trust | Principal model, authentication, credential lifecycle, authorization policy and audit requirements |
 | Execution | Executor catalog, input validation, isolation, resource limits, secrets and process/workspace lifecycle |
 | Communication | Authenticated exchanges, integrity, replay protection, compatibility and failure semantics |
