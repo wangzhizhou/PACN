@@ -421,6 +421,9 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-016 | Query a Node without permission to view sensitive inventory metadata | Sensitive metadata is not disclosed |
 | NODE-CONF-017 | Reconnect using a changed hostname or network address | Identity is not silently replaced or merged based on endpoint metadata |
 | NODE-CONF-018 | Retire a Node and attempt to reuse its Node ID | Reuse is rejected |
+| NODE-CONF-019 | Run multiple services under one Node identity | Services share the Node identity unless independently enrolled with separate Node lifecycle and policy boundaries |
+| NODE-CONF-020 | Host two independently enrolled Nodes on one physical asset | Each Node retains its own identity, lifecycle, roles, and authorization boundary |
+| NODE-CONF-021 | Report one Node as responsive for status but unavailable for Worker execution | Scoped observations remain distinct; a derived aggregate does not incorrectly imply global availability |
 
 ### 15.2 Conformance evidence
 
