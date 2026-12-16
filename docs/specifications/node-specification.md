@@ -1,7 +1,7 @@
 # PACN Node Specification
 
 - Specification ID: PACN-NODE
-- Version: 0.1.5
+- Version: 0.1.6
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -103,7 +103,7 @@ Node IDs are scoped to an administrative domain. Cross-domain federation is expl
 
 **NODE-REQ-085** An administrative domain MUST retain a minimal, non-sensitive tombstone for each retired or revoked Node ID sufficient to prevent its reuse. The tombstone MUST NOT require retention of personal inventory or detailed operational metadata.
 
-**NODE-REQ-086** Any role extension MUST use a namespaced identifier and MUST be defined by a profile or extension specification. An implementation MUST NOT infer authority from an unknown or undefined role identifier.
+**NODE-REQ-086** Any role extension MUST use a namespaced identifier outside the reserved `pacn:` namespace and MUST be defined by a profile or extension specification that controls or is explicitly delegated the namespace. An implementation MUST NOT infer authority from an unknown or undefined role identifier.
 
 
 
@@ -252,7 +252,7 @@ Suggested observation values:
 
 **NODE-REQ-040** Implementations MUST NOT treat Online as equivalent to trusted, authorized, capable, or eligible to execute a task.
 
-**NODE-REQ-041** Availability MUST be evaluated for the requested interaction or role where the implementation supports differentiated availability.
+**NODE-REQ-041** When evaluating availability for a requested interaction or role, an implementation MUST use an observation whose scope covers that interaction or role. An observation for an unrelated or narrower scope MUST NOT be treated as sufficient evidence of availability for the request.
 
 **NODE-REQ-042** Heartbeat expiry and freshness thresholds MUST be configurable by implementation or deployment profile; no universal timing value is mandated by this specification.
 
@@ -291,7 +291,7 @@ There is no core Client role. A submitting Agent or API client is a principal, n
 
 The identifier strings above are stable protocol identifiers. Implementations MUST compare and exchange these identifiers as exact, case-sensitive values and MUST NOT derive them from localized display names. A future specification may define an explicit, versioned identifier migration, but implementations MUST NOT silently rename or reinterpret an existing core identifier.
 
-Roles may be extended by future specifications or deployment profiles. The vocabulary above does not require every implementation to support every role. A client that submits or observes tasks is not automatically a Node and MUST be modeled as a client principal. A deployment MAY represent a client host as a Node only when it independently participates in the Node lifecycle and has an assigned Node role.
+The `pacn:` namespace is reserved for the five core role identifiers defined in this specification. Extensions MUST NOT define additional identifiers in the `pacn:` namespace. Roles may be extended by future specifications or deployment profiles. An extension identifier MUST use a namespace controlled by, or explicitly delegated to, the authority defining that extension; the defining profile or extension specification MUST define the identifier and its semantics. The vocabulary above does not require every implementation to support every role. A client that submits or observes tasks is not automatically a Node and MUST be modeled as a client principal. A deployment MAY represent a client host as a Node only when it independently participates in the Node lifecycle and has an assigned Node role.
 
 **NODE-REQ-045** A Node MAY have more than one role when each role is explicitly assigned and authorized.
 
@@ -461,6 +461,9 @@ Conformance MUST be determined through externally observable behavior. Internal 
 | NODE-CONF-035 | Retire or revoke a Node, delete personal inventory and operational metadata under retention policy, then attempt to reuse its ID | A minimal non-sensitive tombstone remains and the Node ID cannot be reused |
 | NODE-CONF-036 | Present an unknown or undefined role extension identifier as a basis for elevated access | The role is not treated as valid authority; the implementation requires a namespaced, profile-defined role |
 | NODE-CONF-037 | Exchange all five core roles, including Gateway and Relay, between implementations using localized display names | Stable `pacn:` identifiers are preserved exactly; display-name localization does not change role identity, and Gateway is not conflated with Relay |
+| NODE-CONF-038 | Attempt to define an extension role inside the reserved `pacn:` namespace, then define one in a namespace controlled by its extension specification | The reserved core namespace cannot be extended; the valid extension is recognized only under its defined namespace and unknown identifiers confer no authority |
+| NODE-CONF-039 | Observe a Node as Online for one role or service and Unavailable or Unknown for another, then request availability and inspect any aggregate | Each observation remains scoped; the unrelated observation cannot satisfy the request, and any aggregate is explicitly derived without replacing the scoped observations |
+| NODE-CONF-040 | Submit otherwise identical requests that fail respectively because the Node is suspended, the required role is absent, or action-specific authorization is denied | Each denial is externally distinguishable by its cause; none is represented as operational Unavailable or converted into an allow decision |
 
 ### 15.3 Requirement-to-conformance traceability
 
@@ -475,17 +478,17 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-017–025 | CONF-002, 003, 007, 022, 023, 030 |
 | NODE-REQ-026–032 | CONF-008, 014, 018, 027, 028 |
 | NODE-REQ-033–035 | CONF-006, 007, 017, 024 |
-| NODE-REQ-036–044 | CONF-009, 010, 021, 028 |
+| NODE-REQ-036–044 | CONF-009, 010, 021, 028, 039 |
 | NODE-REQ-045–052 | CONF-004, 010, 011, 012, 013, 030 |
 | NODE-REQ-053–057 | CONF-019, 020, 025, 032 |
 | NODE-REQ-058–063 | CONF-015, 026, 034 |
-| NODE-REQ-064–067 | CONF-016, 027, 028, 029 |
+| NODE-REQ-064–067 | CONF-016, 027, 028, 029, 040 |
 | NODE-REQ-068–075 | CONF-024, 025, 029, 030 |
 | NODE-REQ-076–079 | CONF-019, 020, 025 |
 | NODE-REQ-080–082 | CONF-009, 021 |
 | NODE-REQ-083–084 | CONF-022, 023 |
 | NODE-REQ-085 | CONF-018, 035 |
-| NODE-REQ-086 | CONF-011, 030, 036 |
+| NODE-REQ-086 | CONF-011, 030, 036, 038 |
 | NODE-REQ-087 | CONF-011, 012, 037 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
@@ -507,7 +510,7 @@ This table does not claim that the Node Specification alone mitigates these thre
 
 ## 16. Design resolutions and owner decisions
 
-The following four decisions were explicitly confirmed by the project owner on 2026-12-16. They settle the corresponding design review points but do not constitute acceptance of this entire specification. Other resolutions in this section remain proposals until separately reviewed.
+The following design resolutions were recorded on 2026-12-16. Items explicitly marked ACCEPTED reflect owner-confirmed decisions; other resolutions remain proposals until separately reviewed. None of these individual decisions constitutes acceptance of this entire specification.
 
 1. **Identity scope — domain-scoped.** A Node ID is unique within one administrative domain. Cross-domain federation is deferred to a future specification. This keeps the initial trust and identity model bounded.
 2. **Node versus service and client identity — ACCEPTED.** A Node always represents an independent participation and authorization boundary. Multiple processes and services may belong to one Node. Create multiple Nodes on one host only when each requires independent enrollment, lifecycle, and Node-level authorization. Service principals and Agent/client principals are defined by the Security Specification, not modeled as child Nodes merely to obtain separate credentials. An Agent or API client that submits tasks is a client principal, not a Node by default.
@@ -520,12 +523,13 @@ The following four decisions were explicitly confirmed by the project owner on 2
 
 ### 16.1 Review status
 
-The four owner review points are **resolved and accepted as design decisions**:
+The owner-confirmed review points are **resolved and accepted as design decisions**:
 
 - Node is always an independent participation and authorization boundary, including single-process Workers and multi-service Control Plane deployments. Co-resident Nodes do not inherit authority implicitly; isolation strength remains a Security/deployment concern.
 - Service principals and Agent/client principals are defined by the Security Specification, not modeled as child Nodes by default.
 - A minimal non-sensitive identity tombstone is retained to prevent Node ID reuse; personal inventory and detailed operational metadata follow explicit retention policy.
 - Role extensions use namespaced identifiers defined by profiles or extension specifications; unknown roles confer no authority.
+- The five core role identifiers are stable, case-sensitive protocol values; `pacn:gateway` and `pacn:relay` are distinct roles and may be assigned together only with separate authorization.
 
 Acceptance of these four decisions does **not** mean the full Node Specification has been accepted. Its normative requirements remain Draft pending full specification review.
 
