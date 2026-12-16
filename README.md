@@ -1,8 +1,8 @@
 # PACN — Personal AI Compute Network
 
-PACN is a self-hosted, extensible compute fabric for personal AI workflows. It connects heterogeneous devices and exposes their capabilities through a stable task interface, so agent systems can request work without knowing which machine executes it.
+PACN (Personal AI Compute Network) is a general-purpose, private, extensible heterogeneous compute network. It connects independently operated nodes and exposes their capabilities through stable, implementation-independent contracts, so authorized clients—including AI Agent systems—can request work without knowing which machine executes it.
 
-**Current status: Architecture and feasibility validation. No runtime implementation is authorized by the V1 baseline yet.**
+**Current status: Design Foundation v1.0 accepted. Core specifications are next; runtime implementation is not authorized.**
 
 ## Goals
 
@@ -28,17 +28,19 @@ PACN is a self-hosted, extensible compute fabric for personal AI workflows. It c
 
 `Agent systems → Compute Gateway → Scheduler / Registry / Queue → Worker nodes`
 
-Tailscale (or a validated equivalent) provides private connectivity. Workers initiate outbound polling and report heartbeats/capabilities. Native execution is preferred for OS-specific work (especially Xcode/macOS). SQLite is the provisional single-node metadata store, subject to durability and recovery validation.
+This is a logical architecture, not a technology mandate. Network transport, polling or streaming, execution runtime, metadata store and deployment topology are implementation-profile choices governed by the specifications and conformance requirements.
 
 ## Repository map
 
-- `docs/architecture/`: system boundaries, task lifecycle and contracts.
+- `docs/design/`: accepted product principles and design governance.
+- `docs/architecture/`: logical system boundaries and informative lifecycle proposals.
+- `docs/specifications/` (to be developed): normative, versioned interoperability contracts.
 - `docs/adr/`: accepted and proposed architecture decisions.
 - `docs/roadmap/`: phased validation and delivery plan.
 - `AGENTS.md`: mandatory collaboration rules for AI coding agents.
 - GitHub Issues: independently executable research and validation work.
 
-## Current implementation baseline
+## Provisional reference-implementation profile (non-normative)
 
 | Area | V1 direction | Status |
 |---|---|---|
@@ -52,7 +54,7 @@ Tailscale (or a validated equivalent) provides private connectivity. Workers ini
 | Containers | Per-task isolation where supported | Deferred |
 | Ray / Nomad / K3s | Not in V1 | Deferred |
 
-Nothing in this table authorizes implementation by itself. See the ADRs and GitHub Issues for decision gates.
+Every entry in this table is a candidate for one reference implementation only. None is a PACN requirement or an authorization to implement. Independent implementations may use different technologies if they conform to the accepted specifications.
 
 ## Start here
 
@@ -64,7 +66,9 @@ Nothing in this table authorizes implementation by itself. See the ADRs and GitH
 
 ## Project principles
 
-- Validate before implementing.
+- Design before implementing; specifications define the interoperability contract.
+- Keep PACN implementation-independent; reference implementations are validation tools, not product definitions.
+- Independent implementations must pass the applicable conformance tests.
 - Prefer the smallest reliable system.
 - Keep control plane, worker runtime and agent adapters independently replaceable.
 - Make security boundaries explicit; do not expose unrestricted command execution.
