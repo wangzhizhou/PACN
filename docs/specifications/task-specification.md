@@ -1,11 +1,11 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.5
+- Version: 0.1.6
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
-- Depends on: Design Foundation v1.0; Node Specification v0.1.x; Capability Specification v0.1.x
+- Depends on: Design Foundation v1.0; Node Specification v0.1.10; Capability Specification v0.1.5
 - Related specifications: Security, Scheduling, Execution, Communication, Artifact, Observability
 
 > This document defines the portable task contract and externally observable lifecycle. It does not define a wire protocol, API, scheduler algorithm, executor implementation, sandbox mechanism, or artifact-transfer protocol. Normative requirements remain proposals until explicitly accepted by the project owner.
@@ -61,6 +61,8 @@ An implementation claiming conformance MUST identify the exact Task Specificatio
 ## 4. Task conceptual model
 
 A Task is distinct from its submitter, selected Worker, executor, and execution attempt. A Task may have zero or more attempts, but attempts MUST NOT be confused with separate logical tasks.
+
+A Task is identified by a TaskRef consisting of its Administrative Domain ID and Task ID. An Attempt is identified within that Task by the TaskRef and Attempt ID. A Worker is identified by a NodeRef from the Node Specification. A submitter is identified by a Security-defined PrincipalRef; Task does not define or reinterpret principal categories.
 
 A task request has five conceptual groups:
 
@@ -562,14 +564,22 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-130** A Worker MUST preserve Attempt event sequence continuity across restarts and reconnections; if continuity cannot be proven, it MUST NOT reset the sequence or emit a new authoritative terminal outcome and MUST treat the Attempt as lost/uncertain pending reconciliation.
 
+**TASK-REQ-131** A portable TaskRef MUST contain both the Administrative Domain ID and Task ID; a bare Task ID MUST NOT be exchanged or persisted as an unambiguous cross-domain reference.
+
+**TASK-REQ-132** Every Worker reference in a Task, Attempt, claim, result, or reconciliation record MUST use a NodeRef containing both Administrative Domain ID and Node ID.
+
+**TASK-REQ-133** A submitter reference MUST use the Security-defined PrincipalRef semantics and MUST remain distinct from NodeRef, TaskRef, and executor identifiers; Task implementations MUST NOT invent or infer principal categories.
+
+**TASK-REQ-134** An Attempt reference MUST be scoped by its TaskRef and Attempt ID; an Attempt ID alone MUST NOT be treated as globally unique.
+
 ## 14. Cross-specification contract
 
 | Concern | Authority | Task contract |
 |---|---|---|
-| Node identity, roles, lifecycle, scoped operational status | Node | Reference Node IDs and eligibility; do not redefine them |
+| Node identity, Administrative Domain ID, NodeRef, roles, lifecycle, scoped operational status | Node | Worker references MUST use NodeRef; do not redefine Node identity |
 | Capability identifiers, values, freshness, matching outcomes | Capability | Express requirements and preserve indeterminate/no-match distinctions |
 | Task identity, submission, attempts, state and results | Task | Normative authority |
-| Principal taxonomy, authentication, authorization, credentials | Security | Reference submitter and decision outcomes; do not invent principal classes |
+| Principal taxonomy, PrincipalRef, authentication, authorization, credentials | Security | Preserve Security-defined submitter PrincipalRef; do not invent principal classes |
 | Candidate selection, ranking, fairness and queue policy | Scheduling | Consume admission/eligibility inputs; do not change task semantics |
 | Executor catalogue, sandbox, resource enforcement and process lifecycle | Execution | Declare requirements and report enforcement outcomes |
 | Message exchange, replay protection and version negotiation | Communication | Require stable IDs and explicit duplicate/failure semantics |
@@ -660,6 +670,10 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-068 | Attempt event sequence 3 arrives before sequence 2 | Event 3 is buffered; no authoritative state change occurs until the missing sequence is resolved |
 | TASK-CONF-069 | Worker restarts while an Attempt is active but cannot prove its previous event sequence | Worker does not reset the sequence or emit a conflicting terminal outcome; Attempt becomes lost/uncertain for reconciliation |
 | TASK-CONF-070 | Task-authority events and Worker-originated Attempt events interleave | Task-level and Attempt-level sequence domains remain distinct and are not ordered by wall-clock timestamps |
+| TASK-CONF-071 | Two domains use the same bare Task ID and exchange Task references | TaskRefs remain distinct because Administrative Domain IDs differ |
+| TASK-CONF-072 | Submitter principal and Node have the same textual identifier | PrincipalRef and NodeRef remain distinct typed references; no identity coercion occurs |
+| TASK-CONF-073 | Worker reference is exchanged with only a bare Node ID | Reference is rejected as incomplete; Worker identity requires NodeRef |
+| TASK-CONF-074 | Two Attempts use the same Attempt ID under different Tasks | AttemptRefs remain distinct because each includes its TaskRef |
 
 ### 15.1 Requirement traceability
 
@@ -687,6 +701,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-124 | TASK-CONF-063, 064 |
 | TASK-REQ-125–128 | TASK-CONF-065–068 |
 | TASK-REQ-129–130 | TASK-CONF-069, 070 |
+| TASK-REQ-131–134 | TASK-CONF-071–074 |
 
 ## 16. Open decisions and acceptance checklist
 
