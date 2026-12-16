@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 0.2.0
+- Version: 0.3.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-16
-- Applies to: Node v0.1.9, Capability v0.1.4, Task v0.1.4
+- Applies to: Node v0.1.9, Capability v0.1.4, Task v0.1.5
 
 ## 1. Purpose and execution model
 
@@ -101,6 +101,10 @@ Unless otherwise stated, the assertion is valid, supported, in scope, authorized
 | TASK-V-016 | Retry is requested while a prior Attempt remains unresolved and no safe concurrency/aggregation contract exists | Retry is blocked; Task remains `unknown` or enters `manual_review` | TASK-REQ-115–118, 123 |
 | TASK-V-017 | One Attempt is active while another Attempt is lost and unresolved | Task remains `running`; terminal outcome is blocked until the unresolved Attempt is reconciled | TASK-REQ-117, 118, 124 |
 | TASK-V-018 | Deadline expires while a lost Attempt may still have produced side effects | Task remains `unknown`/`manual_review`, not `timed_out`, until reconciliation | TASK-REQ-118, 124 |
+| TASK-V-019 | Cancellation request is accepted, but Worker terminal event reports succeeded or failed | Actual Worker terminal outcome wins; cancellation request alone cannot produce cancelled | TASK-REQ-107, 125–127 |
+| TASK-V-020 | Worker confirms executor stopped and emits a valid cancelled terminal event | Attempt is cancelled; Task aggregation waits for all relevant Attempts | TASK-REQ-118, 126, 127 |
+| TASK-V-021 | Same terminal event is delivered twice with identical ID/content, then a conflicting terminal event arrives | Duplicate is idempotent; conflicting terminal evidence is preserved and requires reconciliation | TASK-REQ-125–127 |
+| TASK-V-022 | Attempt event sequence 3 arrives before sequence 2 | Sequence 3 is buffered; no state change until sequence 2 arrives | TASK-REQ-103, 112, 125 |
 
 ## 6. Vector governance
 
