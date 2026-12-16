@@ -53,7 +53,7 @@ The matrix proves reference traceability only. The 188 semantic vectors are huma
 
 ## 4. Specification-specific observations
 
-### 4.1 Node v0.1.12
+### 4.1 Node v0.1.13
 
 Strengths:
 - Logical Node identity is clearly separated from physical assets, processes, endpoints, credentials, and principals.
@@ -70,7 +70,7 @@ Required L2 checks:
 
 Preliminary disposition: no specific new blocker identified in this pass; L2 remains unproven pending the targeted audit.
 
-### 4.2 Capability v0.1.7
+### 4.2 Capability v0.1.8
 
 Strengths:
 - Inventory facts, runtime observations, and execution policy are separate semantic classes.
@@ -87,7 +87,7 @@ Required L2 checks:
 
 Preliminary disposition: no contradiction identified in the reviewed structure; objective test precision and edge-case coverage still require audit.
 
-### 4.3 Task v0.1.9
+### 4.3 Task v0.1.10
 
 Strengths:
 - Task and Attempt identities and lifecycles are separate.
@@ -104,7 +104,7 @@ Required L2 checks:
 
 Preliminary disposition: Claim/Lease review is closed at the semantic level, but system-contract hand-offs and the MVP profile minimum need explicit bounded definitions before L2.
 
-### 4.4 Common Error Model v0.1.0
+### 4.4 Common Error Model v0.1.1
 
 Strengths:
 - Error categories are distinct from Task/Attempt result outcomes.
