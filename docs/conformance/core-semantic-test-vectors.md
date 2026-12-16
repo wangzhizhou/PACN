@@ -492,11 +492,11 @@ The following additional vectors cover the remaining Capability requirements. Un
 ### CAP-V-044
 
 - Requirements: CAP-REQ-065, CAP-REQ-066, CAP-REQ-067, CAP-REQ-068, CAP-REQ-069
-- Conformance scenarios: CAP-CONF-004
+- Conformance scenarios: CAP-CONF-004, CAP-CONF-024
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z unless a vector input defines a separate explicit instant; no implementation may sample its local clock.
 - Initial state: An implementation supports Capability Specification v1 and selected versioned capability definitions.
-- Input: Interact with a peer using unknown optional and unknown mandatory identifiers; claim an extension not implemented; attempt to change an existing definition's type/unit/operator without version change.
-- Expected result: Identify supported Capability Specification and relevant definition versions. Unknown optional identifiers may be ignored for matching but preserved safely. Unknown mandatory requirement fails explicitly as unsupported/invalid requirement. Do not claim unsupported extension conformance. Semantic changes to type/unit/comparison behavior require the specified versioning process.
+- Input: Interact with a peer using an unknown optional capability identifier and an unknown mandatory capability requirement; claim an extension not implemented; attempt to change an existing definition's type/unit/operator without version change.
+- Expected result: Identify supported Capability Specification and relevant definition versions. Unknown optional identifiers may be ignored for matching but preserved safely. An unknown mandatory capability requirement returns `invalid_requirement` and is never silently ignored. Do not claim unsupported extension conformance. Semantic changes to type/unit/comparison behavior require the specified versioning process.
 
 ### CAP-V-045
 
