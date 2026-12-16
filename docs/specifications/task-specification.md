@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.1
+- Version: 0.1.2
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -260,11 +260,11 @@ created → claimed → preparing → running → succeeded
                                   ├──→ timed_out
                                   └──→ lost
 created ──→ rejected
-claimed ──→ rejected | lost
-preparing ──→ rejected | lost
+claimed ──→ rejected | cancelled | lost
+preparing ──→ rejected | cancelled | lost
 ```
 
-A Worker rejection is valid only before the executor starts. Once execution may have started, loss of contact or lease expiry MUST be represented as `lost`/uncertain, not as a pre-execution rejection. An attempt in `lost` requires reconciliation and MUST NOT be silently reset to `created`.
+A Worker rejection is valid only before the executor starts. A claimed or preparing attempt MAY become cancelled only when the Worker confirms that execution did not start. Once execution may have started, loss of contact or lease expiry MUST be represented as `lost`/uncertain, not as a pre-execution rejection or confirmed cancellation. An attempt in `lost` requires reconciliation and MUST NOT be silently reset to `created`.
 
 ## 8. Assignment, claim, and lease
 
@@ -438,19 +438,31 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-101** Attempt state transitions MUST follow the attempt lifecycle: created → claimed → preparing → running → succeeded | failed | cancelled | timed_out | lost; created MAY transition to rejected, and claimed or preparing MAY transition to rejected or lost only with an explicit reason. Invalid transitions MUST be rejected.
 
-**TASK-REQ-102** Each claim generation MUST have a unique, non-reusable fencing value or equivalent. A superseded or expired claim MUST NOT start or renew an attempt or commit a new authoritative Task state.
+**TASK-REQ-102** Each claim generation MUST have a monotonically increasing generation number or equivalent ordered fencing value within the attempt, and MUST be uniquely bound to the Task, attempt, and Worker. A superseded or expired claim MUST NOT start or renew an attempt or commit a new authoritative Task state.
 
-**TASK-REQ-103** Task and attempt events MUST have an unambiguous ordering identity within their scope so duplicate and delayed events can be detected without relying solely on wall-clock timestamps.
+**TASK-REQ-103** Task and attempt events MUST have a unique event identity and an unambiguous ordering identity within their scope so duplicate and delayed events can be detected without relying solely on wall-clock timestamps. The authoritative Task event stream MUST expose a monotonically increasing sequence per Task; attempt-local events MUST expose a monotonically increasing sequence per attempt or an equivalent ordering contract.
 
 **TASK-REQ-104** A result MUST be bound to the exact Task ID, attempt ID, Worker Node reference, and claim generation that produced it; a result from a superseded claim MUST NOT silently overwrite a newer authoritative result.
 
-**TASK-REQ-105** An idempotency comparison MUST include all task-class-affecting semantic fields and MUST exclude transport-only metadata; reuse with a different semantic request MUST be an explicit conflict.
+**TASK-REQ-105** An idempotency comparison MUST include all task-class-affecting semantic fields (including task class/version, executor constraint, requirements, inputs, parameters, resource budget, side effects, retry policy, and deadline semantics) and MUST exclude transport-only metadata; reuse with a different semantic request MUST be an explicit conflict. If no idempotency key is supplied, the submitter MUST be informed that a repeated request may create a new logical Task.
 
 **TASK-REQ-106** Before each retry, the implementation MUST re-evaluate current Node lifecycle, role, authorization, task policy, and required capability/resource evidence; prior admission or assignment MUST NOT be treated as continuing authorization.
 
 **TASK-REQ-107** An implementation MUST define which attempt events are authoritative for cancellation/completion races and MUST expose a conflict when no safe ordering can be established.
 
-**TASK-REQ-108** A Task class definition MUST state which side effects are possible and the evidence required to classify side-effect certainty for its result.
+**TASK-REQ-108** A Task class definition MUST state which side effects are possible, its default resource and retry constraints, and the evidence required to classify side-effect certainty for its result. A task class with undeclared side effects MUST be treated as potentially side-effecting.
+
+**TASK-REQ-109** Each Task class definition MUST state which request fields are required, optional, defaulted, or forbidden; an implementation MUST expose the effective values used for admission and execution.
+
+**TASK-REQ-110** A Task submission MUST either provide an idempotency key or explicitly receive an outcome stating that submission retries are not deduplicated; a client MUST NOT assume deduplication when no key was supplied.
+
+**TASK-REQ-111** A claimed or preparing Attempt MAY transition to cancelled only when the Worker confirms execution did not start; after execution may have started, cancellation requires an execution outcome or an uncertain/lost state.
+
+**TASK-REQ-112** The authoritative Task event stream MUST provide monotonically ordered Task-level event sequence values, and each attempt MUST provide an equivalent attempt-local ordering identity or an explicitly defined equivalent.
+
+**TASK-REQ-113** A claim fencing generation MUST be monotonically ordered within an attempt; a lower generation MUST never regain authority after a higher generation is issued.
+
+**TASK-REQ-114** A Task class MUST define default resource limits and retry behavior or explicitly require them in every submission; a Task MUST NOT be admitted with unbounded execution duration, resource consumption, or output solely because a field was omitted.
 
 ## 14. Cross-specification contract
 
@@ -524,6 +536,13 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-046 | Retry after Node suspension or authorization revocation | Current eligibility and authorization are re-evaluated; retry is denied when no longer permitted |
 | TASK-CONF-047 | Two implementations process the same ordered Task/Attempt event sequence with duplicates and delays | Both converge on the same semantic state or surface the same unresolved conflict |
 
+
+| TASK-CONF-048 | Cancel a claimed/preparing attempt before execution starts | Worker confirms no start and attempt becomes cancelled |
+| TASK-CONF-049 | Request cancellation after execution may have started but Worker disconnects | Attempt becomes lost/uncertain, not confirmed cancelled |
+| TASK-CONF-050 | Submit Task without an idempotency key and retry the request | Client is explicitly warned/directed that a new logical Task may be created |
+| TASK-CONF-051 | Deliver duplicate and out-of-order Task/Attempt events | Sequence and event identity prevent rollback; unresolved conflicts are surfaced |
+| TASK-CONF-052 | Omit resource limits from a Task submission | Versioned task-class defaults are applied and exposed, or admission is rejected |
+
 ### 15.1 Requirement traceability
 
 | Requirement IDs | Conformance coverage |
@@ -542,6 +561,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-084–091 | TASK-CONF-005, 008, 012, 019, 021, 029, 032–034, 040 |
 | TASK-REQ-092–097 | TASK-CONF-004, 006, 007, 035 |
 | TASK-REQ-098–108 | TASK-CONF-041–047 |
+| TASK-REQ-109–114 | TASK-CONF-048–052 |
 
 ## 16. Open decisions and acceptance checklist
 
