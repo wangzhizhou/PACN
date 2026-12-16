@@ -481,9 +481,21 @@ A Capability record MUST be attributable to a Node identity, but the Capability 
 
 **NODE-REQ-095** Core and extension role identifiers MUST conform to the identifier syntax defined in Section 9.1; implementations MUST reject malformed identifiers and MUST NOT normalize or alias them.
 
+**NODE-REQ-101** Each administrative lifecycle transition MUST carry a stable event ID and monotonically increasing per-Node lifecycle revision; implementations MUST buffer events with missing predecessor revisions and MUST NOT apply older events over newer accepted state.
+
+**NODE-REQ-102** Each role assignment or removal MUST carry a stable event ID and monotonically increasing revision scoped to the NodeRef and role identifier; delayed older assignments MUST NOT restore a role after a newer removal.
+
+**NODE-REQ-103** Each operational status observation MUST carry a stable event ID and monotonically increasing sequence scoped to its NodeRef, observation source, and status scope; older observations MUST NOT overwrite newer accepted observations from the same source and scope.
+
+**NODE-REQ-104** Implementations MUST NOT compare observation sequence values from different sources; conflicting sources without an explicit authoritative precedence MUST produce an effective Unknown status for the affected scope.
+
+**NODE-REQ-105** An operational status observation MUST identify the Node lifecycle revision under which it was produced; an observation from an earlier lifecycle revision MUST NOT establish current availability after a lifecycle transition.
+
+**NODE-REQ-106** Reuse of a lifecycle, role, or status event ID/revision with different semantic content MUST be surfaced as `state_conflict`; event receive order and wall-clock arrival time MUST NOT silently determine authoritative state.
+
 ## 15. Conformance requirements
 
-An implementation claiming conformance to PACN-NODE 0.1.9 MUST:
+An implementation claiming conformance to PACN-NODE 0.1.12 MUST:
 
 1. Implement the applicable normative requirements in this document.
 2. Publish or provide its supported Node Specification version.
@@ -598,6 +610,7 @@ Every normative requirement in this draft is covered by at least one scenario. T
 | NODE-REQ-095 | CONF-038, 047 |
 | NODE-REQ-096–099 | CONF-048–051 |
 | NODE-REQ-100 | CONF-052 |
+| NODE-REQ-101–106 | CONF-053–058 |
 | NODE-REQ-101–106 | CONF-053–058 |
 
 The conformance scenarios are externally observable behavioral tests, not a requirement to use a particular API, serialization, transport, or test framework. A test binding may be added by the Communication Specification without changing the semantics above.
