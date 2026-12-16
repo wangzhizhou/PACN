@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.9
+- Version: 0.1.10
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -29,7 +29,7 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 |---|---:|
 | Normative requirements | 377 |
 | Specification conformance scenarios | 221 |
-| Human-readable semantic vectors | 206 |
+| Human-readable semantic vectors | 209 |
 | Requirements with scenario references | 377 / 377 |
 | Requirements with vector references in the matrix | 377 / 377 |
 | Scenarios referenced by at least one semantic vector | 169 / 221 |
@@ -178,6 +178,10 @@ Unreferenced scenarios by specification:
 - Common Error Model: 0.
 
 **Disposition:** Open. Review each of the 52 cases and classify it as (a) objective and independently executable directly from the scenario, (b) requiring a semantic vector, or (c) blocked on an explicitly named system-contract dependency. Do not add vectors mechanically where the scenario already supplies deterministic inputs and expected behavior. Until this audit is complete, the scenario-quality dimension cannot be marked PASS and L2 cannot be awarded.
+
+### 5.7 Node scenario-to-vector classification — CORE-L2-14 partial closure
+
+The targeted review linked the previously unreferenced Node scenarios to existing or newly instantiated vectors where the behavior was already covered: inventory provenance, credential revocation, role eligibility, multi-role separation/removal, invalid lifecycle transition, endpoint continuity, co-resident Node boundaries, version negotiation, error mapping, privacy/audit, self-advertisement, scoped status, principal separation, domain-scoped identity, tombstones, role namespace and identifier syntax. Added NODE-V-060–062 for multi-role removal, terminal lifecycle rejection, and unauthorized administrative mutation. The Node scenarios that remain without a dedicated vector must still be assessed for direct executability; this does not complete the full scenario audit.
 
 ## 6. Minimal closure plan
 
