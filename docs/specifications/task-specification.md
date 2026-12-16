@@ -101,7 +101,8 @@ Conceptual task request information:
 
 | Member | Required semantics |
 |---|---|
-| task_class | Namespaced, policy-recognized kind of work |\n| task_class_version | Exact version of the immutable task-class definition used for admission and execution |
+| task_class | Namespaced, policy-recognized kind of work |
+| task_class_version | Exact version of the immutable task-class definition used for admission and execution |
 | executor_constraint | Optional executor identifier and version/range constraints |
 | requirements | Capability predicates using Capability Specification semantics |
 | inputs | Typed values and/or authorized Artifact references |
@@ -705,6 +706,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-077 | Submission pins an unsupported task-class version while another version is available | Admission returns unsupported_contract; no silent latest-version fallback occurs |
 | TASK-CONF-078 | Submission omits task-class version and exactly one domain default is configured | Accepted Task records and exposes that exact selected version |
 | TASK-CONF-079 | Submission omits task-class version while multiple versions exist and no default is configured | Admission fails; implementation does not choose arbitrarily |
+| TASK-CONF-080 | Task-class versions `1.10` and `1.9` are compared without an explicit ordering scheme | No lexical or numeric ordering is inferred; exact version identity applies |
 
 ### 15.1 Requirement traceability
 
