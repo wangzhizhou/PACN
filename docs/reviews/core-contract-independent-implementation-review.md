@@ -157,9 +157,9 @@ These are proposed normative semantics in a Draft revision. The owner must revie
 The following earlier findings remain open and should be addressed in this order:
 
 1. **MAJOR-11 — Cross-specification error cause model:** define stable semantic causes and primary/secondary cause precedence across Node, Capability, and Task.
-3. **MAJOR-12 — Capability definition version compatibility:** define exact version identity and compatibility declarations without lexical comparison.
-4. **MAJOR-13 — Node role/status event ordering:** define effective ordering and stale-update behavior for role assignment and scoped operational observations.
-5. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
+2. **MAJOR-12 — Capability definition version compatibility:** define exact version identity and compatibility declarations without lexical comparison.
+3. **MAJOR-13 — Node role/status event ordering:** define effective ordering and stale-update behavior for role assignment and scoped operational observations.
+4. **MAJOR-14 — Full conformance harness contract:** define fixture packaging, runner inputs/outputs, profile/version declaration, coverage reporting, and cross-implementation exchange. The current vectors are an initial semantic subset only.
 
 The three core contracts are still **not yet ready for end-to-end independent interoperability implementation**. Security, Communication, Execution, Artifact, Scheduling, and Observability contracts remain necessary for a complete deployed PACN interaction.
 
