@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.15
+- Version: 0.1.16
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
