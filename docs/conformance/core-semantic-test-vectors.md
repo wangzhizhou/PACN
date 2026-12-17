@@ -1933,7 +1933,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Fixed evaluation context: Priority extension is disabled and T1/T2 have queue sequences 10/11.
 - Initial state: Vary message delivery order and submitter priority hints.
 - Input: Evaluate queue order.
-- Expected result: FIFO sequence controls order; priority hints cannot alter order or grant authorization when no priority profile is enabled.
+- Expected result: FIFO Queue Sequence controls order when priority is disabled; when enabled, the published priority-class order applies and Queue Sequence breaks ties within a class; priority hints never grant authorization.
 
 ### SCHED-V-014 — Deterministic candidate ranking
 
@@ -1942,7 +1942,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Fixed evaluation context: Candidates share the same configured static preference rank; NodeRefs differ.
 - Initial state: Evaluate repeatedly across implementations with identical snapshot and policy.
 - Input: Apply the canonical domain-ID then Node-ID unsigned UTF-8 bytewise ordering.
-- Expected result: All implementations select the same first candidate; no locale, normalization, case folding, random, or local tie-break is used.
+- Expected result: All implementations select the same first candidate; an omitted preference rank resolves to 0; no locale, normalization, case folding, random, or local tie-break is used.
 
 ### SCHED-V-015 — No opaque scoring
 
