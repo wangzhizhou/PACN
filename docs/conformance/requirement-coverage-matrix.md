@@ -22,7 +22,7 @@ This matrix is generated from the current specification traceability tables and 
 | Requirements referenced by at least one semantic vector | 478 |
 | Requirements without a current semantic vector | 0 |
 | Semantic vector reference coverage | 100.0% |
-| Specification conformance scenarios | 269 |
+| Specification conformance scenarios | 280 |
 | Human-readable semantic vectors | 302 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
