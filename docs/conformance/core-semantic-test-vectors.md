@@ -1969,7 +1969,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Fixed evaluation context: Queue and active-assignment counters have explicit scope, limits, and acquire/release events.
 - Initial state: Concurrent operations target the final available slot; duplicate release is delivered.
 - Input: Race slot acquisition and repeat release.
-- Expected result: At most the configured number of slots is occupied; each acquire/release is atomic, idempotent, and attributable.
+- Expected result: At most the configured number of slots is occupied; each acquire/release is atomic, idempotent, and attributable. Claim expiry, revocation, Worker disconnection, or Attempt lost state alone does not free a per-Worker execution slot while the process may still be running.
 
 ### SCHED-V-018 — Observation is not reservation
 
@@ -2023,7 +2023,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Fixed evaluation context: Claim request is sent for Attempt A and the Claim Authority response is delayed or lost.
 - Initial state: Cases: authoritative rejection; confirmed no claim; unknown outcome; accepted claim.
 - Input: Attempt to select a second Worker in each case.
-- Expected result: Reselection occurs only after authoritative absence/rejection/safe supersession; unknown claim outcome blocks competing claim for A.
+- Expected result: Reselection occurs only after authoritative absence/rejection and Task Authority confirmation that A remains assignable; revocation/supersession alone cannot justify a competing Worker if the prior process may have started; unknown claim outcome blocks competing claim for A.
 
 ### SCHED-V-024 — No scheduler-created retries
 
