@@ -208,7 +208,7 @@ The core specifications MUST continue to own their semantic rules. These system 
 
 ## 6. Minimal closure plan
 
-1. Complete semantic quality dispositions for all 222 scenarios against the scenario-quality checklist; structural vector linkage is already 221/221. Do not rewrite scenarios that are already objective.
+1. Complete semantic quality dispositions for all 222 scenarios against the scenario-quality checklist; structural vector linkage is already 222/222. Do not rewrite scenarios that are already objective.
 2. Audit semantic vectors only for high-risk rules: identity/revocation, capability freshness/matching, task races/claims/recovery, error precedence, and cross-contract authority.
 3. Record only concrete gaps as findings. Do not create new requirements merely to make counts larger.
 4. Close the minimum profile decisions needed for the single-domain MVP; keep catalogue choices, wire encoding, database, transport, and deployment details out of core Specifications unless they change observable semantics.
