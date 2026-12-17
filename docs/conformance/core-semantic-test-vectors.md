@@ -1460,7 +1460,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Fixed evaluation context: Security defines a maximum decision validity and a one-time consume operation.
 - Initial state: Decision D is unused and bound to LaunchRef L1.
 - Input: Consume D for L1, repeat the identical request, replay for L2 and consume after expiry.
-- Expected result: Consumption atomically marks D used for L1. Repetition cannot authorize a second start; replay/expiry/uncertain consumption fails closed.
+- Expected result: Consumption atomically marks D used for its exact LaunchRef L1. Repetition cannot authorize a second start; replay/expiry/uncertain consumption fails closed. An uncertain consumption or process-start outcome does not justify a replacement decision for the same Attempt until Task/Execution establish no prior start or the Task retry/reconciliation contract authorizes another launch.
 
 ### SEC-V-018 — Node lifecycle authority input
 
