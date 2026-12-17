@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.22.0
+- Version: 1.23.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.18, Common Error Model v0.1.2
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.19, Common Error Model v0.1.2
 
 ## 1. Purpose and execution model
 
@@ -965,6 +965,51 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: No next Attempt exists; current policy and authorization permit one more Attempt.
 - Input: Submit two identical retry triggers concurrently and duplicate one trigger after the first authority decision; permute network arrival order while preserving the authority's linearization order.
 - Expected result: Exactly one Attempt with ordinal 2 and one AttemptRef is created. All equivalent triggers resolve to that AttemptRef. The duplicate trigger does not create ordinal 3 or consume another retry. If the current Attempt is uncertain without sufficient safe-retry evidence, or policy/authorization no longer permits retry at the linearization point, no next Attempt is created.
+
+### TASK-V-072 — Deadline kind is explicit
+
+- Requirements: TASK-REQ-070, TASK-REQ-158
+- Conformance scenarios: TASK-CONF-104
+- Fixed evaluation context: The pinned task-class definition supports admission, start, and completion deadline kinds; no implicit default is configured.
+- Initial state: A Task submission contains a deadline value but omits its kind, or names an unsupported kind.
+- Input: Case A supplies an absolute instant without a kind. Case B supplies a duration without a kind. Case C supplies an unsupported kind. Case D supplies each of admission, start, and completion with a valid pinned definition.
+- Expected result: Cases A–C are rejected before admission. Case D is accepted only with the event semantics defined by the pinned task-class version. Absolute versus duration representation does not imply deadline kind.
+
+### TASK-V-073 — Deadline resolution and exact boundary
+
+- Requirements: TASK-REQ-070, TASK-REQ-159
+- Conformance scenarios: TASK-CONF-105
+- Fixed evaluation context: Resolved deadline instant D is 2026-01-01T12:00:00.000Z. Duration case reference event is authoritatively recorded at 11:59:00.000Z with duration 60,000 ms.
+- Initial state: The Task has an accepted, supported deadline kind and a single resolved deadline instant.
+- Input: Evaluate the required event at D-1 ms, exactly D, and D+1 ms. For the duration case, also vary message receipt time while keeping the reference event unchanged. Include a case where clock uncertainty spans D.
+- Expected result: Admission/start/completion is met only when its required event is strictly before D; equality and later are missed. The duration deadline resolves to D from the authoritative reference event, independent of message receipt time. If evidence cannot establish which side of D the event occurred on, report unknown rather than guessing.
+
+### TASK-V-074 — Start deadline requires authoritative no-start evidence
+
+- Requirements: TASK-REQ-028, TASK-REQ-030, TASK-REQ-071, TASK-REQ-160
+- Conformance scenarios: TASK-CONF-026, TASK-CONF-106
+- Fixed evaluation context: Start deadline D is 12:00:00.000Z; no Executor start is permitted at or after D.
+- Initial state: Task has one or more Attempts in queued, claimed, or preparing states; no authoritative Executor-start evidence has been accepted.
+- Input: Case A: every Attempt is authoritatively confirmed never started and cannot subsequently start. Case B: a claimed/preparing Attempt has not reported start, but the Worker may still start it. Case C: an Attempt may have started before D but its evidence is unavailable.
+- Expected result: Case A may become expired after all possible starts are prevented. Cases B and C remain unresolved and MUST NOT become expired or timed_out merely because the deadline passed. Missing start evidence alone is not proof of no start.
+
+### TASK-V-075 — Completion deadline is separate from execution outcome
+
+- Requirements: TASK-REQ-071, TASK-REQ-072, TASK-REQ-118, TASK-REQ-121, TASK-REQ-161
+- Conformance scenarios: TASK-CONF-027, TASK-CONF-064, TASK-CONF-107
+- Fixed evaluation context: Completion deadline D is 12:00:00.000Z. The Task result contract requires authoritative completion-time evidence. Execution timeout evidence is evaluated separately.
+- Initial state: Task has an active Attempt and a completion deadline.
+- Input: Case A: valid success evidence establishes completion at D-1 ms. Case B: valid success evidence establishes completion at D+1 ms. Case C: completion-time evidence is missing or its uncertainty interval overlaps D. Case D: an enforced execution time limit is confirmed and the Executor is proven stopped. Case E: the deadline passes but no stop evidence exists and the Worker may still be running.
+- Expected result: A is succeeded/deadline met; B may be succeeded/deadline missed; C has deadline status unknown until resolved; D may be timed_out only when the result and side-effect evidence contract is also satisfied; E remains running or unknown and MUST NOT be labelled timed_out solely from deadline passage. Deadline status does not imply side-effect rollback.
+
+### TASK-V-076 — Queued cancellation races with assignment
+
+- Requirements: TASK-REQ-065, TASK-REQ-068, TASK-REQ-162
+- Conformance scenarios: TASK-CONF-023, TASK-CONF-108
+- Fixed evaluation context: Task authority serializes cancellation acceptance, assignment, and first-Attempt creation in one ordering domain.
+- Initial state: Task is queued and has no Attempt.
+- Input: Case A: cancellation linearizes before assignment/Attempt creation. Case B: assignment/Attempt creation linearizes before cancellation. Repeat both with reversed network arrival order while preserving the authority's linearization order.
+- Expected result: In A, Task becomes cancelled and no Attempt may subsequently be created. In B, cancellation follows the normal assigned/Worker path and is not reported complete without authoritative no-start or stop evidence. Reversing network arrival order alone does not change the result.
 
 ### NODE-V-054
 
