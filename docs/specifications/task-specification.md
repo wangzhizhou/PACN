@@ -526,7 +526,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-085** A Task MUST NOT grant its submitter, Worker, or executor additional privileges merely by declaring a task class, capability requirement, role, resource budget, or side effect.
 
-**TASK-REQ-086** A Worker MUST enforce task-class and executor allowlists defined by accepted Security and Execution policies.
+**TASK-REQ-086** A Worker MUST enforce the task-class authorization policy defined by Security and the executor support/allowlist defined by Execution. Neither a task-class declaration nor executor availability alone authorizes execution.
 
 **TASK-REQ-087** A Task MUST declare the resource, workspace, network, and external side-effect scopes required by its task class; unsupported required controls MUST result in rejection or an explicit reviewed profile exception.
 
