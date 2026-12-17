@@ -1,7 +1,7 @@
 # PACN Conformance Harness Specification
 
 - Specification ID: PACN-CONFORMANCE-HARNESS
-- Version: 0.1.1
+- Version: 0.1.2
 - Status: **Draft — not accepted**
 - Document class: Normative conformance and test-interface contract
 - Date: 2026-12-16
@@ -243,7 +243,7 @@ The result `incomplete` MUST be used when required fixtures or requirement cover
 
 ## 13. Current coverage status
 
-As of 2026-12-17, the core semantic vector package contains 210 human-readable vectors and references all 377 normative requirement IDs across Node v0.1.13, Capability v0.1.8, Task v0.1.14, and Common Error Model v0.1.2. This is 100% requirement-reference coverage only. The vectors remain human-readable; no machine-executable fixture coverage, runner execution, or implementation conformance is established. Overall conformance status remains **incomplete**.
+As of 2026-12-17, the core semantic vector package contains 212 human-readable vectors and references all 379 normative requirement IDs across Node v0.1.13, Capability v0.1.8, Task v0.1.15, and Common Error Model v0.1.2. This is 100% requirement-reference coverage only. The vectors remain human-readable; no machine-executable fixture coverage, runner execution, or implementation conformance is established. Overall conformance status remains **incomplete**.
 
 The next conformance work MUST expand fixtures until every mandatory requirement is covered, then implement the test adapter and run at least two independently developed implementations through the semantic and pairwise interoperability suites.
 
