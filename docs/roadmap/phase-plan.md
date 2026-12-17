@@ -41,7 +41,7 @@ Current baseline:
 |---|---:|---|---:|---:|
 | Node | 0.1.13 | Draft | 106 | 58 |
 | Capability | 0.1.8 | Draft | 98 | 55 |
-| Task | 0.1.15 | Draft | 153 | 99 |
+| Task | 0.1.16 | Draft | 153 | 99 |
 | Common Error Model | 0.1.2 | Draft | 22 | 12 |
 | **Total** | | | **379** | **224** |
 
