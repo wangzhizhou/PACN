@@ -10,8 +10,8 @@ This directory contains the normative protocol contracts for independent PACN im
 |---|---:|---|---|
 | [Node](node-specification.md) | 0.1.13 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
 | [Capability](capability-specification.md) | 0.1.8 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
-| [Task](task-specification.md) | 0.1.21 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
-| [Common Error Model](common-error-model.md) | 0.1.2 | Draft | Shared error categories, validation phases, and primary/secondary cause semantics |
+| [Task](task-specification.md) | 0.1.22 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
+| [Common Error Model](common-error-model.md) | 0.1.3 | Draft | Shared error categories, validation phases, and primary/secondary cause semantics |
 
 ## Required MVP system specifications
 
