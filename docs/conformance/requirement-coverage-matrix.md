@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.32
+- Version: 0.1.36
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.21, Common Error Model v0.1.2
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Execution v0.1.0, Common Error Model v0.1.3
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
@@ -17,13 +17,13 @@ This matrix is generated from the current specification traceability tables and 
 
 | Measure | Current value |
 |---|---:|
-| Normative requirements | 385 |
-| Requirements with at least one conformance scenario | 385 |
-| Requirements referenced by at least one semantic vector | 379 |
-| Requirements without a current semantic vector | 6 |
-| Semantic vector reference coverage | 98.4% |
-| Specification conformance scenarios | 231 |
-| Human-readable semantic vectors | 212 |
+| Normative requirements | 450 |
+| Requirements with at least one conformance scenario | 450 |
+| Requirements referenced by at least one semantic vector | 450 |
+| Requirements without a current semantic vector | 0 |
+| Semantic vector reference coverage | 100.0% |
+| Specification conformance scenarios | 257 |
+| Human-readable semantic vectors | 274 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
@@ -419,12 +419,68 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 | TASK-V-074 | Human-readable vector |
 | TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 | TASK-V-075 | Human-readable vector |
 | TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 | TASK-V-076 | Human-readable vector |
-| TASK-REQ-163 | TASK-CONF-111 | — | Scenario only |
-| TASK-REQ-164 | TASK-CONF-112, TASK-CONF-114 | — | Scenario only |
-| TASK-REQ-165 | TASK-CONF-112–114 | — | Scenario only |
-| TASK-REQ-166 | TASK-CONF-116 | — | Scenario only |
-| TASK-REQ-167 | TASK-CONF-115 | — | Scenario only |
-| TASK-REQ-168 | TASK-CONF-117 | — | Scenario only |
+| TASK-REQ-163 | TASK-CONF-111 | TASK-V-079 | Human-readable vector |
+| TASK-REQ-164 | TASK-CONF-112, TASK-CONF-114 | TASK-V-080 | Human-readable vector |
+| TASK-REQ-165 | TASK-CONF-112–114 | TASK-V-081 | Human-readable vector |
+| TASK-REQ-166 | TASK-CONF-116 | TASK-V-082 | Human-readable vector |
+| TASK-REQ-167 | TASK-CONF-115 | TASK-V-083 | Human-readable vector |
+| TASK-REQ-168 | TASK-CONF-117 | TASK-V-084 | Human-readable vector |
+| SEC-REQ-001 | SEC-CONF-001, SEC-CONF-002 | SEC-V-001 | Human-readable vector |
+| SEC-REQ-002 | SEC-CONF-001, SEC-CONF-003 | SEC-V-002 | Human-readable vector |
+| SEC-REQ-003 | SEC-CONF-002, SEC-CONF-009 | SEC-V-003 | Human-readable vector |
+| SEC-REQ-004 | SEC-CONF-001, SEC-CONF-012 | SEC-V-004 | Human-readable vector |
+| SEC-REQ-005 | SEC-CONF-001, SEC-CONF-003 | SEC-V-005 | Human-readable vector |
+| SEC-REQ-006 | SEC-CONF-003 | SEC-V-006 | Human-readable vector |
+| SEC-REQ-007 | SEC-CONF-003 | SEC-V-007 | Human-readable vector |
+| SEC-REQ-008 | SEC-CONF-010, SEC-CONF-011 | SEC-V-008 | Human-readable vector |
+| SEC-REQ-009 | SEC-CONF-001, SEC-CONF-003 | SEC-V-009 | Human-readable vector |
+| SEC-REQ-010 | SEC-CONF-001, SEC-CONF-004, SEC-CONF-005 | SEC-V-010 | Human-readable vector |
+| SEC-REQ-011 | SEC-CONF-004 | SEC-V-011 | Human-readable vector |
+| SEC-REQ-012 | SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008 | SEC-V-012 | Human-readable vector |
+| SEC-REQ-013 | SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008 | SEC-V-013 | Human-readable vector |
+| SEC-REQ-014 | SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008, SEC-CONF-009 | SEC-V-014 | Human-readable vector |
+| SEC-REQ-015 | SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008 | SEC-V-015 | Human-readable vector |
+| SEC-REQ-016 | SEC-CONF-006, SEC-CONF-007 | SEC-V-016 | Human-readable vector |
+| SEC-REQ-017 | SEC-CONF-007, SEC-CONF-008 | SEC-V-017 | Human-readable vector |
+| SEC-REQ-018 | SEC-CONF-009 | SEC-V-018 | Human-readable vector |
+| SEC-REQ-019 | SEC-CONF-010 | SEC-V-019 | Human-readable vector |
+| SEC-REQ-020 | SEC-CONF-010 | SEC-V-020 | Human-readable vector |
+| SEC-REQ-021 | SEC-CONF-012 | SEC-V-021 | Human-readable vector |
+| SEC-REQ-022 | SEC-CONF-011 | SEC-V-022 | Human-readable vector |
+| SEC-REQ-023 | SEC-CONF-011 | SEC-V-023 | Human-readable vector |
+| SEC-REQ-024 | SEC-CONF-011 | SEC-V-024 | Human-readable vector |
+| EXEC-REQ-001 | EXEC-CONF-001, EXEC-CONF-003 | EXEC-V-001 | Human-readable vector |
+| EXEC-REQ-002 | EXEC-CONF-001, EXEC-CONF-002 | EXEC-V-002 | Human-readable vector |
+| EXEC-REQ-003 | EXEC-CONF-001 | EXEC-V-003 | Human-readable vector |
+| EXEC-REQ-004 | EXEC-CONF-001 | EXEC-V-004 | Human-readable vector |
+| EXEC-REQ-005 | EXEC-CONF-003 | EXEC-V-005 | Human-readable vector |
+| EXEC-REQ-006 | EXEC-CONF-002 | EXEC-V-006 | Human-readable vector |
+| EXEC-REQ-007 | EXEC-CONF-004, EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008 | EXEC-V-007 | Human-readable vector |
+| EXEC-REQ-008 | EXEC-CONF-004, EXEC-CONF-008 | EXEC-V-008 | Human-readable vector |
+| EXEC-REQ-009 | EXEC-CONF-012 | EXEC-V-009 | Human-readable vector |
+| EXEC-REQ-010 | EXEC-CONF-002, EXEC-CONF-012 | EXEC-V-010 | Human-readable vector |
+| EXEC-REQ-011 | EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008 | EXEC-V-011 | Human-readable vector |
+| EXEC-REQ-012 | EXEC-CONF-006 | EXEC-V-012 | Human-readable vector |
+| EXEC-REQ-013 | EXEC-CONF-004, EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008 | EXEC-V-013 | Human-readable vector |
+| EXEC-REQ-014 | EXEC-CONF-005 | EXEC-V-014 | Human-readable vector |
+| EXEC-REQ-015 | EXEC-CONF-007 | EXEC-V-015 | Human-readable vector |
+| EXEC-REQ-016 | EXEC-CONF-008 | EXEC-V-016 | Human-readable vector |
+| EXEC-REQ-017 | EXEC-CONF-004, EXEC-CONF-008 | EXEC-V-017 | Human-readable vector |
+| EXEC-REQ-018 | EXEC-CONF-004, EXEC-CONF-011 | EXEC-V-018 | Human-readable vector |
+| EXEC-REQ-019 | EXEC-CONF-012 | EXEC-V-019 | Human-readable vector |
+| EXEC-REQ-020 | EXEC-CONF-004, EXEC-CONF-008 | EXEC-V-020 | Human-readable vector |
+| EXEC-REQ-021 | EXEC-CONF-013 | EXEC-V-021 | Human-readable vector |
+| EXEC-REQ-022 | EXEC-CONF-009, EXEC-CONF-010 | EXEC-V-022 | Human-readable vector |
+| EXEC-REQ-023 | EXEC-CONF-009, EXEC-CONF-010 | EXEC-V-023 | Human-readable vector |
+| EXEC-REQ-024 | EXEC-CONF-011 | EXEC-V-024 | Human-readable vector |
+| EXEC-REQ-025 | EXEC-CONF-010 | EXEC-V-025 | Human-readable vector |
+| EXEC-REQ-026 | EXEC-CONF-010 | EXEC-V-026 | Human-readable vector |
+| EXEC-REQ-027 | EXEC-CONF-011, EXEC-CONF-013 | EXEC-V-027 | Human-readable vector |
+| EXEC-REQ-028 | EXEC-CONF-014 | EXEC-V-028 | Human-readable vector |
+| EXEC-REQ-029 | EXEC-CONF-009 | EXEC-V-029 | Human-readable vector |
+| EXEC-REQ-030 | EXEC-CONF-009, EXEC-CONF-010 | EXEC-V-030 | Human-readable vector |
+| EXEC-REQ-031 | EXEC-CONF-004, EXEC-CONF-008, EXEC-CONF-011, EXEC-CONF-014 | EXEC-V-031 | Human-readable vector |
+| EXEC-REQ-032 | EXEC-CONF-010 | EXEC-V-032 | Human-readable vector |
 
 ## 4. Completion criteria
 

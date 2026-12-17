@@ -1,19 +1,19 @@
 # PACN Common Error Model
 
 - Specification ID: PACN-ERROR
-- Version: 0.1.2
+- Version: 0.1.3
 - Status: **Draft — not accepted**
 - Document class: Normative cross-cutting core contract
-- Date: 2026-12-16
-- Applies to: Node, Capability, and Task Specifications
+- Date: 2026-12-17
+- Applies to: Node, Capability, Task, Security, and Execution Specifications
 
 > This document defines shared semantic error causes and result distinctions. It does not define an API envelope, serialization, transport, or human-readable message format.
 
 ## 1. Purpose and scope
 
-Independent PACN implementations MUST classify the same failure consistently even when their internal error types, exception systems, and transports differ. This specification defines the shared error categories, validation phases, primary/secondary cause selection, and mappings between Node, Capability, and Task outcomes.
+Independent PACN implementations MUST classify the same failure consistently even when their internal error types, exception systems, and transports differ. This specification defines the shared error categories, validation phases, primary/secondary cause selection, and mappings used by Node, Capability, Task, Security, and Execution.
 
-The Common Error Model is a shared semantic annex to the three core specifications. The owning specification defines the underlying condition; this document defines how that condition is classified when exposed as an error or decision result.
+The Common Error Model is a shared semantic contract for the core and system specifications listed above. The owning specification defines the underlying condition; this document defines how that condition is classified when exposed as an error or decision result.
 
 ## 2. Normative language
 
@@ -103,6 +103,8 @@ When an operation evaluates multiple conditions, the semantic validation phases 
 11. `execution`
 12. `result_reconciliation`
 
+For an execution launch, the fresh authorization decision consumed at the LaunchGate is evaluated in `executor_preparation`, because it is bound to the exact current Attempt and launch after claim validation. Its denial retains the Security category (`authorization_denied` or `policy_denied`); the phase identifies when the launch was prevented. Earlier task-admission or non-launch authorization checks remain in `authorization_policy`.
+
 The primary cause is selected from the earliest phase that prevents the operation from proceeding. A later-phase cause MUST NOT replace an earlier-phase cause. For example, an unauthenticated request MUST NOT reveal whether a protected Node exists; a role denial MUST NOT be reported as a capability mismatch; and a resource shortage MUST NOT be reported as executor unavailability.
 
 If multiple distinct causes are detected in the same earliest phase, the primary category MUST be the lexicographically smallest core category value. Other detected causes MAY be reported as secondary causes in lexicographical order, subject to authorization and information-disclosure policy.
@@ -124,6 +126,14 @@ If multiple distinct causes are detected in the same earliest phase, the primary
 | Capability evaluator does not support a required capability definition version | `invalid_requirement` (per CAP-REQ-094) |
 | Malformed or unsupported Capability predicate/operator/operand | `invalid_requirement` |
 | Authentication proof fails | `unauthenticated` |
+| A launch authorization decision is absent, invalid, revoked-before-decision, expired or out of scope | `authorization_denied` or `policy_denied` according to the Security decision |
+| Required Node lifecycle evidence at the launch boundary denies participation | `node_lifecycle_denied` |
+| Required capability evidence is stale or insufficient at the launch boundary | `capability_indeterminate` |
+| Required isolation, resource or network control cannot be enforced | `resource_unavailable` or `policy_denied` according to the failed control |
+| Required Executor definition/version is absent, disabled or incompatible | `executor_unavailable` or `unsupported_contract` according to whether the definition is unavailable or unsupported |
+| Executor input violates its pinned parameter contract | `input_invalid` |
+| Executor starts and then returns a definitive failure | `execution_failed` |
+| Process/side-effect state cannot be established after launch | `outcome_unknown` |
 | Authenticated principal lacks action permission | `authorization_denied` |
 | Domain or execution policy forbids the request | `policy_denied` |
 | Unknown domain-scoped Node reference | `node_not_found` |
@@ -227,7 +237,7 @@ Core categories are reserved and MUST NOT be redefined. An extension MAY add a n
 - Whether additional core categories are required after the Security and Execution specifications are complete.
 - The precise privacy/authorization profile for exposing secondary causes.
 
-This document remains Draft until explicitly accepted by the project owner. Acceptance of this error taxonomy does not accept the Node, Capability, or Task Specifications.
+This document remains Draft until explicitly accepted by the project owner. Acceptance of this error taxonomy does not accept any of the Node, Capability, Task, Security, or Execution Specifications.
 
 ## 13. Change control
 

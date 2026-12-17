@@ -1,11 +1,11 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.21
+- Version: 0.1.22
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-17
-- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Capability Specification v0.1.8
+- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Capability Specification v0.1.8; Common Error Model v0.1.3
 - Related specifications: Security, Scheduling, Execution, Communication, Artifact, Observability
 
 > This document defines the portable task contract and externally observable lifecycle. It does not define a wire protocol, API, scheduler algorithm, executor implementation, sandbox mechanism, or artifact-transfer protocol. Normative requirements remain proposals until explicitly accepted by the project owner.
@@ -886,7 +886,7 @@ The following require explicit review and must not be inferred from a reference 
 - The concrete Claim Authority and time/ordering mechanism are Scheduling-profile decisions; the portable per-Attempt serialization, non-empty half-open validity interval, strictly extending renewal, renewal/revocation precedence, launch validation, and grace-period constraints are fixed by TASK-REQ-141–146 and TASK-REQ-154–155.
 - The implementation/profile mechanism used to preserve Worker Attempt event sequence continuity across restart; the portable continuity requirement is fixed by TASK-REQ-130.
 - Idempotency retention requirements and key length/character constraints.
-- Reconciliation authority and evidence requirements for unknown outcomes, which must be defined by the Security contract and applicable task-class evidence rules.
+- Reconciliation authority and evidence requirements for unknown outcomes, which are defined by the Task contract and applicable Execution/Artifact evidence rules; Security governs authorization to access protected evidence but does not define reconciliation semantics.
 - Task priority bounds, deadline defaults, and queue-expiry defaults.
 - Minimum result and audit retention requirements.
 - Formal schema and transport bindings, which belong to later Communication/Conformance work.
