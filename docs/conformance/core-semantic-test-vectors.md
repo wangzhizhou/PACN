@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.27.0
+- Version: 1.28.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Execution v0.1.0, Common Error Model v0.1.3
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Common Error Model v0.1.3
 
 ## 1. Purpose and execution model
 
@@ -1814,3 +1814,258 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Initial state: Local process state is partially or wholly lost.
 - Input: Reconstruct the Attempt outcome after restart.
 - Expected result: Worker does not report not-started or safely retryable without evidence; it preserves the strongest evidence and reports unknown where needed.
+
+
+## 16. Scheduling semantic vectors
+
+### SCHED-V-001 — Scheduling authority and policy version
+
+- Requirements: SCHED-REQ-001
+- Conformance scenarios: SCHED-CONF-001
+- Fixed evaluation context: One scheduling scope has one declared Scheduling Authority and immutable policy P/V1.
+- Initial state: Two requests target the same scope and Attempt under P/V1.
+- Input: Present one decision without authority attribution and one with P/V1; then change policy to V2.
+- Expected result: Only decisions attributable to the declared authority and exact policy version are valid; V2 creates a separately attributable decision.
+
+### SCHED-V-002 — Domain-local candidate boundary
+
+- Requirements: SCHED-REQ-002
+- Conformance scenarios: SCHED-CONF-002
+- Fixed evaluation context: Task T belongs to Administrative Domain D1; Nodes N1 and N2 belong to D1 and D2 respectively.
+- Initial state: Both Nodes otherwise satisfy every candidate predicate.
+- Input: Attempt to select N2 for T.
+- Expected result: N2 is excluded because cross-domain scheduling is unsupported; matching bare Node IDs do not collapse domain scope.
+
+### SCHED-V-003 — Decision input evidence and snapshot
+
+- Requirements: SCHED-REQ-003
+- Conformance scenarios: SCHED-CONF-001, SCHED-CONF-002
+- Fixed evaluation context: Scheduling decision D1 has Task/Attempt, policy version, decision reference, and authoritative Node/Capability/Task revisions.
+- Initial state: One required revision is missing, stale, contradictory, or unverifiable.
+- Input: Evaluate candidates with each evidence defect independently.
+- Expected result: A decision is reproducible and attributable only with complete valid evidence; defective evidence cannot be treated as eligibility.
+
+### SCHED-V-004 — Separate admission, placement, authorization, claim and launch
+
+- Requirements: SCHED-REQ-004
+- Conformance scenarios: SCHED-CONF-001, SCHED-CONF-010
+- Fixed evaluation context: A Task is admitted and a Worker is selected, but no Security authorization or Claim exists.
+- Initial state: Admission and placement facts are true; downstream decisions are absent.
+- Input: Attempt to report the Attempt as authorized, claimed, or executing.
+- Expected result: Admission and placement do not imply authorization, claim ownership, or Executor launch.
+
+### SCHED-V-005 — Node lifecycle eligibility
+
+- Requirements: SCHED-REQ-005
+- Conformance scenarios: SCHED-CONF-002
+- Fixed evaluation context: Candidate N1 has lifecycle state Active in the positive case.
+- Initial state: Variants are Pending, Suspended, Revoked, Retired, unknown, or stale.
+- Input: Run candidate evaluation for each lifecycle variant.
+- Expected result: Only current Active state satisfies the lifecycle predicate; all other variants are excluded.
+
+### SCHED-V-006 — Worker role assignment
+
+- Requirements: SCHED-REQ-006
+- Conformance scenarios: SCHED-CONF-003
+- Fixed evaluation context: N1 has an authoritative assigned pacn:worker role in the positive case.
+- Initial state: Variants include no role, removed role, self-advertised role, or capability named pacn:worker.
+- Input: Evaluate each candidate.
+- Expected result: Only the current policy-assigned Worker role qualifies; advertisements and capability values do not.
+
+### SCHED-V-007 — Trust and action authorization
+
+- Requirements: SCHED-REQ-007
+- Conformance scenarios: SCHED-CONF-003
+- Fixed evaluation context: N1 is enrolled and has Worker role; Security decision for the required assignment action is available in the positive case.
+- Initial state: Variants omit trust, deny authorization, or provide only network reachability.
+- Input: Evaluate each candidate without substituting another evidence type.
+- Expected result: Candidate is excluded unless the required Security trust/authorization evidence is satisfied; scheduling does not infer permission.
+
+### SCHED-V-008 — Scoped operational freshness
+
+- Requirements: SCHED-REQ-008
+- Conformance scenarios: SCHED-CONF-002, SCHED-CONF-003
+- Fixed evaluation context: N1 has a fresh Online observation for the execution scope.
+- Initial state: Variants are stale, Unknown, missing, or Online only for a different scope.
+- Input: Evaluate eligibility for the required execution interaction.
+- Expected result: Only fresh evidence for the required scope qualifies; role/policy denial remains distinct from operational unavailability.
+
+### SCHED-V-009 — Capability outcome preservation
+
+- Requirements: SCHED-REQ-009
+- Conformance scenarios: SCHED-CONF-004
+- Fixed evaluation context: A mandatory predicate is evaluated under the pinned Capability definition and freshness policy.
+- Initial state: Run match, no_match, indeterminate, not_authorized, and invalid_requirement outcomes.
+- Input: Feed each result to Scheduling.
+- Expected result: Only match passes; every other outcome excludes the candidate and retains its exact semantic reason.
+
+### SCHED-V-010 — Executor support compatibility
+
+- Requirements: SCHED-REQ-010
+- Conformance scenarios: SCHED-CONF-005
+- Fixed evaluation context: Candidate advertises support for exact Task class and Executor version required by T.
+- Initial state: Variants are missing, disabled, incompatible, or only support a different version.
+- Input: Evaluate candidates.
+- Expected result: Only explicit support for the exact required versions qualifies; Scheduling does not infer compatibility.
+
+### SCHED-V-011 — Task/Attempt assignability
+
+- Requirements: SCHED-REQ-011
+- Conformance scenarios: SCHED-CONF-012
+- Fixed evaluation context: Task Authority confirms Attempt A is queued and eligible for assignment.
+- Initial state: Variants are terminal, cancel_requested, expired, unknown, unresolved, or retry not permitted.
+- Input: Request scheduling for each variant.
+- Expected result: Only the exact currently assignable Attempt may be placed; Scheduling creates no Attempt and makes no retry-safety decision.
+
+### SCHED-V-012 — Queue sequence allocation
+
+- Requirements: SCHED-REQ-012
+- Conformance scenarios: SCHED-CONF-006
+- Fixed evaluation context: Two Tasks T1/T2 are accepted into one queue with authoritative sequence values 10 and 11.
+- Initial state: Duplicate delivery and repeated scheduling evaluation occur for T1.
+- Input: Inspect sequence and queue order.
+- Expected result: T1 retains sequence 10 and T2 sequence 11; retries/redelivery do not allocate a replacement sequence.
+
+### SCHED-V-013 — FIFO and bounded priority
+
+- Requirements: SCHED-REQ-013
+- Conformance scenarios: SCHED-CONF-006
+- Fixed evaluation context: Priority extension is disabled and T1/T2 have queue sequences 10/11.
+- Initial state: Vary message delivery order and submitter priority hints.
+- Input: Evaluate queue order.
+- Expected result: FIFO Queue Sequence controls order when priority is disabled; when enabled, the published priority-class order applies and Queue Sequence breaks ties within a class; priority hints never grant authorization.
+
+### SCHED-V-014 — Deterministic candidate ranking
+
+- Requirements: SCHED-REQ-014
+- Conformance scenarios: SCHED-CONF-007
+- Fixed evaluation context: Candidates share the same configured static preference rank; NodeRefs differ.
+- Initial state: Evaluate repeatedly across implementations with identical snapshot and policy.
+- Input: Apply the canonical domain-ID then Node-ID unsigned UTF-8 bytewise ordering.
+- Expected result: All implementations select the same first candidate; an omitted preference rank resolves to 0; no locale, normalization, case folding, random, or local tie-break is used.
+
+### SCHED-V-015 — No opaque scoring
+
+- Requirements: SCHED-REQ-015
+- Conformance scenarios: SCHED-CONF-007
+- Fixed evaluation context: MVP profile defines only static preference rank and canonical NodeRef tie-break.
+- Initial state: A scheduler proposes hidden weighted score, ML inference, or local load heuristic not declared by the profile.
+- Input: Compare the proposed choice with the declared ranking tuple.
+- Expected result: Undeclared ranking inputs are ignored; selection follows the published deterministic tuple.
+
+### SCHED-V-016 — Finite admission limits
+
+- Requirements: SCHED-REQ-016
+- Conformance scenarios: SCHED-CONF-008
+- Fixed evaluation context: Profile declares finite domain, class, submitter, and Worker limits.
+- Initial state: One applicable limit is omitted or a concurrent admission would exceed it.
+- Input: Attempt admission and placement under each limit.
+- Expected result: Limits are finite and enforced; an omitted unsafe bound is not interpreted as unlimited.
+
+### SCHED-V-017 — Atomic slot acquisition and release
+
+- Requirements: SCHED-REQ-017
+- Conformance scenarios: SCHED-CONF-008
+- Fixed evaluation context: Queue and active-assignment counters have explicit scope, limits, and acquire/release events.
+- Initial state: Concurrent operations target the final available slot; duplicate release is delivered.
+- Input: Race slot acquisition and repeat release.
+- Expected result: At most the configured number of slots is occupied; each acquire/release is atomic, idempotent, and attributable. Claim expiry, revocation, Worker disconnection, or Attempt lost state alone does not free a per-Worker execution slot while the process may still be running.
+
+### SCHED-V-018 — Observation is not reservation
+
+- Requirements: SCHED-REQ-018
+- Conformance scenarios: SCHED-CONF-009
+- Fixed evaluation context: Two candidates report the same free-memory observation; no reservation contract exists.
+- Initial state: Both Tasks are evaluated using the same observation.
+- Input: Inspect scheduling decision and subsequent launch checks.
+- Expected result: Scheduler does not report memory as reserved or exclusively allocated; Execution performs required launch-time enforcement.
+
+### SCHED-V-019 — Unplaceable queue behavior
+
+- Requirements: SCHED-REQ-019
+- Conformance scenarios: SCHED-CONF-008
+- Fixed evaluation context: Queue head T1 has no eligible candidate; T2 has an eligible candidate.
+- Initial state: Profile specifies either strict FIFO blocking or deterministic skip policy.
+- Input: Evaluate the queue.
+- Expected result: Behavior follows the published profile exactly; no Task is dropped or silently assigned, and T1 remains queued or receives its declared outcome.
+
+### SCHED-V-020 — Unique Claim Authority designation
+
+- Requirements: SCHED-REQ-020
+- Conformance scenarios: SCHED-CONF-010
+- Fixed evaluation context: Attempt A is assigned to one designated Claim Authority C1 in domain D1.
+- Initial state: A second service proposes itself as Claim Authority.
+- Input: Request claim issuance through both services.
+- Expected result: Only C1 is authoritative for A; a second authority cannot create a competing claim ordering domain.
+
+### SCHED-V-021 — Scheduling cannot mint or mutate claims
+
+- Requirements: SCHED-REQ-021
+- Conformance scenarios: SCHED-CONF-010, SCHED-CONF-011
+- Fixed evaluation context: Scheduler has selected Worker N1; Claim Authority C1 owns claim lifecycle.
+- Initial state: Scheduler attempts to create, renew, revoke, or supersede a claim directly.
+- Input: Inspect claim state and authority attribution.
+- Expected result: Only C1 performs claim lifecycle operations; Scheduling submits requests and reports authoritative outcomes.
+
+### SCHED-V-022 — Task lease semantics and ordering
+
+- Requirements: SCHED-REQ-022
+- Conformance scenarios: SCHED-CONF-011
+- Fixed evaluation context: Claim Authority publishes a claim with a half-open interval and ordered generation.
+- Initial state: Renewal, expiry, revocation, supersession and grace-period cases are evaluated.
+- Input: Use message arrival order that conflicts with Claim Authority order.
+- Expected result: Task's authoritative per-Attempt ordering and expiry semantics determine validity; grace does not extend execution authority.
+
+### SCHED-V-023 — Claim failure and uncertain outcome
+
+- Requirements: SCHED-REQ-023
+- Conformance scenarios: SCHED-CONF-010
+- Fixed evaluation context: Claim request is sent for Attempt A and the Claim Authority response is delayed or lost.
+- Initial state: Cases: authoritative rejection; confirmed no claim; unknown outcome; accepted claim.
+- Input: Attempt to select a second Worker in each case.
+- Expected result: Reselection occurs only after authoritative absence/rejection and Task Authority confirmation that A remains assignable; revocation/supersession alone cannot justify a competing Worker if the prior process may have started; unknown claim outcome blocks competing claim for A.
+
+### SCHED-V-024 — No scheduler-created retries
+
+- Requirements: SCHED-REQ-024
+- Conformance scenarios: SCHED-CONF-010, SCHED-CONF-012
+- Fixed evaluation context: Task Authority permits scheduling Attempt A; prior Attempt B is unresolved or retry limit reached in negative cases.
+- Initial state: Scheduler receives a retry-like trigger or duplicate assignment request.
+- Input: Attempt to create or schedule a new Attempt.
+- Expected result: Scheduler schedules only Task-authorized existing Attempts and never bypasses retry limits or prior history.
+
+### SCHED-V-025 — Deadline semantics
+
+- Requirements: SCHED-REQ-025
+- Conformance scenarios: SCHED-CONF-012
+- Fixed evaluation context: Task has a start deadline with authoritative start event definition.
+- Initial state: Deadline passes while Task is queued or assigned but no Executor-start evidence exists.
+- Input: Inspect deadline status and Task outcome.
+- Expected result: Queueing/assignment does not satisfy start deadline; no start is inferred, and Task deadline semantics determine expired/unknown outcome.
+
+### SCHED-V-026 — Decision reason and evidence
+
+- Requirements: SCHED-REQ-026
+- Conformance scenarios: SCHED-CONF-001, SCHED-CONF-002, SCHED-CONF-003
+- Fixed evaluation context: Decision evaluates multiple candidates with different exclusion reasons.
+- Initial state: Inspect selected candidate, excluded candidates, policy version, and evidence references under authorized visibility.
+- Input: Request the decision record as an authorized and unauthorized principal.
+- Expected result: Authorized record explains selection/exclusions; unauthorized requester receives no protected evidence.
+
+### SCHED-V-027 — Common Error Model mapping
+
+- Requirements: SCHED-REQ-027
+- Conformance scenarios: SCHED-CONF-002, SCHED-CONF-003, SCHED-CONF-004, SCHED-CONF-008, SCHED-CONF-010
+- Fixed evaluation context: Distinct cases cause lifecycle denial, role absence, stale status, capability mismatch, capacity shortage, authorization denial, and claim conflict.
+- Initial state: Run each failure separately.
+- Input: Compare reported categories and primary phase.
+- Expected result: Each cause maps to its distinct Common Error Model category; no eligibility failure is mislabeled as execution failure.
+
+### SCHED-V-028 — Idempotent scheduling decision
+
+- Requirements: SCHED-REQ-028
+- Conformance scenarios: SCHED-CONF-001
+- Fixed evaluation context: Same Task/Attempt and unchanged policy/input snapshot are evaluated repeatedly.
+- Initial state: Duplicate requests and redeliveries arrive concurrently.
+- Input: Inspect decision identity, slot counters, assignment, and claim references.
+- Expected result: Repeated requests resolve to the same effective decision and do not allocate duplicate slots or claims; changed authoritative state produces a new attributable decision.
