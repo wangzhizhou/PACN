@@ -101,7 +101,7 @@ Identifiers MUST be stable within their declared scope and MUST NOT be reassigne
 | SEC-CONF-005 | A decision is presented with a mismatched principal, resource, audience, scope or policy version | Decision is rejected |
 | SEC-CONF-006 | Revocation is ordered before a launch authorization decision | Launch authorization is denied |
 | SEC-CONF-007 | Launch decision is ordered before revocation, then replayed for another launch | Only the original exact launch may consume it; replay is rejected |
-| SEC-CONF-008 | Launch decision expires before consumption or has already been consumed | Launch is denied unless a new decision is issued |
+| SEC-CONF-008 | Launch decision expires before consumption, is already consumed, or its consumption response is lost and status is uncertain | Launch is denied; uncertain consumption is resolved through the same LaunchRef and MUST NOT trigger a replacement launch for the same Attempt until Task/Execution establish no prior start or retry/reconciliation semantics authorize another launch |
 | SEC-CONF-009 | Worker presents stale or self-reported Node lifecycle state as authoritative | Security does not accept it as Node authority evidence |
 | SEC-CONF-010 | Secret is requested without a separate exact-scope authorization | Secret delivery is denied |
 | SEC-CONF-011 | Audit event is generated for a denial or revocation | Event is attributable and contains no credential/secret value |
