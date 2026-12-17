@@ -103,6 +103,8 @@ When an operation evaluates multiple conditions, the semantic validation phases 
 11. `execution`
 12. `result_reconciliation`
 
+For an execution launch, the fresh authorization decision consumed at the LaunchGate is evaluated in `executor_preparation`, because it is bound to the exact current Attempt and launch after claim validation. Its denial retains the Security category (`authorization_denied` or `policy_denied`); the phase identifies when the launch was prevented. Earlier task-admission or non-launch authorization checks remain in `authorization_policy`.
+
 The primary cause is selected from the earliest phase that prevents the operation from proceeding. A later-phase cause MUST NOT replace an earlier-phase cause. For example, an unauthenticated request MUST NOT reveal whether a protected Node exists; a role denial MUST NOT be reported as a capability mismatch; and a resource shortage MUST NOT be reported as executor unavailability.
 
 If multiple distinct causes are detected in the same earliest phase, the primary category MUST be the lexicographically smallest core category value. Other detected causes MAY be reported as secondary causes in lexicographical order, subject to authorization and information-disclosure policy.
