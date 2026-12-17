@@ -1,7 +1,7 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.19
+- Version: 0.1.20
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
@@ -287,6 +287,24 @@ Added TASK-CONF-104–108 and TASK-V-072–076. TASK-V-075 explicitly distinguis
 Cross-contract limits remain: Execution owns trustworthy start/completion/stop evidence and enforcement; Scheduling owns assignment mechanics while respecting the Task-authority ordering contract; Security owns cancellation authorization. These hand-offs are not considered closed by the Task-local changes.
 
 **Disposition:** The Task-local semantic gaps identified in this targeted Section 10 pass are corrected. Cancellation authorization, execution-time evidence/enforcement, and assignment authority remain cross-specification dependencies. This pass does not complete the full Task semantic audit or award L2. New vectors remain human-readable and unexecuted.
+### 5.16 Task Section 11 Results, Errors, and Artifacts semantic review — CORE-L2-21
+
+The targeted review compared TASK-REQ-073–083, TASK-CONF-019/022/029–031/038/082, TASK-V-039/045, the Common Error Model v0.1.2, and the current cross-specification ownership boundaries.
+
+Findings and corrections in Task v0.1.20:
+
+- **Side-effect certainty values lacked normative evidence semantics.** TASK-REQ-079 listed four values but did not distinguish proof of no effect from missing evidence. It now defines `none_known` as authoritative evidence of no effect; `may_have_occurred` as unresolved/missing/conflicting evidence; `occurred` as evidence of at least one effect; and `not_applicable` as a pinned task-class guarantee of no external effects. TASK-CONF-109 / TASK-V-077 exercise all four states and reject inference from disconnection or absent reports.
+- **Executor success could be mistaken for Task success despite missing required outputs.** TASK-REQ-074 now gates Task `succeeded` on satisfaction of the pinned task-class output contract and Artifact publication acceptance. It preserves the distinction between absent, empty, and authorization-withheld outputs and permits success without output only when the task class requires none. TASK-CONF-110 / TASK-V-078 cover the boundary.
+- **Requirement-to-scenario mappings for result fields were too broad.** The matrix now maps absent/empty/withheld output to TASK-CONF-030, Artifact references to TASK-CONF-031, result redaction to TASK-CONF-029, and side-effect certainty to explicit evidence cases. This corrects traceability rather than increasing requirement count.
+
+Cross-specification blockers deliberately remain:
+
+- **Artifact authority and lifecycle:** Artifact Specification must define publication acceptance, object identity, integrity/validation, availability, access denial, corruption, and retention. Task does not define these storage or access mechanisms. Until that contract exists, TASK-REQ-074's output gate is a hand-off, not a complete cross-specification guarantee.
+- **Execution evidence provenance:** Execution/Security must define which executor/Worker evidence is authoritative for start, stop, side-effect occurrence, and error claims, including compromised or disconnected Workers. Task defines the required result semantics but cannot authenticate the evidence source itself.
+- **Error reporting authority:** Common Error Model v0.1.2 defines category and primary-cause precedence, but does not by itself establish whether a Worker-reported error or a Control Plane-derived error is authoritative when they conflict. This remains an Execution/Communication/Security hand-off; no new Task error taxonomy was added.
+- **Artifact result distinctions:** The Task contract distinguishes absent, empty, and withheld output. Missing, inaccessible, corrupt, invalid, and temporarily unavailable Artifact states must be defined by Artifact before Task can map them to definitive result outcomes.
+
+**Disposition:** Task-local semantic gaps and traceability defects in this targeted Section 11 pass are corrected. Artifact publication semantics and evidence/error provenance remain BLOCKED on system specifications. No L2 readiness is awarded; vectors remain human-readable and unexecuted.
 ## 6. Minimal closure plan
 
 1. Complete semantic quality dispositions for all 233 scenarios against the scenario-quality checklist; structural vector linkage is already 224/224. Do not rewrite scenarios that are already objective.
