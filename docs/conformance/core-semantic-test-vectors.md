@@ -1253,7 +1253,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 
 ## 13. Task launch-security vectors
 
-### TASK-V-001 — Exact launch binding
+### TASK-V-079 — Exact launch binding
 
 - Requirements: TASK-REQ-163
 - Conformance scenarios: TASK-CONF-111
@@ -1262,7 +1262,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Input: Present a decision with a different principal, Task, Attempt, Worker, pinned definition version or scope.
 - Expected result: Only a decision matching every field authorizes the exact launch; every mismatch is denied before Executor initiation.
 
-### TASK-V-002 — Launch decision validity and policy status
+### TASK-V-080 — Launch decision validity and policy status
 
 - Requirements: TASK-REQ-164
 - Conformance scenarios: TASK-CONF-112, TASK-CONF-114, TASK-CONF-116
@@ -1271,7 +1271,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Input: Try absent, expired, superseded, out-of-scope and unverifiable decisions; also try reusing admission or assignment approval.
 - Expected result: Every invalid decision is denied. Admission, assignment and a prior launch decision do not authorize a later Attempt or launch.
 
-### TASK-V-003 — Revocation ordering at launch
+### TASK-V-081 — Revocation ordering at launch
 
 - Requirements: TASK-REQ-165
 - Conformance scenarios: TASK-CONF-112, TASK-CONF-113, TASK-CONF-114
@@ -1280,7 +1280,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Input: Vary network delays and message arrival order without changing authority ordering.
 - Expected result: Case A is denied. Case B authorizes only the exact bound launch within validity/scope; later launches require new authorization. Wall-clock/arrival order does not choose the winner, and revocation is not evidence of process termination.
 
-### TASK-V-004 — Single-use launch decision
+### TASK-V-082 — Single-use launch decision
 
 - Requirements: TASK-REQ-166
 - Conformance scenarios: TASK-CONF-116
@@ -1289,7 +1289,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Input: Consume L1 once, repeat the same consumption request, attempt to use it for L2, and attempt consumption after expiry.
 - Expected result: Only the exact L1 consumption succeeds. Duplicate consumption cannot authorize another process start; replay, mismatch and expiry are denied. A new launch needs a new decision.
 
-### TASK-V-005 — Complete launch-gate validation
+### TASK-V-083 — Complete launch-gate validation
 
 - Requirements: TASK-REQ-167
 - Conformance scenarios: TASK-CONF-115
@@ -1298,7 +1298,7 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Input: Individually invalidate claim generation, Node lifecycle, Executor policy/version, hard capability/resource evidence, isolation or effective scope immediately before LaunchGate.
 - Expected result: Any failed or unverifiable condition prevents Executor initiation. Security uses Node-authority lifecycle state/revision and does not redefine Node lifecycle.
 
-### TASK-V-006 — Pre-execution versus execution failure evidence
+### TASK-V-084 — Pre-execution versus execution failure evidence
 
 - Requirements: TASK-REQ-168
 - Conformance scenarios: TASK-CONF-117
