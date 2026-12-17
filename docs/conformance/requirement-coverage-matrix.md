@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.36
+- Version: 0.1.37
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Execution v0.1.0, Common Error Model v0.1.3
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Common Error Model v0.1.3
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
@@ -17,13 +17,13 @@ This matrix is generated from the current specification traceability tables and 
 
 | Measure | Current value |
 |---|---:|
-| Normative requirements | 450 |
-| Requirements with at least one conformance scenario | 450 |
-| Requirements referenced by at least one semantic vector | 450 |
+| Normative requirements | 478 |
+| Requirements with at least one conformance scenario | 478 |
+| Requirements referenced by at least one semantic vector | 478 |
 | Requirements without a current semantic vector | 0 |
 | Semantic vector reference coverage | 100.0% |
-| Specification conformance scenarios | 257 |
-| Human-readable semantic vectors | 274 |
+| Specification conformance scenarios | 269 |
+| Human-readable semantic vectors | 302 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
@@ -481,6 +481,35 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | EXEC-REQ-030 | EXEC-CONF-009, EXEC-CONF-010 | EXEC-V-030 | Human-readable vector |
 | EXEC-REQ-031 | EXEC-CONF-004, EXEC-CONF-008, EXEC-CONF-011, EXEC-CONF-014 | EXEC-V-031 | Human-readable vector |
 | EXEC-REQ-032 | EXEC-CONF-010 | EXEC-V-032 | Human-readable vector |
+
+| SCHED-REQ-001 | SCHED-CONF-001, SCHED-CONF-010 | SCHED-V-001 | Human-readable vector |
+| SCHED-REQ-002 | SCHED-CONF-002 | SCHED-V-002 | Human-readable vector |
+| SCHED-REQ-003 | SCHED-CONF-001, SCHED-CONF-002 | SCHED-V-003 | Human-readable vector |
+| SCHED-REQ-004 | SCHED-CONF-001, SCHED-CONF-010 | SCHED-V-004 | Human-readable vector |
+| SCHED-REQ-005 | SCHED-CONF-002 | SCHED-V-005 | Human-readable vector |
+| SCHED-REQ-006 | SCHED-CONF-003 | SCHED-V-006 | Human-readable vector |
+| SCHED-REQ-007 | SCHED-CONF-003 | SCHED-V-007 | Human-readable vector |
+| SCHED-REQ-008 | SCHED-CONF-002, SCHED-CONF-003 | SCHED-V-008 | Human-readable vector |
+| SCHED-REQ-009 | SCHED-CONF-004 | SCHED-V-009 | Human-readable vector |
+| SCHED-REQ-010 | SCHED-CONF-005 | SCHED-V-010 | Human-readable vector |
+| SCHED-REQ-011 | SCHED-CONF-012 | SCHED-V-011 | Human-readable vector |
+| SCHED-REQ-012 | SCHED-CONF-006 | SCHED-V-012 | Human-readable vector |
+| SCHED-REQ-013 | SCHED-CONF-006 | SCHED-V-013 | Human-readable vector |
+| SCHED-REQ-014 | SCHED-CONF-007 | SCHED-V-014 | Human-readable vector |
+| SCHED-REQ-015 | SCHED-CONF-007 | SCHED-V-015 | Human-readable vector |
+| SCHED-REQ-016 | SCHED-CONF-008 | SCHED-V-016 | Human-readable vector |
+| SCHED-REQ-017 | SCHED-CONF-008 | SCHED-V-017 | Human-readable vector |
+| SCHED-REQ-018 | SCHED-CONF-009 | SCHED-V-018 | Human-readable vector |
+| SCHED-REQ-019 | SCHED-CONF-008 | SCHED-V-019 | Human-readable vector |
+| SCHED-REQ-020 | SCHED-CONF-010 | SCHED-V-020 | Human-readable vector |
+| SCHED-REQ-021 | SCHED-CONF-010, SCHED-CONF-011 | SCHED-V-021 | Human-readable vector |
+| SCHED-REQ-022 | SCHED-CONF-011 | SCHED-V-022 | Human-readable vector |
+| SCHED-REQ-023 | SCHED-CONF-010 | SCHED-V-023 | Human-readable vector |
+| SCHED-REQ-024 | SCHED-CONF-010, SCHED-CONF-012 | SCHED-V-024 | Human-readable vector |
+| SCHED-REQ-025 | SCHED-CONF-012 | SCHED-V-025 | Human-readable vector |
+| SCHED-REQ-026 | SCHED-CONF-001, SCHED-CONF-002, SCHED-CONF-003 | SCHED-V-026 | Human-readable vector |
+| SCHED-REQ-027 | SCHED-CONF-002, SCHED-CONF-003, SCHED-CONF-004, SCHED-CONF-008, SCHED-CONF-010 | SCHED-V-027 | Human-readable vector |
+| SCHED-REQ-028 | SCHED-CONF-001 | SCHED-V-028 | Human-readable vector |
 
 ## 4. Completion criteria
 
