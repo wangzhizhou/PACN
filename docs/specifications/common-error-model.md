@@ -123,7 +123,15 @@ If multiple distinct causes are detected in the same earliest phase, the primary
 | Unsupported mandatory PACN Specification version | `unsupported_contract` |
 | Capability evaluator does not support a required capability definition version | `invalid_requirement` (per CAP-REQ-094) |
 | Malformed or unsupported Capability predicate/operator/operand | `invalid_requirement` |
-| Authentication proof fails | `unauthenticated` |\n| A launch authorization decision is absent, invalid, revoked-before-decision, expired or out of scope | `authorization_denied` or `policy_denied` according to the Security decision |\n| Required Node lifecycle evidence at the launch boundary denies participation | `node_lifecycle_denied` |\n| Required capability evidence is stale or insufficient at the launch boundary | `capability_indeterminate` |\n| Required isolation, resource or network control cannot be enforced | `resource_unavailable` or `policy_denied` according to the failed control |\n| Required Executor definition/version is absent, disabled or incompatible | `executor_unavailable` or `unsupported_contract` according to whether the definition is unavailable or unsupported |\n| Executor input violates its pinned parameter contract | `input_invalid` |\n| Executor starts and then returns a definitive failure | `execution_failed` |\n| Process/side-effect state cannot be established after launch | `outcome_unknown` |
+| Authentication proof fails | `unauthenticated` |
+| A launch authorization decision is absent, invalid, revoked-before-decision, expired or out of scope | `authorization_denied` or `policy_denied` according to the Security decision |
+| Required Node lifecycle evidence at the launch boundary denies participation | `node_lifecycle_denied` |
+| Required capability evidence is stale or insufficient at the launch boundary | `capability_indeterminate` |
+| Required isolation, resource or network control cannot be enforced | `resource_unavailable` or `policy_denied` according to the failed control |
+| Required Executor definition/version is absent, disabled or incompatible | `executor_unavailable` or `unsupported_contract` according to whether the definition is unavailable or unsupported |
+| Executor input violates its pinned parameter contract | `input_invalid` |
+| Executor starts and then returns a definitive failure | `execution_failed` |
+| Process/side-effect state cannot be established after launch | `outcome_unknown` |
 | Authenticated principal lacks action permission | `authorization_denied` |
 | Domain or execution policy forbids the request | `policy_denied` |
 | Unknown domain-scoped Node reference | `node_not_found` |
