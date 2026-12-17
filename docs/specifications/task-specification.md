@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.13
+- Version: 0.1.14
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -314,7 +314,7 @@ The logical Task state is an aggregate over its attempts and accepted reconcilia
 | expired | The Task expired before any Attempt began |
 | manual_review | Conflicting evidence or policy makes automated aggregation unsafe |
 
-For a Task with concurrent Attempts, a successful Attempt MUST NOT by itself make the Task succeeded while another Attempt remains unresolved, unless the task-class definition explicitly defines an aggregation rule that proves the unresolved Attempt cannot invalidate the Task outcome or violate its side-effect contract. A task class that permits concurrent attempts MUST define how partial success, duplicate effects, cancellation, and conflicting results are aggregated.
+For a Task with concurrent Attempts, a successful Attempt MUST NOT by itself make the Task succeeded while another Attempt remains unresolved, unless the task-class definition explicitly defines an aggregation rule that proves the unresolved Attempt cannot invalidate the Task outcome or violate its side-effect contract. A task class that permits concurrent attempts MUST define how partial success, duplicate effects, cancellation, timeout, and conflicting results are aggregated. Its aggregation rule MUST be total and deterministic over every terminal Attempt outcome combination admitted by the declared concurrency model. After retry eligibility is evaluated, the rule MUST map each permitted complete outcome set to exactly one terminal Task state (`succeeded`, `failed`, `cancelled`, `timed_out`, or `manual_review`). A missing, partial, nondeterministic, or inapplicable rule MUST result in `manual_review`; implementations MUST NOT choose a terminal outcome by event arrival order, timestamp, or implementation-local preference.
 
 A Task MUST NOT become cancelled merely because a cancellation request was accepted. All Attempts that could still execute MUST be confirmed stopped or otherwise safely reconciled. A Task MUST NOT become failed, succeeded, or timed_out while unresolved side effects could invalidate that outcome, except where an explicit task-class aggregation contract defines a safe result.
 
@@ -344,7 +344,7 @@ A Reconciliation Record MUST contain:
 - a stable record ID and revision/sequence within the Attempt;
 - the Task ID, Attempt ID, Worker Node reference, and relevant claim generation;
 - the reconciliation authority and decision time;
-- an outcome of `confirmed_succeeded`, `confirmed_failed`, `confirmed_cancelled`, `confirmed_not_started`, or `unresolved`;
+- an outcome of `confirmed_succeeded`, `confirmed_failed`, `confirmed_cancelled`, `confirmed_timed_out`, `confirmed_not_started`, or `unresolved`;
 - side-effect certainty and evidence references;
 - the prior record reference when it supersedes an earlier reconciliation record.
 
@@ -582,7 +582,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-123** A Task MAY transition from unknown to queued only when an accepted Reconciliation Record establishes that retry is safe and the current retry policy permits another Attempt; unresolved or contradictory evidence MUST keep the Task unknown or require manual review.
 
-**TASK-REQ-124** Implementations MUST apply the aggregate-state precedence and terminal-state evidence rules in Section 7.4 consistently. An Attempt in `running` keeps the Task running even if another Attempt is lost or unresolved, but blocks terminal success/failure/cancellation/timeout unless the task-class aggregation contract proves safety. If no Attempt remains in `running` and any Attempt is lost or unresolved, the Task is unknown unless manual_review or cancel_requested takes precedence. Attempts in `created`, `claimed`, or `preparing` yield assigned only when no unresolved Attempt or higher-precedence state applies.
+**TASK-REQ-124** Implementations MUST apply the aggregate-state precedence and terminal-state evidence rules in Section 7.4 consistently. An Attempt in `running` keeps the Task running even if another Attempt is lost or unresolved, but blocks terminal success/failure/cancellation/timeout unless the task-class aggregation contract proves safety. If no Attempt remains in `running` and any Attempt is lost or unresolved, the Task is unknown unless manual_review or cancel_requested takes precedence. Attempts in `created`, `claimed`, or `preparing` yield assigned only when no unresolved Attempt or higher-precedence state applies. For a Task class permitting concurrent Attempts, its pinned aggregation rule MUST be total and deterministic for every terminal outcome combination allowed by that class and MUST yield exactly one terminal Task state after retry eligibility is evaluated; an unmapped or unsafe combination MUST yield manual_review.
 
 **TASK-REQ-125** Every protocol-visible Attempt event MUST carry a stable event ID and a contiguous, monotonically increasing Attempt-local sequence; consumers MUST buffer out-of-order events and MUST NOT apply an event while a preceding sequence value is missing.
 
@@ -766,6 +766,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-094 | One Attempt is lost and unresolved, with no Attempt in running; compare with a second Attempt in running | Lost-only uncertainty yields unknown; a separate Attempt in running keeps the Task running while blocking terminalization |
 | TASK-CONF-095 | All Attempts have definitive pre-execution rejection and retry is exhausted | Task transitions from assigned to failed; it does not remain assigned or become unknown |
 | TASK-CONF-096 | A lost Attempt is later proven to have ended through an enforced execution timeout | An accepted confirmed_timed_out reconciliation outcome permits Task timed_out only after all Attempts are terminal and no unresolved evidence remains |
+| TASK-CONF-097 | Concurrent terminal Attempt outcomes are aggregated under a pinned total task-class rule and delivered in different event orders | The same outcome multiset yields the same single Task terminal state; an outcome combination mapped to manual_review is not guessed or ordered by arrival time |
 
 
 ### 15.1 Requirement traceability
@@ -791,7 +792,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-109–114 | TASK-CONF-048–054 |
 | TASK-REQ-115–118 | TASK-CONF-055–057, 062 |
 | TASK-REQ-119–123 | TASK-CONF-058–061 |
-| TASK-REQ-124 | TASK-CONF-063, 064 |
+| TASK-REQ-124 | TASK-CONF-063, 064, 097 |
 | TASK-REQ-125–128 | TASK-CONF-065–068 |
 | TASK-REQ-129–130 | TASK-CONF-069, 070 |
 | TASK-REQ-131–134 | TASK-CONF-071–074 |
