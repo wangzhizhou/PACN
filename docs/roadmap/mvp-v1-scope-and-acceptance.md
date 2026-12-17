@@ -163,13 +163,13 @@ MVP v1 is ready for release consideration only when:
 
 ## 11. Current baseline and next work
 
-As of 2026-12-17, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.21 and Common Error Model v0.1.2 contracts; 385 normative requirements and 231 conformance scenarios are represented in the core matrix, with 212 human-readable semantic vectors. These are traceability/review counts, not executable test coverage or conformance results.
+As of 2026-12-17, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.21, Security v0.1.0, Execution v0.1.0 and Common Error Model v0.1.2 contracts; 441 normative requirements and 257 conformance scenarios are represented in the core matrix, with 212 human-readable semantic vectors. Security and Execution are initial drafts only. The 62 requirements without semantic vectors are scenario-covered but not vector-covered. These are traceability/review counts, not executable test coverage or conformance results.
 
 The next work is documentation and contract design only:
 
 1. Reconcile core contract versions, counts and stale references.
 2. Close core cross-specification review and obtain explicit acceptance.
-3. Draft the five minimal system contracts in dependency-aware increments.
+3. Review and close the Security/Execution minimum contracts; then draft Scheduling, Communication and Artifact in dependency-aware increments.
 4. Turn the existing safety-critical vectors into executable fixtures and define the smallest runner/adaptation contract.
 5. Only then seek approval for a bounded reference-profile implementation and interoperability exercise.
 
