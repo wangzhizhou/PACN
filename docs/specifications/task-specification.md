@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.16
+- Version: 0.1.17
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -169,6 +169,10 @@ The idempotency key is scoped to the submitter principal and administrative doma
 **TASK-REQ-152** Idempotency comparison MUST use the typed semantic request defined by the exact task-class definition version pinned or deterministically resolved for admission. The task-class definition MUST identify every task-affecting field and MUST state any deviation from the default comparison rules in this requirement. Unless explicitly overridden by the pinned immutable definition, comparison MUST use exact typed values without implicit type coercion or numeric rounding; object member order MUST NOT affect equality; array order MUST affect equality; opaque Artifact references and identifiers MUST compare by their complete defined identity; and absolute deadlines and duration deadlines MUST retain their distinct declared reference-point semantics. An omitted optional field is equivalent to its effective default only when that default is declared by the pinned immutable task-class definition. Explicit null, omission, and a supplied value MUST remain distinct unless the definition explicitly declares them equivalent. All task-affecting request fields, including priority and policy-relevant hints, MUST participate in comparison after applying only explicitly defined policy normalization. Transport-only metadata MUST be excluded. A request whose task-affecting comparison semantics cannot be determined MUST be rejected rather than guessed.
 
 **TASK-REQ-153** For each (Administrative Domain ID, submitter PrincipalRef, idempotency key) scope, the admission authority MUST atomically establish, at a single linearization point, a binding for an accepted idempotency key to exactly one semantic request and TaskRef. Concurrent semantically identical submissions MUST resolve to that same TaskRef and identify reused acceptance. Concurrent submissions with different semantic requests MUST NOT create multiple Tasks under that key: the request whose binding linearizes first MAY be accepted, and every conflicting request MUST receive an idempotency conflict. Network arrival time and wall-clock timestamps MUST NOT determine the winner. A submission rejected before acceptance MUST NOT reserve the key.
+
+**TASK-REQ-154** A newly issued claim MUST have a non-empty validity interval: its expiry instant MUST be strictly later than its start instant. A Claim Authority MUST reject a claim whose expiry is equal to or earlier than its start and MUST NOT publish it as a valid claim.
+
+**TASK-REQ-155** An accepted renewal MUST preserve the current claim's start instant and MUST set an expiry strictly later than the current expiry. A renewal that does not extend the current validity interval MUST be rejected without changing the current claim or its generation. Profiles MAY choose renewal durations and scheduling policy, but MUST NOT redefine a shortening or same-expiry operation as a successful renewal.
 
 ### 5.3 Task-class definition version
 
@@ -683,8 +687,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-014 | Two Workers attempt to claim the same attempt | At most one valid exclusive claim is accepted |
 | TASK-CONF-015 | Worker presents a claim for another Node or attempt | Claim is rejected |
 | TASK-CONF-016 | Duplicate claim or status message is delivered | No duplicate logical Task or concurrent valid claim is created |
-| TASK-CONF-017 | Claim expires before execution is proven to have started | Task may return to queue or be reassigned under policy |
-| TASK-CONF-018 | Claim expires after execution may have started | Attempt becomes lost/unknown and requires reconciliation |
+| TASK-CONF-017 | Claim expires and authoritative evidence proves the Executor never started | Attempt is confirmed not started; Task may return to queue or be reassigned only under retry and scheduling policy |
+| TASK-CONF-018 | Claim expires and available evidence cannot establish whether the Executor started or may still be running | Attempt becomes lost/unknown and requires reconciliation; absence of start evidence is not proof of no start |
 | TASK-CONF-019 | Worker disconnects after a side effect may have occurred | Outcome is unknown; no blind retry |
 | TASK-CONF-020 | Retry is requested after definitive idempotent failure | New attempt is created under declared retry policy |
 | TASK-CONF-021 | Retry is requested after uncertain non-idempotent execution | Retry is denied or held for reconciliation/manual review |
@@ -773,6 +777,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-097 | Concurrent terminal Attempt outcomes are aggregated under a pinned total task-class rule and delivered in different event orders | The same outcome multiset yields the same single Task terminal state; an outcome combination mapped to manual_review is not guessed or ordered by arrival time |
 | TASK-CONF-098 | Idempotency comparison receives equivalent and non-equivalent typed request representations under one pinned task-class definition | Only class-declared semantic equivalences resolve to the same Task; meaningful differences return idempotency_conflict; transport-only metadata does not affect equality |
 | TASK-CONF-099 | Concurrent submissions reuse one submitter-scoped idempotency key with identical or conflicting semantic requests | Identical requests resolve to one TaskRef; conflicting requests cannot create a second Task and are rejected according to the first atomic key binding, independent of network arrival order |
+| TASK-CONF-100 | A Claim Authority is asked to issue a claim whose expiry equals or precedes its start instant | Claim issuance is rejected; no valid claim is published |
+| TASK-CONF-101 | A Worker requests renewal with an unchanged or earlier expiry, or with a changed start instant | Renewal is rejected without changing the current claim; a valid renewal preserves start and strictly extends expiry |
 
 
 ### 15.1 Requirement traceability
@@ -809,6 +815,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-151 | TASK-CONF-055, TASK-CONF-093 |
 | TASK-REQ-152 | TASK-CONF-002, TASK-CONF-098 |
 | TASK-REQ-153 | TASK-CONF-002, TASK-CONF-003, TASK-CONF-099 |
+| TASK-REQ-154 | TASK-CONF-100 |
+| TASK-REQ-155 | TASK-CONF-101 |
 
 ## 16. Open decisions and acceptance checklist
 
@@ -818,7 +826,7 @@ The following require explicit review and must not be inferred from a reference 
 - Whether task-class definitions are maintained in the core specification repository or separate extension packages.
 - Canonical resource budget dimensions and the distinction between requested, reserved, and enforced values.
 - Cross-specification interaction between in-flight Task attempts, deadline enforcement, Node revocation, and execution shutdown; Security and Execution specifications MUST define the enforcement/authority boundary without changing the Task event semantics.
-- The concrete Claim Authority and time/ordering mechanism are Scheduling-profile decisions; the portable per-Attempt serialization, half-open expiry boundary, renewal/revocation precedence, launch validation, and grace-period constraints are fixed by TASK-REQ-141–146.
+- The concrete Claim Authority and time/ordering mechanism are Scheduling-profile decisions; the portable per-Attempt serialization, non-empty half-open validity interval, strictly extending renewal, renewal/revocation precedence, launch validation, and grace-period constraints are fixed by TASK-REQ-141–146 and TASK-REQ-154–155.
 - The implementation/profile mechanism used to preserve Worker Attempt event sequence continuity across restart; the portable continuity requirement is fixed by TASK-REQ-130.
 - Idempotency retention requirements and key length/character constraints.
 - Reconciliation authority and evidence requirements for unknown outcomes, which must be defined by the Security contract and applicable task-class evidence rules.
