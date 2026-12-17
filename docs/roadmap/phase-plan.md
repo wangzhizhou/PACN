@@ -29,7 +29,7 @@ The readiness levels and acceptance rules are defined in [Specification Readines
 Current disposition:
 - The four core contracts are L1 candidates, not formally awarded L1 and not demonstrated L2.
 - Owner acceptance remains pending for all four exact versions.
-- Requirement reference coverage (377/377) is not scenario-quality coverage, executable fixture coverage, implementation conformance, or interoperability.
+- Requirement reference coverage (379/379) is not scenario-quality coverage, executable fixture coverage, implementation conformance, or interoperability.
 - The focused sample audit corrected two scenario-level ambiguities: Node heartbeat timeout now deterministically yields Unknown for stale/missing evidence, and unsupported Capability definition versions map to invalid_requirement. Continue the remaining scenario and high-risk vector audit; do not inflate requirement counts or rewrite already-objective scenarios.
 - No Runtime, Runner, Adapter, or infrastructure implementation is authorized by this readiness process.
 
@@ -41,15 +41,15 @@ Current baseline:
 |---|---:|---|---:|---:|
 | Node | 0.1.13 | Draft | 106 | 58 |
 | Capability | 0.1.8 | Draft | 98 | 55 |
-| Task | 0.1.14 | Draft | 151 | 96 |
+| Task | 0.1.15 | Draft | 153 | 99 |
 | Common Error Model | 0.1.2 | Draft | 22 | 12 |
-| **Total** | | | **377** | **222** |
+| **Total** | | | **379** | **224** |
 
-The semantic vector package currently contains 210 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
+The semantic vector package currently contains 212 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
 
 Work:
 1. Apply the readiness governance and review record for each exact Specification version.
-2. Audit the existing 222 scenarios for objective setup, inputs, ordering, expected observable outcomes, and failure behavior.
+2. Audit the existing 224 scenarios for objective setup, inputs, ordering, expected observable outcomes, and failure behavior.
 3. Audit high-risk vectors for identity/revocation, capability freshness/matching, Task races/claims/recovery, error precedence, and cross-contract authority.
 4. Close only concrete semantic gaps; preserve bounded implementation freedom and avoid adding requirements for count growth.
 5. Review Node, Capability, Task and Common Error Model as a coherent contract set, then record each L1/L2 disposition with evidence.
