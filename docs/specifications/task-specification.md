@@ -867,7 +867,12 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-159 | TASK-CONF-105 |
 | TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 |
 | TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 |
-| TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 |\n| TASK-REQ-163 | TASK-CONF-111 |\n| TASK-REQ-164–165 | TASK-CONF-112–114 |\n| TASK-REQ-166 | TASK-CONF-116 |\n| TASK-REQ-167 | TASK-CONF-115 |\n| TASK-REQ-168 | TASK-CONF-117 |
+| TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 |
+| TASK-REQ-163 | TASK-CONF-111 |
+| TASK-REQ-164–165 | TASK-CONF-112–114 |
+| TASK-REQ-166 | TASK-CONF-116 |
+| TASK-REQ-167 | TASK-CONF-115 |
+| TASK-REQ-168 | TASK-CONF-117 |
 
 ## 16. Open decisions and acceptance checklist
 
@@ -876,7 +881,8 @@ The following require explicit review and must not be inferred from a reference 
 - Initial PACN task-class and executor catalogues and their namespace governance.
 - Whether task-class definitions are maintained in the core specification repository or separate extension packages.
 - Canonical resource budget dimensions and the distinction between requested, reserved, and enforced values.
-- Cross-specification interaction between in-flight Task attempts, deadline enforcement, Node revocation, and execution shutdown; Security and Execution specifications MUST define the enforcement/authority boundary without changing the Task event semantics.\n- Security and Execution MUST define the launch authorization decision binding, validity interval, revocation ordering, single-launch use, and observable Executor launch boundary required by TASK-REQ-163–168. Until those dependent contracts exist and are accepted, implementations MUST NOT claim complete conformance to the Task launch-security requirements.
+- Cross-specification interaction between in-flight Task attempts, deadline enforcement, Node revocation, and execution shutdown; Security and Execution specifications MUST define the enforcement/authority boundary without changing the Task event semantics.
+- Security and Execution MUST define the launch authorization decision binding, validity interval, revocation ordering, single-launch use, and observable Executor launch boundary required by TASK-REQ-163–168. Until those dependent contracts exist and are accepted, implementations MUST NOT claim complete conformance to the Task launch-security requirements.
 - The concrete Claim Authority and time/ordering mechanism are Scheduling-profile decisions; the portable per-Attempt serialization, non-empty half-open validity interval, strictly extending renewal, renewal/revocation precedence, launch validation, and grace-period constraints are fixed by TASK-REQ-141–146 and TASK-REQ-154–155.
 - The implementation/profile mechanism used to preserve Worker Attempt event sequence continuity across restart; the portable continuity requirement is fixed by TASK-REQ-130.
 - Idempotency retention requirements and key length/character constraints.
