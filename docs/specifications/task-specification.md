@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.19
+- Version: 0.1.20
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -467,7 +467,7 @@ A result SHOULD include:
 
 **TASK-REQ-073** A result MUST identify the Task and attempt to which it belongs.
 
-**TASK-REQ-074** A result MUST distinguish success, definitive failure, cancellation, timeout, rejection, and uncertainty.
+**TASK-REQ-074** A result MUST distinguish success, definitive failure, cancellation, timeout, rejection, and uncertainty. A Task MUST NOT be reported as `succeeded` unless every output required by the pinned task-class result contract has been produced and accepted for publication under the Artifact contract. If the task class requires no output, absence of output alone MUST NOT prevent success. If completion of a required output cannot be established, the Task MUST NOT be reported as `succeeded`; the outcome remains subject to the applicable failure or uncertainty rules.
 
 **TASK-REQ-075** A result MUST NOT include secrets, unrestricted environment dumps, or unrelated host data.
 
@@ -477,7 +477,7 @@ A result SHOULD include:
 
 **TASK-REQ-078** Resource usage and duration values MUST include units and measurement scope.
 
-**TASK-REQ-079** A result MUST report side-effect certainty using at least: none_known, may_have_occurred, occurred, or not_applicable.
+**TASK-REQ-079** A result MUST report side-effect certainty using exactly one applicable value from this minimum vocabulary: `none_known`, `may_have_occurred`, `occurred`, or `not_applicable`. `none_known` means authoritative evidence establishes that no external side effect occurred; absence of a report or evidence is not sufficient. `may_have_occurred` means the available evidence cannot establish whether any possible side effect occurred, including when evidence is missing, incomplete, or conflicting. `occurred` means authoritative evidence establishes that at least one external side effect occurred; it does not imply that every declared effect occurred. `not_applicable` means the pinned task-class definition guarantees that the task has no external side effects and the execution conforms to that definition; an undeclared or unverified effect is not not_applicable. Implementations MUST NOT infer `none_known` from Worker disconnection, missing events, an empty result, or the absence of a side-effect report. A reconciliation may refine `may_have_occurred` only when its accepted evidence establishes one of the other applicable states.
 
 ### 11.1 Stable error categories
 
@@ -800,6 +800,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-106 | A start deadline expires while Attempts are queued, claimed, preparing, or have uncertain start evidence | Task becomes expired only with authoritative no-start evidence and no Attempt capable of starting; otherwise it remains unresolved |
 | TASK-CONF-107 | A Task completes successfully after its completion deadline, or completion time is uncertain; compare with an enforced execution timeout | Late success remains succeeded with deadline status missed; uncertain timing yields deadline status unknown; timed_out requires enforced stop evidence |
 | TASK-CONF-108 | Cancellation of a queued Task races atomically with assignment or first-Attempt creation | The Task-authority linearization winner determines whether no Attempt can be created or cancellation must follow the Worker stop path |
+| TASK-CONF-109 | Classify side-effect certainty with positive, negative, missing, and conflicting evidence | `none_known` requires authoritative no-effect evidence; `may_have_occurred` covers unresolved/missing/conflicting evidence; `occurred` requires evidence of at least one effect; `not_applicable` requires a pinned no-side-effect task-class contract |
+| TASK-CONF-110 | Executor reports success while one or more required task-class outputs are absent, empty, withheld, unpublished, or of uncertain publication status | Task is not reported as `succeeded` unless all required outputs satisfy the pinned result contract and Artifact publication is accepted; optional/no-output tasks may succeed without output |
 
 
 ### 15.1 Requirement traceability
@@ -815,7 +817,7 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-045–054 | TASK-CONF-014–019, 028, 040 |
 | TASK-REQ-055–064 | TASK-CONF-016, 018–022 |
 | TASK-REQ-065–072 | TASK-CONF-023–028, 033 |
-| TASK-REQ-073–079 | TASK-CONF-022, 024, 027, 029–031 |
+| TASK-REQ-073–079 | TASK-CONF-022, 024, 027, 029–031, 109, 110 |
 | TASK-REQ-080–083 | TASK-CONF-006, 010–013, 038 |
 | TASK-REQ-084–091 | TASK-CONF-005, 008, 012, 019, 021, 029, 032–034, 040 |
 | TASK-REQ-092–097 | TASK-CONF-004, 006, 007, 035 |
