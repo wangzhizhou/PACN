@@ -41,11 +41,11 @@ Current baseline:
 |---|---:|---|---:|---:|
 | Node | 0.1.13 | Draft | 106 | 58 |
 | Capability | 0.1.8 | Draft | 98 | 55 |
-| Task | 0.1.13 | Draft | 151 | 96 |
+| Task | 0.1.14 | Draft | 151 | 96 |
 | Common Error Model | 0.1.2 | Draft | 22 | 12 |
-| **Total** | | | **377** | **221** |
+| **Total** | | | **377** | **222** |
 
-The semantic vector package currently contains 209 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
+The semantic vector package currently contains 210 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
 
 Work:
 1. Apply the readiness governance and review record for each exact Specification version.
