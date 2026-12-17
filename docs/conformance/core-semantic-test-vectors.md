@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.21.0
+- Version: 1.22.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.17, Common Error Model v0.1.2
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.18, Common Error Model v0.1.2
 
 ## 1. Purpose and execution model
 
@@ -947,6 +947,24 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: Current claim generation is valid, unrevoked, and unsuperseded.
 - Input: Case A proposes the same expiry. Case B proposes an earlier expiry. Case C proposes a later expiry but changes the start instant. Case D preserves the start and proposes expiry 12:01:00.000Z.
 - Expected result: Cases A, B, and C are rejected without changing the current claim or generation. Case D is accepted and atomically publishes the later expiry under the same Claim Authority ordering domain.
+
+### TASK-V-070 — Retry maximum counts total Attempts
+
+- Requirements: TASK-REQ-061, TASK-REQ-114, TASK-REQ-156
+- Conformance scenarios: TASK-CONF-102
+- Fixed evaluation context: Task retry policy maximum is 3 total Attempts; all retry decisions are evaluated under the same pinned Task class and retry policy.
+- Initial state: One Task is admitted and has no Attempt.
+- Input: Create the initial Attempt, then report two definitive retryable failures with policy authorization for each retry, then request a fourth Attempt.
+- Expected result: Attempt ordinals 1, 2, and 3 may be created. The fourth creation is rejected because the configured maximum includes the initial Attempt; no interpretation as three retries plus one initial Attempt is permitted.
+
+### TASK-V-071 — Retry triggers atomically create one next Attempt
+
+- Requirements: TASK-REQ-058, TASK-REQ-061, TASK-REQ-062, TASK-REQ-063, TASK-REQ-157
+- Conformance scenarios: TASK-CONF-020, TASK-CONF-058, TASK-CONF-103
+- Fixed evaluation context: One Task authority serializes retry decisions and Attempt creation; current Attempt ordinal is 1 and is definitively retryable, or an accepted reconciliation record establishes safe retry.
+- Initial state: No next Attempt exists; current policy and authorization permit one more Attempt.
+- Input: Submit two identical retry triggers concurrently and duplicate one trigger after the first authority decision; permute network arrival order while preserving the authority's linearization order.
+- Expected result: Exactly one Attempt with ordinal 2 and one AttemptRef is created. All equivalent triggers resolve to that AttemptRef. The duplicate trigger does not create ordinal 3 or consume another retry. If the current Attempt is uncertain without sufficient safe-retry evidence, or policy/authorization no longer permits retry at the linearization point, no next Attempt is created.
 
 ### NODE-V-054
 
