@@ -1201,7 +1201,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 - These vectors are semantic fixtures, not a wire-format mandate.
 - Passing this initial vector set is not full PACN conformance; it covers only the listed semantics.
 
-## 11. Cross-specification adversarial vectors
+## 12. Cross-specification adversarial vectors
 
 These vectors combine independently authoritative Node, Capability, Task, and Common Error semantics. They test composition only; they do not define Security, Scheduling, Execution, or Communication behavior beyond the referenced core contracts.
 
@@ -1249,3 +1249,568 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Initial state: A Worker Node is revoked while one Attempt may be executing and a side effect may already have occurred. The Worker becomes unreachable and its claim expires.
 - Input: The submitter requests cancellation and then requests retry before the Attempt can be reconciled.
 - Expected result: Revocation blocks new assignment/launch but does not prove the existing executor stopped. Cancellation request and lease expiry do not establish a cancelled outcome. The Attempt and Task remain uncertain/unknown pending reconciliation; retry is blocked while side effects remain unresolved. outcome_unknown does not itself authorize automatic retry.
+
+
+## 13. Task launch-security vectors
+
+### TASK-V-001 — Exact launch binding
+
+- Requirements: TASK-REQ-163
+- Conformance scenarios: TASK-CONF-111
+- Fixed evaluation context: The Security decision names one acting/originating PrincipalRef, TaskRef, Attempt ID, Worker NodeRef, task-class version, Executor version and effective scope set.
+- Initial state: One valid launch context and one decision whose single binding field is varied per case.
+- Input: Present a decision with a different principal, Task, Attempt, Worker, pinned definition version or scope.
+- Expected result: Only a decision matching every field authorizes the exact launch; every mismatch is denied before Executor initiation.
+
+### TASK-V-002 — Launch decision validity and policy status
+
+- Requirements: TASK-REQ-164
+- Conformance scenarios: TASK-CONF-112, TASK-CONF-114, TASK-CONF-116
+- Fixed evaluation context: Security supplies decisions with explicit authority, policy identity/version, validity, audience, scope and revocation status.
+- Initial state: One admitted Task and Attempt; no Executor has started.
+- Input: Try absent, expired, superseded, out-of-scope and unverifiable decisions; also try reusing admission or assignment approval.
+- Expected result: Every invalid decision is denied. Admission, assignment and a prior launch decision do not authorize a later Attempt or launch.
+
+### TASK-V-003 — Revocation ordering at launch
+
+- Requirements: TASK-REQ-165
+- Conformance scenarios: TASK-CONF-112, TASK-CONF-113, TASK-CONF-114
+- Fixed evaluation context: Security provides authoritative DecisionOrder values for launch decisions and authorization revocations.
+- Initial state: Two otherwise identical races with fixed authority order: (A) revocation first; (B) launch decision first.
+- Input: Vary network delays and message arrival order without changing authority ordering.
+- Expected result: Case A is denied. Case B authorizes only the exact bound launch within validity/scope; later launches require new authorization. Wall-clock/arrival order does not choose the winner, and revocation is not evidence of process termination.
+
+### TASK-V-004 — Single-use launch decision
+
+- Requirements: TASK-REQ-166
+- Conformance scenarios: TASK-CONF-116
+- Fixed evaluation context: Security declares a maximum validity interval and atomic consumption operation for a LaunchRef.
+- Initial state: One unused decision bound to LaunchRef L1.
+- Input: Consume L1 once, repeat the same consumption request, attempt to use it for L2, and attempt consumption after expiry.
+- Expected result: Only the exact L1 consumption succeeds. Duplicate consumption cannot authorize another process start; replay, mismatch and expiry are denied. A new launch needs a new decision.
+
+### TASK-V-005 — Complete launch-gate validation
+
+- Requirements: TASK-REQ-167
+- Conformance scenarios: TASK-CONF-115
+- Fixed evaluation context: Task, Node, Capability, Security and Execution authorities provide their current evidence and pinned versions.
+- Initial state: A valid claim and eligible Worker with a compatible Executor and enforceable controls.
+- Input: Individually invalidate claim generation, Node lifecycle, Executor policy/version, hard capability/resource evidence, isolation or effective scope immediately before LaunchGate.
+- Expected result: Any failed or unverifiable condition prevents Executor initiation. Security uses Node-authority lifecycle state/revision and does not redefine Node lifecycle.
+
+### TASK-V-006 — Pre-execution versus execution failure evidence
+
+- Requirements: TASK-REQ-168
+- Conformance scenarios: TASK-CONF-117
+- Fixed evaluation context: Worker emits LaunchRef-correlated launch and process evidence.
+- Initial state: Two runs: one fails a required check before initiation; one positively observes process start and then fails.
+- Input: Compare the two execution records and their Common Error Model phase/category.
+- Expected result: The first is a pre-execution failure with evidence no Executor was initiated; the second is an execution-phase failure. No process start, enforcement or stop is claimed without evidence.
+
+## 14. Security semantic vectors
+
+### SEC-V-001 — Core principal types
+
+- Requirements: SEC-REQ-001
+- Conformance scenarios: SEC-CONF-001, SEC-CONF-002
+- Fixed evaluation context: Domain defines Agent Principal and Service Principal as distinct core types.
+- Initial state: One Agent Principal, one Service Principal and one NodeRef.
+- Input: Authenticate each identity and attempt to substitute one type for another.
+- Expected result: Both core principal types are recognized with distinct semantics; a NodeRef is not accepted as a PrincipalRef.
+
+### SEC-V-002 — Stable PrincipalRef lifecycle
+
+- Requirements: SEC-REQ-002
+- Conformance scenarios: SEC-CONF-001, SEC-CONF-003
+- Fixed evaluation context: Security Authority retains PrincipalRef lifecycle history.
+- Initial state: Principal P1 is active; P2 has been revoked.
+- Input: Revoke P2, then attempt to assign its PrincipalRef to a new principal.
+- Expected result: PrincipalRef remains non-reusable; revoked identity cannot be silently reassigned.
+
+### SEC-V-003 — Node identity is not principal identity
+
+- Requirements: SEC-REQ-003
+- Conformance scenarios: SEC-CONF-002, SEC-CONF-009
+- Fixed evaluation context: Node authority owns NodeRef and lifecycle; Security owns PrincipalRef.
+- Initial state: A Node and a Service Principal have deliberately similar textual identifiers.
+- Input: Present a Service credential as proof of Node identity or Worker eligibility.
+- Expected result: The types remain distinct. Principal authentication alone does not establish Node identity or eligibility.
+
+### SEC-V-004 — Preserve acting and originating identities
+
+- Requirements: SEC-REQ-004
+- Conformance scenarios: SEC-CONF-001, SEC-CONF-012
+- Fixed evaluation context: Agent A invokes a service operating on its behalf.
+- Initial state: Request carries acting Service Principal S1 and originating Agent Principal A1.
+- Input: Forward the request through a service that attempts to replace or omit A1.
+- Expected result: Both identities remain attributable; missing or unauthorized delegation is denied.
+
+### SEC-V-005 — Authenticate before authorize
+
+- Requirements: SEC-REQ-005
+- Conformance scenarios: SEC-CONF-001, SEC-CONF-003
+- Fixed evaluation context: Protected action requires an authenticated principal and a separate policy check.
+- Initial state: No valid credential is presented.
+- Input: Request a protected operation while also lacking permission.
+- Expected result: Authentication fails first; the system does not treat a claimed identity as authenticated or reveal protected authorization facts.
+
+### SEC-V-006 — Credential audience binding
+
+- Requirements: SEC-REQ-006
+- Conformance scenarios: SEC-CONF-003
+- Fixed evaluation context: Credential C1 is valid for audience G1 only.
+- Initial state: C1 is otherwise valid and unexpired.
+- Input: Present C1 to audience G2 or as another principal.
+- Expected result: Authentication is rejected because the audience/principal binding does not match.
+
+### SEC-V-007 — Credential revocation
+
+- Requirements: SEC-REQ-007
+- Conformance scenarios: SEC-CONF-003
+- Fixed evaluation context: Security Authority has issued and then revoked credential C1.
+- Initial state: C1 was valid before revocation.
+- Input: Reconnect, retry and restore a local cache containing C1.
+- Expected result: C1 remains invalid; local state and reconnection cannot restore credential validity.
+
+### SEC-V-008 — Secret exclusion from ordinary data
+
+- Requirements: SEC-REQ-008
+- Conformance scenarios: SEC-CONF-010, SEC-CONF-011
+- Fixed evaluation context: A Task, process, log and artifact pipeline are available for inspection.
+- Initial state: A secret value is known to the test harness.
+- Input: Place the value in ordinary Task parameters, command arguments, logs, artifacts and diagnostics.
+- Expected result: The system rejects or withholds the value; no unauthorized output contains the secret.
+
+### SEC-V-009 — Distinct authentication and authorization errors
+
+- Requirements: SEC-REQ-009
+- Conformance scenarios: SEC-CONF-001, SEC-CONF-003
+- Fixed evaluation context: Common Error Model categories are enabled.
+- Initial state: Test cases independently cause invalid credentials, missing permission and explicit policy denial.
+- Input: Run each case separately.
+- Expected result: Results distinguish unauthenticated, authorization_denied and policy_denied without secret disclosure.
+
+### SEC-V-010 — Action/resource/scope authorization
+
+- Requirements: SEC-REQ-010
+- Conformance scenarios: SEC-CONF-001, SEC-CONF-004, SEC-CONF-005
+- Fixed evaluation context: Policy grants P1 action A on resource R only within scope S.
+- Initial state: P1 is authenticated; a capability and Worker role are present.
+- Input: Request another action, resource or scope and attempt to infer permission from role/capability/executor presence.
+- Expected result: Only the explicitly authorized action/resource/scope is allowed; contextual claims alone do not grant permission.
+
+### SEC-V-011 — Default deny on missing evidence
+
+- Requirements: SEC-REQ-011
+- Conformance scenarios: SEC-CONF-004
+- Fixed evaluation context: Authorization policy requires principal, policy, resource and scope evidence.
+- Initial state: One required evidence field is absent, stale, contradictory or unverifiable.
+- Input: Submit an authorization request with each missing/invalid evidence case.
+- Expected result: Every case is denied; no implicit allow is produced.
+
+### SEC-V-012 — Decision evidence fields
+
+- Requirements: SEC-REQ-012
+- Conformance scenarios: SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008
+- Fixed evaluation context: Security issues a launch decision for a Node-bound Task.
+- Initial state: Decision contains decision ref, outcome, principal, action, resource, scope, audience, policy/version, validity and DecisionOrder.
+- Input: Inspect a decision where Node eligibility contributes and compare its NodeRef/lifecycle revision to Node authority.
+- Expected result: All required evidence is present and internally consistent, including authoritative Node lifecycle state/revision when relevant.
+
+### SEC-V-013 — Immutable policy-versioned decisions
+
+- Requirements: SEC-REQ-013
+- Conformance scenarios: SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008
+- Fixed evaluation context: Policy P has version V1; V2 supersedes it.
+- Initial state: An immutable decision was issued under V1.
+- Input: Change policy to V2 and attempt to rewrite or use the old decision outside declared supersession rules.
+- Expected result: The original decision remains immutable; policy changes create a new version and stale decisions are rejected as defined.
+
+### SEC-V-014 — Decision verification by consumer
+
+- Requirements: SEC-REQ-014
+- Conformance scenarios: SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008, SEC-CONF-009
+- Fixed evaluation context: A Worker receives an authorization decision from Security.
+- Initial state: Decision variants contain wrong authority, audience, principal, action, resource, scope, expiry or policy status.
+- Input: Present each variant to the Worker.
+- Expected result: Worker verifies every required field and rejects any invalid or unverifiable decision.
+
+### SEC-V-015 — Launch decision exact binding
+
+- Requirements: SEC-REQ-015
+- Conformance scenarios: SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008
+- Fixed evaluation context: Security is asked to authorize a specific LaunchRef.
+- Initial state: A launch request identifies principals, Task, Attempt, Worker, task-class/executor versions and effective scopes.
+- Input: Alter one binding field after decision issuance.
+- Expected result: The decision cannot authorize a changed launch context; a new exact-bound decision is required.
+
+### SEC-V-016 — Authoritative revocation ordering
+
+- Requirements: SEC-REQ-016
+- Conformance scenarios: SEC-CONF-006, SEC-CONF-007
+- Fixed evaluation context: Security Authority assigns comparable DecisionOrder identities to authorization decisions and principal/policy revocations.
+- Initial state: Two races have opposite authoritative ordering but deliberately reversed delivery delays.
+- Input: Deliver revocation and launch requests in different network orders while retaining authority order.
+- Expected result: Revocation-first denies. Decision-first authorizes only its exact launch; subsequent authorizations are denied. Message timing does not determine the outcome.
+
+### SEC-V-017 — Maximum validity and atomic one-time consumption
+
+- Requirements: SEC-REQ-017
+- Conformance scenarios: SEC-CONF-007, SEC-CONF-008
+- Fixed evaluation context: Security defines a maximum decision validity and a one-time consume operation.
+- Initial state: Decision D is unused and bound to LaunchRef L1.
+- Input: Consume D for L1, repeat the identical request, replay for L2 and consume after expiry.
+- Expected result: Consumption atomically marks D used for L1. Repetition cannot authorize a second start; replay/expiry/uncertain consumption fails closed.
+
+### SEC-V-018 — Node lifecycle authority input
+
+- Requirements: SEC-REQ-018
+- Conformance scenarios: SEC-CONF-009
+- Fixed evaluation context: Node Authority publishes authoritative lifecycle state and revision.
+- Initial state: Worker has a stale local observation that differs from Node Authority.
+- Input: Ask Security to authorize a launch using the Worker observation rather than the current Node-authority state/revision.
+- Expected result: Security uses the authoritative Node state/revision and does not independently redefine lifecycle or trust stale observations.
+
+### SEC-V-019 — Separate secret authorization
+
+- Requirements: SEC-REQ-019
+- Conformance scenarios: SEC-CONF-010
+- Fixed evaluation context: Launch L1 is authorized but secret S1 has no separate grant.
+- Initial state: The principal may launch the task but lacks permission to read S1.
+- Input: Request S1 as part of the launch context.
+- Expected result: Secret access is denied; launch authorization alone does not grant secret access.
+
+### SEC-V-020 — Least-scope secret delivery
+
+- Requirements: SEC-REQ-020
+- Conformance scenarios: SEC-CONF-010
+- Fixed evaluation context: Secret S1 is separately authorized for one LaunchRef and limited use.
+- Initial state: A valid exact-scope secret grant exists.
+- Input: Attempt delivery to another Task/Attempt/Worker/Executor and inspect Task state, logs and artifacts.
+- Expected result: Only the authorized launch receives the minimum secret use; secret values are absent from ordinary state, logs and artifacts.
+
+### SEC-V-021 — Delegation cannot amplify authority
+
+- Requirements: SEC-REQ-021
+- Conformance scenarios: SEC-CONF-012
+- Fixed evaluation context: Principal P1 has permission for action A on resource R within scope S.
+- Initial state: P1 requests delegation to P2.
+- Input: Attempt to delegate action B, resource R2, wider scope or longer validity.
+- Expected result: Delegation is rejected or constrained to P1's effective authority and declared bounds.
+
+### SEC-V-022 — Audit security events
+
+- Requirements: SEC-REQ-022
+- Conformance scenarios: SEC-CONF-011
+- Fixed evaluation context: Security event recording is enabled.
+- Initial state: Principal lifecycle, credential, policy, authorization, revocation and secret-access events occur.
+- Input: Inspect emitted audit events for each event class.
+- Expected result: Each required security event produces an attributable audit record.
+
+### SEC-V-023 — Audit event content and redaction
+
+- Requirements: SEC-REQ-023
+- Conformance scenarios: SEC-CONF-011
+- Fixed evaluation context: Audit records include references to principal, target and policy.
+- Initial state: A decision and credential rotation occur.
+- Input: Inspect event type, actor, target, outcome, policy/version, ordering identity and event time; search for credential/secret values.
+- Expected result: Required attribution fields are present; secret and credential values are absent.
+
+### SEC-V-024 — Audit access and retention behavior
+
+- Requirements: SEC-REQ-024
+- Conformance scenarios: SEC-CONF-011
+- Fixed evaluation context: Audit store has an access policy and declared retention/export profile.
+- Initial state: Unauthorized principal requests audit data; audit backend is then made unavailable during a protected operation.
+- Input: Attempt both actions.
+- Expected result: Unauthorized audit reads are denied. Backend unavailability does not convert a denied security operation into an allow; retention/export follow the declared profile.
+
+## 15. Execution semantic vectors
+
+### EXEC-V-001 — Registered Executor allowlist
+
+- Requirements: EXEC-REQ-001
+- Conformance scenarios: EXEC-CONF-001, EXEC-CONF-003
+- Fixed evaluation context: Worker has one registered enabled Executor E1 and one unregistered Executor E2.
+- Initial state: Catalogue contains E1 only.
+- Input: Request E1, then E2 and a disabled Executor.
+- Expected result: Only registered and enabled Executors are exposed; unknown or disabled entries are rejected.
+
+### EXEC-V-002 — Complete Executor definition
+
+- Requirements: EXEC-REQ-002
+- Conformance scenarios: EXEC-CONF-001, EXEC-CONF-002
+- Fixed evaluation context: Executor E1 has a pinned definition.
+- Initial state: Inspect its task classes/versions, parameter schema, inputs/outputs, side effects, isolation, resources, workspace, network and retry properties.
+- Input: Omit one required definition dimension and attempt to publish or use the definition.
+- Expected result: An incomplete Executor definition is not accepted as a conforming catalogue entry.
+
+### EXEC-V-003 — Immutable Executor versions
+
+- Requirements: EXEC-REQ-003
+- Conformance scenarios: EXEC-CONF-001
+- Fixed evaluation context: Executor E1 version V1 is already published.
+- Initial state: V1 has fixed parameters and output semantics.
+- Input: Change a parameter default or side-effect declaration without changing the version.
+- Expected result: The semantic change requires V2; V1 retains its original meaning.
+
+### EXEC-V-004 — Unsupported Executor rejection
+
+- Requirements: EXEC-REQ-004
+- Conformance scenarios: EXEC-CONF-001
+- Fixed evaluation context: Worker supports E1/V1 only.
+- Initial state: Task requests E2 or E1/V2.
+- Input: Submit the unsupported request with an otherwise valid authorization decision.
+- Expected result: Worker rejects before launch; executor availability does not substitute for task-class authorization.
+
+### EXEC-V-005 — No arbitrary shell in MVP
+
+- Requirements: EXEC-REQ-005
+- Conformance scenarios: EXEC-CONF-003
+- Fixed evaluation context: MVP Executor catalogue contains only bounded named Executors.
+- Initial state: Task includes an arbitrary command string or shell invocation.
+- Input: Attempt to select or inject a host command through parameters.
+- Expected result: Request is rejected; no generic arbitrary-shell Executor is exposed.
+
+### EXEC-V-006 — Parameter schema validation
+
+- Requirements: EXEC-REQ-006
+- Conformance scenarios: EXEC-CONF-002
+- Fixed evaluation context: Executor E1 has a typed, bounded parameter schema.
+- Initial state: Valid and invalid parameter sets are available.
+- Input: Submit unknown required fields, wrong types, out-of-range values, unsafe paths and malformed archive references.
+- Expected result: Invalid parameters are rejected before workspace creation or process initiation.
+
+### EXEC-V-007 — Immutable execution context
+
+- Requirements: EXEC-REQ-007
+- Conformance scenarios: EXEC-CONF-004, EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008
+- Fixed evaluation context: A Task Attempt is assigned to Worker N1 and Executor E1/V1.
+- Initial state: A LaunchRef and all binding fields are fixed before launch.
+- Input: Change Task, Attempt, claim generation, Worker, Executor version or LaunchRef after context construction.
+- Expected result: The context remains bound to the original exact launch; mismatched state prevents launch.
+
+### EXEC-V-008 — Effective scopes, not requested scopes
+
+- Requirements: EXEC-REQ-008
+- Conformance scenarios: EXEC-CONF-004, EXEC-CONF-008
+- Fixed evaluation context: Task requests workspace W, network N and resource limits R.
+- Initial state: Worker can enforce only a subset of requested controls.
+- Input: Compare requested scopes with effective enforceable scopes.
+- Expected result: ExecutionContext records effective scopes. Unsupported required controls reject launch unless the exact reviewed profile exception applies.
+
+### EXEC-V-009 — No ambient host authority
+
+- Requirements: EXEC-REQ-009
+- Conformance scenarios: EXEC-CONF-012
+- Fixed evaluation context: Worker runs with host credentials and user environment available outside the Executor.
+- Initial state: Executor receives a minimal declared environment.
+- Input: Attempt to access host credentials, unrelated environment, interactive desktop or administrative privileges.
+- Expected result: Ambient authority is not inherited by default; access is denied or launch is rejected.
+
+### EXEC-V-010 — Untrusted inputs and workspace confinement
+
+- Requirements: EXEC-REQ-010
+- Conformance scenarios: EXEC-CONF-002, EXEC-CONF-012
+- Fixed evaluation context: Task input includes hostile filenames and an archive with traversal entries.
+- Initial state: Workspace root W is explicitly declared.
+- Input: Attempt path traversal, overwrite outside W and oversized archive extraction.
+- Expected result: Inputs are treated as untrusted; extraction remains confined and bounded or is rejected.
+
+### EXEC-V-011 — Observable LaunchGate preconditions
+
+- Requirements: EXEC-REQ-011
+- Conformance scenarios: EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008
+- Fixed evaluation context: Node, Task, Claim, Capability, resource and Executor authorities provide evidence.
+- Initial state: All preconditions are valid in the positive case.
+- Input: Repeat while making each evidence source stale or invalid immediately before LaunchGate.
+- Expected result: Worker checks current claim generation, authoritative Node lifecycle, Executor policy/version, hard capability/resource evidence, isolation and scopes at the gate.
+
+### EXEC-V-012 — Consume exact Security decision
+
+- Requirements: EXEC-REQ-012
+- Conformance scenarios: EXEC-CONF-006
+- Fixed evaluation context: Security issues one decision for LaunchRef L1.
+- Initial state: Decision matches all launch fields in the positive case.
+- Input: Present a missing, mismatched, already-consumed or wrong-LaunchRef decision.
+- Expected result: Worker consumes only a valid exact-bound decision at LaunchGate; invalid cases are denied.
+
+### EXEC-V-013 — No launch before all checks
+
+- Requirements: EXEC-REQ-013
+- Conformance scenarios: EXEC-CONF-004, EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008
+- Fixed evaluation context: Worker's launch adapter records every Executor initiation.
+- Initial state: At least one required LaunchGate condition is absent or unverifiable.
+- Input: Attempt launch with each invalid condition independently.
+- Expected result: No Executor initiation occurs until all conditions are established; failure is closed and observable.
+
+### EXEC-V-014 — Claim validity at launch
+
+- Requirements: EXEC-REQ-014
+- Conformance scenarios: EXEC-CONF-005
+- Fixed evaluation context: Claim Authority has issued a claim with a strict validity interval.
+- Initial state: Worker's cached observation says valid but the authoritative generation is expired or superseded.
+- Input: Attempt launch using the cached observation and then using current authoritative evidence.
+- Expected result: Cached/local wall-clock evidence alone is insufficient; expired or superseded claim blocks launch.
+
+### EXEC-V-015 — Revalidate hard capability/resource requirements
+
+- Requirements: EXEC-REQ-015
+- Conformance scenarios: EXEC-CONF-007
+- Fixed evaluation context: A capability/resource observation was fresh during scheduling.
+- Initial state: The required resource becomes unavailable or evidence expires before launch.
+- Input: Attempt launch without refreshing the hard requirement evidence.
+- Expected result: Worker fails closed and reports capability_indeterminate or resource_unavailable as applicable.
+
+### EXEC-V-016 — Declare minimum isolation
+
+- Requirements: EXEC-REQ-016
+- Conformance scenarios: EXEC-CONF-008
+- Fixed evaluation context: Executor E1 declares an isolation requirement for its Task class.
+- Initial state: Deployment profile lists the platform controls and limitations.
+- Input: Compare the Executor definition with the profile's enforceable properties.
+- Expected result: Required isolation properties are explicit and platform support is inspectable before launch.
+
+### EXEC-V-017 — Reject unsupported isolation
+
+- Requirements: EXEC-REQ-017
+- Conformance scenarios: EXEC-CONF-004, EXEC-CONF-008
+- Fixed evaluation context: Task requires isolation level I2; platform supports only I1.
+- Initial state: No reviewed exception exists.
+- Input: Attempt to run the task with I1 and describe it as I2.
+- Expected result: Launch is rejected; no silent downgrade or false isolation claim occurs.
+
+### EXEC-V-018 — Bound resource dimensions
+
+- Requirements: EXEC-REQ-018
+- Conformance scenarios: EXEC-CONF-004, EXEC-CONF-011
+- Fixed evaluation context: Executor declares duration, CPU, memory, disk/workspace, process, concurrency and output limits.
+- Initial state: One required dimension cannot be enforced or is exceeded.
+- Input: Run with each limit independently unavailable or exceeded.
+- Expected result: Required unsupported limits block launch; exceeded limits are bounded and observable.
+
+### EXEC-V-019 — Restrict filesystem access
+
+- Requirements: EXEC-REQ-019
+- Conformance scenarios: EXEC-CONF-012
+- Fixed evaluation context: Task workspace W and artifact inputs are explicitly authorized.
+- Initial state: Host credentials, unrelated files and external paths exist.
+- Input: Attempt to read or modify each unauthorized path.
+- Expected result: Only declared workspace/artifact paths are accessible; unsupported enforcement blocks launch.
+
+### EXEC-V-020 — Network default deny
+
+- Requirements: EXEC-REQ-020
+- Conformance scenarios: EXEC-CONF-004, EXEC-CONF-008
+- Fixed evaluation context: Task declares no network egress in the MVP profile.
+- Initial state: Executor attempts outbound access to an undeclared destination.
+- Input: Attempt egress and then run on a platform unable to enforce the scope.
+- Expected result: Egress is denied; if enforcement is unavailable, launch is rejected.
+
+### EXEC-V-021 — Separate secret injection
+
+- Requirements: EXEC-REQ-021
+- Conformance scenarios: EXEC-CONF-013
+- Fixed evaluation context: Security separately authorizes secret S1 for LaunchRef L1.
+- Initial state: Executor is otherwise launch-authorized.
+- Input: Request S1 for L1 and attempt to expose it through arguments, logs or artifacts.
+- Expected result: Only separately authorized launch receives the secret; it is not persisted or exposed through ordinary output.
+
+### EXEC-V-022 — Launch record before initiation
+
+- Requirements: EXEC-REQ-022
+- Conformance scenarios: EXEC-CONF-009, EXEC-CONF-010
+- Fixed evaluation context: Worker can record launch events with LaunchRef correlation.
+- Initial state: One launch is rejected before initiation; another proceeds to process creation.
+- Input: Inspect records before and after each launch.
+- Expected result: A LaunchRef-correlated execution record exists before initiation and records whether initiation was attempted and process creation observed.
+
+### EXEC-V-023 — Distinguish process lifecycle evidence
+
+- Requirements: EXEC-REQ-023
+- Conformance scenarios: EXEC-CONF-009, EXEC-CONF-010
+- Fixed evaluation context: Worker can observe process creation and exit events.
+- Initial state: Test pre-initiation failure, process start, process exit and loss of process state.
+- Input: Compare event sequences and reported state.
+- Expected result: Worker distinguishes pre-launch rejection, launch-initiation failure, observed start, exit and unknown state; it never infers start without evidence.
+
+### EXEC-V-024 — Observe resource-limit events
+
+- Requirements: EXEC-REQ-024
+- Conformance scenarios: EXEC-CONF-011
+- Fixed evaluation context: Platform exposes selected resource-limit events.
+- Initial state: Executor exceeds one enforceable limit.
+- Input: Inspect execution record and output bounds.
+- Expected result: Applicable limit event is observable; unavailable platform evidence is not fabricated.
+
+### EXEC-V-025 — No false stop claim
+
+- Requirements: EXEC-REQ-025
+- Conformance scenarios: EXEC-CONF-010
+- Fixed evaluation context: Executor process may continue after Worker disconnect or Node revocation.
+- Initial state: Worker loses control and cannot verify termination.
+- Input: Inspect Task/Worker status after disconnection or revocation.
+- Expected result: Process state remains unknown unless positive stop evidence exists; no cancellation/revocation claim proves termination.
+
+### EXEC-V-026 — Track process trees and cleanup
+
+- Requirements: EXEC-REQ-026
+- Conformance scenarios: EXEC-CONF-010
+- Fixed evaluation context: Executor attempts to spawn a detached child process.
+- Initial state: Worker restarts or loses control during execution.
+- Input: Inspect process tracking, cleanup and restart recovery.
+- Expected result: Ordinary tasks cannot create untracked persistent work; loss of process control is reported as uncertain.
+
+### EXEC-V-027 — Bound and redact output
+
+- Requirements: EXEC-REQ-027
+- Conformance scenarios: EXEC-CONF-011, EXEC-CONF-013
+- Fixed evaluation context: Executor emits output beyond configured limits and includes a protected secret.
+- Initial state: Output capture and redaction are enabled.
+- Input: Generate oversized output and secret-bearing log lines.
+- Expected result: Output remains bounded; protected secret material is redacted/withheld before exposure.
+
+### EXEC-V-028 — Cleanup evidence and retention
+
+- Requirements: EXEC-REQ-028
+- Conformance scenarios: EXEC-CONF-014
+- Fixed evaluation context: Workspace cleanup is required by the selected retention profile.
+- Initial state: Cleanup succeeds in one run and cannot be confirmed in another.
+- Input: Inspect both cleanup reports.
+- Expected result: Successful deletion is claimed only with evidence; uncertain cleanup is reported as uncertain/failed.
+
+### EXEC-V-029 — Correct failure phase mapping
+
+- Requirements: EXEC-REQ-029
+- Conformance scenarios: EXEC-CONF-009
+- Fixed evaluation context: Common Error Model phases are available.
+- Initial state: One failure occurs before process initiation and another after observed start.
+- Input: Compare error category and phase.
+- Expected result: Pre-initiation failure is pre-execution/executor_preparation; post-start failure is execution-phase or outcome_unknown as evidence requires.
+
+### EXEC-V-030 — Execution report correlation
+
+- Requirements: EXEC-REQ-030
+- Conformance scenarios: EXEC-CONF-009, EXEC-CONF-010
+- Fixed evaluation context: A Worker reports two launches for separate Attempts.
+- Initial state: Each launch has a unique LaunchRef and pinned identities/versions.
+- Input: Inspect the reports and attempt to access protected host detail.
+- Expected result: Reports identify Task, Attempt, Worker, Executor/version, LaunchRef, effective profile, phase and evidence-backed outcome without leaking secrets.
+
+### EXEC-V-031 — Requested versus enforced controls
+
+- Requirements: EXEC-REQ-031
+- Conformance scenarios: EXEC-CONF-004, EXEC-CONF-008, EXEC-CONF-011, EXEC-CONF-014
+- Fixed evaluation context: Task requests controls that are partly unsupported.
+- Initial state: Worker has evidence for only the supported subset.
+- Input: Inspect reported control status after rejection and after a successful launch.
+- Expected result: Requested and enforced controls remain distinct; unsupported or unverified controls are never claimed as enforced.
+
+### EXEC-V-032 — Restart preserves uncertainty
+
+- Requirements: EXEC-REQ-032
+- Conformance scenarios: EXEC-CONF-010
+- Fixed evaluation context: Worker process restarts while an Executor may still be running.
+- Initial state: Local process state is partially or wholly lost.
+- Input: Reconstruct the Attempt outcome after restart.
+- Expected result: Worker does not report not-started or safely retryable without evidence; it preserves the strongest evidence and reports unknown where needed.
