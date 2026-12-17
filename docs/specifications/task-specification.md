@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.17
+- Version: 0.1.18
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -173,6 +173,10 @@ The idempotency key is scoped to the submitter principal and administrative doma
 **TASK-REQ-154** A newly issued claim MUST have a non-empty validity interval: its expiry instant MUST be strictly later than its start instant. A Claim Authority MUST reject a claim whose expiry is equal to or earlier than its start and MUST NOT publish it as a valid claim.
 
 **TASK-REQ-155** An accepted renewal MUST preserve the current claim's start instant and MUST set an expiry strictly later than the current expiry. A renewal that does not extend the current validity interval MUST be rejected without changing the current claim or its generation. Profiles MAY choose renewal durations and scheduling policy, but MUST NOT redefine a shortening or same-expiry operation as a successful renewal.
+
+**TASK-REQ-156** The maximum-attempt limit in a Task's retry policy MUST count the total number of Attempts created for that Task, including the initial Attempt. The limit MUST be a positive integer. Once the number of created Attempts reaches the limit, no further Attempt may be created for that Task.
+
+**TASK-REQ-157** The Task authority MUST atomically serialize retry-eligibility evaluation and creation of the next Attempt for a Task. Concurrent or duplicate retry triggers for the same next Attempt ordinal MUST resolve to one identical AttemptRef and MUST NOT create or consume additional Attempt ordinals. A new ordinal MAY be created only when the prior Attempt history, accepted reconciliation evidence where applicable, current retry policy, and current authorization permit another Attempt.
 
 ### 5.3 Task-class definition version
 
@@ -779,6 +783,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-099 | Concurrent submissions reuse one submitter-scoped idempotency key with identical or conflicting semantic requests | Identical requests resolve to one TaskRef; conflicting requests cannot create a second Task and are rejected according to the first atomic key binding, independent of network arrival order |
 | TASK-CONF-100 | A Claim Authority is asked to issue a claim whose expiry equals or precedes its start instant | Claim issuance is rejected; no valid claim is published |
 | TASK-CONF-101 | A Worker requests renewal with an unchanged or earlier expiry, or with a changed start instant | Renewal is rejected without changing the current claim; a valid renewal preserves start and strictly extends expiry |
+| TASK-CONF-102 | A Task retry policy sets maximum attempts to three and the Task reaches successive definitive retryable failures | The initial Attempt and two retries may be created; a fourth Attempt is rejected because the limit counts total Attempts |
+| TASK-CONF-103 | Concurrent or duplicate retry triggers target the same eligible next Attempt ordinal | Exactly one next AttemptRef is created and returned to all equivalent triggers; no duplicate Attempt or consumed ordinal is created |
 
 
 ### 15.1 Requirement traceability
@@ -817,6 +823,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-153 | TASK-CONF-002, TASK-CONF-003, TASK-CONF-099 |
 | TASK-REQ-154 | TASK-CONF-100 |
 | TASK-REQ-155 | TASK-CONF-101 |
+| TASK-REQ-156 | TASK-CONF-102 |
+| TASK-REQ-157 | TASK-CONF-020, TASK-CONF-058, TASK-CONF-103 |
 
 ## 16. Open decisions and acceptance checklist
 
