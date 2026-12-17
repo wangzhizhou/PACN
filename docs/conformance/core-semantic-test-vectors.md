@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.17.0
+- Version: 1.18.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.14, Common Error Model v0.1.2
 
 ## 1. Purpose and execution model
 
@@ -900,9 +900,17 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Conformance scenarios: TASK-CONF-064, TASK-CONF-096
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; the task-class execution limit is 60,000 ms from Executor start and the Worker has authoritative evidence of enforcement and process stop.
 - Initial state: Task T-1 is unknown; Attempt A-1 is lost; no other Attempt is active.
-- Input: An authorized reconciliation authority submits a record with outcome confirmed_timed_out, evidence of the enforced limit, executor stop, and task-class side-effect certainty.
 - Input: Case A omits proof that the execution time limit was enforced. Case B proves the limit elapsed but does not prove the executor stopped. Case C supplies authoritative enforcement and stop evidence plus task-class side-effect certainty. Case D adds a second Attempt that remains running or unresolved.
 - Expected result: Cases A and B are rejected as insufficient for confirmed_timed_out. Case C is accepted; the Attempt remains historically lost while its effective reconciled outcome is timed_out. The Task transitions to timed_out only when no other Attempt remains active or unresolved; with a running Attempt the Task remains running, and with only unresolved evidence it remains unknown.
+
+### TASK-V-065
+
+- Requirements: TASK-REQ-117, TASK-REQ-124
+- Conformance scenarios: TASK-CONF-097
+- Fixed evaluation context: Task class `quorum-v1` is pinned and permits at most three concurrent Attempts. Retry is disabled for this fixture. Its total aggregation rule is: `succeeded` when at least two Attempts succeed; `failed` when at least two Attempts fail; otherwise `manual_review`. All three Attempts must have definitive terminal outcomes before aggregation.
+- Initial state: Task T-1 has three distinct Attempts A-1, A-2, and A-3, all assigned under the same pinned task-class version; no Attempt is unresolved and no accepted cancellation remains pending.
+- Input: Case A delivers terminal outcomes `succeeded`, `failed`, `succeeded` in orders A/B/C and C/A/B. Case B delivers `succeeded`, `failed`, `cancelled` in orders A/B/C and C/B/A.
+- Expected result: Both Case A deliveries yield Task state `succeeded`; both Case B deliveries yield `manual_review`. The same terminal outcome multiset MUST produce the same aggregate state regardless of event delivery order. No timestamp, arrival-order, or implementation-local tie-break is permitted.
 
 ### NODE-V-054
 
