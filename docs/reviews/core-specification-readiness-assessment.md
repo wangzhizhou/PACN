@@ -245,7 +245,7 @@ The core specifications MUST continue to own their semantic rules. These system 
 This review does not claim:
 - 379 normative requirements are represented in the matrix; this is not independent semantic validation.
 - 224 scenarios have structural vector references; scenario-by-scenario semantic quality disposition remains pending.
-- 210 human-readable vectors have not been executed as fixtures.
+- 212 human-readable vectors have not been executed as fixtures.
 - Any implementation conforms.
 - Any two implementations interoperate.
 - The four core Specifications are Accepted.
