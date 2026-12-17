@@ -1,11 +1,11 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.17
+- Version: 0.1.18
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
-- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.17, Common Error Model v0.1.2
+- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.18, Common Error Model v0.1.2
 - Method: Normative text, scenario tables, acceptance checklists, requirement traceability, semantic vectors, and existing review records. No Runtime or executable fixture was run.
 
 ## 1. Decision summary
@@ -18,7 +18,7 @@ This assessment does not reject the designs. It separates what is already specif
 |---|---|---|---|
 | Node v0.1.13 | L1 candidate; targeted closure review required | Not demonstrated | Pending |
 | Capability v0.1.8 | L1 candidate; targeted test-precision review required | Not demonstrated | Pending |
-| Task v0.1.17 | L1 candidate; targeted claim/lease review updated; profile-boundary review remains | Not demonstrated | Pending |
+| Task v0.1.18 | L1 candidate; claim/lease and retry semantics reviewed in targeted passes; remaining profile-boundary review | Not demonstrated | Pending |
 | Common Error Model v0.1.2 | L1 candidate; mapping precision review required | Not demonstrated | Pending |
 
 No Specification is promoted to L1 or L2 by this assessment. The L1 candidate label means the document has the expected design structure and coherent semantics in the reviewed areas; it is not a formal level award.
@@ -27,13 +27,13 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 
 | Measure | Current evidence |
 |---|---:|
-| Normative requirements | 381 |
-| Specification conformance scenarios | 226 |
-| Human-readable semantic vectors | 214 |
-| Requirements with scenario references | 381 / 381 |
-| Requirements with vector references in the matrix | 381 / 381 |
-| Scenarios referenced by at least one semantic vector | 226 / 226 |
-| Detailed vector blocks with all six structural fields | 110 / 110 |
+| Normative requirements | 383 |
+| Specification conformance scenarios | 228 |
+| Human-readable semantic vectors | 216 |
+| Requirements with scenario references | 383 / 383 |
+| Requirements with vector references in the matrix | 383 / 383 |
+| Scenarios referenced by at least one semantic vector | 228 / 228 |
+| Detailed vector blocks with all six structural fields | 112 / 112 |
 | Compact vector rows with input, expected result, and requirement IDs | 104 / 104 |
 | Scenario semantic-quality dispositions completed | 0 / 224 |
 | Scenarios not yet referenced by a semantic vector | 0 |
@@ -41,7 +41,7 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 | Runtime implementation conformance runs | 0 |
 | Independent implementation pairs tested | 0 |
 
-The matrix proves reference traceability only. The 214 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
+The matrix proves reference traceability only. The 216 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
 
 ## 3. Six-dimension assessment
 
@@ -92,13 +92,13 @@ Required L2 checks:
 
 Preliminary disposition: no contradiction identified in the reviewed structure; objective test precision and edge-case coverage still require audit.
 
-### 4.3 Task v0.1.17
+### 4.3 Task v0.1.18
 
 Strengths:
 - Task and Attempt identities and lifecycles are separate.
 - Submission idempotency, event ordering, cancellation/completion races, retry constraints, lost-attempt reconciliation, unknown outcomes, and Claim/Lease semantics are explicit.
 - Claim expiry uses the half-open interval \`[start, expiry)\`; renewal and revocation are serialized by one Claim Authority; launch validation fails closed under declared time uncertainty.
-- 155 requirements and 101 scenarios are traceable.
+- 157 requirements and 103 scenarios are traceable.
 
 Required L2 checks:
 - Resolve the minimum MVP profile contract for resource budgets, requested/reserved/enforced values, deadline defaults, and idempotency retention without adding a general-purpose resource model.
@@ -108,7 +108,7 @@ Required L2 checks:
 - Verify the profile-defined Claim Authority/time mechanism preserves the normative linearization and expiry invariants.
 - Check cancellation, revocation, process termination, and external side-effect boundaries against the forthcoming Execution/Security contracts.
 
-Preliminary disposition: Claim/Lease, reconciliation ordering, aggregate state, timeout evidence, non-empty lease intervals, and strictly extending renewals are clarified in Task v0.1.17. Security must still define the authorized reconciliation principals and Task authority admission boundary. System-contract hand-offs and the MVP profile minimum remain L2 gates.
+Preliminary disposition: Claim/Lease, reconciliation ordering, aggregate state, timeout evidence, non-empty lease intervals, strictly extending renewals, total-attempt limits, and atomic retry creation are clarified in Task v0.1.18. Security must still define the authorized reconciliation principals and Task authority admission boundary. System-contract hand-offs and the MVP profile minimum remain L2 gates.
 
 ### 4.4 Common Error Model v0.1.2
 
@@ -172,9 +172,9 @@ ERR-V-014 previously described causes in broad phases without fixing the actual 
 
 ### 5.7 Scenario-to-vector linkage — CORE-L2-14 structural closure
 
-The initial audit result of 169/221 linked scenarios and 52 unlinked scenarios is historical and superseded. The current vector package explicitly references all 226 defined scenarios, with no scenario left structurally unlinked. The structural audit confirms 110 detailed vector blocks with all six required fields and 104 compact vector rows with populated input, expected result, and requirement IDs.
+The initial audit result of 169/221 linked scenarios and 52 unlinked scenarios is historical and superseded. The current vector package explicitly references all 228 defined scenarios, with no scenario left structurally unlinked. The structural audit confirms 112 detailed vector blocks with all six required fields and 104 compact vector rows with populated input, expected result, and requirement IDs.
 
-**Disposition:** The structural linkage portion of CORE-L2-14 is closed. The semantic-quality portion remains open: 0/226 scenarios have completed a requirement-by-requirement quality disposition. A vector reference is not proof that a scenario is objective, complete, or executable. The 214 vectors remain human-readable and unexecuted.
+**Disposition:** The structural linkage portion of CORE-L2-14 is closed. The semantic-quality portion remains open: 0/228 scenarios have completed a requirement-by-requirement quality disposition. A vector reference is not proof that a scenario is objective, complete, or executable. The 216 vectors remain human-readable and unexecuted.
 
 ### 5.8 Task 7.4–7.6 targeted semantic review — CORE-L2-15
 
@@ -257,9 +257,22 @@ Two further contract defects were found and corrected in Task v0.1.17:
 TASK-CONF-017/018 wording and TASK-V-040 expected behavior were tightened to distinguish authoritative no-start proof from missing/uncertain start evidence. The new vectors remain human-readable and unexecuted.
 
 **Disposition:** Task Section 8's local interval, renewal, and recovery semantics are corrected for this pass. Overall L2 remains **BLOCKED** by the Scheduling Claim Authority profile, Communication duplicate-delivery contract, and CORE-L2-17 launch-commit authority boundary. This targeted review does not complete the Task semantic audit or award L2.
+### 5.14 Task Section 9 Delivery/Duplication/Retry semantic review — CORE-L2-19
+
+The targeted review compared TASK-REQ-055–064 and related Attempt-identity/retry requirements with TASK-CONF-016, TASK-CONF-020–022, TASK-CONF-034, TASK-CONF-042–047, TASK-CONF-050–051, TASK-CONF-058, TASK-CONF-062, TASK-CONF-097, and TASK-V-041/042/048/071.
+
+Findings:
+
+- **Maximum-attempt interpretation was underspecified.** TASK-REQ-061 required a maximum attempt count but did not state whether it included the initial Attempt. Independent implementations could permit different total execution counts. TASK-REQ-156 now defines the limit as total Attempts, including the initial one, and requires a positive integer. TASK-CONF-102 / TASK-V-070 test the boundary.
+- **Concurrent retry triggers could create duplicate next Attempts.** Sequential execution limits active concurrency but did not serialize the retry decision and creation of the next Attempt. Duplicate delivery or concurrent policy/client triggers could create multiple sequential Attempt records for one retry decision. TASK-REQ-157 now requires one atomic Task-authority decision; equivalent triggers for the same next ordinal resolve to one AttemptRef. TASK-CONF-103 / TASK-V-071 test this race.
+
+Existing retry-safety rules remain unchanged: uncertain outcomes do not authorize blind retry; external side effects require an explicit safety basis; retry must re-evaluate current authorization and policy; previous Attempt history is preserved. The new requirements do not claim resource-level fencing or exactly-once side effects.
+
+**Disposition:** The two identified Task-local determinism gaps are corrected in Task v0.1.18. Scheduling/Communication still own the concrete authority and delivery mechanics, and Security still owns current authorization semantics. This targeted pass does not complete the full Task semantic audit or award L2. New vectors remain human-readable and unexecuted.
+
 ## 6. Minimal closure plan
 
-1. Complete semantic quality dispositions for all 226 scenarios against the scenario-quality checklist; structural vector linkage is already 224/224. Do not rewrite scenarios that are already objective.
+1. Complete semantic quality dispositions for all 228 scenarios against the scenario-quality checklist; structural vector linkage is already 224/224. Do not rewrite scenarios that are already objective.
 2. Audit semantic vectors only for high-risk rules: identity/revocation, capability freshness/matching, task races/claims/recovery, error precedence, and cross-contract authority.
 3. Record only concrete gaps as findings. Do not create new requirements merely to make counts larger.
 4. Close the minimum profile decisions needed for the single-domain MVP; keep catalogue choices, wire encoding, database, transport, and deployment details out of core Specifications unless they change observable semantics.
@@ -269,9 +282,9 @@ TASK-CONF-017/018 wording and TASK-V-040 expected behavior were tightened to dis
 ## 7. Explicit non-claims
 
 This review does not claim:
-- 381 normative requirements are represented in the matrix; this is not independent semantic validation.
-- 226 scenarios have structural vector references; scenario-by-scenario semantic quality disposition remains pending.
-- 214 human-readable vectors have not been executed as fixtures.
+- 383 normative requirements are represented in the matrix; this is not independent semantic validation.
+- 228 scenarios have structural vector references; scenario-by-scenario semantic quality disposition remains pending.
+- 216 human-readable vectors have not been executed as fixtures.
 - Any implementation conforms.
 - Any two implementations interoperate.
 - The four core Specifications are Accepted.
