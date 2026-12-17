@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.18.0
+- Version: 1.19.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.14, Common Error Model v0.1.2
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.15, Common Error Model v0.1.2
 
 ## 1. Purpose and execution model
 
@@ -911,6 +911,24 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: Task T-1 has three distinct Attempts A-1, A-2, and A-3, all assigned under the same pinned task-class version; no Attempt is unresolved and no accepted cancellation remains pending.
 - Input: Case A delivers terminal outcomes `succeeded`, `failed`, `succeeded` in orders A/B/C and C/A/B. Case B delivers `succeeded`, `failed`, `cancelled` in orders A/B/C and C/B/A.
 - Expected result: Both Case A deliveries yield Task state `succeeded`; both Case B deliveries yield `manual_review`. The same terminal outcome multiset MUST produce the same aggregate state regardless of event delivery order. No timestamp, arrival-order, or implementation-local tie-break is permitted.
+
+### TASK-V-066
+
+- Requirements: TASK-REQ-021, TASK-REQ-022, TASK-REQ-105, TASK-REQ-109, TASK-REQ-152
+- Conformance scenarios: TASK-CONF-002, TASK-CONF-098
+- Fixed evaluation context: Task class example:transform version v1 is immutable. Field mode is optional with declared default safe; field labels is an ordered array; field options is an object; field input is an opaque Artifact reference; deadline accepts either an absolute instant or a duration from submission. Numeric parameters are exact integers. Transport metadata is not task-affecting.
+- Initial state: A Task has been accepted for submitter P-1 in domain D-1 using idempotency key K-1 and the pinned task-class definition above.
+- Input: Case A resubmits the same typed request with object members in a different order and omits mode; Case B supplies mode=safe explicitly; Case C changes one ordered labels element position; Case D changes an integer value to a non-integer numeric type with the same apparent magnitude; Case E changes the complete Artifact reference; Case F changes a duration deadline to an absolute deadline with the same apparent current expiry; Case G changes only transport metadata.
+- Expected result: Cases A, B, and G resolve to the existing Task because the class definition declares those differences semantically irrelevant. Cases C, D, E, and F return idempotency_conflict. No implicit type coercion, array reordering, Artifact aliasing, or deadline-form normalization is permitted. If a field's comparison semantics are absent from the pinned class definition, admission rejects the request rather than guessing.
+
+### TASK-V-067
+
+- Requirements: TASK-REQ-021, TASK-REQ-022, TASK-REQ-024, TASK-REQ-105, TASK-REQ-110, TASK-REQ-153
+- Conformance scenarios: TASK-CONF-002, TASK-CONF-003, TASK-CONF-099
+- Fixed evaluation context: Domain D-1; submitter PrincipalRef P-1; idempotency key K-1; the admission authority provides one atomic linearization order for binding this key. Network receive timestamps are deliberately permuted and MUST NOT determine the binding.
+- Initial state: No accepted Task or idempotency binding exists for (D-1, P-1, K-1).
+- Input: Case A concurrently submits two semantically identical requests R-1 and R-2. Case B concurrently submits semantically different requests R-3 and R-4 under the same scope and key. Repeat each case with reversed network arrival order while retaining the same authority linearization order; also submit a request that is rejected before acceptance.
+- Expected result: Case A creates exactly one TaskRef and both callers resolve to it, with one response identifying reused acceptance. Case B creates at most one accepted Task: the request whose key binding linearizes first is associated with that TaskRef and the other receives idempotency_conflict; reversing network arrival order alone does not change the result. A request rejected before acceptance does not reserve the key.
 
 ### NODE-V-054
 
