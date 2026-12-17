@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.18
+- Version: 0.1.19
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -438,6 +438,16 @@ Cancellation is a request to stop, not a guarantee of immediate process terminat
 
 **TASK-REQ-072** A timeout or cancellation MUST NOT imply that external side effects were rolled back.
 
+**TASK-REQ-158** Every Task deadline MUST declare exactly one deadline kind: `admission`, `start`, or `completion`. The pinned task-class definition MUST define the observable event that satisfies that kind: Task admission acceptance, first Executor start, or Task completion respectively. An implementation MUST NOT infer deadline kind from whether the value is absolute or duration-based. A deadline whose kind or required event semantics are absent or unsupported MUST be rejected before admission.
+
+**TASK-REQ-159** An absolute deadline MUST resolve to one unambiguous instant. A duration deadline MUST identify one authoritative reference event and MUST resolve to an instant by adding the declared duration to that event's authoritative instant; message receipt time or an implementation-local wall clock MUST NOT substitute for the reference event. For admission and start deadlines, the required event MUST occur strictly before the resolved deadline instant. For a completion deadline, completion is met only when its authoritative completion instant is strictly before the deadline instant. Equality is a missed deadline. If the required event's time cannot be established with sufficient certainty to determine which side of the deadline it falls on, the deadline result MUST be unknown; implementations MUST NOT guess.
+
+**TASK-REQ-160** When a start deadline is reached before any Executor has started, a Task MAY become `expired` only when authoritative evidence establishes that no Attempt started and no Attempt remains capable of starting. If any Attempt may have started or may still start, the Task MUST remain unresolved (`unknown` or another applicable non-terminal state) until that uncertainty is resolved; deadline passage alone MUST NOT establish `expired` or `timed_out`.
+
+**TASK-REQ-161** A Task with a completion deadline MUST expose a separate deadline status of `met`, `missed`, or `unknown`, based on authoritative completion-time evidence. This status MUST NOT replace or rewrite the execution outcome: a Task that completes successfully after a completion deadline MAY remain `succeeded` with deadline status `missed`. A completion deadline MUST NOT by itself prove that an Executor stopped or authorize the Task state `timed_out`; `timed_out` requires the enforced execution-timeout evidence defined by the Task and Execution contracts.
+
+**TASK-REQ-162** Cancellation of a Task with no Attempt yet created MUST be serialized atomically with assignment and first-Attempt creation by the Task authority. If cancellation linearizes first, the Task MUST become cancelled and no Attempt may subsequently be created. If assignment or Attempt creation linearizes first, cancellation MUST follow the normal cancellation path for the resulting assignment or Attempt and MUST NOT be reported as immediately complete without the required no-start or stop evidence. Network arrival time and wall-clock timestamps MUST NOT determine the winner.
+
 ## 11. Results, errors, and artifacts
 
 A result reports what is known about an attempt and the logical Task. It must not overstate certainty.
@@ -785,6 +795,11 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-101 | A Worker requests renewal with an unchanged or earlier expiry, or with a changed start instant | Renewal is rejected without changing the current claim; a valid renewal preserves start and strictly extends expiry |
 | TASK-CONF-102 | A Task retry policy sets maximum attempts to three and the Task reaches successive definitive retryable failures | The initial Attempt and two retries may be created; a fourth Attempt is rejected because the limit counts total Attempts |
 | TASK-CONF-103 | Concurrent or duplicate retry triggers target the same eligible next Attempt ordinal | Exactly one next AttemptRef is created and returned to all equivalent triggers; no duplicate Attempt or consumed ordinal is created |
+| TASK-CONF-104 | A Task deadline omits or uses an unsupported deadline kind | Admission rejects the deadline contract rather than inferring its meaning from absolute/duration representation |
+| TASK-CONF-105 | Admission, start, and completion deadlines are evaluated immediately before, exactly at, and after their resolved instant; duration deadlines use their declared reference event | Admission/start/completion at or after the deadline are not met; duration resolution uses only the authoritative reference event; uncertain timing yields unknown |
+| TASK-CONF-106 | A start deadline expires while Attempts are queued, claimed, preparing, or have uncertain start evidence | Task becomes expired only with authoritative no-start evidence and no Attempt capable of starting; otherwise it remains unresolved |
+| TASK-CONF-107 | A Task completes successfully after its completion deadline, or completion time is uncertain; compare with an enforced execution timeout | Late success remains succeeded with deadline status missed; uncertain timing yields deadline status unknown; timed_out requires enforced stop evidence |
+| TASK-CONF-108 | Cancellation of a queued Task races atomically with assignment or first-Attempt creation | The Task-authority linearization winner determines whether no Attempt can be created or cancellation must follow the Worker stop path |
 
 
 ### 15.1 Requirement traceability
@@ -825,6 +840,11 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-155 | TASK-CONF-101 |
 | TASK-REQ-156 | TASK-CONF-102 |
 | TASK-REQ-157 | TASK-CONF-020, TASK-CONF-058, TASK-CONF-103 |
+| TASK-REQ-158 | TASK-CONF-104 |
+| TASK-REQ-159 | TASK-CONF-105 |
+| TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 |
+| TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 |
+| TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 |
 
 ## 16. Open decisions and acceptance checklist
 
