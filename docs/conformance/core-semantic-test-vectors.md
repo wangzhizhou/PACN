@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.20.0
+- Version: 1.21.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.16, Common Error Model v0.1.2
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.17, Common Error Model v0.1.2
 
 ## 1. Purpose and execution model
 
@@ -684,7 +684,7 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
 - Initial state: A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.
 - Input: Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.
-- Expected result: Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped; if execution may have started, Attempt becomes uncertain/lost. Proven never-started evidence may permit requeue/replacement by policy. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority.
+- Expected result: Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority.
 
 ### TASK-V-041
 
@@ -929,6 +929,24 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: No accepted Task or idempotency binding exists for (D-1, P-1, K-1).
 - Input: Case A concurrently submits two semantically identical requests R-1 and R-2. Case B concurrently submits semantically different requests R-3 and R-4 under the same scope and key. Repeat each case with reversed network arrival order while retaining the same authority linearization order; also submit a request that is rejected before acceptance.
 - Expected result: Case A creates exactly one TaskRef and both callers resolve to it, with one response identifying reused acceptance. Case B creates at most one accepted Task: the request whose key binding linearizes first is associated with that TaskRef and the other receives idempotency_conflict; reversing network arrival order alone does not change the result. A request rejected before acceptance does not reserve the key.
+
+### TASK-V-068 — Claim validity interval must be non-empty
+
+- Requirements: TASK-REQ-141, TASK-REQ-142, TASK-REQ-154
+- Conformance scenarios: TASK-CONF-100
+- Fixed evaluation context: Claim Authority receives a proposed claim with explicit start and expiry instants; no claim has yet been published.
+- Initial state: Attempt has no current claim generation.
+- Input: Case A proposes start 12:00:00.000Z and expiry 12:00:00.000Z. Case B proposes start 12:00:00.001Z and expiry 12:00:00.000Z. Case C proposes start 11:59:59.000Z and expiry 12:00:00.000Z.
+- Expected result: Cases A and B are rejected and publish no valid claim. Case C may be issued subject to the other claim rules. The validity interval is non-empty only when start is strictly earlier than expiry.
+
+### TASK-V-069 — Renewal must strictly extend the current claim interval
+
+- Requirements: TASK-REQ-141, TASK-REQ-143, TASK-REQ-154, TASK-REQ-155
+- Conformance scenarios: TASK-CONF-101
+- Fixed evaluation context: Current claim start is 11:59:00.000Z and current expiry is 12:00:00.000Z; renewal is linearized at 11:59:30.000Z.
+- Initial state: Current claim generation is valid, unrevoked, and unsuperseded.
+- Input: Case A proposes the same expiry. Case B proposes an earlier expiry. Case C proposes a later expiry but changes the start instant. Case D preserves the start and proposes expiry 12:01:00.000Z.
+- Expected result: Cases A, B, and C are rejected without changing the current claim or generation. Case D is accepted and atomically publishes the later expiry under the same Claim Authority ordering domain.
 
 ### NODE-V-054
 
