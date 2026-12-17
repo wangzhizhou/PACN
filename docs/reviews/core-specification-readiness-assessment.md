@@ -18,7 +18,7 @@ This assessment does not reject the designs. It separates what is already specif
 |---|---|---|---|
 | Node v0.1.13 | L1 candidate; targeted closure review required | Not demonstrated | Pending |
 | Capability v0.1.8 | L1 candidate; targeted test-precision review required | Not demonstrated | Pending |
-| Task v0.1.13 | L1 candidate; targeted profile-boundary review required | Not demonstrated | Pending |
+| Task v0.1.14 | L1 candidate; targeted profile-boundary review required | Not demonstrated | Pending |
 | Common Error Model v0.1.2 | L1 candidate; mapping precision review required | Not demonstrated | Pending |
 
 No Specification is promoted to L1 or L2 by this assessment. The L1 candidate label means the document has the expected design structure and coherent semantics in the reviewed areas; it is not a formal level award.
@@ -92,7 +92,7 @@ Required L2 checks:
 
 Preliminary disposition: no contradiction identified in the reviewed structure; objective test precision and edge-case coverage still require audit.
 
-### 4.3 Task v0.1.13
+### 4.3 Task v0.1.14
 
 Strengths:
 - Task and Attempt identities and lifecycles are separate.
@@ -108,7 +108,7 @@ Required L2 checks:
 - Verify the profile-defined Claim Authority/time mechanism preserves the normative linearization and expiry invariants.
 - Check cancellation, revocation, process termination, and external side-effect boundaries against the forthcoming Execution/Security contracts.
 
-Preliminary disposition: Claim/Lease, reconciliation ordering, aggregate state, and timeout evidence semantics have been clarified in Task v0.1.13. Security must still define the authorized reconciliation principals and Task authority admission boundary. System-contract hand-offs and the MVP profile minimum remain L2 gates.
+Preliminary disposition: Claim/Lease, reconciliation ordering, aggregate state, and timeout evidence semantics have been clarified in Task v0.1.14. Security must still define the authorized reconciliation principals and Task authority admission boundary. System-contract hand-offs and the MVP profile minimum remain L2 gates.
 
 ### 4.4 Common Error Model v0.1.2
 
@@ -219,7 +219,7 @@ The core specifications MUST continue to own their semantic rules. These system 
 
 This review does not claim:
 - 377 requirements have been independently validated.
-- 221 scenarios are all sufficiently precise.
+- 222 scenarios are all sufficiently precise.
 - 210 human-readable vectors have not been executed as fixtures.
 - Any implementation conforms.
 - Any two implementations interoperate.
