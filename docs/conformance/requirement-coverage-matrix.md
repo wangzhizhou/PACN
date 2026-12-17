@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.24
+- Version: 0.1.25
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.14, Common Error Model v0.1.2
@@ -373,7 +373,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-114 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-048 | Human-readable vector |
 | TASK-REQ-115 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-009, TASK-V-016 | Human-readable vector |
 | TASK-REQ-116 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-010 | Human-readable vector |
-| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-092 | TASK-V-011, TASK-V-017, TASK-V-060 | Human-readable vector |
+| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-092, TASK-CONF-097 | TASK-V-011, TASK-V-017, TASK-V-060, TASK-V-065 | Human-readable vector |
 | TASK-REQ-118 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-018, TASK-V-020 | Human-readable vector |
 | TASK-REQ-119 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-012, TASK-V-013 | Human-readable vector |
 | TASK-REQ-120 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-089, TASK-CONF-090, TASK-CONF-091, TASK-CONF-092 | TASK-V-014, TASK-V-015, TASK-V-057, TASK-V-058, TASK-V-059, TASK-V-060 | Human-readable vector |
