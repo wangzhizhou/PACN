@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.31
+- Version: 0.1.32
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.19, Common Error Model v0.1.2
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.21, Common Error Model v0.1.2
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
@@ -17,12 +17,12 @@ This matrix is generated from the current specification traceability tables and 
 
 | Measure | Current value |
 |---|---:|
-| Normative requirements | 379 |
-| Requirements with at least one conformance scenario | 379 |
+| Normative requirements | 385 |
+| Requirements with at least one conformance scenario | 385 |
 | Requirements referenced by at least one semantic vector | 379 |
-| Requirements without a current semantic vector | 0 |
-| Semantic vector reference coverage | 100.0% |
-| Specification conformance scenarios | 224 |
+| Requirements without a current semantic vector | 6 |
+| Semantic vector reference coverage | 98.4% |
+| Specification conformance scenarios | 231 |
 | Human-readable semantic vectors | 212 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
@@ -419,6 +419,12 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 | TASK-V-074 | Human-readable vector |
 | TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 | TASK-V-075 | Human-readable vector |
 | TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 | TASK-V-076 | Human-readable vector |
+| TASK-REQ-163 | TASK-CONF-111 | — | Scenario only |
+| TASK-REQ-164 | TASK-CONF-112, TASK-CONF-114 | — | Scenario only |
+| TASK-REQ-165 | TASK-CONF-112–114 | — | Scenario only |
+| TASK-REQ-166 | TASK-CONF-116 | — | Scenario only |
+| TASK-REQ-167 | TASK-CONF-115 | — | Scenario only |
+| TASK-REQ-168 | TASK-CONF-117 | — | Scenario only |
 
 ## 4. Completion criteria
 
