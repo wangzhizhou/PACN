@@ -49,7 +49,7 @@ The semantic vector package currently contains 210 human-readable vectors. These
 
 Work:
 1. Apply the readiness governance and review record for each exact Specification version.
-2. Audit the existing 221 scenarios for objective setup, inputs, ordering, expected observable outcomes, and failure behavior.
+2. Audit the existing 222 scenarios for objective setup, inputs, ordering, expected observable outcomes, and failure behavior.
 3. Audit high-risk vectors for identity/revocation, capability freshness/matching, Task races/claims/recovery, error precedence, and cross-contract authority.
 4. Close only concrete semantic gaps; preserve bounded implementation freedom and avoid adding requirements for count growth.
 5. Review Node, Capability, Task and Common Error Model as a coherent contract set, then record each L1/L2 disposition with evidence.
