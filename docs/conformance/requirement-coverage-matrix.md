@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.30
+- Version: 0.1.31
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.19, Common Error Model v0.1.2
@@ -329,13 +329,13 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-070 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Human-readable vector |
 | TASK-REQ-071 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Human-readable vector |
 | TASK-REQ-072 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Human-readable vector |
-| TASK-REQ-073 | TASK-CONF-022 | TASK-V-039 | Human-readable vector |
-| TASK-REQ-074 | TASK-CONF-022 | TASK-V-039 | Human-readable vector |
-| TASK-REQ-075 | TASK-CONF-022 | TASK-V-039 | Human-readable vector |
-| TASK-REQ-076 | TASK-CONF-022 | TASK-V-039 | Human-readable vector |
-| TASK-REQ-077 | TASK-CONF-022 | TASK-V-039 | Human-readable vector |
+| TASK-REQ-073 | TASK-CONF-022, TASK-CONF-045 | TASK-V-039 | Human-readable vector |
+| TASK-REQ-074 | TASK-CONF-022, TASK-CONF-024, TASK-CONF-027, TASK-CONF-082, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Human-readable vector |
+| TASK-REQ-075 | TASK-CONF-029 | TASK-V-039 | Human-readable vector |
+| TASK-REQ-076 | TASK-CONF-031, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Human-readable vector |
+| TASK-REQ-077 | TASK-CONF-030, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Human-readable vector |
 | TASK-REQ-078 | TASK-CONF-022 | TASK-V-039 | Human-readable vector |
-| TASK-REQ-079 | TASK-CONF-022 | TASK-V-039 | Human-readable vector |
+| TASK-REQ-079 | TASK-CONF-019, TASK-CONF-021, TASK-CONF-109 | TASK-V-039, TASK-V-077 | Human-readable vector |
 | TASK-REQ-080 | TASK-CONF-006 | TASK-V-045 | Human-readable vector |
 | TASK-REQ-081 | TASK-CONF-006 | TASK-V-045 | Human-readable vector |
 | TASK-REQ-082 | TASK-CONF-006 | TASK-V-045 | Human-readable vector |
