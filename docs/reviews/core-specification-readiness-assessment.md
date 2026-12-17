@@ -202,7 +202,20 @@ The Task Specification now adds:
 
 **Disposition:** The identified idempotency semantic gaps are corrected in Task v0.1.15 for this review pass. The exact key length/character profile and minimum retention duration remain explicit profile/open-decision items. This targeted review does not complete the full Task semantic audit or award L2.
 
-### 5.11 Minimum system-contract hand-offs required before core L2
+### 5.11 Admission/launch validation authority boundary — CORE-L2-17
+
+Review of Task Sections 6 and 12 found a cross-contract gap rather than a Task-local rule defect. TASK-REQ-028–032 require current Node status, capability/resource revalidation, fail-closed treatment of unknown evidence, and distinct reporting of policy denial versus capability mismatch. However, the current contract set does not yet define the authoritative ordering boundary between final launch validation and actual Executor start when Node revocation, role changes, capability invalidation, authorization revocation, or resource-policy changes race with launch.
+
+This cannot be resolved by adding an implementation-specific lock or by treating a successful capability match as authorization. The minimum hand-off is:
+- Security MUST define the authority and freshness of the execution authorization decision and how revocation is ordered against launch authorization.
+- Node/Capability contracts MUST provide the relevant lifecycle/role revision and capability observation identity/freshness used by the decision.
+- Scheduling MUST bind the decision to the exact TaskRef, AttemptRef, NodeRef, and current Claim generation.
+- Execution MUST define the authoritative launch-commit boundary and observable result when a policy or eligibility change is ordered before or after that boundary.
+- If the required authority/evidence cannot be established, launch MUST fail closed; after a launch commit, later revocation MUST NOT be represented as proof that the process stopped.
+
+**Disposition: BLOCKED — cross-specification dependency.** Do not mark TASK-CONF-008–013 or TASK-CONF-033/040 as fully semantically passed until the Security, Scheduling, and Execution contracts define this boundary and corresponding adversarial scenarios. The Task contract remains responsible for the externally observable distinction between admission, eligibility, assignment, execution authorization, and launch validation. No Task requirement is added in this pass because the missing behavior belongs to the owning system contracts.
+
+### 5.12 Minimum system-contract hand-offs required before core L2
 
 A reference to a future specification is not, by itself, a complete hand-off. For L2, the referenced contract must define the minimum externally observable inputs, decisions, authority, failure behavior, and evidence that the core specification consumes. The implementation mechanism may remain profile-defined.
 
