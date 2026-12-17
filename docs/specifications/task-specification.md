@@ -1,7 +1,7 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.14
+- Version: 0.1.15
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-16
@@ -165,6 +165,10 @@ The idempotency key is scoped to the submitter principal and administrative doma
 **TASK-REQ-023** Idempotency records MUST be retained for a declared period sufficient for the implementation's documented retry behavior; expiry behavior MUST be explicit.
 
 **TASK-REQ-024** A submitter MUST be able to distinguish a newly created Task from a previously accepted Task returned due to duplicate submission.
+
+**TASK-REQ-152** Idempotency comparison MUST use the typed semantic request defined by the exact task-class definition version pinned or deterministically resolved for admission. The task-class definition MUST declare the comparison semantics of every task-affecting field. Unless that definition explicitly states otherwise, comparison MUST use exact typed values without implicit type coercion or numeric rounding; object member order MUST NOT affect equality; array order MUST affect equality; opaque Artifact references and identifiers MUST compare by their complete defined identity; and absolute deadlines and duration deadlines MUST retain their distinct declared reference-point semantics. An omitted optional field is equivalent to its effective default only when that default is declared by the pinned immutable task-class definition. Explicit null, omission, and a supplied value MUST remain distinct unless the definition explicitly declares them equivalent. Transport-only metadata MUST be excluded. A request whose task-affecting comparison semantics cannot be determined MUST be rejected rather than guessed.
+
+**TASK-REQ-153** For each (Administrative Domain ID, submitter PrincipalRef, idempotency key) scope, the admission authority MUST atomically and linearly bind an accepted idempotency key to exactly one semantic request and TaskRef. Concurrent semantically identical submissions MUST resolve to that same TaskRef and identify reused acceptance. Concurrent submissions with different semantic requests MUST NOT create multiple Tasks under that key: the request whose binding linearizes first MAY be accepted, and every conflicting request MUST receive an idempotency conflict. Network arrival time and wall-clock timestamps MUST NOT determine the winner. A submission rejected before acceptance MUST NOT reserve the key.
 
 ### 5.3 Task-class definition version
 
@@ -767,6 +771,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-095 | All Attempts have definitive pre-execution rejection and retry is exhausted | Task transitions from assigned to failed; it does not remain assigned or become unknown |
 | TASK-CONF-096 | A lost Attempt is later proven to have ended through an enforced execution timeout | An accepted confirmed_timed_out reconciliation outcome permits Task timed_out only after all Attempts are terminal and no unresolved evidence remains |
 | TASK-CONF-097 | Concurrent terminal Attempt outcomes are aggregated under a pinned total task-class rule and delivered in different event orders | The same outcome multiset yields the same single Task terminal state; an outcome combination mapped to manual_review is not guessed or ordered by arrival time |
+| TASK-CONF-098 | Idempotency comparison receives equivalent and non-equivalent typed request representations under one pinned task-class definition | Only class-declared semantic equivalences resolve to the same Task; meaningful differences return idempotency_conflict; transport-only metadata does not affect equality |
+| TASK-CONF-099 | Concurrent submissions reuse one submitter-scoped idempotency key with identical or conflicting semantic requests | Identical requests resolve to one TaskRef; conflicting requests cannot create a second Task and are rejected according to the first atomic key binding, independent of network arrival order |
 
 
 ### 15.1 Requirement traceability
@@ -801,6 +807,8 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-141–146 | TASK-CONF-083–088 |
 | TASK-REQ-147–150 | TASK-CONF-089–092 |
 | TASK-REQ-151 | TASK-CONF-055, TASK-CONF-093 |
+| TASK-REQ-152 | TASK-CONF-002, TASK-CONF-098 |
+| TASK-REQ-153 | TASK-CONF-002, TASK-CONF-003, TASK-CONF-099 |
 
 ## 16. Open decisions and acceptance checklist
 
