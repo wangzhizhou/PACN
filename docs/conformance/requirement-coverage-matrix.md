@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.35
+- Version: 0.1.36
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Execution v0.1.0, Common Error Model v0.1.3
@@ -17,9 +17,9 @@ This matrix is generated from the current specification traceability tables and 
 
 | Measure | Current value |
 |---|---:|
-| Normative requirements | 441 |
-| Requirements with at least one conformance scenario | 441 |
-| Requirements referenced by at least one semantic vector | 441 |
+| Normative requirements | 450 |
+| Requirements with at least one conformance scenario | 450 |
+| Requirements referenced by at least one semantic vector | 450 |
 | Requirements without a current semantic vector | 0 |
 | Semantic vector reference coverage | 100.0% |
 | Specification conformance scenarios | 257 |
