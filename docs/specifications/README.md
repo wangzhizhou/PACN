@@ -2,7 +2,7 @@
 
 This directory contains the normative protocol contracts for independent PACN implementations.
 
-**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. Security and Execution now have initial Draft contracts; they are not accepted implementation authority. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
+**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. Security, Scheduling, and Execution now have initial Draft contracts; they are not accepted implementation authority. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
 
 ## Core specifications
 
@@ -18,7 +18,7 @@ This directory contains the normative protocol contracts for independent PACN im
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Security](security-specification.md) | 0.1.0 | Draft | Principal taxonomy, authentication, credentials, authorization decisions, revocation and audit |
-| Scheduling | — | Not drafted | Eligibility, deterministic placement, admission limits and Claim/Lease authority integration |
+| [Scheduling](scheduling-specification.md) | 0.1.0 | Draft | Domain-local eligibility, deterministic placement, bounded admission and Claim Authority handoff |
 | [Execution](execution-specification.md) | 0.1.0 | Draft | Executor catalogue, validation, launch gate, isolation, resource enforcement and process evidence |
 | Communication | — | Not drafted | Message semantics, identity binding, compatibility, integrity and replay/duplicate handling |
 | Artifact | — | Not drafted | Artifact references, integrity, access control, transfer and retention |
@@ -30,9 +30,9 @@ Security and Execution drafts establish only the minimum semantic contracts need
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
-| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.36 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
+| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.37 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
-[Core semantic conformance vectors v1.27.0](../conformance/core-semantic-test-vectors.md) currently contains 274 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
+[Core semantic conformance vectors v1.28.0](../conformance/core-semantic-test-vectors.md) currently contains 302 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
 
 ## Dependency and authority
 
