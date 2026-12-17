@@ -58,7 +58,7 @@ Identifiers MUST be stable within their declared scope and MUST NOT be reassigne
 
 **SEC-REQ-011** Authorization MUST default to deny when the principal, policy, resource, scope or required evidence is absent, stale, contradictory, unverifiable or unsupported.
 
-**SEC-REQ-012** An authorization decision MUST identify at least: decision reference; allow/deny outcome; acting PrincipalRef; originating PrincipalRef where applicable; action; resource reference; effective scope; audience; PolicyRef and PolicyVersion; issuance and expiry bounds; and the Security Authority's DecisionOrder.
+**SEC-REQ-012** An authorization decision MUST identify at least: decision reference; allow/deny outcome; acting PrincipalRef; originating PrincipalRef where applicable; action; resource reference; effective scope; audience; PolicyRef and PolicyVersion; issuance and expiry bounds; and the Security Authority's DecisionOrder. Where Node eligibility contributes to the decision, it MUST also identify the NodeRef and the Node authority's lifecycle state/revision used.
 
 **SEC-REQ-013** A decision MUST be immutable. A policy change MUST produce a new PolicyVersion and MUST NOT silently rewrite a previously issued decision. The decision MUST be rejected if its policy version is no longer acceptable under the declared policy-supersession rules.
 
@@ -70,7 +70,7 @@ Identifiers MUST be stable within their declared scope and MUST NOT be reassigne
 
 **SEC-REQ-016** Security MUST define an authoritative ordering between principal/policy revocation and launch authorization. The decision's DecisionOrder MUST be comparable with the relevant revocation order within the same authority ordering domain. If revocation is ordered first, launch authorization MUST be denied. If the launch decision is ordered first, that decision remains valid only for its exact launch and declared validity/scope; it MUST NOT authorize a later launch.
 
-**SEC-REQ-017** Security MUST declare a maximum validity interval for launch decisions and a verifiable consumption protocol with Execution. A decision MUST be consumed at the observable launch gate defined by Execution. Expired, already-consumed or mismatched decisions MUST be rejected. A retry or new Attempt requires a new decision.
+**SEC-REQ-017** Security MUST declare a maximum validity interval for launch decisions and a verifiable consumption protocol with Execution. Consumption MUST atomically transition the decision from unused to consumed for its exact LaunchRef. Repeating the same consumption request MUST NOT authorize a second process start, and a decision already consumed for another LaunchRef MUST be rejected. A decision whose consumption outcome is uncertain MUST fail closed. A new launch requires a new decision. A decision MUST be consumed at the observable launch gate defined by Execution. Expired or mismatched decisions MUST be rejected.
 
 **SEC-REQ-018** Security authorization MUST use the authoritative Node lifecycle state/revision supplied by the Node authority for the relevant decision. Security MUST NOT redefine Node lifecycle or infer current eligibility from stale Worker observations.
 
