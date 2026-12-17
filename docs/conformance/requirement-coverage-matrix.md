@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.29
+- Version: 0.1.30
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.18, Common Error Model v0.1.2
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.19, Common Error Model v0.1.2
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
@@ -414,6 +414,11 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-155 | TASK-CONF-101 | TASK-V-069 | Human-readable vector |
 | TASK-REQ-156 | TASK-CONF-102 | TASK-V-070 | Human-readable vector |
 | TASK-REQ-157 | TASK-CONF-020, TASK-CONF-058, TASK-CONF-103 | TASK-V-071 | Human-readable vector |
+| TASK-REQ-158 | TASK-CONF-104 | TASK-V-072 | Human-readable vector |
+| TASK-REQ-159 | TASK-CONF-105 | TASK-V-073 | Human-readable vector |
+| TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 | TASK-V-074 | Human-readable vector |
+| TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 | TASK-V-075 | Human-readable vector |
+| TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 | TASK-V-076 | Human-readable vector |
 
 ## 4. Completion criteria
 
