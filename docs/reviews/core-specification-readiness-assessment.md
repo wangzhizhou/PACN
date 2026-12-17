@@ -1,11 +1,11 @@
 # PACN Core Specification Readiness Assessment
 
 - Review ID: PACN-CORE-READINESS-2026-12-17
-- Version: 0.1.13
+- Version: 0.1.14
 - Date: 2026-12-17
 - Status: **Initial evidence-based assessment — owner review pending**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
-- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.13, Common Error Model v0.1.2
+- Scope: Node v0.1.13, Capability v0.1.8, Task v0.1.14, Common Error Model v0.1.2
 - Method: Normative text, scenario tables, acceptance checklists, requirement traceability, semantic vectors, and existing review records. No Runtime or executable fixture was run.
 
 ## 1. Decision summary
@@ -28,20 +28,20 @@ No Specification is promoted to L1 or L2 by this assessment. The L1 candidate la
 | Measure | Current evidence |
 |---|---:|
 | Normative requirements | 377 |
-| Specification conformance scenarios | 221 |
-| Human-readable semantic vectors | 209 |
+| Specification conformance scenarios | 222 |
+| Human-readable semantic vectors | 210 |
 | Requirements with scenario references | 377 / 377 |
 | Requirements with vector references in the matrix | 377 / 377 |
-| Scenarios referenced by at least one semantic vector | 221 / 221 |
-| Detailed vector blocks with all six structural fields | 105 / 105 |
+| Scenarios referenced by at least one semantic vector | 222 / 222 |
+| Detailed vector blocks with all six structural fields | 106 / 106 |
 | Compact vector rows with input, expected result, and requirement IDs | 104 / 104 |
-| Scenario semantic-quality dispositions completed | 0 / 221 |
+| Scenario semantic-quality dispositions completed | 0 / 222 |
 | Scenarios not yet referenced by a semantic vector | 0 |
 | Machine-executable fixtures demonstrated by this review | 0 |
 | Runtime implementation conformance runs | 0 |
 | Independent implementation pairs tested | 0 |
 
-The matrix proves reference traceability only. The 209 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
+The matrix proves reference traceability only. The 210 semantic vectors are human-readable design artifacts, not executed fixtures. Neither figure establishes L2 or L3.
 
 ## 3. Six-dimension assessment
 
@@ -170,35 +170,27 @@ The Capability contract already defines composition precedence and deterministic
 
 ERR-V-014 previously described causes in broad phases without fixing the actual phase/category pairs. It now covers authentication vs identity resolution, Node eligibility vs Capability evaluation, resource admission vs executor preparation, claim validation vs execution, and Capability match/no_match/not_authorized distinctions with exact primary outcomes. The normative phase order is unchanged; this closes the targeted vector-instantiation finding, not the full cross-contract mapping audit.
 
-### 5.7 Scenario-to-vector coverage gap — CORE-L2-14
+### 5.7 Scenario-to-vector linkage — CORE-L2-14 structural closure
 
-A structural audit found that 169 of 221 conformance scenarios are explicitly referenced by at least one semantic vector. The remaining 52 scenarios are not necessarily invalid: some may be sufficiently precise as direct conformance cases, while others may need fixed inputs, state, ordering, and expected outputs. That distinction has not yet been reviewed.
+The initial audit result of 169/221 linked scenarios and 52 unlinked scenarios is historical and superseded. The current vector package explicitly references all 222 defined scenarios, with no scenario left structurally unlinked. The structural audit confirms 106 detailed vector blocks with all six required fields and 104 compact vector rows with populated input, expected result, and requirement IDs.
 
-Unreferenced scenarios by specification:
-- Node: 26 — NODE-CONF-003, 007, 010, 012–014, 017, 020–021, 023, 025–039, 047.
-- Capability: 9 — CAP-CONF-002, 005, 015–017, 021, 023, 025–026.
-- Task: 17 — TASK-CONF-003, 029–032, 034–039, 042–043, 056–057, 062, 082.
-- Common Error Model: 0.
+**Disposition:** The structural linkage portion of CORE-L2-14 is closed. The semantic-quality portion remains open: 0/222 scenarios have completed a requirement-by-requirement quality disposition. A vector reference is not proof that a scenario is objective, complete, or executable. The 210 vectors remain human-readable and unexecuted.
 
-**Disposition:** Open. Review each of the 52 cases and classify it as (a) objective and independently executable directly from the scenario, (b) requiring a semantic vector, or (c) blocked on an explicitly named system-contract dependency. Do not add vectors mechanically where the scenario already supplies deterministic inputs and expected behavior. Until this audit is complete, the scenario-quality dimension cannot be marked PASS and L2 cannot be awarded.
+### 5.8 Task 7.4–7.6 targeted semantic review — CORE-L2-15
 
-### 5.7 Node scenario-to-vector classification — CORE-L2-14 partial closure
+The review found and corrected two concrete inconsistencies:
+- Section 7.6's Reconciliation Record outcome enumeration omitted `confirmed_timed_out`, although TASK-REQ-121 and the later evidence rule already required it. The normative enumeration now includes the value.
+- TASK-V-064 contained two consecutive `Input` fields. The cases are now consolidated into one deterministic input statement.
 
-The targeted review linked the previously unreferenced Node scenarios to existing or newly instantiated vectors where the behavior was already covered: inventory provenance, credential revocation, role eligibility, multi-role separation/removal, invalid lifecycle transition, endpoint continuity, co-resident Node boundaries, version negotiation, error mapping, privacy/audit, self-advertisement, scoped status, principal separation, domain-scoped identity, tombstones, role namespace and identifier syntax. Added NODE-V-060–062 for multi-role removal, terminal lifecycle rejection, and unauthorized administrative mutation. The Node scenarios that remain without a dedicated vector must still be assessed for direct executability; this does not complete the full scenario audit.
+The review also tightened terminal aggregation for concurrent Attempts. A pinned task-class rule must be total and deterministic across every allowed terminal outcome combination, map each complete outcome set to exactly one Task terminal state after retry eligibility is evaluated, and route unmapped or unsafe combinations to `manual_review`. TASK-CONF-097 and TASK-V-065 exercise order invariance and an explicitly mapped manual-review case.
 
-### 5.8 Capability scenario-to-vector classification — CORE-L2-14 partial closure
+The following cross-checks were performed: Attempt/Task state separation; lost-versus-running aggregation; accepted cancellation versus actual Worker terminal outcome; lease expiry versus process termination; append-only reconciliation; sequence ordering independent of timestamps; duplicate/conflicting record identity; linear supersession; evidence sufficiency for no-start and timeout; and retry only after safe reconciliation.
 
-The nine Capability scenarios previously lacking explicit vector references are now linked to vectors whose semantic inputs already cover them: inventory provenance (CAP-CONF-002), unknown namespaced identifiers (005), scoped observations (015), conflicting provenance (016), publication vs permission (017), ineligible Node lifecycle (021), insufficient/conflicting evidence (023), private topology disclosure (025), and role/capability separation (026). No new vectors were added because the existing vector bodies already exercise these behaviors. The remaining Task scenario cases still require semantic quality review; structural scenario-to-vector linkage is now complete.
+**Disposition:** The identified text/vector inconsistencies are corrected and the targeted 7.4–7.6 review is closed for this pass. This is not a complete semantic disposition of every Task scenario, does not resolve Security/Execution authority dependencies, and does not award L2.
 
-### 5.9 Task scenario-to-vector classification — CORE-L2-14 partial closure
 
-The 17 Task scenarios that initially lacked explicit vector references are now linked to existing semantic vectors covering idempotency conflicts, result redaction/output distinctions/Artifact references, unenforceable controls, authorization revocation before retry, unknown mandatory semantics, event ordering and terminal immutability, error categories, submitter-local filesystem paths, concurrency aggregation, unresolved retry blocking, and separation of result outcomes from error categories. TASK-V-038 and TASK-V-046 were tightened to make the lost → running rejection, running-plus-unresolved aggregation, and no-exception enforcement failure explicit. All 221 scenarios now have at least one vector reference; the remaining gate is semantic quality review of the vectors and scenario text, not link coverage.
 
-### 5.7 Scenario-to-vector coverage — CORE-L2-14 structural portion closed
-
-The initial audit found 169/221 scenarios linked to vectors. Subsequent review linked the remaining Node, Capability, and Task scenarios to existing or newly instantiated vectors. The current vector package references all 221 defined scenarios; no scenario is left without a vector reference. This closes the structural linkage portion of CORE-L2-14. Structural validation also confirms that all 105 detailed vector blocks contain Requirements, Conformance scenarios, Fixed evaluation context, Initial state, Input, and Expected result; all 104 compact vector rows contain input, expected result, and requirement IDs. This does not establish that every vector contains sufficient semantic detail, negative cases, or cross-implementation assertions; semantic quality dispositions remain 0/221 and must still be completed.
-
-### 5.10 Minimum system-contract hand-offs required before core L2
+### 5.9 Minimum system-contract hand-offs required before core L2
 
 A reference to a future specification is not, by itself, a complete hand-off. For L2, the referenced contract must define the minimum externally observable inputs, decisions, authority, failure behavior, and evidence that the core specification consumes. The implementation mechanism may remain profile-defined.
 
@@ -216,7 +208,7 @@ The core specifications MUST continue to own their semantic rules. These system 
 
 ## 6. Minimal closure plan
 
-1. Complete semantic quality dispositions for all 221 scenarios against the scenario-quality checklist; structural vector linkage is already 221/221. Do not rewrite scenarios that are already objective.
+1. Complete semantic quality dispositions for all 222 scenarios against the scenario-quality checklist; structural vector linkage is already 221/221. Do not rewrite scenarios that are already objective.
 2. Audit semantic vectors only for high-risk rules: identity/revocation, capability freshness/matching, task races/claims/recovery, error precedence, and cross-contract authority.
 3. Record only concrete gaps as findings. Do not create new requirements merely to make counts larger.
 4. Close the minimum profile decisions needed for the single-domain MVP; keep catalogue choices, wire encoding, database, transport, and deployment details out of core Specifications unless they change observable semantics.
@@ -228,7 +220,7 @@ The core specifications MUST continue to own their semantic rules. These system 
 This review does not claim:
 - 377 requirements have been independently validated.
 - 221 scenarios are all sufficiently precise.
-- 209 human-readable vectors have not been executed as fixtures.
+- 210 human-readable vectors have not been executed as fixtures.
 - Any implementation conforms.
 - Any two implementations interoperate.
 - The four core Specifications are Accepted.
