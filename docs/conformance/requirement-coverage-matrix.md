@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.32
+- Version: 0.1.33
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-17
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.21, Common Error Model v0.1.2
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.21, Security v0.1.0, Execution v0.1.0, Common Error Model v0.1.2
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
@@ -17,12 +17,12 @@ This matrix is generated from the current specification traceability tables and 
 
 | Measure | Current value |
 |---|---:|
-| Normative requirements | 385 |
-| Requirements with at least one conformance scenario | 385 |
+| Normative requirements | 441 |
+| Requirements with at least one conformance scenario | 441 |
 | Requirements referenced by at least one semantic vector | 379 |
-| Requirements without a current semantic vector | 6 |
-| Semantic vector reference coverage | 98.4% |
-| Specification conformance scenarios | 231 |
+| Requirements without a current semantic vector | 62 |
+| Semantic vector reference coverage | 85.9% |
+| Specification conformance scenarios | 257 |
 | Human-readable semantic vectors | 212 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
@@ -425,6 +425,62 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-166 | TASK-CONF-116 | — | Scenario only |
 | TASK-REQ-167 | TASK-CONF-115 | — | Scenario only |
 | TASK-REQ-168 | TASK-CONF-117 | — | Scenario only |
+| SEC-REQ-001 | SEC-CONF-001, SEC-CONF-002 | — | Scenario only |
+| SEC-REQ-002 | SEC-CONF-001, SEC-CONF-003 | — | Scenario only |
+| SEC-REQ-003 | SEC-CONF-002, SEC-CONF-009 | — | Scenario only |
+| SEC-REQ-004 | SEC-CONF-001, SEC-CONF-012 | — | Scenario only |
+| SEC-REQ-005 | SEC-CONF-001, SEC-CONF-003 | — | Scenario only |
+| SEC-REQ-006 | SEC-CONF-003 | — | Scenario only |
+| SEC-REQ-007 | SEC-CONF-003 | — | Scenario only |
+| SEC-REQ-008 | SEC-CONF-010, SEC-CONF-011 | — | Scenario only |
+| SEC-REQ-009 | SEC-CONF-001, SEC-CONF-003 | — | Scenario only |
+| SEC-REQ-010 | SEC-CONF-001, SEC-CONF-004, SEC-CONF-005 | — | Scenario only |
+| SEC-REQ-011 | SEC-CONF-004 | — | Scenario only |
+| SEC-REQ-012 | SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008 | — | Scenario only |
+| SEC-REQ-013 | SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008 | — | Scenario only |
+| SEC-REQ-014 | SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008, SEC-CONF-009 | — | Scenario only |
+| SEC-REQ-015 | SEC-CONF-005, SEC-CONF-006, SEC-CONF-007, SEC-CONF-008 | — | Scenario only |
+| SEC-REQ-016 | SEC-CONF-006, SEC-CONF-007 | — | Scenario only |
+| SEC-REQ-017 | SEC-CONF-007, SEC-CONF-008 | — | Scenario only |
+| SEC-REQ-018 | SEC-CONF-009 | — | Scenario only |
+| SEC-REQ-019 | SEC-CONF-010 | — | Scenario only |
+| SEC-REQ-020 | SEC-CONF-010 | — | Scenario only |
+| SEC-REQ-021 | SEC-CONF-012 | — | Scenario only |
+| SEC-REQ-022 | SEC-CONF-011 | — | Scenario only |
+| SEC-REQ-023 | SEC-CONF-011 | — | Scenario only |
+| SEC-REQ-024 | SEC-CONF-011 | — | Scenario only |
+| EXEC-REQ-001 | EXEC-CONF-001, EXEC-CONF-003 | — | Scenario only |
+| EXEC-REQ-002 | EXEC-CONF-001, EXEC-CONF-002 | — | Scenario only |
+| EXEC-REQ-003 | EXEC-CONF-001 | — | Scenario only |
+| EXEC-REQ-004 | EXEC-CONF-001 | — | Scenario only |
+| EXEC-REQ-005 | EXEC-CONF-003 | — | Scenario only |
+| EXEC-REQ-006 | EXEC-CONF-002 | — | Scenario only |
+| EXEC-REQ-007 | EXEC-CONF-004, EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008 | — | Scenario only |
+| EXEC-REQ-008 | EXEC-CONF-004, EXEC-CONF-008 | — | Scenario only |
+| EXEC-REQ-009 | EXEC-CONF-012 | — | Scenario only |
+| EXEC-REQ-010 | EXEC-CONF-002, EXEC-CONF-012 | — | Scenario only |
+| EXEC-REQ-011 | EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008 | — | Scenario only |
+| EXEC-REQ-012 | EXEC-CONF-006 | — | Scenario only |
+| EXEC-REQ-013 | EXEC-CONF-004, EXEC-CONF-005, EXEC-CONF-006, EXEC-CONF-007, EXEC-CONF-008 | — | Scenario only |
+| EXEC-REQ-014 | EXEC-CONF-005 | — | Scenario only |
+| EXEC-REQ-015 | EXEC-CONF-007 | — | Scenario only |
+| EXEC-REQ-016 | EXEC-CONF-008 | — | Scenario only |
+| EXEC-REQ-017 | EXEC-CONF-004, EXEC-CONF-008 | — | Scenario only |
+| EXEC-REQ-018 | EXEC-CONF-004, EXEC-CONF-011 | — | Scenario only |
+| EXEC-REQ-019 | EXEC-CONF-012 | — | Scenario only |
+| EXEC-REQ-020 | EXEC-CONF-004, EXEC-CONF-008 | — | Scenario only |
+| EXEC-REQ-021 | EXEC-CONF-013 | — | Scenario only |
+| EXEC-REQ-022 | EXEC-CONF-009, EXEC-CONF-010 | — | Scenario only |
+| EXEC-REQ-023 | EXEC-CONF-009, EXEC-CONF-010 | — | Scenario only |
+| EXEC-REQ-024 | EXEC-CONF-011 | — | Scenario only |
+| EXEC-REQ-025 | EXEC-CONF-010 | — | Scenario only |
+| EXEC-REQ-026 | EXEC-CONF-010 | — | Scenario only |
+| EXEC-REQ-027 | EXEC-CONF-011, EXEC-CONF-013 | — | Scenario only |
+| EXEC-REQ-028 | EXEC-CONF-014 | — | Scenario only |
+| EXEC-REQ-029 | EXEC-CONF-009 | — | Scenario only |
+| EXEC-REQ-030 | EXEC-CONF-009, EXEC-CONF-010 | — | Scenario only |
+| EXEC-REQ-031 | EXEC-CONF-004, EXEC-CONF-008, EXEC-CONF-011, EXEC-CONF-014 | — | Scenario only |
+| EXEC-REQ-032 | EXEC-CONF-010 | — | Scenario only |
 
 ## 4. Completion criteria
 
