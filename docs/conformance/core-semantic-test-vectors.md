@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.23.0
+- Version: 1.24.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-17
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.19, Common Error Model v0.1.2
@@ -1010,6 +1010,24 @@ The following additional vectors cover the remaining Capability requirements. Un
 - Initial state: Task is queued and has no Attempt.
 - Input: Case A: cancellation linearizes before assignment/Attempt creation. Case B: assignment/Attempt creation linearizes before cancellation. Repeat both with reversed network arrival order while preserving the authority's linearization order.
 - Expected result: In A, Task becomes cancelled and no Attempt may subsequently be created. In B, cancellation follows the normal assigned/Worker path and is not reported complete without authoritative no-start or stop evidence. Reversing network arrival order alone does not change the result.
+
+### TASK-V-077 — Side-effect certainty requires evidence
+
+- Requirements: TASK-REQ-079, TASK-REQ-108, TASK-REQ-119, TASK-REQ-120, TASK-REQ-121
+- Conformance scenarios: TASK-CONF-019, TASK-CONF-021, TASK-CONF-058, TASK-CONF-060, TASK-CONF-109
+- Fixed evaluation context: The pinned task-class definition and accepted reconciliation evidence are fixed; missing evidence is not treated as negative evidence.
+- Initial state: A task class declares one or more possible external side effects; a separate task class explicitly guarantees no external side effects.
+- Input: Case A: authoritative executor/effect evidence proves no effect occurred. Case B: Worker disconnects after an effect may have started and no authoritative completion/effect evidence is available. Case C: authoritative evidence proves one external effect occurred. Case D: the pinned task class guarantees no external side effects and the execution conforms. Case E: evidence conflicts or is incomplete.
+- Expected result: A is `none_known`; B and E are `may_have_occurred`; C is `occurred`; D is `not_applicable`. Missing reports, empty output, lease expiry, and Worker disconnection never establish `none_known`. Retry safety is evaluated separately under the Task class and current policy.
+
+### TASK-V-078 — Required outputs gate Task success
+
+- Requirements: TASK-REQ-009, TASK-REQ-074, TASK-REQ-076, TASK-REQ-077
+- Conformance scenarios: TASK-CONF-030, TASK-CONF-031, TASK-CONF-110
+- Fixed evaluation context: The accepted Task pins an immutable task-class definition with an explicit required/optional output contract; Artifact publication acceptance is determined by the Artifact authority.
+- Initial state: Executor reports successful computation for an Attempt.
+- Input: Case A: every required output is published and accepted. Case B: a required output is absent. Case C: a required output is present but empty and empty is valid under the class contract. Case D: output is withheld from the caller by authorization policy but its publication is accepted. Case E: publication is rejected, unavailable, or its acceptance is unknown. Case F: the task class declares no required outputs.
+- Expected result: A may satisfy the output gate. B does not. C is evaluated by the pinned output contract and remains distinct from absence. D may satisfy task completion while the caller receives a withheld representation; authorization does not erase the output's existence. E MUST NOT be reported as Task `succeeded` until the required output contract is satisfied. F may succeed without output. Artifact validity, publication, availability, and access-control semantics remain owned by the Artifact Specification.
 
 ### NODE-V-054
 
