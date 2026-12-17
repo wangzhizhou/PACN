@@ -163,13 +163,13 @@ MVP v1 is ready for release consideration only when:
 
 ## 11. Current baseline and next work
 
-As of 2026-12-17, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Execution v0.1.0 and Common Error Model v0.1.3 contracts; 450 normative requirements and 257 conformance scenarios are represented in the core matrix, with 274 human-readable semantic vectors. Security and Execution are initial drafts only. All 450 normative requirements now have at least one human-readable semantic vector; these vectors are not yet machine-executable fixtures. These are traceability/review counts, not executable test coverage or conformance results.
+As of 2026-12-17, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0 and Common Error Model v0.1.3 contracts; 478 normative requirements, 280 specification conformance scenarios and 302 human-readable semantic vectors are represented in the current documentation baseline. Security, Scheduling, and Execution are initial drafts only. All 478 normative requirements now have at least one human-readable semantic vector; these vectors are not yet machine-executable fixtures. These are traceability/review counts, not executable test coverage or conformance results.
 
 The next work is documentation and contract design only:
 
 1. Reconcile core contract versions, counts and stale references.
 2. Close core cross-specification review and obtain explicit acceptance.
-3. Review and close the Security/Execution minimum contracts; then draft Scheduling, Communication and Artifact in dependency-aware increments.
+3. Review the Security/Execution/Scheduling minimum contracts together; then draft Communication and Artifact in dependency-aware increments.
 4. Turn the existing safety-critical vectors into executable fixtures and define the smallest runner/adaptation contract.
 5. Only then seek approval for a bounded reference-profile implementation and interoperability exercise.
 
