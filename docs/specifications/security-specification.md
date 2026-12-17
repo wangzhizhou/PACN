@@ -5,7 +5,7 @@
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-17
-- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Task Specification v0.1.21; Common Error Model v0.1.2
+- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Task Specification v0.1.22; Common Error Model v0.1.3
 - Related specifications: Scheduling, Execution, Communication, Artifact
 
 > This specification defines portable identity, authentication, authorization, credential, revocation and audit semantics. It does not mandate cryptographic algorithms, token formats, transport, policy language, database or deployment topology. Those choices belong to a separately reviewed protocol/deployment profile and MUST preserve these semantics.
