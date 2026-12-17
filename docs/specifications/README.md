@@ -2,7 +2,7 @@
 
 This directory contains the normative protocol contracts for independent PACN implementations.
 
-**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
+**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. Security and Execution now have initial Draft contracts; they are not accepted implementation authority. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
 
 ## Core specifications
 
@@ -15,15 +15,15 @@ This directory contains the normative protocol contracts for independent PACN im
 
 ## Required MVP system specifications
 
-The following contracts are required by the proposed MVP scope. They are not yet published or accepted:
+| Specification | Version | Status | Responsibility |
+|---|---:|---|---|
+| [Security](security-specification.md) | 0.1.0 | Draft | Principal taxonomy, authentication, credentials, authorization decisions, revocation and audit |
+| Scheduling | — | Not drafted | Eligibility, deterministic placement, admission limits and Claim/Lease authority integration |
+| [Execution](execution-specification.md) | 0.1.0 | Draft | Executor catalogue, validation, launch gate, isolation, resource enforcement and process evidence |
+| Communication | — | Not drafted | Message semantics, identity binding, compatibility, integrity and replay/duplicate handling |
+| Artifact | — | Not drafted | Artifact references, integrity, access control, transfer and retention |
 
-1. Security — principals, authentication, authorization, credentials, revocation and audit.
-2. Scheduling — eligibility, deterministic placement, admission limits and Claim/Lease authority integration.
-3. Execution — Executor catalogue, validation, isolation, resource limits and recovery.
-4. Communication — message semantics, identity binding, compatibility, integrity and replay/duplicate handling.
-5. Artifact — artifact references, integrity, access control, transfer and retention.
-
-Observability requirements remain deliberately minimal and are embedded in the relevant contracts. Agent integration is a generic client boundary, not a required framework-specific system contract.
+Security and Execution drafts establish only the minimum semantic contracts needed to close the Task launch boundary. They do not define wire formats, cryptographic suites, platform-specific sandbox implementations or a runtime deployment. Observability requirements remain deliberately minimal and are embedded in the relevant contracts. Agent integration is a generic client boundary, not a required framework-specific system contract.
 
 ## Conformance specifications
 
