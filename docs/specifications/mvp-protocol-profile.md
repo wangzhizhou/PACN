@@ -153,7 +153,7 @@ Errors use a JSON object with:
 - affected_resource: optional resource_type/resource_ref object, only when disclosure is authorized;
 - event_reference: optional stable event reference.
 
-The Security authorization action values used by this profile are node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel, task.worker.poll, task.claim.accept, task.claim.renew, task.claim.read, task.attempt.report, task.reconcile, artifact.create, artifact.read, artifact.content.upload, artifact.content.download, artifact.delete, artifact.retention.change and executor.launch. The profile uses the exact scope strings corresponding to these action names, with artifact.publish used for Artifact output publication. A Security decision MUST bind the exact action, resource reference, scope and intended acting service audience. For Executor launch, this decision audience is the Worker Service PrincipalRef; the security.launch.consume envelope itself is addressed to the single discovered API Service PrincipalRef.
+The Security authorization action values used by this profile are node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel, task.worker.poll, task.claim.accept, task.claim.renew, task.claim.read, task.attempt.report, task.reconcile, artifact.create, artifact.read, artifact.content.upload, artifact.content.download, artifact.delete, artifact.retention.change and executor.launch. The profile uses the exact scope strings corresponding to these action names, with artifact.publish used for Artifact output publication. The SecurityAuthorize payload acting_principal MUST equal the authenticated envelope sender; a supplied originating_principal MUST be independently authorized and MUST NOT be inferred. A Security decision MUST bind the exact action, resource reference, scope and intended acting service audience. For Executor launch, this decision audience is the Worker Service PrincipalRef; the security.launch.consume envelope itself is addressed to the single discovered API Service PrincipalRef.
 
 The HTTP status mapping is mandatory:
 
@@ -214,7 +214,7 @@ The Task Authority is the Claim Authority in this profile and coordinates the Sc
 - Assignment validity is 30 seconds from assignment creation. A Worker MUST accept it before assignment_expires_at; otherwise it is stale and MUST be rejected.
 - The response always sets next_poll_after_ms=1,000; the field is used when assignment=null and control=null. The Worker MAY use a long poll up to 20 seconds. A poll_id is single-use for one semantic request; an identical retry returns the recorded assignment/control/empty result, while a different request with the same poll_id is a conflict. Poll results are retained for at least 24 hours.
 - A control instruction in this profile is cancellation only. The Worker MUST report cancellation as complete only after positive process-stop evidence; otherwise it reports lost/unknown with side-effect certainty.
-- The mTLS certificate NodeRef, the request worker_node_ref and the assigned Worker NodeRef MUST match exactly.
+- For every Worker-originated operation, envelope.sender MUST equal the certificate PrincipalRef SAN and every payload worker_node_ref MUST equal the certificate NodeRef SAN. For task.worker.poll, the assigned Worker NodeRef MUST also match exactly.
 
 ### 9.2 Claim acceptance and renewal
 
