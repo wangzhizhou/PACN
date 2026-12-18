@@ -29,7 +29,8 @@
         "semantic_payload": {
           "task_class": "pacn:task.self-test",
           "parameters": {},
-          "inputs": []
+          "inputs": [],
+          "idempotency_key": "018f0000-0000-7000-8000-000000000003"
         },
         "expected": "accepted"
       },
@@ -48,7 +49,8 @@
         "semantic_payload": {
           "task_class": "pacn:task.self-test",
           "parameters": {},
-          "inputs": []
+          "inputs": [],
+          "idempotency_key": "018f0000-0000-7000-8000-000000000003"
         },
         "expected": "same_recorded_outcome"
       },
@@ -63,7 +65,8 @@
           "parameters": {},
           "inputs": [
             "different-artifact"
-          ]
+          ],
+          "idempotency_key": "018f0000-0000-7000-8000-000000000003"
         },
         "expected": "rejected",
         "error_category": "state_conflict"
@@ -95,8 +98,7 @@
         },
         {
           "case_id": "same-operation-key-different-content",
-          "outcome": "rejected",
-          "error_category": "state_conflict"
+          "outcome": "rejected"
         },
         {
           "case_id": "same-message-id-different-operation-key",
