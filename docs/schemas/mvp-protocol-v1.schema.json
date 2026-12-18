@@ -1278,7 +1278,8 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/CapabilityPredicate"
-          }
+          },
+          "maxItems": 0
         },
         "inputs": {
           "type": "array",
@@ -1313,61 +1314,6 @@
       },
       "additionalProperties": false,
       "allOf": [
-        {
-          "if": {
-            "properties": {
-              "task_class": {
-                "properties": {
-                  "id": {
-                    "const": "pacn:task.self-test"
-                  }
-                }
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "executor_constraint": {
-                "properties": {
-                  "id": {
-                    "const": "pacn:executor.self-test"
-                  }
-                }
-              },
-              "inputs": {
-                "maxItems": 0
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "task_class": {
-                "properties": {
-                  "id": {
-                    "const": "pacn:task.identity-transform"
-                  }
-                }
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "executor_constraint": {
-                "properties": {
-                  "id": {
-                    "const": "pacn:executor.identity-transform"
-                  }
-                }
-              },
-              "inputs": {
-                "minItems": 1,
-                "maxItems": 1
-              }
-            }
-          }
-        },
         {
           "if": {
             "properties": {
@@ -1480,6 +1426,93 @@
                   },
                   "max_output_bytes": {
                     "maximum": 1073741824
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.self-test"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "executor_constraint": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:executor.self-test"
+                  }
+                }
+              },
+              "inputs": {
+                "maxItems": 0
+              },
+              "resource_budget": {
+                "properties": {
+                  "cpu_millicores": {
+                    "const": 250
+                  },
+                  "memory_bytes": {
+                    "const": 67108864
+                  },
+                  "max_duration_ms": {
+                    "const": 10000
+                  },
+                  "max_output_bytes": {
+                    "const": 65536
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.identity-transform"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "executor_constraint": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:executor.identity-transform"
+                  }
+                }
+              },
+              "inputs": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "resource_budget": {
+                "properties": {
+                  "cpu_millicores": {
+                    "const": 1000
+                  },
+                  "memory_bytes": {
+                    "const": 536870912
+                  },
+                  "max_duration_ms": {
+                    "const": 60000
+                  },
+                  "max_output_bytes": {
+                    "const": 1073741824
                   }
                 }
               }
@@ -1937,7 +1970,97 @@
           "maximum": 9007199254740991
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "capability_id": {
+                "const": "pacn:resource.cpu.available_millicores"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "definition_version": {
+                "const": "1.0.0"
+              },
+              "value": {
+                "properties": {
+                  "type": {
+                    "const": "integer"
+                  },
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                }
+              },
+              "information_class": {
+                "const": "runtime_observation"
+              },
+              "state": {
+                "const": "supported"
+              },
+              "source": {
+                "properties": {
+                  "category": {
+                    "const": "host_measured"
+                  }
+                }
+              },
+              "scope": {
+                "const": "execution"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capability_id": {
+                "const": "pacn:resource.memory.available_bytes"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "definition_version": {
+                "const": "1.0.0"
+              },
+              "value": {
+                "properties": {
+                  "type": {
+                    "const": "integer"
+                  },
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1099511627776
+                  }
+                }
+              },
+              "information_class": {
+                "const": "runtime_observation"
+              },
+              "state": {
+                "const": "supported"
+              },
+              "source": {
+                "properties": {
+                  "category": {
+                    "const": "host_measured"
+                  }
+                }
+              },
+              "scope": {
+                "const": "execution"
+              }
+            }
+          }
+        }
+      ]
     },
     "CapabilityPredicate": {
       "oneOf": [
@@ -2040,13 +2163,49 @@
         },
         "assertions": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 2,
           "items": {
+            "$ref": "#/$defs/CapabilityAssertion"
+          },
+          "uniqueItems": true,
+          "contains": {
             "$ref": "#/$defs/CapabilityAssertion"
           }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "assertions": {
+              "contains": {
+                "properties": {
+                  "capability_id": {
+                    "const": "pacn:resource.cpu.available_millicores"
+                  }
+                }
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "assertions": {
+              "contains": {
+                "properties": {
+                  "capability_id": {
+                    "const": "pacn:resource.memory.available_bytes"
+                  }
+                }
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
     },
     "SecurityAuthorize": {
       "type": "object",
@@ -3116,8 +3275,13 @@
         },
         "requirements": {
           "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
           "items": {
-            "$ref": "#/$defs/CapabilityPredicate"
+            "$ref": "#/$defs/MVPResourcePredicate"
+          },
+          "contains": {
+            "$ref": "#/$defs/MVPResourcePredicate"
           }
         },
         "inputs": {
@@ -3177,16 +3341,16 @@
               "resource_budget": {
                 "properties": {
                   "cpu_millicores": {
-                    "maximum": 250
+                    "const": 250
                   },
                   "memory_bytes": {
-                    "maximum": 67108864
+                    "const": 67108864
                   },
                   "max_duration_ms": {
-                    "maximum": 10000
+                    "const": 10000
                   },
                   "max_output_bytes": {
-                    "maximum": 65536
+                    "const": 65536
                   }
                 }
               }
@@ -3221,19 +3385,49 @@
               "resource_budget": {
                 "properties": {
                   "cpu_millicores": {
-                    "maximum": 1000
+                    "const": 1000
                   },
                   "memory_bytes": {
-                    "maximum": 536870912
+                    "const": 536870912
                   },
                   "max_duration_ms": {
-                    "maximum": 60000
+                    "const": 60000
                   },
                   "max_output_bytes": {
-                    "maximum": 1073741824
+                    "const": 1073741824
                   }
                 }
               }
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements": {
+              "contains": {
+                "properties": {
+                  "capability_id": {
+                    "const": "pacn:resource.cpu.available_millicores"
+                  }
+                }
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements": {
+              "contains": {
+                "properties": {
+                  "capability_id": {
+                    "const": "pacn:resource.memory.available_bytes"
+                  }
+                }
+              },
+              "minContains": 1,
+              "maxContains": 1
             }
           }
         }
@@ -3946,6 +4140,46 @@
         },
         "decision_time": {
           "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MVPResourcePredicate": {
+      "type": "object",
+      "required": [
+        "kind",
+        "capability_id",
+        "definition_version",
+        "operator",
+        "operand",
+        "scope",
+        "max_age_ms"
+      ],
+      "properties": {
+        "kind": {
+          "const": "predicate"
+        },
+        "capability_id": {
+          "enum": [
+            "pacn:resource.cpu.available_millicores",
+            "pacn:resource.memory.available_bytes"
+          ]
+        },
+        "definition_version": {
+          "const": "1.0.0"
+        },
+        "operator": {
+          "const": "greater_than_or_equal"
+        },
+        "operand": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope": {
+          "const": "execution"
+        },
+        "max_age_ms": {
+          "const": 30000
         }
       },
       "additionalProperties": false
