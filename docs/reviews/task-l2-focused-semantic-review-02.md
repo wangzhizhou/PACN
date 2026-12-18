@@ -73,9 +73,14 @@
 | TASK-CONF-080 | 不透明版本比较 | 语义明确：1.10 与 1.9 不做词典序或数字序推断。 |
 | TASK-CONF-096 | lost Attempt 超时确认 | 需补验收判据：必须同时有 enforced limit、进程停止和结果/副作用证据；否则仍 unresolved。 |
 | TASK-CONF-109 | 副作用确定性 | 需补验收判据：none_known 需要权威无副作用证据；missing/conflicting evidence 为 may_have_occurred。 |
-| TASK-CONF-001? | — | — |
+| TASK-CONF-071 | 跨域 Task 身份 | 语义明确：TaskRef 必须包含 Administrative Domain ID 与 Task ID；不同域的相同裸 ID 不得合并。 |
+| TASK-CONF-072 | Submitter/Node 身份 | 语义明确：PrincipalRef 与 NodeRef 是不同类型，即使文本相同也不得互换。 |
+| TASK-CONF-073 | Worker 引用 | 语义明确：裸 Node ID 不构成完整 Worker 身份；缺少域标识的引用拒绝。 |
+| TASK-CONF-074 | Attempt 身份 | 语义明确：AttemptRef 必须由完整 TaskRef 与 Attempt ID 组成；跨 Task 重复 Attempt ID 不冲突。 |
+| TASK-CONF-081 | Common Error Model 映射 | 需补验收判据：role denial、policy denial、capability indeterminate、resource shortage 各自映射对应稳定类别/phase，不得混淆。 |
+| TASK-CONF-082 | Cancelled/Unknown 结果 | 语义明确：cancelled/unknown 是 Task 结果状态，不是错误类别；错误字段不得覆盖结果。 |
 
-> 计数校验：上表按 pending inventory 共 55 项；最后一项占位不得作为 Scenario。完整 ID 集合以本报告第 1 批 pending inventory 与本批逐项表的唯一集合为准。此处不得把占位行计入审查完成数。
+> 计数校验：本表列出 55 个唯一 pending Scenario ID；不将已覆盖场景重复计入。
 
 ### 主题结论
 
@@ -133,6 +138,7 @@
 | TASK-V-056 | grace period | 语义明确；仅可延迟 recovery，不延长 Claim authority。 |
 | TASK-V-057 | reconciliation sequence | 语义明确；权威序号决定记录顺序，不用时间戳/到达顺序。 |
 | TASK-V-058 | reconciliation duplicate/conflict | 语义明确；同内容重复幂等，ID/sequence 异义复用冲突。 |
+| TASK-V-059 | reconciliation 分支竞争 | 语义明确；同一 predecessor 只能有一个被接受的 successor；另一个 stale conflict，不允许分叉。 |
 | TASK-V-060 | late Worker evidence vs reconciliation | 语义明确；仅 evidence，改变有效结论必须追加授权 superseding record。 |
 | TASK-V-077 | side-effect certainty | 需补验收判据；四种 certainty 必须由定义/权威证据产生，missing 不可映射 none_known。 |
 
