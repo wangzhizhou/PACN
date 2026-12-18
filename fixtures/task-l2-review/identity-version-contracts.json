@@ -1,0 +1,1174 @@
+{
+  "fixture_id": "PACN-TASK-L2-IDENTITY-VERSION-006",
+  "requirement_refs": [
+    "TASK-REQ-001",
+    "TASK-REQ-002",
+    "TASK-REQ-003",
+    "TASK-REQ-004",
+    "TASK-REQ-006",
+    "TASK-REQ-008",
+    "TASK-REQ-009",
+    "TASK-REQ-010",
+    "TASK-REQ-011",
+    "TASK-REQ-012",
+    "TASK-REQ-013",
+    "TASK-REQ-014",
+    "TASK-REQ-015",
+    "TASK-REQ-016",
+    "TASK-REQ-017",
+    "TASK-REQ-018",
+    "TASK-REQ-098",
+    "TASK-REQ-109",
+    "TASK-REQ-131",
+    "TASK-REQ-133",
+    "TASK-REQ-134",
+    "TASK-REQ-135",
+    "TASK-REQ-137"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-001",
+    "TASK-CONF-004",
+    "TASK-CONF-005",
+    "TASK-CONF-006",
+    "TASK-CONF-007",
+    "TASK-CONF-039",
+    "TASK-CONF-041",
+    "TASK-CONF-048",
+    "TASK-CONF-049",
+    "TASK-CONF-050",
+    "TASK-CONF-051",
+    "TASK-CONF-052",
+    "TASK-CONF-053",
+    "TASK-CONF-054",
+    "TASK-CONF-071",
+    "TASK-CONF-072",
+    "TASK-CONF-073",
+    "TASK-CONF-074",
+    "TASK-CONF-075",
+    "TASK-CONF-076",
+    "TASK-CONF-077",
+    "TASK-CONF-078",
+    "TASK-CONF-079",
+    "TASK-CONF-080"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-034",
+    "TASK-V-025",
+    "TASK-V-026",
+    "TASK-V-035",
+    "ID-003",
+    "ID-004",
+    "ID-005",
+    "ID-006",
+    "ID-007",
+    "ID-008",
+    "ID-009",
+    "ID-010",
+    "TASK-V-006",
+    "TASK-V-007",
+    "TASK-V-028",
+    "TASK-V-029",
+    "TASK-V-030",
+    "TASK-V-031"
+  ],
+  "title": "Task typed identity and immutable version compatibility",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:task-state-machine-review-v1/0.1.0"
+  },
+  "input": {
+    "test_type": "requirement_linked_semantic_vector_batch",
+    "cases": [
+      {
+        "id": "task-req-001-acceptance",
+        "requirement_ref": "TASK-REQ-001",
+        "scenario_refs": [
+          "TASK-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-034"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-034",
+          "title": null,
+          "initial_state": "A Task, its Attempts, submitter, Worker, and executor are exchanged across administrative domains.",
+          "input": "Use colliding bare Task/Node IDs, repeated Attempt IDs under different TaskRefs, and identical textual IDs for a PrincipalRef and NodeRef.",
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-034",
+            "requirement_id": "TASK-REQ-001"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-002-acceptance",
+        "requirement_ref": "TASK-REQ-002",
+        "scenario_refs": [
+          "TASK-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-025"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-025",
+          "title": null,
+          "initial_state": null,
+          "input": "Same bare Task ID is used in two Administrative Domains | TaskRefs remain distinct because both include the Administrative Domain ID",
+          "expected_result": "TaskRefs remain distinct because both include the Administrative Domain ID"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-025",
+            "requirement_id": "TASK-REQ-002"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "TaskRefs remain distinct because both include the Administrative Domain ID"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-003-acceptance",
+        "requirement_ref": "TASK-REQ-003",
+        "scenario_refs": [
+          "TASK-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-026"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-026",
+          "title": null,
+          "initial_state": null,
+          "input": "Submitter principal and Worker Node share the same textual identifier | PrincipalRef and NodeRef remain distinct typed references and cannot be coerced",
+          "expected_result": "PrincipalRef and NodeRef remain distinct typed references and cannot be coerced"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-026",
+            "requirement_id": "TASK-REQ-003"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "PrincipalRef and NodeRef remain distinct typed references and cannot be coerced"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-004-acceptance",
+        "requirement_ref": "TASK-REQ-004",
+        "scenario_refs": [
+          "TASK-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-034"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-034",
+          "title": null,
+          "initial_state": "A Task, its Attempts, submitter, Worker, and executor are exchanged across administrative domains.",
+          "input": "Use colliding bare Task/Node IDs, repeated Attempt IDs under different TaskRefs, and identical textual IDs for a PrincipalRef and NodeRef.",
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-034",
+            "requirement_id": "TASK-REQ-004"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-006-acceptance",
+        "requirement_ref": "TASK-REQ-006",
+        "scenario_refs": [
+          "TASK-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-034"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-034",
+          "title": null,
+          "initial_state": "A Task, its Attempts, submitter, Worker, and executor are exchanged across administrative domains.",
+          "input": "Use colliding bare Task/Node IDs, repeated Attempt IDs under different TaskRefs, and identical textual IDs for a PrincipalRef and NodeRef.",
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-034",
+            "requirement_id": "TASK-REQ-006"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-008-acceptance",
+        "requirement_ref": "TASK-REQ-008",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-008"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-009-acceptance",
+        "requirement_ref": "TASK-REQ-009",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-009"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-010-acceptance",
+        "requirement_ref": "TASK-REQ-010",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-010"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-011-acceptance",
+        "requirement_ref": "TASK-REQ-011",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-011"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-012-acceptance",
+        "requirement_ref": "TASK-REQ-012",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-012"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-013-acceptance",
+        "requirement_ref": "TASK-REQ-013",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-013"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-014-acceptance",
+        "requirement_ref": "TASK-REQ-014",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-014"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-015-acceptance",
+        "requirement_ref": "TASK-REQ-015",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-015"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-016-acceptance",
+        "requirement_ref": "TASK-REQ-016",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-016"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-017-acceptance",
+        "requirement_ref": "TASK-REQ-017",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-017"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-018-acceptance",
+        "requirement_ref": "TASK-REQ-018",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-005",
+          "TASK-CONF-006",
+          "TASK-CONF-007",
+          "TASK-CONF-039"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-035"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-035",
+          "title": null,
+          "initial_state": "A task class and executor are selected for a submitted Task.",
+          "input": "Submit display text without a machine contract; omit task-class version/side-effect/resource semantics; request arbitrary shell execution; include raw credentials or shared filesystem paths; provide capability constraints and optional preferences.",
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-035",
+            "requirement_id": "TASK-REQ-018"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class uses a namespaced ID and versioned definition covering parameters, IO, side effects, and executor behavior; display text alone is insufficient. Arbitrary shell/scripts/executables are not enabled by default. Executor has stable namespaced identity/version or explicit compatibility range. Capability requirements follow Capability semantics; required constraints differ from preferences. Budgets have units and distinguish requested from enforceable limits. Side effects are declared. Raw secrets are rejected absent Security-approved references; IO uses typed values or Artifact references, never assumed shared paths."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-098-acceptance",
+        "requirement_ref": "TASK-REQ-098",
+        "scenario_refs": [
+          "TASK-CONF-041"
+        ],
+        "semantic_vector_refs": [
+          "ID-003",
+          "ID-004",
+          "ID-005",
+          "ID-006",
+          "ID-007",
+          "ID-008",
+          "ID-009",
+          "ID-010"
+        ],
+        "vector_predicate": {
+          "vector_id": "ID-003",
+          "title": null,
+          "initial_state": null,
+          "input": "`com.vendor:compute.cuda` | Valid if namespace authority is controlled/delegated",
+          "expected_result": "Valid if namespace authority is controlled/delegated"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-003",
+            "requirement_id": "TASK-REQ-098"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Valid if namespace authority is controlled/delegated"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-109-acceptance",
+        "requirement_ref": "TASK-REQ-109",
+        "scenario_refs": [
+          "TASK-CONF-048",
+          "TASK-CONF-049",
+          "TASK-CONF-050",
+          "TASK-CONF-051",
+          "TASK-CONF-052",
+          "TASK-CONF-053",
+          "TASK-CONF-054"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-006",
+          "TASK-V-007"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-006",
+          "title": null,
+          "initial_state": null,
+          "input": "Task class declares bounded defaults; submission omits those fields | Apply versioned defaults and expose effective values",
+          "expected_result": "Apply versioned defaults and expose effective values"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-006",
+            "requirement_id": "TASK-REQ-109"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Apply versioned defaults and expose effective values"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-131-acceptance",
+        "requirement_ref": "TASK-REQ-131",
+        "scenario_refs": [
+          "TASK-CONF-071",
+          "TASK-CONF-072",
+          "TASK-CONF-073",
+          "TASK-CONF-074"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-034"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-034",
+          "title": null,
+          "initial_state": "A Task, its Attempts, submitter, Worker, and executor are exchanged across administrative domains.",
+          "input": "Use colliding bare Task/Node IDs, repeated Attempt IDs under different TaskRefs, and identical textual IDs for a PrincipalRef and NodeRef.",
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-034",
+            "requirement_id": "TASK-REQ-131"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-133-acceptance",
+        "requirement_ref": "TASK-REQ-133",
+        "scenario_refs": [
+          "TASK-CONF-071",
+          "TASK-CONF-072",
+          "TASK-CONF-073",
+          "TASK-CONF-074"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-034"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-034",
+          "title": null,
+          "initial_state": "A Task, its Attempts, submitter, Worker, and executor are exchanged across administrative domains.",
+          "input": "Use colliding bare Task/Node IDs, repeated Attempt IDs under different TaskRefs, and identical textual IDs for a PrincipalRef and NodeRef.",
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-034",
+            "requirement_id": "TASK-REQ-133"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-134-acceptance",
+        "requirement_ref": "TASK-REQ-134",
+        "scenario_refs": [
+          "TASK-CONF-071",
+          "TASK-CONF-072",
+          "TASK-CONF-073",
+          "TASK-CONF-074"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-034"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-034",
+          "title": null,
+          "initial_state": "A Task, its Attempts, submitter, Worker, and executor are exchanged across administrative domains.",
+          "input": "Use colliding bare Task/Node IDs, repeated Attempt IDs under different TaskRefs, and identical textual IDs for a PrincipalRef and NodeRef.",
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-034",
+            "requirement_id": "TASK-REQ-134"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-135-acceptance",
+        "requirement_ref": "TASK-REQ-135",
+        "scenario_refs": [
+          "TASK-CONF-075",
+          "TASK-CONF-076",
+          "TASK-CONF-077",
+          "TASK-CONF-078",
+          "TASK-CONF-079",
+          "TASK-CONF-080"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-028",
+          "TASK-V-029",
+          "TASK-V-030"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-028",
+          "title": null,
+          "initial_state": null,
+          "input": "Task-class version token is malformed or over 128 ASCII characters | Submission is rejected as invalid_request",
+          "expected_result": "Submission is rejected as invalid_request"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-028",
+            "requirement_id": "TASK-REQ-135"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission is rejected as invalid_request"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      },
+      {
+        "id": "task-req-137-acceptance",
+        "requirement_ref": "TASK-REQ-137",
+        "scenario_refs": [
+          "TASK-CONF-075",
+          "TASK-CONF-076",
+          "TASK-CONF-077",
+          "TASK-CONF-078",
+          "TASK-CONF-079",
+          "TASK-CONF-080"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-031"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-031",
+          "title": null,
+          "initial_state": null,
+          "input": "Task class version 1.2 is requested but only version 1.3 is supported | Admission returns unsupported_contract; no lexical fallback",
+          "expected_result": "Admission returns unsupported_contract; no lexical fallback"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-031",
+            "requirement_id": "TASK-REQ-137"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Admission returns unsupported_contract; no lexical fallback"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "typed_reference_fields",
+          "pinned_specification_class_executor_versions",
+          "compatibility_decision"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "task-req-001-acceptance",
+          "requirement_ref": "TASK-REQ-001",
+          "vector_id": "TASK-V-034",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-002-acceptance",
+          "requirement_ref": "TASK-REQ-002",
+          "vector_id": "TASK-V-025",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-003-acceptance",
+          "requirement_ref": "TASK-REQ-003",
+          "vector_id": "TASK-V-026",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-004-acceptance",
+          "requirement_ref": "TASK-REQ-004",
+          "vector_id": "TASK-V-034",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-006-acceptance",
+          "requirement_ref": "TASK-REQ-006",
+          "vector_id": "TASK-V-034",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-008-acceptance",
+          "requirement_ref": "TASK-REQ-008",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-009-acceptance",
+          "requirement_ref": "TASK-REQ-009",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-010-acceptance",
+          "requirement_ref": "TASK-REQ-010",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-011-acceptance",
+          "requirement_ref": "TASK-REQ-011",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-012-acceptance",
+          "requirement_ref": "TASK-REQ-012",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-013-acceptance",
+          "requirement_ref": "TASK-REQ-013",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-014-acceptance",
+          "requirement_ref": "TASK-REQ-014",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-015-acceptance",
+          "requirement_ref": "TASK-REQ-015",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-016-acceptance",
+          "requirement_ref": "TASK-REQ-016",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-017-acceptance",
+          "requirement_ref": "TASK-REQ-017",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-018-acceptance",
+          "requirement_ref": "TASK-REQ-018",
+          "vector_id": "TASK-V-035",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-098-acceptance",
+          "requirement_ref": "TASK-REQ-098",
+          "vector_id": "ID-003",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-109-acceptance",
+          "requirement_ref": "TASK-REQ-109",
+          "vector_id": "TASK-V-006",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-131-acceptance",
+          "requirement_ref": "TASK-REQ-131",
+          "vector_id": "TASK-V-034",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-133-acceptance",
+          "requirement_ref": "TASK-REQ-133",
+          "vector_id": "TASK-V-034",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-134-acceptance",
+          "requirement_ref": "TASK-REQ-134",
+          "vector_id": "TASK-V-034",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-135-acceptance",
+          "requirement_ref": "TASK-REQ-135",
+          "vector_id": "TASK-V-028",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-137-acceptance",
+          "requirement_ref": "TASK-REQ-137",
+          "vector_id": "TASK-V-031",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "protocol_response_or_authoritative_query_projection",
+      "correlated_task_and_attempt_reference",
+      "authority_accepted_event_or_record_sequence",
+      "typed_reference_fields",
+      "pinned_specification_class_executor_versions",
+      "compatibility_decision"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}
