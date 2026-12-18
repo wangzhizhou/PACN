@@ -70,7 +70,7 @@ No authority inversion was found in the reviewed MVP vertical slice. The separat
 
 - Severity: Blocking for independent wire interoperability
 - Status: **Closed by MVP Protocol Profile v0.1.0**
-- Evidence: The profile pins HTTPS/TLS 1.3 mTLS, HTTP/1.1 baseline, UTF-8 JSON, the common message endpoint, envelope/reference schemas, X.509 SAN identity binding, per-request credential status checks, no 0-RTT, direct-message-only behavior, error envelope and exact profile negotiation.
+- Evidence: The profile pins one external HTTPS/TLS 1.3 mTLS API origin and Service Principal, public discovery metadata, HTTP/1.1, UTF-8 JSON, envelope/reference schemas, X.509 SAN/EKU identity binding, P-256 CSR enrollment, per-request credential status checks, no 0-RTT, direct-message-only behavior, error envelope and exact profile negotiation.
 - Resolution: The generic Security and Communication Specifications remain transport-independent; the named profile supplies one concrete binding without changing their authority semantics.
 
 ### CS-005 — Artifact interoperability bounds were profile-level decisions
@@ -84,7 +84,7 @@ No authority inversion was found in the reviewed MVP vertical slice. The separat
 
 - Severity: Blocking for reproducible MVP interoperability
 - Status: **Closed by MVP Protocol Profile v0.1.0**
-- Evidence: The profile pins strict FIFO/no head skipping, zero preference rank, canonical NodeRef tie-break, queue/active limits, one Attempt per Worker, maximum three Attempts, 60-second Claim validity, 20-second renewal target and zero grace. It also pins two immutable Executor/task-class pairs, parameter/input/output contracts, resource bounds and required isolation controls.
+- Evidence: The profile pins strict FIFO/no head skipping, poll-order-independent selection, canonical NodeRef byte tie-break, exact CPU/memory Capability IDs and freshness, queue/active limits, idempotent Worker polling, 30-second assignment expiry, Claim acceptance/read/renewal, 60-second Claim validity, 20-second renewal target, generation fencing and zero grace. It also pins Worker Attempt event ordering, cancellation control, append-only reconciliation, two immutable Executor/task-class pairs, fixed resource budgets, parameter/input/output contracts and required isolation controls.
 - Resolution: Platform-specific enforcement remains implementation-specific, but a Worker unable to enforce a required control must reject before launch.
 
 ### CS-007 — Human-readable semantic vectors are not executable fixtures
