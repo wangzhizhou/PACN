@@ -114,7 +114,8 @@
         "media_type",
         "digest",
         "created_at",
-        "expires_at"
+        "expires_at",
+        "retention_class"
       ],
       "properties": {
         "administrative_domain_id": {
@@ -140,6 +141,12 @@
         },
         "expires_at": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "retention_class": {
+          "enum": [
+            "task-input",
+            "task-output"
+          ]
         }
       },
       "additionalProperties": false
