@@ -2014,7 +2014,12 @@
             "artifact.delete",
             "artifact.retention.change",
             "executor.launch",
-            "artifact.retention.change"
+            "task.worker.poll",
+            "task.claim.accept",
+            "task.claim.renew",
+            "task.claim.read",
+            "task.attempt.report",
+            "task.reconcile"
           ]
         },
         "resource": {
@@ -2031,7 +2036,9 @@
                 "artifact",
                 "executor",
                 "principal",
-                "policy"
+                "policy",
+                "attempt",
+                "claim"
               ]
             },
             "resource_ref": {
@@ -2058,7 +2065,14 @@
               "artifact.delete",
               "artifact.retention.change",
               "executor.launch",
-              "artifact.retention.change"
+              "task.worker.poll",
+              "task.claim.accept",
+              "task.claim.renew",
+              "task.claim.read",
+              "task.attempt.report",
+              "task.reconcile",
+              "artifact.content.upload",
+              "artifact.content.download"
             ]
           }
         },
