@@ -24,8 +24,8 @@
     "optional_requirements": 8,
     "unclassified_requirements": 0,
     "specification_scenarios": 303,
-    "profile_scenarios": 13,
-    "planned_fixtures": 316,
+    "profile_scenarios": 14,
+    "planned_fixtures": 317,
     "executable_fixtures": 0,
     "unique_semantic_vectors": 379,
     "human_readable_vectors": 379,
@@ -2993,7 +2993,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-COMM-CONF-008",
-        "PACN-MVP-MVP-CONF-004"
+        "PACN-MVP-MVP-CONF-004",
+        "PACN-MVP-MVP-CONF-014"
       ]
     },
     {
@@ -3010,7 +3011,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-COMM-CONF-008",
-        "PACN-MVP-MVP-CONF-004"
+        "PACN-MVP-MVP-CONF-004",
+        "PACN-MVP-MVP-CONF-014"
       ]
     },
     {
@@ -3027,7 +3029,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-COMM-CONF-008",
-        "PACN-MVP-MVP-CONF-004"
+        "PACN-MVP-MVP-CONF-004",
+        "PACN-MVP-MVP-CONF-014"
       ]
     },
     {
@@ -6692,7 +6695,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-SEC-CONF-001",
-        "PACN-MVP-SEC-CONF-003"
+        "PACN-MVP-SEC-CONF-003",
+        "PACN-MVP-MVP-CONF-014"
       ]
     },
     {
@@ -6708,7 +6712,8 @@
         "SEC-V-006"
       ],
       "fixture_refs": [
-        "PACN-MVP-SEC-CONF-003"
+        "PACN-MVP-SEC-CONF-003",
+        "PACN-MVP-MVP-CONF-014"
       ]
     },
     {
@@ -17994,6 +17999,30 @@
         "XSP-V-001"
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-013.json",
+      "classification": "required",
+      "status": "planned",
+      "executable": false
+    },
+    {
+      "fixture_id": "PACN-MVP-MVP-CONF-014",
+      "scenario_id": "MVP-CONF-014",
+      "specification": "docs/specifications/mvp-protocol-profile.md",
+      "title": "Discovery metadata and server identity",
+      "requirement_refs": [
+        "COMM-REQ-017",
+        "COMM-REQ-018",
+        "COMM-REQ-019",
+        "SEC-REQ-005",
+        "SEC-REQ-006"
+      ],
+      "semantic_vector_refs": [
+        "COMM-V-017",
+        "COMM-V-018",
+        "COMM-V-019",
+        "SEC-V-005",
+        "SEC-V-006"
+      ],
+      "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-014.json",
       "classification": "required",
       "status": "planned",
       "executable": false
