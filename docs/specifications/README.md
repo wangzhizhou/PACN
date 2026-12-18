@@ -39,7 +39,7 @@ The machine-readable binding is [mvp-protocol-v1.schema.json](../schemas/mvp-pro
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.1 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
-| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.39 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
+| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.43 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
 [Core semantic conformance vectors v1.33.0](../conformance/core-semantic-test-vectors.md) currently contains 379 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
 
