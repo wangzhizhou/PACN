@@ -11,7 +11,13 @@
       "$ref": "#/$defs/ErrorResponse"
     },
     {
-      "$ref": "#/$defs/TransferHeaders"
+      "$ref": "#/$defs/TransferRequestHeaders"
+    },
+    {
+      "$ref": "#/$defs/DownloadResponseHeaders"
+    },
+    {
+      "$ref": "#/$defs/ArtifactUploadResponse"
     }
   ],
   "$defs": {
@@ -1881,77 +1887,6 @@
       },
       "additionalProperties": false
     },
-    "TransferHeaders": {
-      "type": "object",
-      "required": [
-        "pacn_profile",
-        "pacn_operation",
-        "pacn_transfer_id",
-        "pacn_correlation_id",
-        "content_type"
-      ],
-      "properties": {
-        "pacn_profile": {
-          "const": "pacn:mvp-protocol-v1/0.1.0"
-        },
-        "pacn_operation": {
-          "enum": [
-            "artifact.content.upload",
-            "artifact.content.download"
-          ]
-        },
-        "pacn_transfer_id": {
-          "$ref": "#/$defs/UUIDv7"
-        },
-        "pacn_correlation_id": {
-          "$ref": "#/$defs/UUIDv7"
-        },
-        "content_length": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 1073741824
-        },
-        "pacn_digest": {
-          "$ref": "#/$defs/ArtifactDigest"
-        },
-        "content_type": {
-          "const": "application/octet-stream"
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "pacn_operation": {
-                "const": "artifact.content.upload"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "content_length",
-              "pacn_digest"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "pacn_operation": {
-                "const": "artifact.content.download"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "content_length",
-              "pacn_digest"
-            ]
-          }
-        }
-      ],
-      "additionalProperties": false
-    },
     "ArtifactRetentionChange": {
       "type": "object",
       "required": [
@@ -2454,6 +2389,120 @@
         },
         "expires_at": {
           "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransferRequestHeaders": {
+      "type": "object",
+      "required": [
+        "pacn_profile",
+        "pacn_operation",
+        "pacn_transfer_id",
+        "pacn_correlation_id",
+        "content_type"
+      ],
+      "properties": {
+        "pacn_profile": {
+          "const": "pacn:mvp-protocol-v1/0.1.0"
+        },
+        "pacn_operation": {
+          "enum": [
+            "artifact.content.upload",
+            "artifact.content.download"
+          ]
+        },
+        "pacn_transfer_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "pacn_correlation_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "content_type": {
+          "const": "application/octet-stream"
+        },
+        "content_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1073741824
+        },
+        "pacn_digest": {
+          "$ref": "#/$defs/ArtifactDigest"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pacn_operation": {
+                "const": "artifact.content.upload"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "content_length",
+              "pacn_digest"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "DownloadResponseHeaders": {
+      "type": "object",
+      "required": [
+        "pacn_profile",
+        "pacn_operation",
+        "pacn_transfer_id",
+        "pacn_correlation_id",
+        "content_type",
+        "content_length",
+        "pacn_digest"
+      ],
+      "properties": {
+        "pacn_profile": {
+          "const": "pacn:mvp-protocol-v1/0.1.0"
+        },
+        "pacn_operation": {
+          "const": "artifact.content.download"
+        },
+        "pacn_transfer_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "pacn_correlation_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "content_type": {
+          "const": "application/octet-stream"
+        },
+        "content_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1073741824
+        },
+        "pacn_digest": {
+          "$ref": "#/$defs/ArtifactDigest"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactUploadResponse": {
+      "type": "object",
+      "required": [
+        "artifact_ref",
+        "transfer_id",
+        "transfer_state"
+      ],
+      "properties": {
+        "artifact_ref": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "transfer_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "transfer_state": {
+          "const": "completed"
         }
       },
       "additionalProperties": false
