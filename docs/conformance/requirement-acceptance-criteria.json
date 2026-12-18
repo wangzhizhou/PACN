@@ -16,8 +16,8 @@
     "mandatory_requirements": 536,
     "with_candidate_vector_predicates": 536,
     "with_no_extracted_vector_block": 0,
-    "reviewed_candidate_not_approved": 142,
-    "not_reviewed": 394,
+    "reviewed_candidate_not_approved": 143,
+    "not_reviewed": 393,
     "owner_approved": 0,
     "unique_vector_records_extracted": 379
   },
@@ -22827,15 +22827,7 @@
         "traceability"
       ],
       "n_a_justifications": {},
-      "blocker_major_findings": [
-        {
-          "finding_id": "TASK-L2-MAJOR-003",
-          "severity": "major",
-          "status": "open",
-          "summary": "This requirement participates in a cross-authority boundary whose final observable contract must be pinned in Profile 0.1.1 and its fixtures before closure.",
-          "closure_condition": "Define the exact authority ordering and observable protocol result in the versioned Profile/contract, then execute a negative and boundary fixture against the formal protocol surface."
-        }
-      ],
+      "blocker_major_findings": [],
       "approved_by_owner": false
     },
     {
@@ -23431,7 +23423,7 @@
         "PACN-MVP-TASK-CONF-068",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-050",
@@ -23443,7 +23435,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Worker-originated Attempt event stream and Task-authority consumer projection exposing stable event_id, Attempt-local sequence, terminal outcome, duplicate acknowledgement, and explicit conflict response for a second distinct terminal event or event-ID semantic reuse."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24880,15 +24874,7 @@
         "traceability"
       ],
       "n_a_justifications": {},
-      "blocker_major_findings": [
-        {
-          "finding_id": "TASK-L2-MAJOR-004",
-          "severity": "major",
-          "status": "open",
-          "summary": "This requirement participates in a cross-authority boundary whose final observable contract must be pinned in Profile 0.1.1 and its fixtures before closure.",
-          "closure_condition": "Define the exact authority ordering and observable protocol result in the versioned Profile/contract, then execute a negative and boundary fixture against the formal protocol surface."
-        }
-      ],
+      "blocker_major_findings": [],
       "approved_by_owner": false
     },
     {
