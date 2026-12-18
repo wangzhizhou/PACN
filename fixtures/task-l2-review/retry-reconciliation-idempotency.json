@@ -330,6 +330,76 @@
           "task_state_unchanged": true,
           "event_retained_as_evidence": true
         }
+      },
+      {
+        "id": "reconciliation-sequence-not-decision-timestamp",
+        "initial": {
+          "next_sequence": 1
+        },
+        "actions": [
+          {
+            "op": "append_reconciliation_records",
+            "records": [
+              {
+                "id": "R1",
+                "decision_time": "12:00:05Z"
+              },
+              {
+                "id": "R2",
+                "decision_time": "11:59:00Z"
+              }
+            ],
+            "authority_order": [
+              "R1",
+              "R2"
+            ]
+          }
+        ],
+        "expect": {
+          "accepted_sequences": [
+            1,
+            2
+          ],
+          "effective_head": "R2",
+          "decision_timestamps_do_not_order": true
+        }
+      },
+      {
+        "id": "retry-rechecks-current-authorization-and-node-lifecycle",
+        "initial": {
+          "retry_eligible": true,
+          "authorization": "revoked",
+          "node_lifecycle": "suspended"
+        },
+        "actions": [
+          {
+            "op": "request_retry"
+          }
+        ],
+        "expect": {
+          "created_attempts": [],
+          "retry": "denied",
+          "reason": "current_authorization_or_node_eligibility"
+        }
+      },
+      {
+        "id": "uncertain-submit-expired-idempotency-window-is-not-auto-retried",
+        "initial": {
+          "submission_outcome": "uncertain",
+          "key_binding_age_hours": 25,
+          "original_key": "K1"
+        },
+        "actions": [
+          {
+            "op": "automatic_resubmit",
+            "key": "K1"
+          }
+        ],
+        "expect": {
+          "automatic_retry": false,
+          "client_action": "explicit_submitter_decision",
+          "new_logical_task_requires_new_key": true
+        }
       }
     ]
   },
@@ -408,6 +478,27 @@
           "effective_reconciliation": "R1",
           "task_state_unchanged": true,
           "event_retained_as_evidence": true
+        },
+        {
+          "case_id": "reconciliation-sequence-not-decision-timestamp",
+          "accepted_sequences": [
+            1,
+            2
+          ],
+          "effective_head": "R2",
+          "decision_timestamps_do_not_order": true
+        },
+        {
+          "case_id": "retry-rechecks-current-authorization-and-node-lifecycle",
+          "created_attempts": [],
+          "retry": "denied",
+          "reason": "current_authorization_or_node_eligibility"
+        },
+        {
+          "case_id": "uncertain-submit-expired-idempotency-window-is-not-auto-retried",
+          "automatic_retry": false,
+          "client_action": "explicit_submitter_decision",
+          "new_logical_task_requires_new_key": true
         }
       ]
     },
