@@ -1,10 +1,10 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.40
+- Version: 0.1.41
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-18
-- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0, Common Error Model v0.1.3
+- Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0, Common Error Model v0.1.4
 - Related: [Core Semantic Test Vectors](core-semantic-test-vectors.md), [Conformance Harness Specification](conformance-harness-specification.md)
 
 ## 1. Purpose
@@ -17,13 +17,13 @@ This matrix is generated from the current specification traceability tables and 
 
 | Measure | Current value |
 |---|---:|
-| Normative requirements | 543 |
-| Requirements with at least one conformance scenario | 543 |
-| Requirements referenced by at least one semantic vector | 543 |
+| Normative requirements | 544 |
+| Requirements with at least one conformance scenario | 544 |
+| Requirements referenced by at least one semantic vector | 544 |
 | Requirements without a current semantic vector | 0 |
 | Semantic vector reference coverage | 100.0% |
-| Specification conformance scenarios | 302 |
-| Human-readable semantic vectors | 367 |
+| Specification conformance scenarios | 303 |
+| Human-readable semantic vectors | 368 |
 
 A requirement marked **Scenario only** has a normative conformance scenario in its owning specification but is not yet referenced by a vector in the current semantic vector package. A **Human-readable vector** is not yet a machine-executable fixture unless it has been materialized in the fixture package format defined by the Conformance Harness Specification.
 
@@ -577,6 +577,8 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | ART-REQ-037 | ART-CONF-010 | ART-V-037 | Human-readable vector |
 | ART-REQ-038 | ART-CONF-010 | ART-V-038 | Human-readable vector |
 | ART-REQ-039 | ART-CONF-012 | ART-V-039 | Human-readable vector |
+
+| ART-REQ-040 | ART-CONF-013 | ART-V-040 | Human-readable vector |
 
 ## 4. Completion criteria
 
