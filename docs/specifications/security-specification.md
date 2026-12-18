@@ -123,4 +123,4 @@ Identifiers MUST be stable within their declared scope and MUST NOT be reassigne
 
 The following remain profile-level or implementation choices unless promoted through a reviewed revision: cryptographic algorithms, credential/token encoding, transport binding, policy language, storage technology, key custody mechanism, audit backend and exact maximum launch-decision validity interval.
 
-This specification MUST remain Draft until explicitly accepted. A deployment MUST NOT claim conformance to the launch-security contract until the required Security and Execution contracts are both implemented and their launch-boundary scenarios pass.
+The project owner accepted Security v0.1.0 as part of the PACN MVP v1 design baseline. This does not establish launch-security implementation conformance: no deployment may claim that conformance until the required Security and Execution contracts are implemented and their launch-boundary scenarios pass.
