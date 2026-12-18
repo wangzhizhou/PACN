@@ -27,12 +27,11 @@
     "profile_scenarios": 13,
     "planned_fixtures": 316,
     "executable_fixtures": 0,
+    "unique_semantic_vectors": 379,
+    "human_readable_vectors": 379,
     "requirements_without_fixture": [],
     "scenarios_without_requirement_mapping": [],
     "unknown_profile_requirement_refs": [],
-    "unique_semantic_vectors": 379,
-    "requirements_with_scenario_and_vector": 544,
-    "human_readable_vectors": 379,
     "specification_scenarios_with_requirement_mapping": 303
   },
   "requirements": [
@@ -81,7 +80,8 @@
         "ART-V-003"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-001"
+        "PACN-MVP-ART-CONF-001",
+        "PACN-MVP-MVP-CONF-007"
       ]
     },
     {
@@ -97,7 +97,8 @@
         "ART-V-004"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-002"
+        "PACN-MVP-ART-CONF-002",
+        "PACN-MVP-MVP-CONF-007"
       ]
     },
     {
@@ -113,7 +114,8 @@
         "ART-V-005"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-002"
+        "PACN-MVP-ART-CONF-002",
+        "PACN-MVP-MVP-CONF-007"
       ]
     },
     {
@@ -353,7 +355,8 @@
         "ART-V-020"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-005"
+        "PACN-MVP-ART-CONF-005",
+        "PACN-MVP-MVP-CONF-007"
       ]
     },
     {
@@ -369,7 +372,8 @@
         "ART-V-021"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-005"
+        "PACN-MVP-ART-CONF-005",
+        "PACN-MVP-MVP-CONF-007"
       ]
     },
     {
@@ -401,7 +405,8 @@
         "ART-V-023"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-002"
+        "PACN-MVP-ART-CONF-002",
+        "PACN-MVP-MVP-CONF-007"
       ]
     },
     {
@@ -417,7 +422,8 @@
         "ART-V-024"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-006"
+        "PACN-MVP-ART-CONF-006",
+        "PACN-MVP-MVP-CONF-008"
       ]
     },
     {
@@ -433,7 +439,9 @@
         "ART-V-025"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-006"
+        "PACN-MVP-ART-CONF-006",
+        "PACN-MVP-MVP-CONF-005",
+        "PACN-MVP-MVP-CONF-008"
       ]
     },
     {
@@ -465,7 +473,8 @@
         "ART-V-027"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-007"
+        "PACN-MVP-ART-CONF-007",
+        "PACN-MVP-MVP-CONF-013"
       ]
     },
     {
@@ -481,7 +490,8 @@
         "ART-V-028"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-007"
+        "PACN-MVP-ART-CONF-007",
+        "PACN-MVP-MVP-CONF-013"
       ]
     },
     {
@@ -497,7 +507,8 @@
         "ART-V-029"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-007"
+        "PACN-MVP-ART-CONF-007",
+        "PACN-MVP-MVP-CONF-013"
       ]
     },
     {
@@ -625,7 +636,8 @@
         "ART-V-037"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-010"
+        "PACN-MVP-ART-CONF-010",
+        "PACN-MVP-MVP-CONF-008"
       ]
     },
     {
@@ -641,7 +653,8 @@
         "ART-V-038"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-010"
+        "PACN-MVP-ART-CONF-010",
+        "PACN-MVP-MVP-CONF-008"
       ]
     },
     {
@@ -673,7 +686,8 @@
         "ART-V-040"
       ],
       "fixture_refs": [
-        "PACN-MVP-ART-CONF-013"
+        "PACN-MVP-ART-CONF-013",
+        "PACN-MVP-MVP-CONF-013"
       ]
     },
     {
@@ -1071,7 +1085,8 @@
         "CAP-V-037"
       ],
       "fixture_refs": [
-        "PACN-MVP-CAP-CONF-009"
+        "PACN-MVP-CAP-CONF-009",
+        "PACN-MVP-MVP-CONF-011"
       ]
     },
     {
@@ -1087,7 +1102,8 @@
         "CAP-V-037"
       ],
       "fixture_refs": [
-        "PACN-MVP-CAP-CONF-009"
+        "PACN-MVP-CAP-CONF-009",
+        "PACN-MVP-MVP-CONF-011"
       ]
     },
     {
@@ -1104,7 +1120,8 @@
         "XSP-V-002"
       ],
       "fixture_refs": [
-        "PACN-MVP-CAP-CONF-009"
+        "PACN-MVP-CAP-CONF-009",
+        "PACN-MVP-MVP-CONF-011"
       ]
     },
     {
@@ -1569,7 +1586,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-CAP-CONF-010",
-        "PACN-MVP-CAP-CONF-023"
+        "PACN-MVP-CAP-CONF-023",
+        "PACN-MVP-MVP-CONF-011"
       ]
     },
     {
@@ -2714,7 +2732,8 @@
         "COMM-V-001"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-001"
+        "PACN-MVP-COMM-CONF-001",
+        "PACN-MVP-MVP-CONF-003"
       ]
     },
     {
@@ -2842,7 +2861,8 @@
         "COMM-V-009"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-005"
+        "PACN-MVP-COMM-CONF-005",
+        "PACN-MVP-MVP-CONF-005"
       ]
     },
     {
@@ -2858,7 +2878,8 @@
         "COMM-V-010"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-004"
+        "PACN-MVP-COMM-CONF-004",
+        "PACN-MVP-MVP-CONF-005"
       ]
     },
     {
@@ -2874,7 +2895,8 @@
         "COMM-V-011"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-007"
+        "PACN-MVP-COMM-CONF-007",
+        "PACN-MVP-MVP-CONF-005"
       ]
     },
     {
@@ -2970,7 +2992,8 @@
         "COMM-V-017"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-008"
+        "PACN-MVP-COMM-CONF-008",
+        "PACN-MVP-MVP-CONF-004"
       ]
     },
     {
@@ -2986,7 +3009,8 @@
         "COMM-V-018"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-008"
+        "PACN-MVP-COMM-CONF-008",
+        "PACN-MVP-MVP-CONF-004"
       ]
     },
     {
@@ -3002,7 +3026,8 @@
         "COMM-V-019"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-008"
+        "PACN-MVP-COMM-CONF-008",
+        "PACN-MVP-MVP-CONF-004"
       ]
     },
     {
@@ -3066,7 +3091,8 @@
         "COMM-V-023"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-010"
+        "PACN-MVP-COMM-CONF-010",
+        "PACN-MVP-MVP-CONF-003"
       ]
     },
     {
@@ -3082,7 +3108,8 @@
         "COMM-V-024"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-010"
+        "PACN-MVP-COMM-CONF-010",
+        "PACN-MVP-MVP-CONF-003"
       ]
     },
     {
@@ -3098,7 +3125,8 @@
         "COMM-V-025"
       ],
       "fixture_refs": [
-        "PACN-MVP-COMM-CONF-010"
+        "PACN-MVP-COMM-CONF-010",
+        "PACN-MVP-MVP-CONF-003"
       ]
     },
     {
@@ -3592,7 +3620,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-EXEC-CONF-001",
-        "PACN-MVP-EXEC-CONF-003"
+        "PACN-MVP-EXEC-CONF-003",
+        "PACN-MVP-MVP-CONF-010"
       ]
     },
     {
@@ -3658,7 +3687,8 @@
         "EXEC-V-005"
       ],
       "fixture_refs": [
-        "PACN-MVP-EXEC-CONF-003"
+        "PACN-MVP-EXEC-CONF-003",
+        "PACN-MVP-MVP-CONF-010"
       ]
     },
     {
@@ -3698,7 +3728,8 @@
         "PACN-MVP-EXEC-CONF-005",
         "PACN-MVP-EXEC-CONF-006",
         "PACN-MVP-EXEC-CONF-007",
-        "PACN-MVP-EXEC-CONF-008"
+        "PACN-MVP-EXEC-CONF-008",
+        "PACN-MVP-MVP-CONF-010"
       ]
     },
     {
@@ -3772,7 +3803,8 @@
         "PACN-MVP-EXEC-CONF-005",
         "PACN-MVP-EXEC-CONF-006",
         "PACN-MVP-EXEC-CONF-007",
-        "PACN-MVP-EXEC-CONF-008"
+        "PACN-MVP-EXEC-CONF-008",
+        "PACN-MVP-MVP-CONF-010"
       ]
     },
     {
@@ -4302,7 +4334,8 @@
       "fixture_refs": [
         "PACN-MVP-NODE-CONF-001",
         "PACN-MVP-NODE-CONF-003",
-        "PACN-MVP-NODE-CONF-033"
+        "PACN-MVP-NODE-CONF-033",
+        "PACN-MVP-MVP-CONF-002"
       ]
     },
     {
@@ -4524,7 +4557,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-NODE-CONF-002",
-        "PACN-MVP-NODE-CONF-023"
+        "PACN-MVP-NODE-CONF-023",
+        "PACN-MVP-MVP-CONF-002"
       ]
     },
     {
@@ -4542,7 +4576,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-NODE-CONF-002",
-        "PACN-MVP-NODE-CONF-007"
+        "PACN-MVP-NODE-CONF-007",
+        "PACN-MVP-MVP-CONF-006"
       ]
     },
     {
@@ -4560,7 +4595,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-NODE-CONF-002",
-        "PACN-MVP-NODE-CONF-007"
+        "PACN-MVP-NODE-CONF-007",
+        "PACN-MVP-MVP-CONF-006"
       ]
     },
     {
@@ -4854,7 +4890,8 @@
         "NODE-V-036"
       ],
       "fixture_refs": [
-        "PACN-MVP-NODE-CONF-009"
+        "PACN-MVP-NODE-CONF-009",
+        "PACN-MVP-MVP-CONF-011"
       ]
     },
     {
@@ -5138,7 +5175,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-NODE-CONF-015",
-        "PACN-MVP-NODE-CONF-034"
+        "PACN-MVP-NODE-CONF-034",
+        "PACN-MVP-MVP-CONF-004"
       ]
     },
     {
@@ -5172,7 +5210,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-NODE-CONF-015",
-        "PACN-MVP-NODE-CONF-034"
+        "PACN-MVP-NODE-CONF-034",
+        "PACN-MVP-MVP-CONF-004"
       ]
     },
     {
@@ -5576,7 +5615,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-NODE-CONF-022",
-        "PACN-MVP-NODE-CONF-023"
+        "PACN-MVP-NODE-CONF-023",
+        "PACN-MVP-MVP-CONF-001"
       ]
     },
     {
@@ -5594,7 +5634,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-NODE-CONF-022",
-        "PACN-MVP-NODE-CONF-023"
+        "PACN-MVP-NODE-CONF-023",
+        "PACN-MVP-MVP-CONF-001"
       ]
     },
     {
@@ -5991,7 +6032,8 @@
         "PACN-MVP-NODE-CONF-055",
         "PACN-MVP-NODE-CONF-056",
         "PACN-MVP-NODE-CONF-057",
-        "PACN-MVP-NODE-CONF-058"
+        "PACN-MVP-NODE-CONF-058",
+        "PACN-MVP-MVP-CONF-011"
       ]
     },
     {
@@ -6293,7 +6335,8 @@
         "SCHED-V-013"
       ],
       "fixture_refs": [
-        "PACN-MVP-SCHED-CONF-006"
+        "PACN-MVP-SCHED-CONF-006",
+        "PACN-MVP-MVP-CONF-009"
       ]
     },
     {
@@ -6309,7 +6352,8 @@
         "SCHED-V-014"
       ],
       "fixture_refs": [
-        "PACN-MVP-SCHED-CONF-007"
+        "PACN-MVP-SCHED-CONF-007",
+        "PACN-MVP-MVP-CONF-009"
       ]
     },
     {
@@ -6325,7 +6369,8 @@
         "SCHED-V-015"
       ],
       "fixture_refs": [
-        "PACN-MVP-SCHED-CONF-007"
+        "PACN-MVP-SCHED-CONF-007",
+        "PACN-MVP-MVP-CONF-009"
       ]
     },
     {
@@ -6341,7 +6386,8 @@
         "SCHED-V-016"
       ],
       "fixture_refs": [
-        "PACN-MVP-SCHED-CONF-008"
+        "PACN-MVP-SCHED-CONF-008",
+        "PACN-MVP-MVP-CONF-009"
       ]
     },
     {
@@ -6357,7 +6403,8 @@
         "SCHED-V-017"
       ],
       "fixture_refs": [
-        "PACN-MVP-SCHED-CONF-008"
+        "PACN-MVP-SCHED-CONF-008",
+        "PACN-MVP-MVP-CONF-009"
       ]
     },
     {
@@ -6373,7 +6420,8 @@
         "SCHED-V-018"
       ],
       "fixture_refs": [
-        "PACN-MVP-SCHED-CONF-009"
+        "PACN-MVP-SCHED-CONF-009",
+        "PACN-MVP-MVP-CONF-009"
       ]
     },
     {
@@ -6389,7 +6437,8 @@
         "SCHED-V-019"
       ],
       "fixture_refs": [
-        "PACN-MVP-SCHED-CONF-008"
+        "PACN-MVP-SCHED-CONF-008",
+        "PACN-MVP-MVP-CONF-009"
       ]
     },
     {
@@ -6567,7 +6616,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-SEC-CONF-001",
-        "PACN-MVP-SEC-CONF-002"
+        "PACN-MVP-SEC-CONF-002",
+        "PACN-MVP-MVP-CONF-002"
       ]
     },
     {
@@ -6585,7 +6635,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-SEC-CONF-001",
-        "PACN-MVP-SEC-CONF-003"
+        "PACN-MVP-SEC-CONF-003",
+        "PACN-MVP-MVP-CONF-002"
       ]
     },
     {
@@ -6603,7 +6654,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-SEC-CONF-002",
-        "PACN-MVP-SEC-CONF-009"
+        "PACN-MVP-SEC-CONF-009",
+        "PACN-MVP-MVP-CONF-001"
       ]
     },
     {
@@ -6621,7 +6673,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-SEC-CONF-001",
-        "PACN-MVP-SEC-CONF-012"
+        "PACN-MVP-SEC-CONF-012",
+        "PACN-MVP-MVP-CONF-001"
       ]
     },
     {
@@ -6671,7 +6724,8 @@
         "SEC-V-007"
       ],
       "fixture_refs": [
-        "PACN-MVP-SEC-CONF-003"
+        "PACN-MVP-SEC-CONF-003",
+        "PACN-MVP-MVP-CONF-006"
       ]
     },
     {
@@ -6949,7 +7003,8 @@
         "SEC-V-022"
       ],
       "fixture_refs": [
-        "PACN-MVP-SEC-CONF-011"
+        "PACN-MVP-SEC-CONF-011",
+        "PACN-MVP-MVP-CONF-012"
       ]
     },
     {
@@ -6965,7 +7020,8 @@
         "SEC-V-023"
       ],
       "fixture_refs": [
-        "PACN-MVP-SEC-CONF-011"
+        "PACN-MVP-SEC-CONF-011",
+        "PACN-MVP-MVP-CONF-012"
       ]
     },
     {
@@ -6981,7 +7037,8 @@
         "SEC-V-024"
       ],
       "fixture_refs": [
-        "PACN-MVP-SEC-CONF-011"
+        "PACN-MVP-SEC-CONF-011",
+        "PACN-MVP-MVP-CONF-012"
       ]
     },
     {
@@ -8221,7 +8278,8 @@
         "TASK-V-041"
       ],
       "fixture_refs": [
-        "PACN-MVP-TASK-CONF-016"
+        "PACN-MVP-TASK-CONF-016",
+        "PACN-MVP-MVP-CONF-005"
       ]
     },
     {
@@ -8608,7 +8666,8 @@
         "PACN-MVP-TASK-CONF-024",
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-082",
-        "PACN-MVP-TASK-CONF-110"
+        "PACN-MVP-TASK-CONF-110",
+        "PACN-MVP-MVP-CONF-013"
       ]
     },
     {
@@ -8835,7 +8894,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-TASK-CONF-005",
-        "PACN-MVP-TASK-CONF-032"
+        "PACN-MVP-TASK-CONF-032",
+        "PACN-MVP-MVP-CONF-010"
       ]
     },
     {
@@ -8853,7 +8913,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-TASK-CONF-005",
-        "PACN-MVP-TASK-CONF-032"
+        "PACN-MVP-TASK-CONF-032",
+        "PACN-MVP-MVP-CONF-010"
       ]
     },
     {
@@ -8887,7 +8948,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-TASK-CONF-005",
-        "PACN-MVP-TASK-CONF-032"
+        "PACN-MVP-TASK-CONF-032",
+        "PACN-MVP-MVP-CONF-010"
       ]
     },
     {
@@ -8955,7 +9017,8 @@
       ],
       "fixture_refs": [
         "PACN-MVP-TASK-CONF-004",
-        "PACN-MVP-TASK-CONF-033"
+        "PACN-MVP-TASK-CONF-033",
+        "PACN-MVP-MVP-CONF-004"
       ]
     },
     {
@@ -9153,7 +9216,8 @@
         "PACN-MVP-TASK-CONF-044",
         "PACN-MVP-TASK-CONF-045",
         "PACN-MVP-TASK-CONF-046",
-        "PACN-MVP-TASK-CONF-047"
+        "PACN-MVP-TASK-CONF-047",
+        "PACN-MVP-MVP-CONF-013"
       ]
     },
     {
@@ -9177,7 +9241,8 @@
         "PACN-MVP-TASK-CONF-045",
         "PACN-MVP-TASK-CONF-046",
         "PACN-MVP-TASK-CONF-047",
-        "PACN-MVP-TASK-CONF-042"
+        "PACN-MVP-TASK-CONF-042",
+        "PACN-MVP-MVP-CONF-005"
       ]
     },
     {
@@ -17627,10 +17692,19 @@
       "scenario_id": "MVP-CONF-001",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "mTLS principal and Node identity binding",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "SEC-REQ-003",
+        "SEC-REQ-004",
+        "NODE-REQ-083",
+        "NODE-REQ-084"
+      ],
+      "semantic_vector_refs": [
+        "NODE-V-049",
+        "SEC-V-003",
+        "SEC-V-004"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-001.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17639,10 +17713,20 @@
       "scenario_id": "MVP-CONF-002",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Single-use bootstrap enrollment",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "NODE-REQ-010",
+        "NODE-REQ-023",
+        "SEC-REQ-001",
+        "SEC-REQ-002"
+      ],
+      "semantic_vector_refs": [
+        "NODE-V-003",
+        "NODE-V-029",
+        "SEC-V-001",
+        "SEC-V-002"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-002.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17651,10 +17735,20 @@
       "scenario_id": "MVP-CONF-003",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "JSON envelope and message bounds",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "COMM-REQ-001",
+        "COMM-REQ-023",
+        "COMM-REQ-024",
+        "COMM-REQ-025"
+      ],
+      "semantic_vector_refs": [
+        "COMM-V-001",
+        "COMM-V-023",
+        "COMM-V-024",
+        "COMM-V-025"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-003.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17663,10 +17757,23 @@
       "scenario_id": "MVP-CONF-004",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Exact profile negotiation",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "COMM-REQ-017",
+        "COMM-REQ-018",
+        "COMM-REQ-019",
+        "NODE-REQ-058",
+        "NODE-REQ-060",
+        "TASK-REQ-094"
+      ],
+      "semantic_vector_refs": [
+        "COMM-V-017",
+        "COMM-V-018",
+        "COMM-V-019",
+        "NODE-V-042",
+        "TASK-V-047"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-004.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17675,10 +17782,24 @@
       "scenario_id": "MVP-CONF-005",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Duplicate request and Operation Key",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "COMM-REQ-009",
+        "COMM-REQ-010",
+        "COMM-REQ-011",
+        "TASK-REQ-056",
+        "TASK-REQ-105",
+        "ART-REQ-025"
+      ],
+      "semantic_vector_refs": [
+        "ART-V-025",
+        "COMM-V-009",
+        "COMM-V-010",
+        "COMM-V-011",
+        "TASK-V-036",
+        "TASK-V-041"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-005.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17687,10 +17808,17 @@
       "scenario_id": "MVP-CONF-006",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Credential revocation and authority outage",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "SEC-REQ-007",
+        "NODE-REQ-024",
+        "NODE-REQ-025"
+      ],
+      "semantic_vector_refs": [
+        "NODE-V-029",
+        "SEC-V-007"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-006.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17699,10 +17827,24 @@
       "scenario_id": "MVP-CONF-007",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Artifact digest and size boundary",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "ART-REQ-003",
+        "ART-REQ-004",
+        "ART-REQ-005",
+        "ART-REQ-020",
+        "ART-REQ-021",
+        "ART-REQ-023"
+      ],
+      "semantic_vector_refs": [
+        "ART-V-003",
+        "ART-V-004",
+        "ART-V-005",
+        "ART-V-020",
+        "ART-V-021",
+        "ART-V-023"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-007.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17711,10 +17853,20 @@
       "scenario_id": "MVP-CONF-008",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Interrupted Artifact transfer",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "ART-REQ-024",
+        "ART-REQ-025",
+        "ART-REQ-037",
+        "ART-REQ-038"
+      ],
+      "semantic_vector_refs": [
+        "ART-V-024",
+        "ART-V-025",
+        "ART-V-037",
+        "ART-V-038"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-008.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17723,10 +17875,26 @@
       "scenario_id": "MVP-CONF-009",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "FIFO scheduling and deterministic candidate choice",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "SCHED-REQ-013",
+        "SCHED-REQ-014",
+        "SCHED-REQ-015",
+        "SCHED-REQ-016",
+        "SCHED-REQ-017",
+        "SCHED-REQ-018",
+        "SCHED-REQ-019"
+      ],
+      "semantic_vector_refs": [
+        "SCHED-V-013",
+        "SCHED-V-014",
+        "SCHED-V-015",
+        "SCHED-V-016",
+        "SCHED-V-017",
+        "SCHED-V-018",
+        "SCHED-V-019"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-009.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17735,10 +17903,24 @@
       "scenario_id": "MVP-CONF-010",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Executor allowlist and isolation",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "EXEC-REQ-001",
+        "EXEC-REQ-005",
+        "EXEC-REQ-007",
+        "EXEC-REQ-011",
+        "TASK-REQ-087",
+        "TASK-REQ-088",
+        "TASK-REQ-090"
+      ],
+      "semantic_vector_refs": [
+        "EXEC-V-001",
+        "EXEC-V-005",
+        "EXEC-V-007",
+        "EXEC-V-011",
+        "TASK-V-046"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-010.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17747,10 +17929,25 @@
       "scenario_id": "MVP-CONF-011",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Capability and status freshness",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "CAP-REQ-024",
+        "CAP-REQ-025",
+        "CAP-REQ-026",
+        "CAP-REQ-049",
+        "NODE-REQ-042",
+        "NODE-REQ-103"
+      ],
+      "semantic_vector_refs": [
+        "CAP-V-037",
+        "CAP-V-041",
+        "NODE-V-014",
+        "NODE-V-036",
+        "NODE-V-057",
+        "XSP-V-002",
+        "XSP-V-003"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-011.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17759,10 +17956,18 @@
       "scenario_id": "MVP-CONF-012",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Security audit retention",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "SEC-REQ-022",
+        "SEC-REQ-023",
+        "SEC-REQ-024"
+      ],
+      "semantic_vector_refs": [
+        "SEC-V-022",
+        "SEC-V-023",
+        "SEC-V-024"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-012.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     },
@@ -17771,10 +17976,25 @@
       "scenario_id": "MVP-CONF-013",
       "specification": "docs/specifications/mvp-protocol-profile.md",
       "title": "Artifact preflight and authoritative result",
-      "requirement_refs": [],
-      "semantic_vector_refs": [],
+      "requirement_refs": [
+        "ART-REQ-027",
+        "ART-REQ-028",
+        "ART-REQ-029",
+        "ART-REQ-040",
+        "TASK-REQ-074",
+        "TASK-REQ-104"
+      ],
+      "semantic_vector_refs": [
+        "ART-V-027",
+        "ART-V-028",
+        "ART-V-029",
+        "ART-V-040",
+        "TASK-V-039",
+        "TASK-V-078",
+        "XSP-V-001"
+      ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-013.json",
-      "classification": "optional",
+      "classification": "required",
       "status": "planned",
       "executable": false
     }
