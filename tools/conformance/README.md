@@ -10,7 +10,7 @@ python -m pacn_conformance.runner validate path/to/package
 python -m pacn_conformance.runner run path/to/package --adapter ./adapter --output report.json
 ```
 
-The JSON Lines adapter is a separate process. It must implement describe, reset, run_vector and shutdown; responses echo request_id and contain exactly one of result or error. Standard output is reserved for protocol responses; diagnostics go to stderr.
+The JSON Lines adapter is a separate process. It must implement describe, reset, run_vector and shutdown; responses echo request_id and contain exactly one of result or error. Standard output is reserved for protocol responses; diagnostics go to stderr. See [Implementation Adapter integration contract](ADAPTER-INTEGRATION-CONTRACT.md) for the implementation-facing boundary, fixture mapping, isolation, clock, concurrency and evidence requirements.
 
 The runner pins exact profile/contract versions, checks fixture IDs and requirement/scenario traceability, rejects path traversal and missing deterministic UTC decision times, calculates a canonical SHA-256 package digest, and records pass/fail/unsupported/error. It never infers execution from a missing result. Missing requirement coverage or execution errors yield incomplete; failed or unsupported mandatory fixtures yield non_conformant.
 
