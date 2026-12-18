@@ -321,6 +321,25 @@
             }
           ]
         }
+      },
+      {
+        "id": "start-deadline-uses-observed-executor-start-not-launch-decision",
+        "initial": {
+          "deadline_kind": "start",
+          "deadline": "12:00:00.000Z",
+          "launch_gate_decision_time": "11:59:59.999Z"
+        },
+        "actions": [
+          {
+            "op": "observe_executor_start",
+            "process_start_time": "12:00:00.000Z"
+          }
+        ],
+        "expect": {
+          "deadline_status": "missed",
+          "executor_started": true,
+          "task_not_expired": true
+        }
       }
     ]
   },
