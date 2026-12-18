@@ -17879,7 +17879,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-036",
@@ -17891,7 +17891,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17927,7 +17929,7 @@
         "PACN-MVP-TASK-CONF-007",
         "PACN-MVP-TASK-CONF-035"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-036",
@@ -17939,7 +17941,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17979,7 +17983,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18021,7 +18027,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18061,7 +18069,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18101,7 +18111,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19476,7 +19488,7 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19515,7 +19527,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19553,7 +19567,7 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19565,7 +19579,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19593,7 +19609,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-041",
@@ -19605,7 +19621,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19634,7 +19652,7 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-MVP-CONF-005"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-041",
@@ -19646,7 +19664,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19674,7 +19694,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-041",
@@ -19686,7 +19706,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19714,7 +19736,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-041",
@@ -19726,7 +19748,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19756,7 +19780,7 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-TASK-CONF-062"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-008",
@@ -19773,7 +19797,9 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19803,7 +19829,7 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-TASK-CONF-062"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-042",
@@ -19815,7 +19841,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19843,7 +19871,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-042",
@@ -19855,7 +19883,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19885,7 +19915,7 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-TASK-CONF-034"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-042",
@@ -19897,7 +19927,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19927,7 +19959,7 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-TASK-CONF-062"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-042",
@@ -19939,7 +19971,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19967,7 +20001,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-042",
@@ -19979,7 +20013,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20267,7 +20303,7 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-044",
@@ -20279,7 +20315,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task query projection exposing deadline kind, resolved instant, authoritative reference event, deadline status, execution outcome, accepted no-start/stop evidence, and Task-authority order for cancellation/assignment races."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20317,7 +20355,7 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-044",
@@ -20329,7 +20367,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task query projection exposing deadline kind, resolved instant, authoritative reference event, deadline status, execution outcome, accepted no-start/stop evidence, and Task-authority order for cancellation/assignment races."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20367,7 +20407,7 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-044",
@@ -20379,7 +20419,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task query projection exposing deadline kind, resolved instant, authoritative reference event, deadline status, execution outcome, accepted no-start/stop evidence, and Task-authority order for cancellation/assignment races."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20459,7 +20501,7 @@
         "PACN-MVP-TASK-CONF-110",
         "PACN-MVP-MVP-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -20480,7 +20522,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Artifact authority publication record plus Task-authority result-acceptance response and Task query projection; assert Artifact publication state separately from whether its exact Task/Attempt/claim-bound reference was accepted as a required output."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20551,7 +20595,7 @@
         "PACN-MVP-TASK-CONF-031",
         "PACN-MVP-TASK-CONF-110"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -20572,7 +20616,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Artifact authority publication record plus Task-authority result-acceptance response and Task query projection; assert Artifact publication state separately from whether its exact Task/Attempt/claim-bound reference was accepted as a required output."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20603,7 +20649,7 @@
         "PACN-MVP-TASK-CONF-030",
         "PACN-MVP-TASK-CONF-110"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -20624,7 +20670,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Artifact authority publication record plus Task-authority result-acceptance response and Task query projection; assert Artifact publication state separately from whether its exact Task/Attempt/claim-bound reference was accepted as a required output."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20652,7 +20700,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-022"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -20664,7 +20712,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Artifact authority publication record plus Task-authority result-acceptance response and Task query projection; assert Artifact publication state separately from whether its exact Task/Attempt/claim-bound reference was accepted as a required output."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20676,7 +20726,15 @@
         "traceability"
       ],
       "n_a_justifications": {},
-      "blocker_major_findings": [],
+      "blocker_major_findings": [
+        {
+          "finding_id": "TASK-L2-MAJOR-002",
+          "severity": "major",
+          "status": "open",
+          "summary": "This requirement participates in a cross-authority boundary whose final observable contract must be pinned in Profile 0.1.1 and its fixtures before closure.",
+          "closure_condition": "Define the exact authority ordering and observable protocol result in the versioned Profile/contract, then execute a negative and boundary fixture against the formal protocol surface."
+        }
+      ],
       "approved_by_owner": false
     },
     {
@@ -20697,7 +20755,7 @@
         "PACN-MVP-TASK-CONF-021",
         "PACN-MVP-TASK-CONF-109"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -20718,7 +20776,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Artifact authority publication record plus Task-authority result-acceptance response and Task query projection; assert Artifact publication state separately from whether its exact Task/Attempt/claim-bound reference was accepted as a required output."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21680,7 +21740,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-043"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-001",
@@ -21739,7 +21799,9 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Authoritative Attempt state projection for the exact AttemptRef; transition response includes accepted/rejected outcome and stable error category for invalid transitions."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21840,7 +21902,7 @@
         "PACN-MVP-TASK-CONF-036",
         "PACN-MVP-TASK-CONF-070"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-022",
@@ -21880,7 +21942,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21916,7 +21980,7 @@
         "PACN-MVP-TASK-CONF-047",
         "PACN-MVP-MVP-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -21937,7 +22001,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task status/result query projection after each ordered event, including per-Attempt states, effective reconciliation head, aggregate Task state, and whether terminalization is blocked."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21974,7 +22040,7 @@
         "PACN-MVP-TASK-CONF-042",
         "PACN-MVP-MVP-CONF-005"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-036",
@@ -21986,7 +22052,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22089,7 +22157,7 @@
         "PACN-MVP-TASK-CONF-046",
         "PACN-MVP-TASK-CONF-047"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-019",
@@ -22106,7 +22174,9 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task status/result query projection after each ordered event, including per-Attempt states, effective reconciliation head, aggregate Task state, and whether terminalization is blocked."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22141,7 +22211,7 @@
         "PACN-MVP-TASK-CONF-046",
         "PACN-MVP-TASK-CONF-047"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-048",
@@ -22162,7 +22232,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Artifact authority publication record plus Task-authority result-acceptance response and Task query projection; assert Artifact publication state separately from whether its exact Task/Attempt/claim-bound reference was accepted as a required output."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22274,7 +22346,7 @@
         "PACN-MVP-TASK-CONF-053",
         "PACN-MVP-TASK-CONF-054"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-036",
@@ -22286,7 +22358,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22332,7 +22406,7 @@
         "PACN-MVP-TASK-CONF-070",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -22353,7 +22427,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22494,7 +22570,7 @@
         "PACN-MVP-MVP-CONF-015",
         "PACN-MVP-MVP-CONF-017"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-009",
@@ -22525,7 +22601,9 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task class definition read-back plus Task/Attempt query projection showing declared max concurrency and deterministic aggregate result for every supplied outcome combination."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22557,7 +22635,7 @@
         "PACN-MVP-TASK-CONF-056",
         "PACN-MVP-TASK-CONF-057"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-010",
@@ -22574,7 +22652,9 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task class definition read-back plus Task/Attempt query projection showing declared max concurrency and deterministic aggregate result for every supplied outcome combination."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22615,7 +22695,7 @@
         "PACN-MVP-TASK-CONF-097",
         "PACN-MVP-TASK-CONF-062"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-011",
@@ -22664,7 +22744,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task status/result query projection after each ordered event, including per-Attempt states, effective reconciliation head, aggregate Task state, and whether terminalization is blocked."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22700,7 +22782,7 @@
         "PACN-MVP-TASK-CONF-062",
         "PACN-MVP-MVP-CONF-017"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-018",
@@ -22731,7 +22813,9 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task status/result query projection after each ordered event, including per-Attempt states, effective reconciliation head, aggregate Task state, and whether terminalization is blocked."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22743,7 +22827,15 @@
         "traceability"
       ],
       "n_a_justifications": {},
-      "blocker_major_findings": [],
+      "blocker_major_findings": [
+        {
+          "finding_id": "TASK-L2-MAJOR-003",
+          "severity": "major",
+          "status": "open",
+          "summary": "This requirement participates in a cross-authority boundary whose final observable contract must be pinned in Profile 0.1.1 and its fixtures before closure.",
+          "closure_condition": "Define the exact authority ordering and observable protocol result in the versioned Profile/contract, then execute a negative and boundary fixture against the formal protocol surface."
+        }
+      ],
       "approved_by_owner": false
     },
     {
@@ -22767,7 +22859,7 @@
         "PACN-MVP-TASK-CONF-061",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-012",
@@ -22798,7 +22890,9 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22846,7 +22940,7 @@
         "PACN-MVP-TASK-CONF-092",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-014",
@@ -22913,7 +23007,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22951,7 +23047,7 @@
         "PACN-MVP-TASK-CONF-096",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-049",
@@ -22972,7 +23068,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23019,7 +23117,7 @@
         "PACN-MVP-TASK-CONF-092",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-049",
@@ -23067,7 +23165,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23102,7 +23202,7 @@
         "PACN-MVP-TASK-CONF-061",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-049",
@@ -23114,7 +23214,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23156,7 +23258,7 @@
         "PACN-MVP-TASK-CONF-097",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -23213,7 +23315,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task status/result query projection after each ordered event, including per-Attempt states, effective reconciliation head, aggregate Task state, and whether terminalization is blocked."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23250,7 +23354,7 @@
         "PACN-MVP-TASK-CONF-068",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-021",
@@ -23290,7 +23394,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23375,7 +23481,7 @@
         "PACN-MVP-MVP-CONF-016",
         "PACN-MVP-MVP-CONF-017"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-043",
@@ -23405,7 +23511,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23494,7 +23602,7 @@
         "PACN-MVP-MVP-CONF-016",
         "PACN-MVP-MVP-CONF-017"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-050",
@@ -23515,7 +23623,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23543,7 +23653,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-069"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-050",
@@ -23555,7 +23665,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24115,7 +24227,7 @@
         "PACN-MVP-TASK-CONF-085",
         "PACN-MVP-TASK-CONF-088"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-051",
@@ -24145,7 +24257,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24180,7 +24294,7 @@
         "PACN-MVP-TASK-CONF-086",
         "PACN-MVP-TASK-CONF-087"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-051",
@@ -24219,7 +24333,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24253,7 +24369,7 @@
         "PACN-MVP-TASK-CONF-085",
         "PACN-MVP-TASK-CONF-088"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-052",
@@ -24283,7 +24399,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24313,7 +24431,7 @@
         "PACN-MVP-TASK-CONF-085",
         "PACN-MVP-TASK-CONF-088"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-054",
@@ -24325,7 +24443,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24353,7 +24473,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-086"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-055",
@@ -24365,7 +24485,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24393,7 +24515,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-087"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-056",
@@ -24405,7 +24527,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24435,7 +24559,7 @@
         "PACN-MVP-TASK-CONF-058",
         "PACN-MVP-TASK-CONF-089"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-057",
@@ -24447,7 +24571,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24479,7 +24605,7 @@
         "PACN-MVP-TASK-CONF-061",
         "PACN-MVP-TASK-CONF-090"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-058",
@@ -24491,7 +24617,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24521,7 +24649,7 @@
         "PACN-MVP-TASK-CONF-060",
         "PACN-MVP-TASK-CONF-091"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-059",
@@ -24533,7 +24661,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24568,7 +24698,7 @@
         "PACN-MVP-TASK-CONF-037",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-060",
@@ -24580,7 +24710,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task-authority reconciliation response and append-only reconciliation history exposing record_id, accepted sequence, outcome, side-effect certainty, evidence references, supersedes reference, and effective head; duplicate/conflict responses must be externally distinguishable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24610,7 +24742,7 @@
         "PACN-MVP-TASK-CONF-055",
         "PACN-MVP-TASK-CONF-093"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-061",
@@ -24622,7 +24754,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task status/result query projection after each ordered event, including per-Attempt states, effective reconciliation head, aggregate Task state, and whether terminalization is blocked."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24674,7 +24808,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24730,7 +24866,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24742,7 +24880,15 @@
         "traceability"
       ],
       "n_a_justifications": {},
-      "blocker_major_findings": [],
+      "blocker_major_findings": [
+        {
+          "finding_id": "TASK-L2-MAJOR-004",
+          "severity": "major",
+          "status": "open",
+          "summary": "This requirement participates in a cross-authority boundary whose final observable contract must be pinned in Profile 0.1.1 and its fixtures before closure.",
+          "closure_condition": "Define the exact authority ordering and observable protocol result in the versioned Profile/contract, then execute a negative and boundary fixture against the formal protocol surface."
+        }
+      ],
       "approved_by_owner": false
     },
     {
@@ -24759,7 +24905,7 @@
         "PACN-MVP-TASK-CONF-100",
         "PACN-MVP-MVP-CONF-015"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-068",
@@ -24771,7 +24917,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24800,7 +24948,7 @@
         "PACN-MVP-TASK-CONF-101",
         "PACN-MVP-MVP-CONF-015"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-069",
@@ -24812,7 +24960,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Claim Authority issue/renew/revoke response and claim read-back exposing ClaimRef, generation, start, expiry, revocation/supersession state, and authority ordering identity; launch-gate outcome at before/equal/after expiry is externally observable."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24841,7 +24991,7 @@
         "PACN-MVP-TASK-CONF-102",
         "PACN-MVP-MVP-CONF-015"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-070",
@@ -24853,7 +25003,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24886,7 +25038,7 @@
         "PACN-MVP-TASK-CONF-103",
         "PACN-MVP-MVP-CONF-015"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-071",
@@ -24898,7 +25050,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24926,7 +25080,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-104"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-072",
@@ -24938,7 +25092,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task query projection exposing deadline kind, resolved instant, authoritative reference event, deadline status, execution outcome, accepted no-start/stop evidence, and Task-authority order for cancellation/assignment races."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24966,7 +25122,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-105"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-073",
@@ -24978,7 +25134,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task query projection exposing deadline kind, resolved instant, authoritative reference event, deadline status, execution outcome, accepted no-start/stop evidence, and Task-authority order for cancellation/assignment races."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25008,7 +25166,7 @@
         "PACN-MVP-TASK-CONF-026",
         "PACN-MVP-TASK-CONF-106"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-074",
@@ -25020,7 +25178,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task query projection exposing deadline kind, resolved instant, authoritative reference event, deadline status, execution outcome, accepted no-start/stop evidence, and Task-authority order for cancellation/assignment races."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25052,7 +25212,7 @@
         "PACN-MVP-TASK-CONF-064",
         "PACN-MVP-TASK-CONF-107"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-075",
@@ -25064,7 +25224,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task query projection exposing deadline kind, resolved instant, authoritative reference event, deadline status, execution outcome, accepted no-start/stop evidence, and Task-authority order for cancellation/assignment races."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25094,7 +25256,7 @@
         "PACN-MVP-TASK-CONF-023",
         "PACN-MVP-TASK-CONF-108"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-076",
@@ -25106,7 +25268,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task query projection exposing deadline kind, resolved instant, authoritative reference event, deadline status, execution outcome, accepted no-start/stop evidence, and Task-authority order for cancellation/assignment races."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25136,7 +25300,7 @@
         "PACN-MVP-TASK-CONF-111",
         "PACN-MVP-TASK-CONF-040"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-079",
@@ -25148,7 +25312,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "LaunchGate decision and correlated launch/process record exposing exact principal/task/attempt/worker/definition/scope binding, policy/version, validity, revocation order, single-use consumption, Node lifecycle revision, failed preconditions, and whether Executor initiation was observed."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25178,7 +25344,7 @@
         "PACN-MVP-TASK-CONF-112",
         "PACN-MVP-TASK-CONF-114"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-080",
@@ -25190,7 +25356,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "LaunchGate decision and correlated launch/process record exposing exact principal/task/attempt/worker/definition/scope binding, policy/version, validity, revocation order, single-use consumption, Node lifecycle revision, failed preconditions, and whether Executor initiation was observed."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25220,7 +25388,7 @@
         "PACN-MVP-TASK-CONF-112",
         "PACN-MVP-TASK-CONF-113"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-081",
@@ -25232,7 +25400,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "LaunchGate decision and correlated launch/process record exposing exact principal/task/attempt/worker/definition/scope binding, policy/version, validity, revocation order, single-use consumption, Node lifecycle revision, failed preconditions, and whether Executor initiation was observed."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25260,7 +25430,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-116"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-082",
@@ -25272,7 +25442,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "LaunchGate decision and correlated launch/process record exposing exact principal/task/attempt/worker/definition/scope binding, policy/version, validity, revocation order, single-use consumption, Node lifecycle revision, failed preconditions, and whether Executor initiation was observed."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25302,7 +25474,7 @@
         "PACN-MVP-TASK-CONF-115",
         "PACN-MVP-TASK-CONF-040"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-083",
@@ -25314,7 +25486,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "LaunchGate decision and correlated launch/process record exposing exact principal/task/attempt/worker/definition/scope binding, policy/version, validity, revocation order, single-use consumption, Node lifecycle revision, failed preconditions, and whether Executor initiation was observed."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -25326,7 +25500,15 @@
         "traceability"
       ],
       "n_a_justifications": {},
-      "blocker_major_findings": [],
+      "blocker_major_findings": [
+        {
+          "finding_id": "TASK-L2-MAJOR-001",
+          "severity": "major",
+          "status": "open",
+          "summary": "Cross-authority Node lifecycle change between Security decision snapshot and Executor initiation lacks an explicit ordering/freshness fence.",
+          "closure_condition": "Define the exact authority ordering and observable protocol result in the versioned Profile/contract, then execute a negative and boundary fixture against the formal protocol surface."
+        }
+      ],
       "approved_by_owner": false
     },
     {
@@ -25342,7 +25524,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-117"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-084",
@@ -25354,7 +25536,9 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "LaunchGate decision and correlated launch/process record exposing exact principal/task/attempt/worker/definition/scope binding, policy/version, validity, revocation order, single-use consumption, Node lifecycle revision, failed preconditions, and whether Executor initiation was observed."
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
