@@ -28,13 +28,13 @@
     "mandatory_with_scenario": 536,
     "mandatory_with_semantic_vector": 536,
     "mandatory_with_planned_fixture_reference": 536,
-    "authored_machine_fixtures": 4,
+    "authored_machine_fixtures": 9,
     "planned_fixture_refs": 320,
     "planned_fixtures_not_yet_authored": 316,
-    "mandatory_requirements_in_authored_fixtures": 32,
+    "mandatory_requirements_in_authored_fixtures": 99,
     "mandatory_requirements_with_executed_passing_evidence": 0,
-    "mandatory_requirements_authored_but_not_executed": 27,
-    "mandatory_requirements_planned_only": 504,
+    "mandatory_requirements_authored_but_not_executed": 94,
+    "mandatory_requirements_planned_only": 437,
     "fixture_execution": {
       "harness_semantic_pass": [
         "PACN-MVP-MVP-CONF-004"
@@ -54,7 +54,9 @@
       "source_pacn_commit": "0f8bee1ab17f47143dbddb62bc92f35e90875902",
       "ci_run": "https://github.com/wangzhizhou/PACN-Reference-Runtime/actions/runs/50347892975",
       "ci_conclusion": "success",
-      "overall_profile_result": "incomplete"
+      "overall_profile_result": "incomplete",
+      "task_l2_review_fixture_package": "fixtures/task-l2-review/package.json",
+      "task_l2_review_commit": "41a79d790795cce47840ba2bbb90f11fdb1f6c2b"
     },
     "mandatory_requirements_with_harness_semantic_pass": 5,
     "mandatory_requirements_with_normative_protocol_surface_evidence": 0
@@ -9549,10 +9551,12 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -9578,10 +9582,12 @@
         "PACN-MVP-TASK-CONF-007",
         "PACN-MVP-TASK-CONF-035"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -9599,10 +9605,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-002"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -9622,10 +9630,12 @@
         "PACN-MVP-TASK-CONF-002",
         "PACN-MVP-TASK-CONF-042"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -9664,10 +9674,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-002"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -9726,10 +9738,12 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -9757,10 +9771,12 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -9883,10 +9899,12 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -9914,10 +9932,12 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10333,10 +10353,12 @@
         "PACN-MVP-TASK-CONF-019",
         "PACN-MVP-TASK-CONF-040"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10492,10 +10514,12 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10554,10 +10578,12 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10575,10 +10601,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10598,7 +10626,8 @@
         "PACN-MVP-MVP-CONF-005"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-005"
+        "PACN-MVP-MVP-CONF-005",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -10641,10 +10670,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10664,10 +10695,12 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-TASK-CONF-062"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10687,10 +10720,12 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-TASK-CONF-062"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10708,10 +10743,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10731,10 +10768,13 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-TASK-CONF-034"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10754,10 +10794,12 @@
         "PACN-MVP-TASK-CONF-016",
         "PACN-MVP-TASK-CONF-062"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10775,10 +10817,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10961,10 +11005,12 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -10992,10 +11038,12 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11023,10 +11071,12 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11077,10 +11127,12 @@
         "PACN-MVP-TASK-CONF-110",
         "PACN-MVP-MVP-CONF-013"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11122,10 +11174,12 @@
         "PACN-MVP-TASK-CONF-031",
         "PACN-MVP-TASK-CONF-110"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11146,10 +11200,12 @@
         "PACN-MVP-TASK-CONF-030",
         "PACN-MVP-TASK-CONF-110"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11167,10 +11223,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-022"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11193,10 +11251,12 @@
         "PACN-MVP-TASK-CONF-021",
         "PACN-MVP-TASK-CONF-109"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11346,10 +11406,12 @@
         "PACN-MVP-TASK-CONF-005",
         "PACN-MVP-TASK-CONF-040"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11686,10 +11748,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-043"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11747,10 +11811,12 @@
         "PACN-MVP-TASK-CONF-036",
         "PACN-MVP-TASK-CONF-070"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11776,10 +11842,12 @@
         "PACN-MVP-TASK-CONF-047",
         "PACN-MVP-MVP-CONF-013"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11807,7 +11875,8 @@
         "PACN-MVP-MVP-CONF-005"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-005"
+        "PACN-MVP-MVP-CONF-005",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -11841,7 +11910,8 @@
         "PACN-MVP-MVP-CONF-015"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-015"
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -11869,10 +11939,12 @@
         "PACN-MVP-TASK-CONF-046",
         "PACN-MVP-TASK-CONF-047"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11897,10 +11969,12 @@
         "PACN-MVP-TASK-CONF-046",
         "PACN-MVP-TASK-CONF-047"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -11964,10 +12038,12 @@
         "PACN-MVP-TASK-CONF-053",
         "PACN-MVP-TASK-CONF-054"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12139,7 +12215,8 @@
         "PACN-MVP-MVP-CONF-017"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-015"
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-TASK-L2-AGGREGATION-001"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -12165,10 +12242,12 @@
         "PACN-MVP-TASK-CONF-056",
         "PACN-MVP-TASK-CONF-057"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12199,10 +12278,13 @@
         "PACN-MVP-TASK-CONF-097",
         "PACN-MVP-TASK-CONF-062"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001",
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12228,10 +12310,13 @@
         "PACN-MVP-TASK-CONF-062",
         "PACN-MVP-MVP-CONF-017"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001",
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12257,10 +12342,13 @@
         "PACN-MVP-TASK-CONF-061",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12298,10 +12386,12 @@
         "PACN-MVP-TASK-CONF-092",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12329,10 +12419,13 @@
         "PACN-MVP-TASK-CONF-096",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-ARTIFACT-AUTHORITY-005",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12369,10 +12462,12 @@
         "PACN-MVP-TASK-CONF-092",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12397,10 +12492,12 @@
         "PACN-MVP-TASK-CONF-061",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12432,10 +12529,12 @@
         "PACN-MVP-TASK-CONF-097",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12521,10 +12620,12 @@
         "PACN-MVP-MVP-CONF-016",
         "PACN-MVP-MVP-CONF-017"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12913,10 +13014,12 @@
         "PACN-MVP-TASK-CONF-085",
         "PACN-MVP-TASK-CONF-088"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12941,10 +13044,12 @@
         "PACN-MVP-TASK-CONF-086",
         "PACN-MVP-TASK-CONF-087"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12968,10 +13073,12 @@
         "PACN-MVP-TASK-CONF-085",
         "PACN-MVP-TASK-CONF-088"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -12991,10 +13098,12 @@
         "PACN-MVP-TASK-CONF-085",
         "PACN-MVP-TASK-CONF-088"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13012,10 +13121,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-086"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13033,10 +13144,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-087"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13056,10 +13169,12 @@
         "PACN-MVP-TASK-CONF-058",
         "PACN-MVP-TASK-CONF-089"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13081,10 +13196,12 @@
         "PACN-MVP-TASK-CONF-061",
         "PACN-MVP-TASK-CONF-090"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13104,10 +13221,12 @@
         "PACN-MVP-TASK-CONF-060",
         "PACN-MVP-TASK-CONF-091"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13132,10 +13251,12 @@
         "PACN-MVP-TASK-CONF-037",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13155,10 +13276,12 @@
         "PACN-MVP-TASK-CONF-055",
         "PACN-MVP-TASK-CONF-093"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-AGGREGATION-001"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13180,7 +13303,8 @@
         "PACN-MVP-TASK-CONF-098"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-005"
+        "PACN-MVP-MVP-CONF-005",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -13210,7 +13334,8 @@
         "PACN-MVP-TASK-CONF-042"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-005"
+        "PACN-MVP-MVP-CONF-005",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -13234,7 +13359,8 @@
         "PACN-MVP-MVP-CONF-015"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-015"
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -13258,7 +13384,8 @@
         "PACN-MVP-MVP-CONF-015"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-015"
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -13282,7 +13409,8 @@
         "PACN-MVP-MVP-CONF-015"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-015"
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -13310,7 +13438,8 @@
         "PACN-MVP-MVP-CONF-015"
       ],
       "authored_fixture_refs": [
-        "PACN-MVP-MVP-CONF-015"
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-TASK-L2-RETRY-RECONCILIATION-002"
       ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
@@ -13332,10 +13461,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-104"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13353,10 +13484,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-105"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13376,10 +13509,12 @@
         "PACN-MVP-TASK-CONF-026",
         "PACN-MVP-TASK-CONF-106"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13401,10 +13536,12 @@
         "PACN-MVP-TASK-CONF-064",
         "PACN-MVP-TASK-CONF-107"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13424,10 +13561,12 @@
         "PACN-MVP-TASK-CONF-023",
         "PACN-MVP-TASK-CONF-108"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-DEADLINE-LEASE-003"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13447,10 +13586,12 @@
         "PACN-MVP-TASK-CONF-111",
         "PACN-MVP-TASK-CONF-040"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13470,10 +13611,12 @@
         "PACN-MVP-TASK-CONF-112",
         "PACN-MVP-TASK-CONF-114"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13493,10 +13636,12 @@
         "PACN-MVP-TASK-CONF-112",
         "PACN-MVP-TASK-CONF-113"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13514,10 +13659,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-116"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13537,10 +13684,12 @@
         "PACN-MVP-TASK-CONF-115",
         "PACN-MVP-TASK-CONF-040"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     },
     {
@@ -13558,10 +13707,12 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-117"
       ],
-      "authored_fixture_refs": [],
+      "authored_fixture_refs": [
+        "PACN-TASK-L2-LAUNCH-AUTH-004"
+      ],
       "executed_fixture_refs": [],
       "executed_case_refs": [],
-      "status": "planned_only",
+      "status": "fixture_authored_not_executed",
       "evidence": null
     }
   ]
