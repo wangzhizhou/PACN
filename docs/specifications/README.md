@@ -32,7 +32,7 @@ Security and Execution drafts establish only the minimum semantic contracts need
 | [MVP Protocol Profile](mvp-protocol-profile.md) | 0.1.0 | Draft | Pinned nine-contract interoperable binding for HTTPS/mTLS, JSON control messages, Artifact transfer, deterministic scheduling and minimum Executors |
 | [Cross-Specification Review](../reviews/mvp-cross-specification-review.md) | 0.1.0 | Draft | Authority-boundary review, profile blockers and protocol design acceptance entry criteria |
 
-The machine-readable binding is [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json).
+The machine-readable binding is [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json); the [MVP v1 fixture plan](../conformance/mvp-v1-fixture-plan.json) maps all normative requirements to planned fixture files.
 
 ## Conformance specifications
 
