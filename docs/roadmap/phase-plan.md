@@ -1,6 +1,6 @@
 # PACN Design-First Roadmap
 
-- Baseline date: 2026-12-17
+- Baseline date: 2026-12-18
 - Design Foundation: v1.0 Accepted
 - MVP target: v1 (scope document proposed; owner acceptance pending)
 - Current work: Phase 2 minimum system-contract drafts in review; explicit owner acceptance pending
@@ -27,10 +27,10 @@ Exit status: **Accepted**. This does not accept Draft specifications or ADRs and
 The readiness levels and acceptance rules are defined in [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md). The current evidence-based review is [Core Specification Readiness Assessment](../reviews/core-specification-readiness-assessment.md).
 
 Current disposition:
-- Node, Capability, Task, Common Error Model, Security, Scheduling, and Execution remain Draft; none has been formally awarded L1/L2 readiness or accepted as stable implementation authority.
+- Node, Capability, Task, Common Error Model, Security, Scheduling, Execution, and Communication remain Draft; none has been formally awarded L1/L2 readiness or accepted as stable implementation authority.
 - Owner acceptance remains pending for every exact contract version.
 - Requirement-to-vector reference coverage is a traceability measure only; it is not scenario-quality coverage, executable fixture coverage, implementation conformance, or interoperability.
-- Current documented baseline: 478 normative requirements, 280 specification conformance scenarios, and 302 human-readable semantic vectors. These counts are subject to the coverage matrix and do not establish test execution.
+- Current documented baseline: 504 normative requirements, 290 specification conformance scenarios, and 328 human-readable semantic vectors. These counts are subject to the coverage matrix and do not establish test execution.
 - Continue targeted scenario/vector quality review and cross-specification audits; do not inflate counts or rewrite already-objective scenarios.
 - No Runtime, Runner, Adapter, or infrastructure implementation is authorized by this readiness process.
 
@@ -47,9 +47,10 @@ Current baseline:
 | Security | 0.1.0 | Draft | 24 | 12 |
 | Scheduling | 0.1.0 | Draft | 28 | 12 |
 | Execution | 0.1.0 | Draft | 32 | 14 |
-| **Total** | | | **478** | **280** |
+| Communication | 0.1.0 | Draft | 26 | 10 |
+| **Total** | | | **504** | **290** |
 
-The semantic vector package currently contains 302 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
+The semantic vector package currently contains 328 human-readable vectors. These figures describe traceability and review artifacts, not executable test coverage or conformance results.
 
 Work:
 1. Apply the readiness governance and review record for each exact Specification version.
@@ -74,7 +75,7 @@ Create only the five contracts required to close the MVP workflow:
 1. Security — initial Draft v0.1.0 exists; review principal types, credentials, authentication, authorization, revocation and audit essentials.
 2. Scheduling — initial Draft v0.1.0 now exists; review eligibility, deterministic candidate selection, admission limits and Claim/Lease handoff.
 3. Execution — initial Draft v0.1.0 exists; review allowlisted Executors, validation, workspace/process lifecycle, limits and recovery evidence.
-4. Communication — not yet drafted; define message envelope, identity binding, version compatibility, integrity and duplicate/replay behavior.
+4. Communication — initial Draft v0.1.0 now exists; review message identity, authenticated sender/audience binding, correlation, idempotency, ordering, timeout uncertainty, version compatibility, integrity and replay.
 5. Artifact — not yet drafted; define references, integrity, access, bounded transfer and retention.
 
 Keep observability requirements small and embedded in the relevant contracts. Agent integration remains a thin generic client boundary. Do not create separate large subsystems unless a demonstrated MVP requirement needs them.
