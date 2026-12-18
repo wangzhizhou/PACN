@@ -87,12 +87,13 @@ The five Profile P0 findings remain the initial Blocker/Major closure queue. The
 
 | Finding | Scenario | Required closure | Status |
 |---|---|---|---|
-| F-001 | MVP-CONF-003 | Exact malformed/expiry/size/unsupported/integrity/replay and Message ID collision outcomes, including pre-HTTP TLS failure | Draft clarification in Profile 0.1.1; schema consistency check pending |
+| F-001 | MVP-CONF-003 | Exact malformed/expiry/size/unsupported/integrity/replay and Message ID collision outcomes, including pre-HTTP TLS failure | Draft clarification in Profile/schema 0.1.1; consistency checks passed; executable fixture translation pending |
 | F-002 | MVP-CONF-009 | Canonical NodeRef comparator defined over two 16-octet UUIDv7 values | Draft clarification in Profile 0.1.1; boundary vectors pending |
 | F-003 | MVP-CONF-002 | Certificate authentication/revocation before idempotency lookup; same-key retry before consumed-credential rejection; atomic consume/result record | Draft clarification in Profile 0.1.1; concurrency fixture pending |
 | F-004 | MVP-CONF-010 / 012 | Trusted external OS/process/network enforcement and authoritative audit evidence | **Open — requires controlled privileged test environment** |
-| F-005 | MVP-CONF-013 | Separate Artifact object/transfer/publication state from Task Authority accepted-output state | Draft clarification in Profile 0.1.1; two-stage race fixtures pending |
+| F-005 | MVP-CONF-013 | Separate Artifact object/transfer/publication state from Task Authority accepted-output state | Draft clarification in Profile/schema 0.1.1; ArtifactReservation split added; race fixture translation pending |
 | F-006 | COMM specification status | Header marked Accepted while final Change Control text called the specification Draft | Corrected on the review branch; editorial/status contradiction only |
+| F-007 | MVP-CONF-007 / ART-CONF-005 | Artifact transfer size, concurrency and duration limits lacked exact active interval, duration origin and equality/release rules | Clarified in Profile 0.1.1 Draft; boundary case matrix added; not yet accepted or executed |
 
 ### F-001 — error binding
 
@@ -131,16 +132,16 @@ The accepted `pacn:mvp-protocol-v1/0.1.0` Profile and `mvp-protocol-v1.schema.js
 
 The candidate is not active protocol authority. Its schema, Profile text, fixture package, and all 17 Profile scenarios must be cross-checked before owner acceptance. If any proposal changes accepted semantics rather than constraining ambiguity, it requires an explicit semantic revision decision; it must not be silently backported.
 
-## 9. Full audit progress
+## 10. Full audit progress
 
 | Workstream | Status |
 |---|---|
 | Structural inventory of 303 Scenarios / 379 Vectors | Verified |
-| Individual L2 review of 303 Scenarios | Not complete |
-| Individual L2 review of 379 Vectors | Not complete |
+| Individual L2 review of 303 Scenarios | 23 reviewed (Communication 10 + Artifact 13); 280 remaining |
+| Individual L2 review of 379 Vectors | 66 reviewed (Communication 26 + Artifact 40); 313 remaining |
 | Profile P0 review | 5 findings recorded; 4 have draft clarification proposals; F-004 remains environment-blocked |
 | Requirement-level acceptance criteria for 536 Mandatory Requirements | Not complete |
-| Blocker/Major closure across all nine specifications | Not complete |
+| Blocker/Major closure across all nine specifications | Not complete; F-004 remains environment-blocked and F-007 added |
 | Formal protocol-surface CONF-004 implementation evidence | 0 |
 | Second independent implementation | Not started |
 | Bidirectional interoperability evidence | 0 |
