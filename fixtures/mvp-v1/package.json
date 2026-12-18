@@ -559,7 +559,7 @@
   "fixtures": [
     {
       "fixture_id": "PACN-MVP-MVP-CONF-004",
-      "file": "profile/profile/mvp-conf-004.json",
+      "file": "profile/mvp-conf-004.json",
       "requirement_refs": [
         "COMM-REQ-017",
         "COMM-REQ-018",
@@ -575,7 +575,7 @@
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-005",
-      "file": "profile/profile/mvp-conf-005.json",
+      "file": "profile/mvp-conf-005.json",
       "requirement_refs": [
         "COMM-REQ-009",
         "COMM-REQ-010",
@@ -591,7 +591,7 @@
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-011",
-      "file": "profile/profile/mvp-conf-011.json",
+      "file": "profile/mvp-conf-011.json",
       "requirement_refs": [
         "CAP-REQ-024",
         "CAP-REQ-025",
@@ -612,7 +612,7 @@
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-015",
-      "file": "profile/profile/mvp-conf-015.json",
+      "file": "profile/mvp-conf-015.json",
       "requirement_refs": [
         "TASK-REQ-113",
         "TASK-REQ-115",
