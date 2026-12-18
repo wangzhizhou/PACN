@@ -28,24 +28,12 @@
     "planned_fixtures": 316,
     "executable_fixtures": 0,
     "requirements_without_fixture": [],
-    "scenarios_without_requirement_mapping": [
-      "MVP-CONF-001",
-      "MVP-CONF-002",
-      "MVP-CONF-003",
-      "MVP-CONF-004",
-      "MVP-CONF-005",
-      "MVP-CONF-006",
-      "MVP-CONF-007",
-      "MVP-CONF-008",
-      "MVP-CONF-009",
-      "MVP-CONF-010",
-      "MVP-CONF-011",
-      "MVP-CONF-012",
-      "MVP-CONF-013"
-    ],
+    "scenarios_without_requirement_mapping": [],
     "unknown_profile_requirement_refs": [],
     "unique_semantic_vectors": 379,
-    "requirements_with_scenario_and_vector": 544
+    "requirements_with_scenario_and_vector": 544,
+    "human_readable_vectors": 379,
+    "specification_scenarios_with_requirement_mapping": 303
   },
   "requirements": [
     {
