@@ -209,7 +209,7 @@ The Task Authority is the Claim Authority in this profile and coordinates the Sc
 
 ### 9.3 Attempt event reporting
 
-- The Worker reports each accepted Attempt event through task.attempt.report. The first Worker event_sequence is 1; subsequent values are contiguous and strictly increasing for that Attempt, including across restart/reconnect.
+- The Worker reports each accepted Attempt event through task.attempt.report. The first Worker event_sequence is 1; subsequent values are contiguous and strictly increasing for that Attempt, including across restart/reconnect. Before process start, the Worker MUST durably persist the Task/Attempt/Claim context, current claim generation, next event sequence and the immutable event ID/payload before transmission. After restart it MUST resume the same event identity and sequence; if that state cannot be recovered, it MUST NOT request another assignment and MUST report the prior Attempt as lost/unknown when it can prove the binding.
 - Each report has a stable event_id. The envelope Operation Key MUST equal event_id. Redelivery with the same event_id and identical semantic content is idempotent; reuse with different content or sequence is a conflict.
 - Every event binds TaskRef, Attempt ID, Worker NodeRef, ClaimRef and current claim_generation. A stale/superseded generation MUST NOT commit authoritative Attempt/Task state.
 - Allowed event_type values are preparing, running, succeeded, failed, cancelled, timed_out, rejected and lost. The report includes observed_at, process_state, execution_started, side_effect_certainty and evidence references.
