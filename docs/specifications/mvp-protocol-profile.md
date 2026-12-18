@@ -162,7 +162,7 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Control-operation response wait: 30 seconds unless the operation table below declares a longer bound.
 - Control operations MUST use the same Message ID on redelivery, the same Correlation ID across retries, and the same Operation Key for one logical operation.
 - Maximum automatic transport retries: 2 retries after the initial attempt, with delays of 250 ms and 1 second. Retry is permitted only where the owning Task/Security/Artifact semantics permit it. outcome_unknown MUST NOT itself authorize retry.
-- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. task.claim.accept and task.claim.renew require stable Operation Keys across retries. For task.attempt.report, the Operation Key MUST equal event_id; for task.reconciliation.record, it MUST equal record_id; for security.launch.consume, it MUST equal LaunchRef. task.worker.poll, task.claim.read, task.read, node.read, artifact.read and artifact.transfer.read are read/poll operations and do not use Operation Keys. Task idempotency records MUST be retained for at least 24 hours.
+- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. For task.worker.poll, the Operation Key MUST equal poll_id. task.claim.accept and task.claim.renew require stable Operation Keys across retries. For task.attempt.report, the Operation Key MUST equal event_id; for task.reconciliation.record, it MUST equal record_id; for security.launch.consume, it MUST equal LaunchRef. task.claim.read, task.read, node.read, artifact.read and artifact.transfer.read are read operations and do not use Operation Keys. Task idempotency records MUST be retained for at least 24 hours.
 - State-changing operations MUST return the previously recorded outcome for a duplicate Operation Key or report explicit uncertainty/conflict; they MUST NOT apply the operation twice.
 - No global message ordering is assumed. Task, Node, Security and Scheduling authority sequences remain authoritative.
 
@@ -187,12 +187,12 @@ The Task Authority is the Claim Authority in this profile and coordinates the Sc
 
 ### 9.1 Worker polling and assignment
 
-- An idle Worker calls task.worker.poll with its authenticated Worker NodeRef and wait_timeout_ms from 0 through 20,000.
+- An idle Worker calls task.worker.poll with a fresh UUIDv7 poll_id, its authenticated Worker NodeRef and wait_timeout_ms from 0 through 20,000. The envelope Operation Key MUST equal poll_id. The Worker MUST durably persist poll_id and the exact request before transmission; a lost response MUST be retried with the same Message ID, Correlation ID and Operation Key.
 - The Task Authority returns at most one assignment, a cancellation/control instruction for the supplied active Attempt, or neither. It MUST NOT return both an assignment and a control instruction in one response.
 - An idle Worker MUST NOT have more than one unaccepted assignment. A Worker with an active or uncertain Attempt MUST include that Attempt in active_attempt and MUST NOT receive a new assignment.
 - An assignment contains assignment_id, TaskRef, Attempt ID, attempt sequence, assignment expiry, exact task-class and Executor references/versions, requirements, Artifact inputs, resource budget, side-effect declaration, retry policy and deadline.
 - Assignment validity is 30 seconds from assignment creation. A Worker MUST accept it before assignment_expires_at; otherwise it is stale and MUST be rejected.
-- If no assignment/control is available, the response has assignment=null, control=null and next_poll_after_ms=1,000. The Worker MAY use a long poll up to 20 seconds.
+- If no assignment/control is available, the response has assignment=null, control=null and next_poll_after_ms=1,000. The Worker MAY use a long poll up to 20 seconds. A poll_id is single-use for one semantic request; an identical retry returns the recorded assignment/control/empty result, while a different request with the same poll_id is a conflict. Poll results are retained for at least 24 hours.
 - A control instruction in this profile is cancellation only. The Worker MUST report cancellation as complete only after positive process-stop evidence; otherwise it reports lost/unknown with side-effect certainty.
 - The mTLS certificate NodeRef, the request worker_node_ref and the assigned Worker NodeRef MUST match exactly.
 
@@ -360,7 +360,7 @@ Call GET /.well-known/pacn without a client certificate over TLS 1.3 with server
 
 ### MVP-CONF-015 — Worker assignment and Claim lifecycle
 
-Poll for an assignment, accept it once, retry the same claim acceptance after a lost response, renew at the 20-second target, renew at the exact expiry boundary, and submit an old generation after renewal. One ClaimRef is issued; duplicate acceptance returns the same claim; renewal strictly extends the half-open validity interval and increments generation; equality with expiry is expired; stale generations cannot launch or commit authoritative events.
+Poll for an assignment, lose the response and retry with the same poll_id, accept it once, retry the same claim acceptance after a lost response, renew at the 20-second target, renew at the exact expiry boundary, and submit an old generation after renewal. One ClaimRef is issued; duplicate acceptance returns the same claim; renewal strictly extends the half-open validity interval and increments generation; equality with expiry is expired; stale generations cannot launch or commit authoritative events.
 
 ### MVP-CONF-016 — Attempt event ordering and reconciliation chain
 
