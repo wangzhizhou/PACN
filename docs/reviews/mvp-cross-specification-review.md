@@ -145,7 +145,7 @@ Actual execution of the fixtures, two independent implementations, pairwise inte
 
 ## 8. Current conclusion
 
-**Ready to proceed with MVP Protocol Profile design. Not yet ready for MVP Protocol Design Acceptance.**
+**MVP Protocol Profile v0.1.0 now exists as a candidate Draft. Not yet ready for MVP Protocol Design Acceptance.**\n\nThe remaining work is to remove wire-schema and operational-profile ambiguity, build the machine-readable fixture manifest design, and complete a final independent-implementer walkthrough.
 
 The semantic authority model is coherent enough to stop adding new general-purpose specifications. Remaining work is profile selection, conformance packaging and one final consistency pass. No separate registry, monitoring, message-broker, distributed-database or general filesystem specification is justified by the reviewed MVP workflow.
 
