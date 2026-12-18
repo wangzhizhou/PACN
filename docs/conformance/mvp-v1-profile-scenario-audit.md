@@ -62,3 +62,25 @@ The package pins the full 536 mandatory requirement IDs and exact nine-contract 
 - [ ] Resolve F-001, F-002, F-003 and F-005 with narrowly scoped normative changes.
 - [ ] Define and validate the black-box fixture Adapter contract against a real PACN implementation.
 - [ ] Run the first batch against an implementation; retain incomplete status for uncovered requirements.
+
+
+## Candidate clarification revision — Profile 0.1.1 (Draft, not accepted)
+
+The accepted Profile 0.1.0 and its schema remain unchanged. A separate candidate revision and schema have been added for review:
+
+- `docs/specifications/mvp-protocol-profile-0.1.1-draft.md`
+- `docs/schemas/mvp-protocol-v1-0.1.1.schema.json`
+- `docs/conformance/mvp-v1-profile-0.1.1-case-matrix.json` (draft case matrix; not executable by the current harness)
+
+Candidate disposition:
+
+| Finding | Candidate clarification | Current status |
+|---|---|---|
+| F-001 | Exact malformed/expiry/size/unsupported/integrity/replay and Message ID collision outcomes | Drafted; schema references validated; executable fixture translation pending |
+| F-002 | NodeRef tuple comparison over canonical UUIDv7 network-order octets | Drafted; comparator boundary cases recorded |
+| F-003 | TLS peer validation, envelope/contract checks, current certificate status, idempotency lookup, then atomic one-time EnrollmentRef consumption | Drafted; concurrent race cases recorded |
+| F-004 | Trusted OS/process/network evidence and independently read Security audit evidence | Still blocked on a controlled privileged test host and authoritative audit reader |
+| F-005 | ArtifactReservation versus published ArtifactRef versus Task-Authority-accepted output | Drafted in Profile and candidate schema; two-stage race cases recorded |
+| F-007 | Exact size, concurrency and transfer-duration reference/equality/release boundaries | Drafted; boundary cases recorded |
+
+The candidate case matrix is explicitly marked `runner_compatible: false`; it is not execution evidence. The candidate Profile 0.1.1 has not been accepted and is not active protocol authority.
