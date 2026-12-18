@@ -32,3 +32,5 @@ jobs:
           python -c "import json; r=json.load(open('/tmp/pacn-conformance-report.json')); assert r['overall_result']=='conformant'; assert r['executed_fixture_count']==1"
 
 # Updated after the self-test package was committed.
+
+# Run the expanded negative-result precedence self-test.
