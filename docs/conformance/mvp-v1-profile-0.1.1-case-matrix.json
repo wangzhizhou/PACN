@@ -401,6 +401,103 @@
           }
         }
       ]
+    },
+    {
+      "scenario_id": "MVP-CONF-007",
+      "finding": "F-007",
+      "authority": "Artifact Authority; Worker NodeRef defines the concurrency scope",
+      "cases": [
+        {
+          "case_id": "exact-size-limit",
+          "action": "Initiate and upload exactly 1,073,741,824 bytes with matching digest.",
+          "expected": {
+            "outcome": "admitted_and_publishable",
+            "category": null
+          }
+        },
+        {
+          "case_id": "one-byte-over-size",
+          "action": "Initiate an Artifact with declared length 1,073,741,825 bytes.",
+          "expected": {
+            "outcome": "rejected_before_body_acceptance",
+            "category": "resource_unavailable",
+            "phase": "resource_admission",
+            "detail_code": "artifact.transfer_limit_exceeded",
+            "http_status": 413
+          }
+        },
+        {
+          "case_id": "two-active-transfers",
+          "precondition": "One authenticated Worker NodeRef has zero active transfers.",
+          "action": "Initiate two transfers.",
+          "expected": {
+            "outcome": "both_admitted",
+            "active_transfer_count": 2
+          }
+        },
+        {
+          "case_id": "third-active-transfer",
+          "precondition": "Two transfers for the same Worker NodeRef remain active.",
+          "action": "Initiate a third transfer.",
+          "expected": {
+            "outcome": "rejected_before_transfer_creation",
+            "category": "resource_unavailable",
+            "phase": "resource_admission",
+            "detail_code": "artifact.transfer_limit_exceeded",
+            "http_status": 429
+          }
+        },
+        {
+          "case_id": "slot-release-after-completion",
+          "precondition": "Two transfers active; one reaches durable completed state.",
+          "action": "Initiate another transfer.",
+          "expected": {
+            "outcome": "admitted",
+            "active_transfer_count": 2
+          }
+        },
+        {
+          "case_id": "slot-not-released-on-unknown",
+          "precondition": "Two transfers active; one transfer outcome is unknown.",
+          "action": "Initiate another transfer.",
+          "expected": {
+            "outcome": "rejected",
+            "active_transfer_count": 2
+          }
+        },
+        {
+          "case_id": "completion-before-duration-deadline",
+          "precondition": "Transfer initiated at t0.",
+          "action": "Durably commit completion at t0+29m59.999s.",
+          "expected": {
+            "outcome": "completed"
+          }
+        },
+        {
+          "case_id": "completion-at-duration-deadline",
+          "precondition": "Transfer initiated at t0.",
+          "action": "Attempt durable completion at t0+30m.",
+          "expected": {
+            "outcome": "aborted_not_published",
+            "category": "resource_unavailable",
+            "phase": "resource_admission",
+            "detail_code": "artifact.transfer_limit_exceeded",
+            "http_status": 408
+          }
+        },
+        {
+          "case_id": "completion-after-duration-deadline",
+          "precondition": "Transfer initiated at t0.",
+          "action": "Attempt durable completion after t0+30m.",
+          "expected": {
+            "outcome": "aborted_not_published",
+            "category": "resource_unavailable",
+            "phase": "resource_admission",
+            "detail_code": "artifact.transfer_limit_exceeded",
+            "http_status": 408
+          }
+        }
+      ]
     }
   ]
 }
