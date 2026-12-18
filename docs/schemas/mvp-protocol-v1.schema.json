@@ -2321,8 +2321,7 @@
       ],
       "properties": {
         "decision_ref": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/UUIDv7"
         },
         "launch_ref": {
           "$ref": "#/$defs/UUIDv7"
@@ -2440,7 +2439,8 @@
         "client_certificate_pem",
         "certificate_chain_pem",
         "certificate_not_after",
-        "certificate_fingerprint_sha256"
+        "certificate_fingerprint_sha256",
+        "certificate_not_before"
       ],
       "properties": {
         "node_ref": {
@@ -2494,6 +2494,9 @@
         "certificate_fingerprint_sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "certificate_not_before": {
+          "$ref": "#/$defs/Timestamp"
         }
       },
       "additionalProperties": false
@@ -2871,8 +2874,7 @@
       ],
       "properties": {
         "decision_ref": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/UUIDv7"
         },
         "decision": {
           "enum": [
@@ -2946,7 +2948,7 @@
       ],
       "properties": {
         "decision_ref": {
-          "type": "string"
+          "$ref": "#/$defs/UUIDv7"
         },
         "launch_ref": {
           "$ref": "#/$defs/UUIDv7"
