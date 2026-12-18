@@ -2,7 +2,7 @@
 
 - Profile ID: pacn:mvp-protocol-v1
 - Version: 0.1.0
-- Status: **Draft — candidate interoperability profile**
+- Status: **Accepted — PACN MVP v1 interoperability profile**
 - Date: 2026-12-18
 - Scope: One Administrative Domain, one logical Control Plane and Security Authority, multiple independently enrolled Nodes and Workers.
 - Authority: Subordinate to the listed normative Specifications. This profile selects interoperable bindings and finite values; it MUST NOT redefine their semantic authority.
@@ -400,7 +400,7 @@ Poll as an idle Worker, then with an active Attempt, with a cancellation pending
 - [x] Required Artifact preflight, publication uncertainty and stale-Attempt behavior have explicit outcomes and planned fixtures.
 - [x] The machine-readable fixture plan maps all 536 MUST/MUST NOT requirements; planned fixtures are not reported as executed.
 - [x] Residual risks, exclusions and unsupported guarantees are explicit.
-- [ ] Owner acceptance of the exact contract/profile set is pending.
+- [x] Owner accepted the exact contract/profile set on 2026-12-18; see the readiness assessment acceptance record.
 - [ ] L2 scenario-quality audit and L3 implementation/interoperability evidence remain later gates.
 
 This checklist establishes readiness to enter owner design acceptance review. It does not claim L2/L3 or authorize runtime implementation, infrastructure changes or technical spikes.
