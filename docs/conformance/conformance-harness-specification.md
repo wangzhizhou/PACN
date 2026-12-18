@@ -30,9 +30,9 @@ The initial profile identifiers are:
 | `pacn:core-capability-v1` | Capability Specification |
 | `pacn:core-task-v1` | Task Specification |
 | `pacn:core-errors-v1` | Common Error Model |
-| `pacn:core-v1` | All four specifications above |
+| `pacn:core-v1` | All four specifications above |\n| `pacn:mvp-protocol-v1` | Node, Capability, Task, Common Error Model, Security, Scheduling, Execution, Communication and Artifact |
 
-A profile MUST pin exact specification versions. A profile MUST declare whether extension requirements are included. An implementation MUST NOT claim a profile version it has not tested.
+A profile MUST pin exact specification versions. A profile MUST declare whether extension requirements are included. The full MVP profile is defined by [PACN MVP Protocol Profile](../specifications/mvp-protocol-profile.md); its versioned contract set is authoritative for the pacn:mvp-protocol-v1 conformance profile. An implementation MUST NOT claim a profile version it has not tested.
 
 ## 3. Conformance package format
 
