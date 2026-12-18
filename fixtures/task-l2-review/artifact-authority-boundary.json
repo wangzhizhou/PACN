@@ -88,7 +88,10 @@
           "artifact_may_remain_published": true,
           "task_output_reference_accepted": false,
           "task_state_unchanged": true,
-          "error_category": "claim_conflict_or_state_conflict_per_pinned_profile"
+          "publication_disposition_allowed": [
+            "rejected",
+            "quarantined"
+          ]
         }
       },
       {
