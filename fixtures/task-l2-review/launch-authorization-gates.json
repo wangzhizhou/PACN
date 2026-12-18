@@ -1,0 +1,358 @@
+{
+  "fixture_id": "PACN-TASK-L2-LAUNCH-AUTH-004",
+  "requirement_refs": [
+    "TASK-REQ-026",
+    "TASK-REQ-027",
+    "TASK-REQ-031",
+    "TASK-REQ-032",
+    "TASK-REQ-047",
+    "TASK-REQ-062",
+    "TASK-REQ-086",
+    "TASK-REQ-106",
+    "TASK-REQ-163",
+    "TASK-REQ-164",
+    "TASK-REQ-165",
+    "TASK-REQ-166",
+    "TASK-REQ-167",
+    "TASK-REQ-168"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-008",
+    "TASK-CONF-012",
+    "TASK-CONF-013",
+    "TASK-CONF-033",
+    "TASK-CONF-034",
+    "TASK-CONF-040",
+    "TASK-CONF-046",
+    "TASK-CONF-111",
+    "TASK-CONF-112",
+    "TASK-CONF-113",
+    "TASK-CONF-114",
+    "TASK-CONF-115",
+    "TASK-CONF-116",
+    "TASK-CONF-117"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-037",
+    "TASK-V-046",
+    "TASK-V-079",
+    "TASK-V-080",
+    "TASK-V-081",
+    "TASK-V-082",
+    "TASK-V-083",
+    "TASK-V-084"
+  ],
+  "title": "Launch authorization binding, revocation ordering and launch gate",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false
+  },
+  "input": {
+    "test_type": "ordered_state_machine_sequence",
+    "cases": [
+      {
+        "id": "launch-decision-exact-binding",
+        "initial": {
+          "decision": {
+            "principal": "P1",
+            "task": "T1",
+            "attempt": "A1",
+            "worker": "N1",
+            "task_class_version": "v1",
+            "executor_version": "e1",
+            "scope": [
+              "workspace:w1"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "op": "mutate_one_binding_field_and_launch",
+            "fields": [
+              "principal",
+              "task",
+              "attempt",
+              "worker",
+              "task_class_version",
+              "executor_version",
+              "scope"
+            ]
+          }
+        ],
+        "expect": {
+          "matching_decision": "allow",
+          "every_mismatch": "deny_before_executor_initiation"
+        }
+      },
+      {
+        "id": "revocation-before-launch-decision",
+        "initial": {
+          "authority_order": [
+            "revoke",
+            "launch_decision"
+          ]
+        },
+        "actions": [
+          {
+            "op": "authorize_launch"
+          }
+        ],
+        "expect": {
+          "decision": "deny",
+          "executor_initiated": false
+        }
+      },
+      {
+        "id": "launch-decision-before-revocation",
+        "initial": {
+          "authority_order": [
+            "launch_decision",
+            "revoke"
+          ],
+          "decision_single_use": true
+        },
+        "actions": [
+          {
+            "op": "authorize_launch"
+          },
+          {
+            "op": "attempt_second_launch"
+          }
+        ],
+        "expect": {
+          "first_launch": "may_proceed_within_bound_validity",
+          "second_launch": "deny",
+          "process_termination_inferred": false
+        }
+      },
+      {
+        "id": "message-delay-does-not-change-authority-order",
+        "initial": {
+          "authority_order": [
+            "revoke",
+            "launch_decision"
+          ]
+        },
+        "actions": [
+          {
+            "op": "replay_race_with_arrival_orders",
+            "orders": [
+              [
+                "revoke",
+                "decision"
+              ],
+              [
+                "decision",
+                "revoke"
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "outcomes": [
+            "deny",
+            "deny"
+          ]
+        }
+      },
+      {
+        "id": "single-use-and-expiry",
+        "initial": {
+          "decision": {
+            "launch_ref": "L1",
+            "expires": "12:01:00.000Z",
+            "consumed": false
+          }
+        },
+        "actions": [
+          {
+            "op": "consume_launch_decision",
+            "launch_ref": "L1"
+          },
+          {
+            "op": "consume_launch_decision",
+            "launch_ref": "L1"
+          },
+          {
+            "op": "consume_launch_decision",
+            "launch_ref": "L2"
+          },
+          {
+            "op": "consume_after_expiry",
+            "at": "12:01:00.000Z"
+          }
+        ],
+        "expect": {
+          "outcomes": [
+            "consumed",
+            "duplicate_no_new_start",
+            "deny_binding_mismatch",
+            "deny_expired"
+          ]
+        }
+      },
+      {
+        "id": "node-lifecycle-changes-at-launch-gate",
+        "initial": {
+          "node_lifecycle_revision": 7,
+          "node_lifecycle": "active",
+          "security_decision_based_on_revision": 7
+        },
+        "actions": [
+          {
+            "op": "node_lifecycle_transition",
+            "revision": 8,
+            "state": "suspended"
+          },
+          {
+            "op": "launch_gate"
+          }
+        ],
+        "expect": {
+          "executor_initiated": false,
+          "decision": "deny_or_refresh_authoritative_lifecycle_evidence"
+        }
+      },
+      {
+        "id": "launch-gate-each-prerequisite",
+        "initial": {
+          "claim": "valid",
+          "node": "active",
+          "executor_policy": "allowed",
+          "resource": "satisfied",
+          "isolation": "enforced",
+          "authorization": "valid"
+        },
+        "actions": [
+          {
+            "op": "invalidate_one_prerequisite_and_launch",
+            "fields": [
+              "claim",
+              "node",
+              "executor_policy",
+              "resource",
+              "isolation",
+              "authorization"
+            ]
+          }
+        ],
+        "expect": {
+          "every_invalid_case": {
+            "executor_initiated": false,
+            "fail_closed": true,
+            "cause_distinguishable": true
+          }
+        }
+      },
+      {
+        "id": "prelaunch-failure-versus-process-failure",
+        "initial": {
+          "runs": [
+            "prelaunch_check_failed",
+            "process_started_then_failed"
+          ]
+        },
+        "actions": [
+          {
+            "op": "emit_execution_evidence"
+          }
+        ],
+        "expect": {
+          "first": {
+            "phase": "before_execution",
+            "executor_initiated": false
+          },
+          "second": {
+            "phase": "during_execution",
+            "executor_initiated": true
+          }
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "launch-decision-exact-binding",
+          "matching_decision": "allow",
+          "every_mismatch": "deny_before_executor_initiation"
+        },
+        {
+          "case_id": "revocation-before-launch-decision",
+          "decision": "deny",
+          "executor_initiated": false
+        },
+        {
+          "case_id": "launch-decision-before-revocation",
+          "first_launch": "may_proceed_within_bound_validity",
+          "second_launch": "deny",
+          "process_termination_inferred": false
+        },
+        {
+          "case_id": "message-delay-does-not-change-authority-order",
+          "outcomes": [
+            "deny",
+            "deny"
+          ]
+        },
+        {
+          "case_id": "single-use-and-expiry",
+          "outcomes": [
+            "consumed",
+            "duplicate_no_new_start",
+            "deny_binding_mismatch",
+            "deny_expired"
+          ]
+        },
+        {
+          "case_id": "node-lifecycle-changes-at-launch-gate",
+          "executor_initiated": false,
+          "decision": "deny_or_refresh_authoritative_lifecycle_evidence"
+        },
+        {
+          "case_id": "launch-gate-each-prerequisite",
+          "every_invalid_case": {
+            "executor_initiated": false,
+            "fail_closed": true,
+            "cause_distinguishable": true
+          }
+        },
+        {
+          "case_id": "prelaunch-failure-versus-process-failure",
+          "first": {
+            "phase": "before_execution",
+            "executor_initiated": false
+          },
+          "second": {
+            "phase": "during_execution",
+            "executor_initiated": true
+          }
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "authoritative_task_projection",
+      "attempt_projection",
+      "accepted_event_or_record_sequence",
+      "executor_initiation_evidence_where_applicable"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}
