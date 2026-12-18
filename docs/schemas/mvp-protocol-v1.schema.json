@@ -141,7 +141,18 @@
       ],
       "properties": {
         "service_principal": {
-          "$ref": "#/$defs/PrincipalRef"
+          "allOf": [
+            {
+              "$ref": "#/$defs/PrincipalRef"
+            },
+            {
+              "properties": {
+                "principal_type": {
+                  "const": "service"
+                }
+              }
+            }
+          ]
         },
         "operation_scope": {
           "type": "string",
@@ -820,7 +831,37 @@
               "deadline": {
                 "required": [
                   "reference_event"
-                ]
+                ],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "deadline": {
+                "properties": {
+                  "mode": {
+                    "const": "absolute"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "deadline": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/Timestamp"
+                  }
+                }
               }
             }
           }
@@ -873,7 +914,24 @@
           "$ref": "#/$defs/UUIDv7"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retention_class": {
+                "const": "task-output"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "task_ref",
+              "attempt_id"
+            ]
+          }
+        }
+      ]
     },
     "TaskRead": {
       "type": "object",
@@ -1035,7 +1093,8 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "uniqueItems": true
         }
       },
       "additionalProperties": false
@@ -1337,8 +1396,23 @@
           "$ref": "#/$defs/PrincipalRef"
         },
         "action": {
-          "type": "string",
-          "minLength": 1
+          "enum": [
+            "node.enroll",
+            "node.read",
+            "capability.publish",
+            "node.status.publish",
+            "task.submit",
+            "task.read",
+            "task.cancel",
+            "artifact.create",
+            "artifact.read",
+            "artifact.content.upload",
+            "artifact.content.download",
+            "artifact.delete",
+            "artifact.retention.change",
+            "executor.launch",
+            "secret.read"
+          ]
         },
         "resource": {
           "type": "object",
@@ -1366,8 +1440,23 @@
         "scope": {
           "type": "array",
           "minItems": 1,
+          "uniqueItems": true,
           "items": {
-            "type": "string"
+            "enum": [
+              "node.enroll",
+              "node.read",
+              "capability.publish",
+              "node.status.publish",
+              "task.submit",
+              "task.read",
+              "task.cancel",
+              "artifact.read",
+              "artifact.publish",
+              "artifact.delete",
+              "artifact.retention.change",
+              "executor.launch",
+              "secret.read"
+            ]
           }
         },
         "audience": {
