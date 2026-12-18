@@ -363,6 +363,10 @@ Poll for an assignment, accept it once, retry the same claim acceptance after a 
 
 Submit contiguous Worker event sequences, redeliver an identical event, reuse an event ID with different content, submit a stale-claim event, then append reconciliation records with correct, stale and branching expected heads. Identical redelivery is idempotent; conflicting IDs/sequences and stale generations are rejected; reconciliation remains one append-only chain; unresolved evidence never becomes a confirmed outcome or automatic retry.
 
+### MVP-CONF-017 — Worker polling and cancellation control
+
+Poll as an idle Worker, then with an active Attempt, with a cancellation pending, and with an unresolved/lost Attempt. An idle Worker receives at most one assignment; an active Worker receives no new assignment; assignment and control are never returned together; cancellation is delivered only to the matching active Attempt; the Worker reports cancelled only after process-stop evidence, otherwise the Task remains unknown/lost.
+
 ## 16. Design acceptance readiness checklist
 
 - [x] All nine contract versions and their dependencies are pinned in one profile.
