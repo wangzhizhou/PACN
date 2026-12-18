@@ -91,7 +91,7 @@ No authority inversion was found in the reviewed MVP vertical slice. The separat
 
 - Severity: Conformance-phase prerequisite; not a design-acceptance blocker
 - Status: **Closed for design acceptance; execution deferred to Phase 4**
-- Evidence: The machine-readable MVP fixture plan v0.1.0 maps all 544 requirements (536 MUST/MUST NOT, 8 optional) to 303 specification scenarios, 379 semantic vectors and 316 planned fixture files, including 13 profile-level scenarios. It records zero executable fixtures.
+- Evidence: The machine-readable MVP fixture plan v0.1.0 maps all 544 requirements (536 MUST/MUST NOT, 8 optional) to 303 specification scenarios, 379 semantic vectors and 317 planned fixture files, including 14 profile-level scenarios. It records zero executable fixtures.
 - Resolution: The design now has a complete fixture plan. Phase 4 must materialize and execute the fixtures; no conformance claim is made before that work.
 
 ## 5. Cross-specification invariants confirmed
