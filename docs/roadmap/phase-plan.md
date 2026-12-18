@@ -2,9 +2,9 @@
 
 - Baseline date: 2026-12-18
 - Design Foundation: v1.0 Accepted
-- MVP target: v1; scope baseline proposed, owner acceptance pending
+- MVP target: v1; scope and protocol baseline owner-accepted on 2026-12-18
 - Runtime implementation: **not authorized**
-- Current design stage: all nine contracts have initial Drafts; MVP Protocol Profile v0.1.0, wire schema, cross-spec review and machine-readable fixture plan are complete Draft artifacts. The package is ready for owner MVP Protocol Design Acceptance review; no acceptance or L2/L3 claim has been made.
+- Current stage: all nine contracts and MVP Protocol Profile v0.1.0 are accepted as the MVP v1 baseline. Phase 4 executable-conformance tooling is in progress; L2/L3 and implementation conformance are not claimed.
 
 ## Delivery principles
 
@@ -22,10 +22,10 @@ Product positioning, implementation independence, specification authority, confo
 
 | Contract | Version | Status | Requirements |
 |---|---:|---|---:|
-| Node | 0.1.13 | Draft | 106 |
-| Capability | 0.1.8 | Draft | 98 |
-| Task | 0.1.22 | Draft | 168 |
-| Common Error Model | 0.1.4 | Draft | 22 |
+| Node | 0.1.13 | Accepted | 106 |
+| Capability | 0.1.8 | Accepted | 98 |
+| Task | 0.1.22 | Accepted | 168 |
+| Common Error Model | 0.1.4 | Accepted | 22 |
 | **Total** | | | **394** |
 
 Exit gate:
@@ -39,11 +39,11 @@ Only five system contracts are required:
 
 | Contract | Version | Status | Requirements |
 |---|---:|---|---:|
-| Security | 0.1.0 | Draft | 24 |
-| Scheduling | 0.1.0 | Draft | 28 |
-| Execution | 0.1.0 | Draft | 32 |
-| Communication | 0.1.0 | Draft | 26 |
-| Artifact | 0.1.0 | Draft | 40 |
+| Security | 0.1.0 | Accepted | 24 |
+| Scheduling | 0.1.0 | Accepted | 28 |
+| Execution | 0.1.0 | Accepted | 32 |
+| Communication | 0.1.0 | Accepted | 26 |
+| Artifact | 0.1.0 | Accepted | 40 |
 | **Total** | | | **150** |
 
 Exit gate:
@@ -52,7 +52,7 @@ Exit gate:
 - Common Error Model mappings preserve shared categories and domain-specific detail.
 - Owner accepts the exact versions.
 
-## Phase 3 — MVP Protocol Profile and cross-specification review (ready for owner acceptance)
+## Phase 3 — MVP Protocol Profile and cross-specification review (Accepted)
 
 Current artifacts:
 - [MVP Protocol Profile v0.1.0](../specifications/mvp-protocol-profile.md) — candidate HTTPS/mTLS + JSON control-message binding, streamed Artifact content, finite limits, FIFO scheduling and two minimal Executors.
@@ -61,20 +61,20 @@ Current artifacts:
 - [MVP Protocol Design Readiness Assessment](../reviews/mvp-protocol-design-readiness-assessment.md) — ready for owner acceptance review; L2/L3 not awarded.
 - [Artifact Specification v0.1.0](../specifications/artifact-specification.md) and [Communication Specification v0.1.0](../specifications/communication-specification.md).
 
-Exit gate — **MVP Protocol Design Acceptance** (all design-package criteria below are met; owner decision is pending):
+Exit gate — **MVP Protocol Design Acceptance** (passed by explicit owner decision on 2026-12-18):
 - All nine contracts and the Common Error Model are pinned to exact versions.
 - Every profile-level transport, authentication, identifier, operation, error, deadline, retry, Artifact, Scheduling and Execution value is deterministic.
 - Cross-spec review has no unresolved blocking authority conflict.
 - Machine-readable operation schemas match profile prose.
 - A machine-readable fixture plan maps every requirement in the profile to scenarios, vectors and planned fixture files.
 - Safety-critical expected outcomes and residual limitations are explicit.
-- Owner explicitly accepts the exact profile and specification set.
+- Owner explicitly accepted the exact profile and specification set; see the readiness assessment acceptance record.
 
-This gate accepts protocol design only. It does not prove implementation conformance or authorize runtime changes.
+This gate accepts protocol design only. It does not prove implementation conformance or authorize PACN runtime changes.
 
-## Phase 4 — Executable Conformance
+## Phase 4 — Executable Conformance (In Progress)
 
-After protocol design acceptance, materialize the fixture plan as versioned machine-readable fixtures.
+Following owner acceptance, materialize the fixture plan as versioned machine-readable fixtures. Test-only Runner/Adapter and fixture implementation are explicitly authorized.
 
 Minimum outputs:
 - Fixture package manifest pinning exact Specification and profile versions.
@@ -133,4 +133,4 @@ These are document-reference counts only. All 303 specification scenarios now ma
 
 ## Authorization rule
 
-Draft publication, profile design and design acceptance do not authorize runtime code changes, service installation, device/network changes or technical spikes. Each requires separate explicit owner authorization.
+The owner has authorized Phase 4 test-only fixtures, Runner/Adapter and conformance tooling. This does not authorize PACN runtime implementation, privileged fixture execution, production services, deployment, host/device/network changes or infrastructure work; those remain separately gated.
