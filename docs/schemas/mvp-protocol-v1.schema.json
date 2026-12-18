@@ -1117,6 +1117,23 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "task.worker.poll"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "operation_key"
+            ]
+          }
         }
       ],
       "additionalProperties": false
@@ -3471,6 +3488,7 @@
     "TaskWorkerPollRequest": {
       "type": "object",
       "required": [
+        "poll_id",
         "worker_node_ref",
         "wait_timeout_ms"
       ],
@@ -3508,6 +3526,9 @@
             }
           },
           "additionalProperties": false
+        },
+        "poll_id": {
+          "$ref": "#/$defs/UUIDv7"
         }
       },
       "additionalProperties": false
@@ -3515,6 +3536,7 @@
     "TaskWorkerPollResponse": {
       "type": "object",
       "required": [
+        "poll_id",
         "assignment",
         "control",
         "next_poll_after_ms"
@@ -3544,6 +3566,9 @@
           "type": "integer",
           "minimum": 1000,
           "maximum": 20000
+        },
+        "poll_id": {
+          "$ref": "#/$defs/UUIDv7"
         }
       },
       "allOf": [
