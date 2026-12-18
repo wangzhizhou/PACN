@@ -127,3 +127,12 @@ Structural checks passed for all five fixture records: manifest identity, requir
 - Full PACN conformance and L3 interoperability: **not claimed**.
 
 No accepted Task specification was modified. No Runtime feature was added. No CONF-005, CONF-011 or CONF-015 Runtime implementation was started.
+
+
+## 6. Focused Batch 2 update (2026-12-19)
+
+The follow-up review record [Task L2 focused semantic review — Batch 2](task-l2-focused-semantic-review-02.md) individually reviewed the 55 remaining Scenario IDs and 47 remaining Task Vector IDs. The combined semantic-review inventory is now 117/117 Scenarios and 84/84 Vectors reviewed at document level.
+
+This is not the same as fixture coverage: the first batch's five authored fixtures still reference 62/117 Scenarios and 37/84 Vectors. Batch 2 has not yet been materialized as an executable fixture package and has not been executed.
+
+The review also publishes [Task Authority Boundary — Minimal Normative Candidate 01](task-authority-boundary-candidate-01.md), proposing minimal amendments for TASK-L2-MAJOR-001 and F-005. Both findings remain Open pending owner acceptance, schema/profile binding, and implementation evidence. Task L2 remains not achieved; no Runtime feature was added.
