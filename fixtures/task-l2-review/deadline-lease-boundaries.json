@@ -340,6 +340,132 @@
           "executor_started": true,
           "task_not_expired": true
         }
+      },
+      {
+        "id": "claim-issuance-requires-start-before-expiry",
+        "initial": {
+          "current_claim": null
+        },
+        "actions": [
+          {
+            "op": "issue_claim",
+            "intervals": [
+              [
+                "12:00:00Z",
+                "12:00:00Z"
+              ],
+              [
+                "12:00:01Z",
+                "12:00:00Z"
+              ],
+              [
+                "11:59:59Z",
+                "12:00:00Z"
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "results": [
+            "rejected",
+            "rejected",
+            "may_issue"
+          ]
+        }
+      },
+      {
+        "id": "renewal-must-preserve-start-and-strictly-extend-expiry",
+        "initial": {
+          "claim": {
+            "start": "11:59:00Z",
+            "expiry": "12:00:00Z",
+            "generation": 1
+          }
+        },
+        "actions": [
+          {
+            "op": "renew",
+            "variants": [
+              {
+                "expiry": "12:00:00Z"
+              },
+              {
+                "expiry": "11:59:30Z"
+              },
+              {
+                "start": "11:59:01Z",
+                "expiry": "12:01:00Z"
+              },
+              {
+                "start": "11:59:00Z",
+                "expiry": "12:01:00Z"
+              }
+            ]
+          }
+        ],
+        "expect": {
+          "results": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "accepted"
+          ],
+          "rejected_cases_leave_claim_unchanged": true
+        }
+      },
+      {
+        "id": "equal-wall-clock-timestamp-uses-authority-order",
+        "initial": {
+          "claim": {
+            "expiry": "12:00:00Z"
+          }
+        },
+        "actions": [
+          {
+            "op": "race_with_equal_timestamps",
+            "operations": [
+              "renew",
+              "revoke"
+            ],
+            "authority_orders": [
+              [
+                "renew",
+                "revoke"
+              ],
+              [
+                "revoke",
+                "renew"
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "results": [
+            "renewed_then_revoked",
+            "renewal_rejected"
+          ],
+          "timestamp_not_tiebreaker": true
+        }
+      },
+      {
+        "id": "claim-validity-uncertainty-fails-closed-at-launch",
+        "initial": {
+          "claim_expiry": "12:00:00Z",
+          "profile_time_uncertainty_ms": 50
+        },
+        "actions": [
+          {
+            "op": "launch_gate",
+            "worker_time_interval": [
+              "11:59:59.980Z",
+              "12:00:00.020Z"
+            ]
+          }
+        ],
+        "expect": {
+          "executor_initiated": false,
+          "decision": "fail_closed"
+        }
       }
     ]
   },
@@ -432,6 +558,43 @@
               "worker_stop_path_required": true
             }
           ]
+        },
+        {
+          "case_id": "start-deadline-uses-observed-executor-start-not-launch-decision",
+          "deadline_status": "missed",
+          "executor_started": true,
+          "task_not_expired": true
+        },
+        {
+          "case_id": "claim-issuance-requires-start-before-expiry",
+          "results": [
+            "rejected",
+            "rejected",
+            "may_issue"
+          ]
+        },
+        {
+          "case_id": "renewal-must-preserve-start-and-strictly-extend-expiry",
+          "results": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "accepted"
+          ],
+          "rejected_cases_leave_claim_unchanged": true
+        },
+        {
+          "case_id": "equal-wall-clock-timestamp-uses-authority-order",
+          "results": [
+            "renewed_then_revoked",
+            "renewal_rejected"
+          ],
+          "timestamp_not_tiebreaker": true
+        },
+        {
+          "case_id": "claim-validity-uncertainty-fails-closed-at-launch",
+          "executor_initiated": false,
+          "decision": "fail_closed"
         }
       ]
     },
