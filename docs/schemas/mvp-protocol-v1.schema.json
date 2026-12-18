@@ -1193,15 +1193,19 @@
       ],
       "properties": {
         "max_attempts": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 3
+          "const": 3
         },
         "retryable_categories": {
           "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
           "uniqueItems": true,
           "items": {
-            "type": "string"
+            "enum": [
+              "execution_failed",
+              "execution_timed_out",
+              "executor_unavailable"
+            ]
           }
         },
         "retry_uncertain": {
