@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.46
+- Version: 0.1.47
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-19
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0, Common Error Model v0.1.4
@@ -618,3 +618,10 @@ A companion machine-readable inventory now contains one record for each of the 5
 - 0 criteria are owner-approved; required observable evidence fields still need requirement-by-requirement review.
 
 Vector-derived predicates are not automatically accepted criteria, executable fixtures, or conformance evidence. This inventory does not change the existing Requirement → Fixture → Runtime → Evidence status counts.
+
+
+## 2.3 Task L2 semantic review inventory (2026-12-19)
+
+The Task review has now individually reviewed all 117/117 Task Scenarios and 84/84 Task Vectors across two review batches. This is a document-level semantic review only. The existing Task review fixture package still represents 62/117 Scenarios and 37/84 Vectors, is structurally validated, and has not been executed. See [Batch 1](../reviews/task-l2-focused-semantic-review-01.md), [Batch 2](../reviews/task-l2-focused-semantic-review-02.md), and [the minimal authority-boundary candidate](../reviews/task-authority-boundary-candidate-01.md).
+
+TASK-L2-MAJOR-001 and F-005 remain Open. The candidate text does not modify accepted Task v0.1.22 or accepted Profile 0.1.0 and is not normative until explicitly accepted.
