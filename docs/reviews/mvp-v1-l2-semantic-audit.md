@@ -159,7 +159,7 @@ The candidate is not active protocol authority. Its schema, Profile text, fixtur
 | Individual L2 review of 303 Scenarios | 23 reviewed (Communication 10 + Artifact 13); 280 remaining |
 | Individual L2 review of 379 Vectors | 66 reviewed (Communication 26 + Artifact 40); 313 remaining |
 | Profile P0 review | F-001–F-003 and F-005 have draft clarifications; F-004 remains environment-blocked; F-007/F-009 are additional Major findings with draft clarifications |
-| Requirement-level acceptance criteria for 536 Mandatory Requirements | Not complete |
+| Requirement-level acceptance criteria for 536 Mandatory Requirements | Inventory created; 536/536 have vector-derived candidate predicates; 72 reviewed candidates, 464 pending; 0 owner-approved |
 | Blocker/Major closure across all nine specifications | Not complete; F-004 remains environment-blocked; F-007 and F-009 added |
 | Formal protocol-surface CONF-004 implementation evidence | 0 |
 | Second independent implementation | Not started |
