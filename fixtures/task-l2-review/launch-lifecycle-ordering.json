@@ -1,0 +1,246 @@
+{
+  "fixture_id": "PACN-TASK-L2-LIFECYCLE-FENCE-008",
+  "requirement_refs": [
+    "TASK-REQ-026",
+    "TASK-REQ-027",
+    "TASK-REQ-031",
+    "TASK-REQ-032",
+    "TASK-REQ-047",
+    "TASK-REQ-086",
+    "TASK-REQ-106",
+    "TASK-REQ-163",
+    "TASK-REQ-164",
+    "TASK-REQ-165",
+    "TASK-REQ-166",
+    "TASK-REQ-167",
+    "TASK-REQ-168"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-009",
+    "TASK-CONF-012",
+    "TASK-CONF-033",
+    "TASK-CONF-034",
+    "TASK-CONF-111",
+    "TASK-CONF-112",
+    "TASK-CONF-113",
+    "TASK-CONF-114",
+    "TASK-CONF-115",
+    "TASK-CONF-116",
+    "TASK-CONF-117"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-037",
+    "TASK-V-055"
+  ],
+  "title": "Node lifecycle authority ordering against LaunchGate commit (TASK-L2-MAJOR-001)",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "normative_status": "candidate_semantics_not_yet_accepted_for_major_findings"
+  },
+  "input": {
+    "test_type": "authority_order_and_result_acceptance",
+    "cases": [
+      {
+        "id": "lifecycle-transition-before-launch-commit",
+        "initial": {
+          "node_revision": 7,
+          "authority_order": [
+            "node_suspend@41",
+            "launch_commit@42"
+          ],
+          "delivery_order": [
+            "launch_commit",
+            "node_suspend"
+          ],
+          "wall_clock_order": [
+            "launch_commit",
+            "node_suspend"
+          ]
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "launch_commit": "rejected_stale_revision",
+          "executor_initiated": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      },
+      {
+        "id": "launch-commit-before-lifecycle-transition",
+        "initial": {
+          "node_revision": 7,
+          "authority_order": [
+            "launch_commit@41",
+            "node_suspend@42"
+          ],
+          "delivery_order": [
+            "node_suspend",
+            "launch_commit"
+          ],
+          "wall_clock_order": [
+            "node_suspend",
+            "launch_commit"
+          ]
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "launch_commit": "committed_for_exact_launch_ref",
+          "later_transition": "does_not_retroactively_erase_commit",
+          "process_stopped": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      },
+      {
+        "id": "same-wall-clock-authority-order-controls-result",
+        "initial": {
+          "authority_order": [
+            "node_suspend@9",
+            "launch_commit@10"
+          ],
+          "wall_clock_timestamps_equal": true,
+          "delivery_order": [
+            "launch_commit",
+            "node_suspend"
+          ]
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "launch_commit": "rejected",
+          "executor_initiated": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      },
+      {
+        "id": "node-authority-unavailable-fails-closed",
+        "initial": {
+          "node_authority": "unavailable"
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "launch_commit": "denied_indeterminate",
+          "executor_initiated": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      },
+      {
+        "id": "post-commit-stop-requires-independent-evidence",
+        "initial": {
+          "launch_commit": "committed",
+          "later_node_state": "revoked",
+          "execution_stop_evidence": null
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "attempt_stopped": false,
+          "attempt_cancelled": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "lifecycle-transition-before-launch-commit",
+          "launch_commit": "rejected_stale_revision",
+          "executor_initiated": false
+        },
+        {
+          "case_id": "launch-commit-before-lifecycle-transition",
+          "launch_commit": "committed_for_exact_launch_ref",
+          "later_transition": "does_not_retroactively_erase_commit",
+          "process_stopped": false
+        },
+        {
+          "case_id": "same-wall-clock-authority-order-controls-result",
+          "launch_commit": "rejected",
+          "executor_initiated": false
+        },
+        {
+          "case_id": "node-authority-unavailable-fails-closed",
+          "launch_commit": "denied_indeterminate",
+          "executor_initiated": false
+        },
+        {
+          "case_id": "post-commit-stop-requires-independent-evidence",
+          "attempt_stopped": false,
+          "attempt_cancelled": false
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "protocol_response",
+      "authority_order_or_reservation_state",
+      "authoritative_task_and_attempt_projection",
+      "trusted_executor_or_artifact_evidence"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "wall_clock_arrival_order",
+      "unverified_adapter_self_report"
+    ]
+  }
+}
