@@ -16,8 +16,8 @@
     "mandatory_requirements": 536,
     "with_candidate_vector_predicates": 536,
     "with_no_extracted_vector_block": 0,
-    "reviewed_candidate_not_approved": 143,
-    "not_reviewed": 393,
+    "reviewed_candidate_not_approved": 231,
+    "not_reviewed": 0,
     "owner_approved": 0,
     "unique_vector_records_extracted": 379
   },
@@ -17070,7 +17070,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-034",
@@ -17082,7 +17082,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17095,7 +17100,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-002",
@@ -17110,7 +17116,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-025",
@@ -17127,7 +17133,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17140,7 +17151,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-003",
@@ -17155,7 +17167,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-026",
@@ -17172,7 +17184,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17185,7 +17202,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-004",
@@ -17200,7 +17218,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-034",
@@ -17212,7 +17230,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17225,7 +17248,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-005",
@@ -17240,7 +17264,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-027",
@@ -17257,7 +17281,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17270,7 +17299,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-006",
@@ -17285,7 +17315,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-034",
@@ -17297,7 +17327,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17310,7 +17345,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-007",
@@ -17325,7 +17361,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-034",
@@ -17337,7 +17373,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17350,7 +17391,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-008",
@@ -17371,7 +17413,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17383,7 +17425,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17396,7 +17443,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-009",
@@ -17417,7 +17465,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17429,7 +17477,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17442,7 +17495,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-010",
@@ -17463,7 +17517,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17475,7 +17529,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17488,7 +17547,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-011",
@@ -17509,7 +17569,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17521,7 +17581,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17534,7 +17599,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-012",
@@ -17555,7 +17621,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17567,7 +17633,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17580,7 +17651,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-013",
@@ -17601,7 +17673,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17613,7 +17685,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17626,7 +17703,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-014",
@@ -17647,7 +17725,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17659,7 +17737,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17672,7 +17755,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-015",
@@ -17693,7 +17777,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17705,7 +17789,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17718,7 +17807,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-016",
@@ -17739,7 +17829,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17751,7 +17841,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17764,7 +17859,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-017",
@@ -17785,7 +17881,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-007"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17797,7 +17893,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17810,7 +17911,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-018",
@@ -17833,7 +17935,7 @@
         "PACN-MVP-TASK-CONF-007",
         "PACN-MVP-TASK-CONF-039"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-035",
@@ -17845,7 +17947,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -17858,7 +17965,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-019",
@@ -18151,7 +18259,7 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-036",
@@ -18163,7 +18271,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18176,7 +18289,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-026",
@@ -18201,7 +18315,7 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-037",
@@ -18213,7 +18327,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18226,7 +18345,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-027",
@@ -18251,7 +18371,7 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-037",
@@ -18263,7 +18383,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18276,7 +18401,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-028",
@@ -18303,7 +18429,7 @@
         "PACN-MVP-TASK-CONF-013",
         "PACN-MVP-TASK-CONF-033"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-037",
@@ -18315,7 +18441,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18328,7 +18459,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-029",
@@ -18353,7 +18485,7 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-037",
@@ -18365,7 +18497,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18378,7 +18515,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-030",
@@ -18403,7 +18541,7 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-037",
@@ -18415,7 +18553,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18428,7 +18571,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-031",
@@ -18453,7 +18597,7 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-037",
@@ -18465,7 +18609,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18478,7 +18627,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-032",
@@ -18503,7 +18653,7 @@
         "PACN-MVP-TASK-CONF-012",
         "PACN-MVP-TASK-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-037",
@@ -18515,7 +18665,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18528,7 +18683,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-033",
@@ -18546,7 +18702,7 @@
         "PACN-MVP-TASK-CONF-009",
         "PACN-MVP-TASK-CONF-095"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -18567,7 +18723,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18580,7 +18741,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-034",
@@ -18595,7 +18757,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -18607,7 +18769,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18620,7 +18787,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-035",
@@ -18637,7 +18805,7 @@
         "PACN-MVP-TASK-CONF-009",
         "PACN-MVP-TASK-CONF-036"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -18649,7 +18817,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18662,7 +18835,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-036",
@@ -18677,7 +18851,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -18689,7 +18863,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18702,7 +18881,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-037",
@@ -18717,7 +18897,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -18729,7 +18909,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18742,7 +18927,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-038",
@@ -18757,7 +18943,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -18769,7 +18955,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18782,7 +18973,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-039",
@@ -18799,7 +18991,7 @@
         "PACN-MVP-TASK-CONF-009",
         "PACN-MVP-TASK-CONF-037"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -18811,7 +19003,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18824,7 +19021,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-040",
@@ -18839,7 +19037,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-038",
@@ -18851,7 +19049,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18864,7 +19067,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-041",
@@ -18895,7 +19099,7 @@
         "PACN-MVP-TASK-CONF-021",
         "PACN-MVP-TASK-CONF-022"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -18907,7 +19111,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18920,7 +19129,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-042",
@@ -18951,7 +19161,7 @@
         "PACN-MVP-TASK-CONF-021",
         "PACN-MVP-TASK-CONF-022"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -18963,7 +19173,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -18976,7 +19191,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-043",
@@ -19007,7 +19223,7 @@
         "PACN-MVP-TASK-CONF-021",
         "PACN-MVP-TASK-CONF-022"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -19019,7 +19235,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19032,7 +19253,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-044",
@@ -19063,7 +19285,7 @@
         "PACN-MVP-TASK-CONF-021",
         "PACN-MVP-TASK-CONF-022"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -19075,7 +19297,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19088,7 +19315,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-045",
@@ -19113,7 +19341,7 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19125,7 +19353,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19138,7 +19371,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-046",
@@ -19163,7 +19397,7 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19175,7 +19409,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19188,7 +19427,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-047",
@@ -19216,7 +19456,7 @@
         "PACN-MVP-TASK-CONF-019",
         "PACN-MVP-TASK-CONF-040"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19237,7 +19477,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19250,7 +19495,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-048",
@@ -19275,7 +19521,7 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19287,7 +19533,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19300,7 +19551,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-049",
@@ -19325,7 +19577,7 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19337,7 +19589,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19350,7 +19607,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-050",
@@ -19375,7 +19633,7 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19387,7 +19645,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19400,7 +19663,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-051",
@@ -19426,7 +19690,7 @@
         "PACN-MVP-TASK-CONF-018",
         "PACN-MVP-TASK-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -19447,7 +19711,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -19460,7 +19729,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-052",
@@ -20053,7 +20323,7 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-043",
@@ -20065,7 +20335,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20078,7 +20353,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-066",
@@ -20103,7 +20379,7 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-043",
@@ -20115,7 +20391,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20128,7 +20409,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-067",
@@ -20153,7 +20435,7 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-043",
@@ -20165,7 +20447,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20178,7 +20465,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-068",
@@ -20203,7 +20491,7 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-043",
@@ -20215,7 +20503,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20228,7 +20521,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-069",
@@ -20253,7 +20547,7 @@
         "PACN-MVP-TASK-CONF-027",
         "PACN-MVP-TASK-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-043",
@@ -20265,7 +20559,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20278,7 +20577,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-070",
@@ -20451,7 +20751,7 @@
         "PACN-MVP-TASK-CONF-022",
         "PACN-MVP-TASK-CONF-045"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -20463,7 +20763,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20476,7 +20781,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-074",
@@ -20552,7 +20858,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-029"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-039",
@@ -20564,7 +20870,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20577,7 +20888,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-076",
@@ -20808,7 +21120,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-038"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-045",
@@ -20820,7 +21132,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20833,7 +21150,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-081",
@@ -20850,7 +21168,7 @@
         "PACN-MVP-TASK-CONF-006",
         "PACN-MVP-TASK-CONF-038"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-045",
@@ -20862,7 +21180,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20875,7 +21198,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-082",
@@ -20890,7 +21214,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-006"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-045",
@@ -20902,7 +21226,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20915,7 +21244,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-083",
@@ -20930,7 +21260,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-006"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-045",
@@ -20942,7 +21272,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20955,7 +21290,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-084",
@@ -20970,7 +21306,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-005"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-046",
@@ -20982,7 +21318,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -20995,7 +21336,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-085",
@@ -21010,7 +21352,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-005"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-046",
@@ -21022,7 +21364,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21035,7 +21382,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-086",
@@ -21052,7 +21400,7 @@
         "PACN-MVP-TASK-CONF-005",
         "PACN-MVP-TASK-CONF-040"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-046",
@@ -21064,7 +21412,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21077,7 +21430,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-087",
@@ -21095,7 +21449,7 @@
         "PACN-MVP-TASK-CONF-032",
         "PACN-MVP-MVP-CONF-010"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-046",
@@ -21107,7 +21461,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21120,7 +21479,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-088",
@@ -21138,7 +21498,7 @@
         "PACN-MVP-TASK-CONF-032",
         "PACN-MVP-MVP-CONF-010"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-046",
@@ -21150,7 +21510,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21163,7 +21528,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-089",
@@ -21178,7 +21544,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-005"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-046",
@@ -21190,7 +21556,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21203,7 +21574,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-090",
@@ -21221,7 +21593,7 @@
         "PACN-MVP-TASK-CONF-032",
         "PACN-MVP-MVP-CONF-010"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-046",
@@ -21233,7 +21605,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21246,7 +21623,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-091",
@@ -21263,7 +21641,7 @@
         "PACN-MVP-TASK-CONF-005",
         "PACN-MVP-TASK-CONF-033"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-046",
@@ -21275,7 +21653,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21288,7 +21671,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-092",
@@ -21303,7 +21687,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-004"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-047",
@@ -21315,7 +21699,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21328,7 +21717,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-094",
@@ -21345,7 +21735,7 @@
         "PACN-MVP-TASK-CONF-004",
         "PACN-MVP-TASK-CONF-033"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-047",
@@ -21357,7 +21747,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21370,7 +21765,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-095",
@@ -21387,7 +21783,7 @@
         "PACN-MVP-TASK-CONF-004",
         "PACN-MVP-TASK-CONF-035"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-047",
@@ -21399,7 +21795,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21412,7 +21813,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-096",
@@ -21427,7 +21829,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-004"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-047",
@@ -21439,7 +21841,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21452,7 +21859,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-097",
@@ -21467,7 +21875,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-004"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-047",
@@ -21479,7 +21887,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21492,7 +21905,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-098",
@@ -21514,7 +21928,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-041"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "ID-003",
@@ -21629,7 +22043,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21642,7 +22061,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-099",
@@ -21657,7 +22077,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-041"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-047",
@@ -21669,7 +22089,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21682,7 +22107,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-100",
@@ -21697,7 +22123,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-041"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-047",
@@ -21709,7 +22135,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21722,7 +22153,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-101",
@@ -21836,7 +22268,7 @@
         "PACN-MVP-TASK-CONF-046",
         "PACN-MVP-TASK-CONF-047"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-005",
@@ -21862,7 +22294,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -21875,7 +22312,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-103",
@@ -22093,7 +22531,7 @@
         "PACN-MVP-TASK-CONF-034",
         "PACN-MVP-MVP-CONF-015"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-037",
@@ -22123,7 +22561,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22136,7 +22579,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-107",
@@ -22275,7 +22719,7 @@
         "PACN-MVP-TASK-CONF-053",
         "PACN-MVP-TASK-CONF-054"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-006",
@@ -22306,7 +22750,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22319,7 +22768,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-110",
@@ -22470,7 +22920,7 @@
         "PACN-MVP-TASK-CONF-054",
         "PACN-MVP-MVP-CONF-015"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-040",
@@ -22482,7 +22932,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22495,7 +22950,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-114",
@@ -22523,7 +22979,7 @@
         "PACN-MVP-TASK-CONF-054",
         "PACN-MVP-MVP-CONF-011"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-048",
@@ -22535,7 +22991,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "requested resource values and units",
+        "effective admitted limits",
+        "enforcement decision/evidence",
+        "Executor initiation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -22548,7 +23009,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-115",
@@ -23544,7 +24006,7 @@
         "PACN-MVP-MVP-CONF-015",
         "PACN-MVP-MVP-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-050",
@@ -23565,7 +24027,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Task and Attempt query projections",
+        "cancel/terminal authority event record",
+        "trusted Executor start/stop/no-start evidence",
+        "Task aggregate result"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23578,7 +24045,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-129",
@@ -23695,7 +24163,7 @@
         "PACN-MVP-TASK-CONF-073",
         "PACN-MVP-TASK-CONF-074"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-034",
@@ -23707,7 +24175,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23720,7 +24193,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-132",
@@ -23741,7 +24215,7 @@
         "PACN-MVP-TASK-CONF-073",
         "PACN-MVP-TASK-CONF-074"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-034",
@@ -23753,7 +24227,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped sequence and record ID",
+        "accepted/rejected event response",
+        "authoritative read-back projection",
+        "reconciliation chain"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23766,7 +24245,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-133",
@@ -23787,7 +24267,7 @@
         "PACN-MVP-TASK-CONF-073",
         "PACN-MVP-TASK-CONF-074"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-034",
@@ -23799,7 +24279,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23812,7 +24297,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-134",
@@ -23833,7 +24319,7 @@
         "PACN-MVP-TASK-CONF-073",
         "PACN-MVP-TASK-CONF-074"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-034",
@@ -23845,7 +24331,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23858,7 +24349,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-135",
@@ -23885,7 +24377,7 @@
         "PACN-MVP-TASK-CONF-079",
         "PACN-MVP-TASK-CONF-080"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-028",
@@ -23930,7 +24422,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23943,7 +24440,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-136",
@@ -23968,7 +24466,7 @@
         "PACN-MVP-TASK-CONF-079",
         "PACN-MVP-TASK-CONF-080"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-033",
@@ -23985,7 +24483,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -23998,7 +24501,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-137",
@@ -24023,7 +24527,7 @@
         "PACN-MVP-TASK-CONF-079",
         "PACN-MVP-TASK-CONF-080"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-031",
@@ -24040,7 +24544,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24053,7 +24562,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-138",
@@ -24078,7 +24588,7 @@
         "PACN-MVP-TASK-CONF-079",
         "PACN-MVP-TASK-CONF-080"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-047",
@@ -24090,7 +24600,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24103,7 +24618,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-139",
@@ -24128,7 +24644,7 @@
         "PACN-MVP-TASK-CONF-079",
         "PACN-MVP-TASK-CONF-080"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-032",
@@ -24145,7 +24661,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed identity fields",
+        "exact pinned contract/version fields",
+        "admission response",
+        "authoritative Task read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24158,7 +24679,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-140",
@@ -24173,7 +24695,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-TASK-CONF-081"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "TASK-V-045",
@@ -24185,7 +24707,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol response and stable error category/phase",
+        "authoritative Task/Attempt projection",
+        "correlated authority event/evidence",
+        "no unintended state transition"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -24198,7 +24725,8 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "review_batch": "PACN-TASK-L2-FOCUSED-02"
     },
     {
       "requirement_id": "TASK-REQ-141",
