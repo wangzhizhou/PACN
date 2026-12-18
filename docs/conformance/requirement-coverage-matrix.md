@@ -42,7 +42,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | Authored machine-readable fixtures in the current package | 4 |
 | Planned fixtures not yet authored | 316 |
 
-A machine-readable fixture is not automatically an executed test. Only PACN-MVP-MVP-CONF-004 currently has passing Reference Runtime execution evidence. The other three first-batch fixtures are deliberately reported as unexecuted errors by the current Adapter. The overall Profile result remains incomplete.
+A machine-readable fixture is not automatically an executed test. Only PACN-MVP-MVP-CONF-004 currently passes in the local semantic harness; it is not normative protocol-surface implementation evidence. The other three first-batch fixtures are deliberately reported as unexecuted errors by the current Adapter. The overall Profile result remains incomplete.
 
 ## 3. Requirement-level matrix
 
@@ -227,7 +227,7 @@ A machine-readable fixture is not automatically an executed test. Only PACN-MVP-
 | NODE-REQ-057 | NODE-CONF-019, NODE-CONF-032 | NODE-V-041 | Planned fixture only |
 | NODE-REQ-058 | NODE-CONF-015, NODE-CONF-034 | NODE-V-042 | Harness pass; not protocol evidence |
 | NODE-REQ-059 | NODE-CONF-015 | NODE-V-042 | Planned fixture only |
-| NODE-REQ-060 | NODE-CONF-015, NODE-CONF-034 | NODE-V-042 | Executed: CONF-004 (CI pass) |
+| NODE-REQ-060 | NODE-CONF-015, NODE-CONF-034 | NODE-V-042 | Harness pass; not protocol evidence |
 | NODE-REQ-061 | NODE-CONF-015 | NODE-V-042 | Optional; not required |
 | NODE-REQ-062 | NODE-CONF-015, NODE-CONF-026, NODE-CONF-034 | NODE-V-042 | Planned fixture only |
 | NODE-REQ-063 | NODE-CONF-015, NODE-CONF-026, NODE-CONF-034 | NODE-V-042 | Planned fixture only |
@@ -544,9 +544,9 @@ A machine-readable fixture is not automatically an executed test. Only PACN-MVP-
 | COMM-REQ-014 | COMM-CONF-010 | COMM-V-014 | Planned fixture only |
 | COMM-REQ-015 | COMM-CONF-007 | COMM-V-015 | Planned fixture only |
 | COMM-REQ-016 | COMM-CONF-007 | COMM-V-016 | Planned fixture only |
-| COMM-REQ-017 | COMM-CONF-008 | COMM-V-017 | Executed: CONF-004 (CI pass) |
-| COMM-REQ-018 | COMM-CONF-008 | COMM-V-018 | Executed: CONF-004 (CI pass) |
-| COMM-REQ-019 | COMM-CONF-008 | COMM-V-019 | Executed: CONF-004 (CI pass) |
+| COMM-REQ-017 | COMM-CONF-008 | COMM-V-017 | Harness pass; not protocol evidence |
+| COMM-REQ-018 | COMM-CONF-008 | COMM-V-018 | Harness pass; not protocol evidence |
+| COMM-REQ-019 | COMM-CONF-008 | COMM-V-019 | Harness pass; not protocol evidence |
 | COMM-REQ-020 | COMM-CONF-009 | COMM-V-020 | Planned fixture only |
 | COMM-REQ-021 | COMM-CONF-009 | COMM-V-021 | Planned fixture only |
 | COMM-REQ-022 | COMM-CONF-009 | COMM-V-022 | Planned fixture only |
