@@ -128,7 +128,7 @@ The principal_type values for the two required Security principals are agent and
 
 The PACN service base path is /pacn/v1. The configured service base URL is obtained out of band or from the authenticated discovery document.
 
-The discovery endpoint is GET /.well-known/pacn over TLS 1.3 with server authentication; client mTLS is not required because the response contains only public protocol metadata. It returns the exact profile, contract versions, server Service PrincipalRef and relative endpoint paths defined by DiscoveryResponse. The configured service origin is supplied out of band. Discovery MUST NOT disclose credentials, private topology or protected inventory.
+The discovery endpoint is GET /.well-known/pacn over TLS 1.3 with server authentication; client mTLS is not required because the response contains only public protocol metadata. It returns the exact profile, contract versions, server Service PrincipalRef and relative endpoint paths defined by DiscoveryResponse. The configured service origin is supplied out of band. The returned service_principal_ref MUST exactly match the TLS server certificate's PrincipalRef SAN. Discovery MUST NOT disclose credentials, private topology or protected inventory.
 
 All JSON control operations use POST /pacn/v1/messages with one semantic request envelope. This avoids requiring request bodies on HTTP GET and gives all operations one correlation, version and error contract. The envelope operation field selects the operation. Artifact byte streaming is the only exception:
 
@@ -308,7 +308,7 @@ Present valid certificates for an Agent Principal, a Service Principal and a Wor
 
 ### MVP-CONF-002 — Single-use bootstrap enrollment
 
-Use a valid bootstrap enrollment certificate and a locally generated P-256 CSR for its Pending Node, then replay it, use it after expiry, or present it for another operation. The first valid node.enroll request returns a certificate whose SANs are derived from the approved enrollment record. A retry with the same Operation Key and identical CSR returns the recorded result; a different CSR with the same key, reuse under another operation or expired enrollment is rejected.
+Use a valid bootstrap enrollment certificate and a locally generated P-256 CSR for its Pending Node, then replay it, use it after expiry, or present it for another operation. The first valid node.enroll request returns a certificate whose SANs are derived from the approved enrollment record and whose validity does not exceed 30 days. A retry with the same Operation Key and identical CSR returns the recorded result; a different CSR with the same key, reuse under another operation or expired enrollment is rejected.
 
 ### MVP-CONF-003 — JSON envelope and message bounds
 
