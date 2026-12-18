@@ -46,7 +46,7 @@ The governance baseline explicitly separates owner acceptance from readiness lev
 |---|---:|---|
 | MVP Protocol Profile — pacn:mvp-protocol-v1 | 0.1.0 | Concrete single-domain HTTPS/mTLS, JSON, Artifact, Scheduling and Execution binding |
 | MVP wire JSON Schema | profile-pinned | Envelope, references, operation request/response payloads, errors and binary transfer headers |
-| Conformance Harness | 0.1.1 | Profile-aware fixture package and reporting contract |
+| Conformance Harness | 0.1.4 | Profile-aware fixture package and reporting contract |
 | Requirement Coverage Matrix | 0.1.43 | Requirement → scenario/vector traceability |
 | Core Semantic Test Vectors | 1.33.0 | Human-readable semantic test designs |
 | MVP v1 Fixture Plan | 0.1.0 | Machine-readable requirement/scenario/vector/fixture mapping |
@@ -66,7 +66,7 @@ The profile pins the exact nine-contract set above. A conforming implementation 
 | Specification conformance scenarios | 303 |
 | Scenarios mapped to at least one requirement | 303 / 303 |
 | Human-readable semantic vectors | 379 |
-| Planned specification/profile fixtures | 316 |
+| Planned specification/profile fixtures | 320 |
 | Mandatory requirements with a planned fixture | 536 / 536 |
 | Executable fixtures | 0 |
 | Runtime conformance runs | 0 |
@@ -82,7 +82,7 @@ The review confirmed that each normative concept has one owning authority and fo
 |---|---|
 | Artifact errors mapped into Common Error Model | Closed |
 | Required Artifact input verification before Executor launch | Closed by ART-REQ-040 / ART-CONF-013 |
-| Full MVP profile missing from Conformance Harness | Closed by Harness v0.1.1 |
+| Full MVP profile missing from Conformance Harness | Closed by Harness v0.1.4 |
 | Wire transport, encoding, identity and error binding | Closed by MVP Protocol Profile v0.1.0 |
 | Artifact digest, limits, retention and transfer recovery | Closed by MVP Protocol Profile v0.1.0 |
 | Scheduling and Execution finite profile values | Closed by MVP Protocol Profile v0.1.0 |
