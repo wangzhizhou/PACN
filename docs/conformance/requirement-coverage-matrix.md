@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.47
+- Version: 0.1.48
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-19
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0, Common Error Model v0.1.4
@@ -33,18 +33,28 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | Measure | Current value |
 |---|---:|
 | Mandatory requirements | 536 |
-| Mandatory requirements with authored fixture references | 99 |
+| Mandatory requirements with authored fixture references | 184 |
 | Mandatory requirements exercised by local semantic harness | 5 |
 | Mandatory requirements with normative protocol-surface evidence | 0 |
-| Mandatory requirements in authored fixtures but not yet executed | 94 |
-| Mandatory requirements with planned fixtures only | 437 |
+| Mandatory requirements in authored fixtures but not yet executed | 179 |
+| Mandatory requirements with planned fixtures only | 352 |
 | Planned fixture records | 320 |
-| Authored machine-readable fixtures across review packages | 9 |
+| Authored machine-readable fixtures across review packages | 16 |
 | Planned fixtures not yet authored | 316 |
 
 A machine-readable fixture is not automatically an executed test. Only PACN-MVP-MVP-CONF-004 currently passes in the local semantic harness; it is not normative protocol-surface implementation evidence. The other three first-batch fixtures are deliberately reported as unexecuted errors by the current Adapter. The overall Profile result remains incomplete.
 
-## 2.2 Task L2 focused review package (2026-12-19)\n\nFive Task state-machine fixture files now cover 77 Mandatory Task Requirement IDs and 62 of 117 Task scenarios / 37 of 84 Task vectors. The package is structurally validated but not executed. See [Task L2 focused semantic review](../reviews/task-l2-focused-semantic-review-01.md) and `fixtures/task-l2-review/package.json`.\n\n## 3. Requirement-level matrix
+## 2.2 Task L2 focused review package (2026-12-19)\n\nFive Task state-machine fixture files now cover 77 Mandatory Task Requirement IDs and 62 of 117 Task scenarios / 37 of 84 Task vectors. The package is structurally validated but not executed. See [Task L2 focused semantic review](../reviews/task-l2-focused-semantic-review-01.md) and `fixtures/task-l2-review/package.json`.\n\n## 2.3 Task requirement and fixture completion (2026-12-19)
+
+All **165/165 Mandatory Task Requirements** now have requirement-level candidate observables and authored machine-readable fixture references. The 88 requirements left unreviewed after the first semantic pass have been mapped into 88 requirement-linked cases; seven previously reviewed Task requirements that lacked package fixture references were also added, closing the Task package's reference gap.
+
+The Task review package now contains 12 fixture files and 164 cases. It includes focused fixtures for cancellation/terminal races, event sequence continuity, typed identity/version compatibility, resource constraints, Common Error Model semantics, Node lifecycle ordering at LaunchGate, and Artifact Output Reservation/Task Authority acceptance. All Task Scenario and Vector review inventories remain 117/117 and 84/84 respectively.
+
+Structural validation confirms valid JSON, fixture format, required top-level sections, case/result count parity, unique requirement refs per fixture, and complete coverage of all 165 Task Mandatory Requirement IDs. All Task Scenario refs resolve to the Task Specification. Cross-spec vector refs are retained where a Task requirement explicitly depends on Artifact, Identifier, or cross-spec vectors.
+
+These fixtures are **authored but not executed**. They are candidate semantic vectors under the dedicated review profile, not formal protocol-surface evidence. TASK-L2-MAJOR-001 and F-005 remain Open until the candidate authority-boundary wording is accepted and verified against a conforming protocol implementation. Task L2 is not declared complete.
+
+## 3. Requirement-level matrix
 
 | Requirement | Conformance scenarios | Semantic vectors | Current fixture status |
 |---|---|---|---|
