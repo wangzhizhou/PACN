@@ -166,3 +166,19 @@ The candidate is not active protocol authority. Its schema, Profile text, fixtur
 | Bidirectional interoperability evidence | 0 |
 
 No L2, full conformance, or L3 claim is made by this audit.
+
+
+## 7. Task / Node / Capability review progress (2026-12-19)
+
+A dedicated progress record was added at [Task / Node / Capability L2 review progress](task-node-capability-l2-review-progress.md), based on branch head `17955cf73f9e63827708d0f089e9b361aed3a73c`.
+
+The inventory cross-check covers:
+- Task: 117 scenarios, 84 vectors, 165 Mandatory Requirements.
+- Node: 58 scenarios, 62 vectors, 102 Mandatory Requirements.
+- Capability: 55 scenarios, 51 vectors, 97 Mandatory Requirements.
+
+The eight requirement IDs absent from the Mandatory acceptance-criteria inventory are all Optional and correctly marked `optional_not_required` in the execution traceability record; they are not missing Mandatory criteria.
+
+A confirmed acceptance-readiness gap remains: all 364 Mandatory Requirement records across these three specifications have empty `required_observables` arrays. Candidate vector-derived predicates therefore cannot yet be treated as executable acceptance criteria. This is tracked as a Major acceptance-readiness gap, with no claim that the normative requirements themselves are all defective.
+
+The inventory/cross-reference pass is complete; the individual semantic L2 dispositions for all 230 scenarios and 197 vectors remain in progress. No L2 award is made.
