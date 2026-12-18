@@ -45,7 +45,7 @@ A profile implementation MUST NOT silently substitute another version. A future 
 - There are zero or more Workers; at least two Workers SHOULD be used for interoperability validation.
 - A Node MAY have multiple independently assigned roles. The core identifiers remain exactly: pacn:control-plane, pacn:worker, pacn:storage-endpoint, pacn:gateway and pacn:relay.
 - Gateway and Relay remain distinct. Neither is required for this profile. Protected application messages MUST NOT be forwarded or rewritten by an intermediary. A deployment that uses a Relay for transport requires a separately reviewed profile revision that preserves original sender authentication and audience binding.
-- Federation, cross-domain delegation, multiple active Control Planes and consensus are out of scope.
+- Federation, cross-domain delegation, multiple active Control Planes and consensus are out of scope. Secret injection and arbitrary credential retrieval are also out of scope; the two pinned Task classes accept no secret parameters.
 
 ## 4. Transport and wire encoding
 
