@@ -139,7 +139,7 @@ For every case, the expected state, authority, retry decision and externally obs
 |---|---|---|
 | G0 — Scope baseline | This document and aligned roadmap/issues | Owner accepts MVP boundary and non-goals |
 | G1 — Core contract review | Node, Capability, Task, Error Model | Cross-spec review closed; no ambiguity blocking independent implementation; owner accepts versions |
-| G2 — Minimal system contracts | Security, Scheduling, Execution, Communication, Artifact | Normative requirements, failure behavior and conformance scenarios reviewed; no critical unresolved security blocker |
+| G2 — Minimal system contracts | Security, Scheduling, Execution, Communication, Artifact and MVP Protocol Profile | Normative requirements, failure behavior, profile bindings and conformance scenarios reviewed; no critical unresolved security blocker |
 | G3 — Executable conformance | Fixtures, runner contract, reports | MVP MUST requirements executable; test outcomes and traceability reliable |
 | G4 — Reference profile | Deployment profile and threat/risk review | One reproducible profile meets contracts; technology choices remain non-normative |
 | G5 — Interoperable vertical slice | Two independent implementations | Required workflow and failure-injection suite pass cross-implementation |
@@ -163,13 +163,13 @@ MVP v1 is ready for release consideration only when:
 
 ## 11. Current baseline and next work
 
-As of 2026-12-18, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0 and Common Error Model v0.1.4 contracts; 544 normative requirements, 303 specification conformance scenarios and 368 human-readable semantic vectors are represented in the current documentation baseline. All five required MVP system specifications now have initial Drafts. All 544 normative requirements have at least one human-readable semantic vector; these vectors are not yet machine-executable fixtures. These are traceability/review counts, not executable test coverage or conformance results.
+As of 2026-12-18, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0 and Common Error Model v0.1.4 contracts, plus MVP Protocol Profile v0.1.0 Draft; 544 normative requirements, 303 specification conformance scenarios and 368 human-readable semantic vectors are represented in the current documentation baseline. All five required MVP system specifications now have initial Drafts. All 544 normative requirements have at least one human-readable semantic vector; these vectors are not yet machine-executable fixtures. These are traceability/review counts, not executable test coverage or conformance results.
 
 The next work is documentation and contract design only:
 
 1. Reconcile core contract versions, counts and stale references.
 2. Close core cross-specification review and obtain explicit acceptance.
-3. Review Security, Scheduling, Execution, Communication and Artifact together, then close cross-specification authority, lifecycle, error and recovery inconsistencies.
+3. Review Security, Scheduling, Execution, Communication and Artifact together, then close cross-specification authority, lifecycle, error and recovery inconsistencies.\n4. Freeze the MVP Protocol Profile and machine-readable operation schemas before executable conformance work.
 4. Define the MVP Protocol Profile and turn safety-critical requirements into executable fixtures with the smallest runner/adaptation contract.
 5. Complete independent-implementation readiness review and seek explicit acceptance of the MVP protocol design; implementation/profile validation remains a later, separately authorized phase.
 
