@@ -2,7 +2,7 @@
 
 PACN (Personal AI Compute Network) is a general-purpose, private, extensible heterogeneous compute network. It connects independently operated nodes and exposes their capabilities through stable, implementation-independent contracts, so authorized clients—including AI Agent systems—can request work without knowing which machine executes it.
 
-**Current status:** Design Foundation v1.0 accepted. Core contracts remain Draft: Node v0.1.13, Capability v0.1.8, Task v0.1.16 and Common Error Model v0.1.2. MVP v1 scope is documented but pending owner acceptance. Runtime implementation is not authorized.
+**Current status:** PACN MVP v1 protocol design baseline accepted on 2026-12-18. The nine-contract set and `pacn:mvp-protocol-v1/0.1.0` are frozen for Phase 4 executable-conformance validation. Test-only fixtures and Runner/Adapter tooling are authorized; PACN runtime implementation, deployment and infrastructure changes are not.
 
 ## Goals
 
@@ -32,7 +32,7 @@ This is a logical architecture, not a technology mandate. Network transport, pol
 
 - docs/design/: accepted product principles and design governance.
 - docs/architecture/: logical system boundaries and informative lifecycle proposals.
-- docs/specifications/: normative, versioned interoperability contracts (currently Draft; see [specification index](docs/specifications/README.md)).
+- docs/specifications/: accepted, normative, versioned interoperability contracts (see [specification index](docs/specifications/README.md)).
 - docs/conformance/: conformance requirements, semantic vectors and coverage traceability.
 - docs/security/: threat model and security design.
 - docs/roadmap/: MVP scope, phased validation and delivery plan.
