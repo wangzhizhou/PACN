@@ -148,6 +148,21 @@ A first lexical scan identified review candidates, not confirmed defects: COMM-R
 
 The existing independent-implementer review is historical and based on earlier core-contract versions. It is not a substitute for a fresh nine-contract MVP v1 L2 review.
 
+
+### 6.1 Existing profile-level P0 findings
+
+The existing 17-scenario profile audit records five unresolved P0 findings. These are real readiness blockers and must be closed before those profile scenarios can be treated as fully implementation-ready.
+
+| Finding | Scenario | Gap | Disposition |
+|---|---|---|---|
+| F-001 | MVP-CONF-003 | Expired and over-limit envelope rejection lacks exact Common Error Model category, phase and HTTP mapping | Normative clarification required |
+| F-002 | MVP-CONF-009 | Canonical NodeRef byte-order comparator is not fully defined | Normative comparator definition required |
+| F-003 | MVP-CONF-002 | Enrollment retry/idempotency lookup is not ordered explicitly against one-time bootstrap credential consumption | Normative ordering and atomicity clarification required |
+| F-004 | MVP-CONF-010 / 012 | OS enforcement and Security audit assertions require privileged, isolated evidence sources; a fake Adapter cannot prove them | Test-environment and evidence-source prerequisite, not a reason to weaken the assertion |
+| F-005 | MVP-CONF-013 | Artifact object creation/publication and acceptance as authoritative Task output are not asserted separately for stale Attempts | Normative outcome clarification and two-part fixture required |
+
+F-001, F-002, F-003 and F-005 require narrowly scoped Profile/schema/fixture updates. F-004 requires a separately authorized controlled test environment. No new general-purpose specification is justified by these findings.
+
 ## 7. Interoperability readiness — open work
 
 One Reference Runtime can demonstrate that a bounded requirement is implementable and testable. It cannot prove that independent implementations agree.
