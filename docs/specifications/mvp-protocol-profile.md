@@ -116,7 +116,7 @@ The principal_type values for the two required Security principals are agent and
 - Each normal certificate MUST contain exactly one URI SAN identifying its PrincipalRef using: urn:pacn:principal:<domain-id>:<principal-type>:<principal-id>. A Worker certificate MUST contain exactly one additional NodeRef URI SAN using: urn:pacn:node:<domain-id>:<node-id>. A bootstrap enrollment certificate instead contains one URI SAN of the form urn:pacn:enrollment:<domain-id>:<enrollment-id> and is valid only for the node.enroll operation. A certificate without a NodeRef MUST NOT be treated as a Worker Node identity.
 - Each URI component is UTF-8 percent-encoded according to RFC 3986. Decoding occurs exactly once. Invalid or ambiguous encodings are rejected.
 - An administrator MUST provision a Pending Node and a single-use enrollment credential out of band before first enrollment. The bootstrap credential MUST be an mTLS client certificate, bound to one enrollment ID and domain, with a maximum validity of 15 minutes; it MUST be consumed once and MUST NOT authorize any operation other than node.enroll. Successful enrollment binds the assigned NodeRef to a Service Principal and causes the Security Authority to issue its normal client certificate. Agent Principals are provisioned by an authorized administrator and receive their own certificates. Certificate issuance, rotation and revocation are controlled by the Security Authority. Maximum normal certificate validity is 24 hours.
-- The receiving service MUST validate that the presented certificate fingerprint is currently active for the mapped PrincipalRef on every protected request. If current credential status cannot be established, the request fails closed. A previously established TLS connection MUST NOT bypass per-request credential-status and authorization checks.
+- The receiving service MUST validate that the presented normal certificate fingerprint is currently active for the mapped PrincipalRef on every protected request. For the bootstrap enrollment certificate, it MUST validate that the EnrollmentRef is pending, unexpired and unused; that certificate is accepted only for node.enroll. If current credential status cannot be established, the request fails closed. A previously established TLS connection MUST NOT bypass per-request credential-status and authorization checks.
 - mTLS authentication establishes the acting PrincipalRef only. It does not establish Node lifecycle eligibility, role assignment, task authorization or permission to access an Artifact.
 - Every protected operation MUST receive an operation/resource/scope/audience-specific Security authorization decision. Node role, capability claims and network reachability are never authorization substitutes.
 - At the Execution LaunchGate, the Worker MUST directly contact the Security Authority over mTLS to validate and atomically consume the single-use decision for the exact LaunchRef. If the Security Authority is unavailable or consumption is uncertain, launch fails closed. A previously consumed decision MUST NOT authorize a second process start.
@@ -137,7 +137,7 @@ All JSON control operations use POST /pacn/v1/messages with one semantic request
 | Upload Artifact bytes | PUT /pacn/v1/artifacts/{artifact_id}/content | application/octet-stream |
 | Download Artifact bytes | GET /pacn/v1/artifacts/{artifact_id}/content | application/octet-stream response |
 
-The upload/download requests MUST include PACN-Profile, PACN-Operation, PACN-Transfer-ID and PACN-Correlation-ID headers; upload additionally requires Content-Length and Digest. The PACN-Operation header is exactly artifact.content.upload or artifact.content.download. The upload/download header set is defined by the TransferHeaders schema. These requests use the same mTLS authentication, Security authorization, freshness, size and audit rules as control messages. Transfer state is queried using the artifact.transfer.read control operation.
+The upload/download requests MUST include PACN-Profile, PACN-Operation, PACN-Transfer-ID and PACN-Correlation-ID headers; upload additionally requires Content-Length and Digest. Header names are case-insensitive; header values are compared according to their declared syntax. The PACN-Operation header is exactly artifact.content.upload or artifact.content.download. The upload/download header set is defined by the TransferHeaders schema. These requests use the same mTLS authentication, Security authorization, freshness, size and audit rules as control messages. Transfer state is queried using the artifact.transfer.read control operation.
 
 Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. The operation field MUST use these exact identifiers: node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel.request, security.authorize, security.launch.consume, artifact.create, artifact.content.upload, artifact.read, artifact.content.download, artifact.transfer.read and artifact.delete. Operation identifiers are stable lower_snake_case segments separated by a dot.
 
@@ -159,7 +159,7 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Control-operation response wait: 30 seconds unless the operation table below declares a longer bound.
 - Control operations MUST use the same Message ID on redelivery, the same Correlation ID across retries, and the same Operation Key for one logical operation.
 - Maximum automatic transport retries: 2 retries after the initial attempt, with delays of 250 ms and 1 second. Retry is permitted only where the owning Task/Security/Artifact semantics permit it. outcome_unknown MUST NOT itself authorize retry.
-- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. Task idempotency records MUST be retained for at least 24 hours.
+- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. For security.launch.consume, the Operation Key MUST equal the LaunchRef. Task idempotency records MUST be retained for at least 24 hours.
 - State-changing operations MUST return the previously recorded outcome for a duplicate Operation Key or report explicit uncertainty/conflict; they MUST NOT apply the operation twice.
 - No global message ordering is assumed. Task, Node, Security and Scheduling authority sequences remain authoritative.
 
@@ -174,7 +174,7 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Maximum duration for one transfer: 30 minutes.
 - Resumable byte-range transfer is disabled in this profile. A transfer interrupted before completion is aborted. The sender queries transfer state before deciding whether a new transfer is safe.
 - Transfer IDs are idempotency identities. Repeated status/completion requests for the same Transfer ID return the same effective transfer state. A completed transfer MUST NOT create a second Artifact or alter its bytes.
-- An upload with uncertain completion MUST be reconciled by querying its Transfer ID. The sender MUST NOT create a new Artifact ID or repeat a non-idempotent publication until the previous transfer outcome is established.
+- An upload with uncertain completion MUST be reconciled by querying its Transfer ID. If the transfer is completed, the sender MUST use the existing ArtifactRef. If it is confirmed aborted, a retry MUST use a new Transfer ID and Artifact ID. If its state remains unknown, the sender MUST stop and MUST NOT create a replacement Artifact or repeat publication.
 - Default Task input retention: at least 24 hours after Task acceptance. Default Task output retention: at least 7 days after Task completion. A profile implementation MAY retain longer. It MUST disclose expiry and MUST NOT silently extend or shorten an accepted retention commitment.
 - Required inputs are preflighted at the LaunchGate. Missing, expired, deleted, unauthorized, unavailable or corrupt input prevents Executor initiation.
 
@@ -185,7 +185,7 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - The profile does not skip an unplaceable queue head; later Tasks remain queued until the head becomes placeable, is rejected, is cancelled or expires.
 - Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Every candidate has administrator preference rank 0 in this profile; no local or learned preference is permitted. Canonical NodeRef byte ordering is therefore the deterministic final tie-break.
 - Dynamic runtime Capability observations used for placement MUST have max_age_ms of 30,000 or an earlier valid_until; equality with max_age_ms remains fresh as defined by Capability.
-- Worker status MUST be refreshed at least every 15 seconds and MUST be considered stale 45 seconds after the last authoritative observation. The reported status values are online, degraded, unavailable, maintenance and unknown. A stale/unknown status excludes the Worker when current availability is required.
+- Worker status MUST be refreshed at least every 15 seconds and MUST be considered stale 45 seconds after the last authoritative observation. The reported status values are online, degraded, unavailable, maintenance and unknown. Unavailable, maintenance, unknown or stale status excludes the Worker for execution. Degraded status is eligible only when all mandatory capability and resource predicates remain satisfied for the requested execution scope.
 - Maximum queued Tasks per Administrative Domain: 1,000.
 - Maximum active Attempts per Administrative Domain: 64.
 - Maximum concurrently active Attempts per Worker Node: 1.
@@ -205,7 +205,7 @@ The profile defines two immutable task classes:
 | pacn:task.self-test | pacn:executor.self-test | No Artifact input required; returns a bounded structured result and no external side effects | Empty object |
 | pacn:task.identity-transform | pacn:executor.identity-transform | Exactly one input Artifact; returns one byte-identical output Artifact; no external side effects | Empty object |
 
-Both task classes use exact version 1.0.0 in this profile. They MUST reject unknown parameters. The identity-transform class MUST reject zero or multiple inputs. Both classes MUST declare retry-safe behavior only while the Task/Artifact idempotency contract can establish that a repeated attempt cannot create an ambiguous authoritative output.
+Both task classes use exact version 1.0.0 in this profile, and both Executor definitions use exact version 1.0.0. They MUST reject unknown parameters. The identity-transform class MUST reject zero or multiple inputs. The node.enroll operation is valid only with the one-time enrollment certificate and matching pending enrollment record. Successful enrollment activates only the pre-provisioned NodeRef and roles approved by the administrator; it does not grant additional roles. Both classes MUST declare retry-safe behavior only while the Task/Artifact idempotency contract can establish that a repeated attempt cannot create an ambiguous authoritative output.
 
 ## 11. Execution profile
 
@@ -222,7 +222,7 @@ The minimum Executor catalogue contains:
 - The identity-transform Executor MUST NOT read or write outside its assigned workspace and declared Artifact input/output boundary.
 - Maximum identity-transform execution time: 60 seconds; memory: 512 MiB; CPU: 1 vCPU; output: no more than the input size and never above the Artifact maximum.
 - If the host cannot enforce a required isolation or resource control, it MUST reject the Task before launch. Silent downgrade is prohibited.
-- The profile defines observable enforcement requirements, not a mandatory OS, container runtime or sandbox product.
+- The profile defines observable enforcement requirements, not a mandatory OS, container runtime or sandbox product. If a Worker cannot enforce any required control, it rejects the Task before Executor initiation.
 
 ## 12. Compatibility and unsupported behavior
 
