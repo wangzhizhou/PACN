@@ -17832,7 +17832,9 @@
         "COMM-REQ-011",
         "TASK-REQ-056",
         "TASK-REQ-105",
-        "ART-REQ-025"
+        "ART-REQ-025",
+        "TASK-REQ-152",
+        "TASK-REQ-153"
       ],
       "semantic_vector_refs": [
         "ART-V-025",
@@ -17846,7 +17848,7 @@
       "classification": "required",
       "status": "authored-awaiting-adapter",
       "executable": false,
-      "audit_notes": "Authored; awaits real black-box Adapter execution. Operation Key is bound to TaskSubmit idempotency_key."
+      "audit_notes": "Authored; includes Task typed semantic comparison (TASK-REQ-152) and atomic concurrent idempotency binding (TASK-REQ-153); awaits real Adapter execution."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-006",
