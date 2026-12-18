@@ -101,7 +101,7 @@ The following reference objects are used consistently:
 - ArtifactRef: object with administrative_domain_id and artifact_id plus the immutable content metadata required by Artifact.
 - IDs are opaque strings unless a specific identifier rule below applies. Implementations MUST compare opaque identifiers exactly and MUST NOT normalize case or Unicode.
 
-The principal_type values for the two required Security principals are agent and service. NodeRef and PrincipalRef MUST remain separate even when one Worker process is associated with both.
+The principal_type values for the two required Security principals are agent and service. Task IDs, Attempt IDs, LaunchRefs, Message IDs, Correlation IDs, Operation Keys, Artifact IDs and Transfer IDs MUST use UUIDv7 lowercase canonical text. NodeRef and PrincipalRef MUST remain separate even when one Worker process is associated with both.
 
 ### 4.5 Time and ordering
 
@@ -121,7 +121,7 @@ The principal_type values for the two required Security principals are agent and
 - mTLS authentication establishes the acting PrincipalRef only. It does not establish Node lifecycle eligibility, role assignment, task authorization or permission to access an Artifact.
 - Every protected operation MUST receive an operation/resource/scope/audience-specific Security authorization decision. Node role, capability claims and network reachability are never authorization substitutes.
 - At the Execution LaunchGate, the Worker MUST directly contact the Security Authority over mTLS to validate and atomically consume the single-use decision for the exact LaunchRef. If the Security Authority is unavailable or consumption is uncertain, launch fails closed. A previously consumed decision MUST NOT authorize a second process start.
-- Raw long-lived credentials MUST NOT appear in Task payloads, command arguments, message diagnostics or Artifacts.
+- Raw long-lived credentials MUST NOT appear in Task payloads, command arguments, message diagnostics or Artifacts.\n- Security audit events MUST be retained for at least 30 days. Authorized export MAY be performed as UTF-8 JSON Lines; export is disabled to ordinary principals and is not a prerequisite for an authorization decision.
 
 ## 6. HTTP endpoint and error binding
 
@@ -149,7 +149,7 @@ The minimum operation paths are:
 | Read transfer state | GET /pacn/v1/transfers/{transfer_id} |
 | Delete Artifact | DELETE /pacn/v1/artifacts/{artifact_id} |
 
-Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. Operation identifiers are stable lower_snake_case names matching the operation purpose.
+Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. The operation field MUST use these exact identifiers: node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel.request, security.authorize, security.launch.consume, artifact.create, artifact.content.upload, artifact.read, artifact.content.download, artifact.transfer.read and artifact.delete. Operation identifiers are stable lower_snake_case segments separated by a dot.
 
 Errors use a JSON object with:
 - category: one Common Error Model core category;
@@ -169,7 +169,7 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Control-operation response wait: 30 seconds unless the operation table below declares a longer bound.
 - Control operations MUST use the same Message ID on redelivery, the same Correlation ID across retries, and the same Operation Key for one logical operation.
 - Maximum automatic transport retries: 2 retries after the initial attempt, with delays of 250 ms and 1 second. Retry is permitted only where the owning Task/Security/Artifact semantics permit it. outcome_unknown MUST NOT itself authorize retry.
-- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request.
+- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. Task idempotency records MUST be retained for at least 24 hours.
 - State-changing operations MUST return the previously recorded outcome for a duplicate Operation Key or report explicit uncertainty/conflict; they MUST NOT apply the operation twice.
 - No global message ordering is assumed. Task, Node, Security and Scheduling authority sequences remain authoritative.
 
@@ -193,11 +193,11 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Queue order is strict FIFO by the Task Authority's Queue Sequence.
 - Priority extensions are disabled.
 - The profile does not skip an unplaceable queue head; later Tasks remain queued until the head becomes placeable, is rejected, is cancelled or expires.
-- Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Where candidates are otherwise equivalent, canonical NodeRef byte ordering is the final deterministic tie-break.
+- Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Every candidate has administrator preference rank 0 in this profile; no local or learned preference is permitted. Canonical NodeRef byte ordering is therefore the deterministic final tie-break.\n- Dynamic runtime Capability observations used for placement MUST have max_age_ms of 30,000 or an earlier valid_until; equality with max_age_ms remains fresh as defined by Capability.\n- Worker status MUST be refreshed at least every 15 seconds and MUST be considered stale 45 seconds after the last authoritative observation. A stale/unknown status excludes the Worker when current availability is required.
 - Maximum queued Tasks per Administrative Domain: 1,000.
 - Maximum active Attempts per Administrative Domain: 64.
 - Maximum concurrently active Attempts per Worker Node: 1.
-- Maximum Attempts per Task, including the initial Attempt: 3.
+- Maximum Attempts per Task, including the initial Attempt: 3.\n- The profile default retry policy permits a retry only after authoritative evidence establishes no Executor start or when the pinned task class is side-effect-free and its output publication is idempotent. Uncertain execution is never automatically retried.
 - Claim validity duration: 60 seconds; renewal target: every 20 seconds; grace period: zero. The Task Authority's authoritative ordering decides expiry/renewal races.
 - The Task Authority is the Claim Authority for every Attempt in this profile. No second or competing Claim Authority is permitted.
 - These bounds do not turn observed CPU/memory into reservations and do not allow a claim expiry or disconnect to free a Worker slot while a prior process may still be running.
@@ -208,8 +208,8 @@ The minimum Executor catalogue contains:
 
 | Executor ID | Required behavior | Side effects |
 |---|---|---|
-| pacn:executor/self-test | Return a bounded deterministic health/result record for the assigned Worker and profile support | None |
-| pacn:executor/identity-transform | Read exactly one required input Artifact and publish one byte-identical output Artifact | No external side effects |
+| pacn:executor.self-test | Return a bounded deterministic health/result record for the assigned Worker and profile support | None |
+| pacn:executor.identity-transform | Read exactly one required input Artifact and publish one byte-identical output Artifact | No external side effects |
 
 - Arbitrary shell, unrestricted script execution and privileged host operations are not supported.
 - Every Executor definition and parameter schema is immutable and version-pinned for a Task.
@@ -253,3 +253,8 @@ A successful conformance result for this profile does not establish production a
 - [ ] Residual risks and exclusions are explicitly accepted by the project owner.
 
 This is a Draft profile proposal. Publication does not accept the profile or authorize runtime implementation, infrastructure changes or technical spikes.
+
+
+## 14. Profile binding artifacts
+
+The normative JSON wire schema for the common envelope, references, error object and MVP operation payloads is published at [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json). If prose and schema appear inconsistent, the pinned Specification semantics and this profile's normative prose take precedence; the schema is a validation aid and MUST be corrected before the profile is accepted.
