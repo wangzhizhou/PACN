@@ -180,6 +180,17 @@
             "detail_code": "communication.malformed_envelope",
             "http_status": 400
           }
+        },
+        {
+          "case_id": "fresh-replay-state-unavailable",
+          "action": "Submit a fresh message while authoritative replay state cannot be read or established.",
+          "expected": {
+            "outcome": "rejected_before_handler",
+            "category": "resource_unavailable",
+            "phase": "request_validation",
+            "detail_code": "communication.replay_state_unavailable",
+            "http_status": 503
+          }
         }
       ]
     },
