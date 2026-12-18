@@ -175,5 +175,3 @@ Next work:
 4. Validate two independent implementations against the same profile and run cross-implementation failure/recovery tests in the later interoperability phase.
 
 No additional general-purpose specification is planned unless the owner review identifies a concrete normative gap. Do not begin runtime implementation, install services, change devices/network settings or run a technical spike under this scope document alone.
-
-Do not begin runtime implementation, install services, change devices/network settings or run a technical spike under this scope document alone.
