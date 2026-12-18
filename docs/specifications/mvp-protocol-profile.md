@@ -78,7 +78,7 @@ Every protected control request MUST contain:
 | message_id | UUIDv7 string | Stable logical Message ID |
 | message_kind | string | request, response or event |
 | sender | PrincipalRef object | Authenticated acting principal |
-| audience | Audience object | service_principal PrincipalRef and operation_scope exact operation identifier |
+| audience | Audience object | principal_ref recipient PrincipalRef and operation_scope exact operation identifier |
 | operation | string | Exact profile operation identifier |
 | profile | object | profile_id and profile_version |
 | contract_versions | object | Exact versions relevant to this operation |
@@ -101,7 +101,7 @@ The following reference objects are used consistently:
 - ArtifactRef: object with administrative_domain_id and artifact_id plus the immutable content metadata required by Artifact.
 - IDs are opaque strings unless a specific identifier rule below applies. Implementations MUST compare opaque identifiers exactly and MUST NOT normalize case or Unicode.
 
-The principal_type values for the two required Security principals are agent and service. The audience.service_principal MUST have principal_type service. Administrative Domain IDs, Principal IDs, Node IDs, Task IDs, Attempt IDs, LaunchRefs, Message IDs, Correlation IDs, Operation Keys, Artifact IDs and Transfer IDs MUST use UUIDv7 lowercase canonical text. NodeRef and PrincipalRef MUST remain separate even when one Worker process is associated with both.
+The principal_type values for the two required Security principals are agent and service. A request audience MUST identify a Service Principal; a response audience MUST identify the original request sender PrincipalRef. Administrative Domain IDs, Principal IDs, Node IDs, Task IDs, Attempt IDs, LaunchRefs, Message IDs, Correlation IDs, Operation Keys, Artifact IDs and Transfer IDs MUST use UUIDv7 lowercase canonical text. NodeRef and PrincipalRef MUST remain separate even when one Worker process is associated with both.
 
 ### 4.5 Time and ordering
 
@@ -139,7 +139,7 @@ All JSON control operations use POST /pacn/v1/messages with one semantic request
 
 The upload/download requests MUST include PACN-Profile, PACN-Operation, PACN-Transfer-ID and PACN-Correlation-ID headers; upload additionally requires Content-Length and PACN-Digest; a download response MUST include Content-Length and PACN-Digest. Header names are case-insensitive; header values are compared according to their declared syntax. PACN-Profile is exactly pacn:mvp-protocol-v1/0.1.0. PACN-Transfer-ID and PACN-Correlation-ID are canonical UUIDv7 strings. PACN-Digest is sha-256:<64 lowercase hexadecimal digits>. The PACN-Operation header is exactly artifact.content.upload or artifact.content.download. The upload/download header set is defined by the TransferHeaders schema. These requests use the same mTLS authentication, Security authorization, freshness, size and audit rules as control messages. Transfer state is queried using the artifact.transfer.read control operation.
 
-Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. The JSON envelope operation field MUST use these exact control identifiers: node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel.request, security.authorize, security.launch.consume, artifact.create, artifact.read, artifact.transfer.read and artifact.delete. The binary-transfer PACN-Operation header uses artifact.content.upload or artifact.content.download. Operation identifiers are stable lower_snake_case segments separated by a dot.
+Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. The JSON envelope operation field MUST use these exact control identifiers: node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel.request, security.authorize, security.launch.consume, artifact.create, artifact.read, artifact.transfer.read, artifact.retention.change and artifact.delete. The binary-transfer PACN-Operation header uses artifact.content.upload or artifact.content.download. Operation identifiers are stable lower_snake_case segments separated by a dot.
 
 Errors use a JSON object with:
 - category: one Common Error Model core category;
@@ -149,7 +149,7 @@ Errors use a JSON object with:
 - message: human-readable text, never parsed as a machine identifier;
 - secondary_causes: optional, ordered and redacted according to Security.
 
-The Security authorization action values used by this profile are node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel, artifact.create, artifact.read, artifact.content.upload, artifact.content.download, artifact.delete, artifact.retention.change, executor.launch and secret.read. The profile uses the exact scope strings corresponding to these action names, with artifact.publish used for Artifact output publication. A Security decision MUST bind the exact action, resource reference, scope and service audience.
+The Security authorization action values used by this profile are node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel, artifact.create, artifact.read, artifact.content.upload, artifact.content.download, artifact.delete, artifact.retention.change and executor.launch. The profile uses the exact scope strings corresponding to these action names, with artifact.publish used for Artifact output publication. A Security decision MUST bind the exact action, resource reference, scope and service audience.
 
 The following HTTP status mapping is mandatory: 400 for invalid_request/input_invalid; 401 for unauthenticated; 403 for authorization_denied/policy_denied; 404 for a deliberately non-disclosing resource_unavailable response; 409 for claim_conflict/state_conflict; 413 for profile limit rejection; 415 for unsupported_contract/media type; 429 for bounded admission exhaustion; 500 for internal_error; and 503 for resource_unavailable. outcome_unknown uses the status associated with the operation response when an application response exists; a connection timeout with no response remains delivery uncertainty and MUST NOT be interpreted as non-execution.
 
