@@ -247,7 +247,7 @@ The receiver MUST enforce byte-size limits before fully parsing or dispatching t
 
 ### 8.1 Artifact publication versus authoritative Task output
 
-Artifact object creation, byte-transfer completion, Artifact publication, and Task acceptance of an output are distinct events and MUST be observable as distinct states. Successful `artifact.create`/content upload establishes only the Artifact service's object/transfer outcome; it MUST NOT by itself establish that the Artifact is an accepted Task output or that the Task/Attempt succeeded.
+Artifact reservation, byte-transfer completion, Artifact publication, and Task acceptance of an output are distinct events and MUST be observable as distinct states. `artifact.create` returns an ArtifactReservation only; it MUST NOT return a resolvable ArtifactRef or establish publication. Successful content upload establishes only the transfer outcome until the Artifact Authority verifies exact length, digest, durable commit and current Task/Attempt eligibility. Artifact publication still MUST NOT by itself establish that the Artifact is an accepted Task output or that the Task/Attempt succeeded.
 
 For a `task-output` Artifact, the Artifact service MUST bind immutable metadata to the exact TaskRef and Attempt ID. Before publishing an output as a normal resolvable ArtifactRef, it MUST establish that the referenced Attempt generation is currently eligible under the Task Authority's authoritative state, or keep the object staged/quarantined and unavailable as a published output. The Artifact service MUST NOT independently decide Task or Attempt authority.
 
