@@ -52,3 +52,8 @@ Before protocol execution:
 - Task L2: **not achieved**; all Task Mandatory Requirements have candidate observables and fixture references, but semantic approval and execution evidence remain outstanding.
 - Normative protocol-surface implementation evidence: **0**.
 - Runtime: unchanged.
+
+
+## 6. Formal protocol execution gate
+
+The Task fixture package passed structural validation, but the current Reference Runtime does not expose the accepted Profile's public Discovery/protected-message bindings or Task/Security/Artifact operations. No Task fixture was executed. See [Formal Protocol-Surface Execution Readiness](task-protocol-execution-readiness-01.md).
