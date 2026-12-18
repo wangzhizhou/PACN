@@ -25,7 +25,7 @@ This directory contains the normative protocol contracts for independent PACN im
 
 Security and Execution drafts establish only the minimum semantic contracts needed to close the Task launch boundary. They do not define wire formats, cryptographic suites, platform-specific sandbox implementations or a runtime deployment. Observability requirements remain deliberately minimal and are embedded in the relevant contracts. Agent integration is a generic client boundary, not a required framework-specific system contract.
 
-## Conformance specifications
+## MVP interoperability profile\n\n| Profile | Version | Status | Responsibility |\n|---|---:|---|---|\n| [MVP Protocol Profile](mvp-protocol-profile.md) | 0.1.0 | Draft | Pinned nine-contract interoperable binding for HTTPS/mTLS, JSON control messages, Artifact transfer, deterministic scheduling and minimum Executors |\n| [Cross-Specification Review](../reviews/mvp-cross-specification-review.md) | 0.1.0 | Draft | Authority-boundary review, profile blockers and protocol design acceptance entry criteria |\n\nThe machine-readable binding is [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json).\n\n## Conformance specifications
 
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
