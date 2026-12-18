@@ -1,0 +1,965 @@
+{
+  "fixture_id": "PACN-TASK-L2-SEQUENCE-006",
+  "requirement_refs": [
+    "TASK-REQ-005",
+    "TASK-REQ-007",
+    "TASK-REQ-025",
+    "TASK-REQ-080",
+    "TASK-REQ-081",
+    "TASK-REQ-082",
+    "TASK-REQ-083",
+    "TASK-REQ-092",
+    "TASK-REQ-094",
+    "TASK-REQ-095",
+    "TASK-REQ-096",
+    "TASK-REQ-097",
+    "TASK-REQ-099",
+    "TASK-REQ-100",
+    "TASK-REQ-132",
+    "TASK-REQ-136",
+    "TASK-REQ-138",
+    "TASK-REQ-139",
+    "TASK-REQ-140"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-001",
+    "TASK-CONF-008",
+    "TASK-CONF-009",
+    "TASK-CONF-010",
+    "TASK-CONF-011",
+    "TASK-CONF-012",
+    "TASK-CONF-013",
+    "TASK-CONF-006",
+    "TASK-CONF-038",
+    "TASK-CONF-004",
+    "TASK-CONF-033",
+    "TASK-CONF-035",
+    "TASK-CONF-041",
+    "TASK-CONF-071",
+    "TASK-CONF-072",
+    "TASK-CONF-073",
+    "TASK-CONF-074",
+    "TASK-CONF-075",
+    "TASK-CONF-076",
+    "TASK-CONF-077",
+    "TASK-CONF-078",
+    "TASK-CONF-079",
+    "TASK-CONF-080",
+    "TASK-CONF-081"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-027",
+    "TASK-V-034",
+    "TASK-V-036",
+    "TASK-V-045",
+    "TASK-V-047",
+    "TASK-V-033",
+    "TASK-V-032"
+  ],
+  "title": "Task authority event sequence, replay and reconciliation continuity",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:task-state-machine-review-v1/0.1.0"
+  },
+  "input": {
+    "test_type": "requirement_linked_semantic_vector_batch",
+    "cases": [
+      {
+        "id": "task-req-005-acceptance",
+        "requirement_ref": "TASK-REQ-005",
+        "scenario_refs": [
+          "TASK-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-027"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-027",
+          "title": null,
+          "initial_state": null,
+          "input": "Attempt ID is reused under a different TaskRef | AttemptRefs remain distinct because they are scoped by TaskRef",
+          "expected_result": "AttemptRefs remain distinct because they are scoped by TaskRef"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-027",
+            "requirement_id": "TASK-REQ-005"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "AttemptRefs remain distinct because they are scoped by TaskRef"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-007-acceptance",
+        "requirement_ref": "TASK-REQ-007",
+        "scenario_refs": [
+          "TASK-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-034"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-034",
+          "title": null,
+          "initial_state": "A Task, its Attempts, submitter, Worker, and executor are exchanged across administrative domains.",
+          "input": "Use colliding bare Task/Node IDs, repeated Attempt IDs under different TaskRefs, and identical textual IDs for a PrincipalRef and NodeRef.",
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-034",
+            "requirement_id": "TASK-REQ-007"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-025-acceptance",
+        "requirement_ref": "TASK-REQ-025",
+        "scenario_refs": [
+          "TASK-CONF-008",
+          "TASK-CONF-009",
+          "TASK-CONF-010",
+          "TASK-CONF-011",
+          "TASK-CONF-012",
+          "TASK-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-036"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-036",
+          "title": null,
+          "initial_state": "A submitter sends a Task request with an idempotency key. The admission authority may accept and bind the key, or reject before acceptance.",
+          "input": "Repeat the identical typed semantic request and then a changed task-affecting request within the guaranteed 24-hour window; retry after the guaranteed window when the original outcome is still uncertain; and explicitly submit a new logical Task after that window using a new Operation Key.",
+          "expected_result": "Before the guaranteed window expires, an identical accepted request resolves to the same TaskRef and identifies reused acceptance; a different semantic request conflicts. A request rejected before acceptance does not reserve the key. After the 24-hour guaranteed window, the client MUST NOT automatically retry an uncertain submission; it treats the original outcome as unresolved and requires an explicit submitter decision. A new logical Task MUST use a new Operation Key. If the old binding is still retained, its original idempotency behavior continues; after it is removed, the protocol provides no deduplication guarantee for that expired key. Semantic equality uses TASK-REQ-152; first binding is atomic under TASK-REQ-153. Transport-only metadata is excluded."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-036",
+            "requirement_id": "TASK-REQ-025"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Before the guaranteed window expires, an identical accepted request resolves to the same TaskRef and identifies reused acceptance; a different semantic request conflicts. A request rejected before acceptance does not reserve the key. After the 24-hour guaranteed window, the client MUST NOT automatically retry an uncertain submission; it treats the original outcome as unresolved and requires an explicit submitter decision. A new logical Task MUST use a new Operation Key. If the old binding is still retained, its original idempotency behavior continues; after it is removed, the protocol provides no deduplication guarantee for that expired key. Semantic equality uses TASK-REQ-152; first binding is atomic under TASK-REQ-153. Transport-only metadata is excluded."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-080-acceptance",
+        "requirement_ref": "TASK-REQ-080",
+        "scenario_refs": [
+          "TASK-CONF-006",
+          "TASK-CONF-038"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-045"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-045",
+          "title": null,
+          "initial_state": "A Task operation fails during admission, placement, execution, result reporting, or reconciliation.",
+          "input": "Inject authorization/policy denial, capability mismatch, resource shortage, executor failure, unavailability, and post-execution reporting failure; expose each to authorized and unauthorized principals.",
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-045",
+            "requirement_id": "TASK-REQ-080"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-081-acceptance",
+        "requirement_ref": "TASK-REQ-081",
+        "scenario_refs": [
+          "TASK-CONF-006",
+          "TASK-CONF-038"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-045"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-045",
+          "title": null,
+          "initial_state": "A Task operation fails during admission, placement, execution, result reporting, or reconciliation.",
+          "input": "Inject authorization/policy denial, capability mismatch, resource shortage, executor failure, unavailability, and post-execution reporting failure; expose each to authorized and unauthorized principals.",
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-045",
+            "requirement_id": "TASK-REQ-081"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-082-acceptance",
+        "requirement_ref": "TASK-REQ-082",
+        "scenario_refs": [
+          "TASK-CONF-006"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-045"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-045",
+          "title": null,
+          "initial_state": "A Task operation fails during admission, placement, execution, result reporting, or reconciliation.",
+          "input": "Inject authorization/policy denial, capability mismatch, resource shortage, executor failure, unavailability, and post-execution reporting failure; expose each to authorized and unauthorized principals.",
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-045",
+            "requirement_id": "TASK-REQ-082"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-083-acceptance",
+        "requirement_ref": "TASK-REQ-083",
+        "scenario_refs": [
+          "TASK-CONF-006"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-045"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-045",
+          "title": null,
+          "initial_state": "A Task operation fails during admission, placement, execution, result reporting, or reconciliation.",
+          "input": "Inject authorization/policy denial, capability mismatch, resource shortage, executor failure, unavailability, and post-execution reporting failure; expose each to authorized and unauthorized principals.",
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-045",
+            "requirement_id": "TASK-REQ-083"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-092-acceptance",
+        "requirement_ref": "TASK-REQ-092",
+        "scenario_refs": [
+          "TASK-CONF-004"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-047"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-047",
+          "title": null,
+          "initial_state": "A Task is admitted under a specific Task Specification, task-class, and executor definition version.",
+          "input": "Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.",
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-047",
+            "requirement_id": "TASK-REQ-092"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-094-acceptance",
+        "requirement_ref": "TASK-REQ-094",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-033"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-047"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-047",
+          "title": null,
+          "initial_state": "A Task is admitted under a specific Task Specification, task-class, and executor definition version.",
+          "input": "Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.",
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-047",
+            "requirement_id": "TASK-REQ-094"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-095-acceptance",
+        "requirement_ref": "TASK-REQ-095",
+        "scenario_refs": [
+          "TASK-CONF-004",
+          "TASK-CONF-035"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-047"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-047",
+          "title": null,
+          "initial_state": "A Task is admitted under a specific Task Specification, task-class, and executor definition version.",
+          "input": "Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.",
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-047",
+            "requirement_id": "TASK-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-096-acceptance",
+        "requirement_ref": "TASK-REQ-096",
+        "scenario_refs": [
+          "TASK-CONF-004"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-047"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-047",
+          "title": null,
+          "initial_state": "A Task is admitted under a specific Task Specification, task-class, and executor definition version.",
+          "input": "Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.",
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-047",
+            "requirement_id": "TASK-REQ-096"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-097-acceptance",
+        "requirement_ref": "TASK-REQ-097",
+        "scenario_refs": [
+          "TASK-CONF-004"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-047"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-047",
+          "title": null,
+          "initial_state": "A Task is admitted under a specific Task Specification, task-class, and executor definition version.",
+          "input": "Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.",
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-047",
+            "requirement_id": "TASK-REQ-097"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-099-acceptance",
+        "requirement_ref": "TASK-REQ-099",
+        "scenario_refs": [
+          "TASK-CONF-041"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-047"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-047",
+          "title": null,
+          "initial_state": "A Task is admitted under a specific Task Specification, task-class, and executor definition version.",
+          "input": "Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.",
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-047",
+            "requirement_id": "TASK-REQ-099"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-100-acceptance",
+        "requirement_ref": "TASK-REQ-100",
+        "scenario_refs": [
+          "TASK-CONF-041"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-047"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-047",
+          "title": null,
+          "initial_state": "A Task is admitted under a specific Task Specification, task-class, and executor definition version.",
+          "input": "Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.",
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-047",
+            "requirement_id": "TASK-REQ-100"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-132-acceptance",
+        "requirement_ref": "TASK-REQ-132",
+        "scenario_refs": [
+          "TASK-CONF-071",
+          "TASK-CONF-072",
+          "TASK-CONF-073",
+          "TASK-CONF-074"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-034"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-034",
+          "title": null,
+          "initial_state": "A Task, its Attempts, submitter, Worker, and executor are exchanged across administrative domains.",
+          "input": "Use colliding bare Task/Node IDs, repeated Attempt IDs under different TaskRefs, and identical textual IDs for a PrincipalRef and NodeRef.",
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-034",
+            "requirement_id": "TASK-REQ-132"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task and Attempt remain distinct stable identities across retries/redelivery. TaskRef includes domain and Task ID; AttemptRef is scoped by TaskRef. Worker references use NodeRef; submitter uses Security-defined PrincipalRef; executor remains distinct. Submitter is never treated as Node/Worker merely because it submits a Task."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-136-acceptance",
+        "requirement_ref": "TASK-REQ-136",
+        "scenario_refs": [
+          "TASK-CONF-075",
+          "TASK-CONF-076",
+          "TASK-CONF-077",
+          "TASK-CONF-078",
+          "TASK-CONF-079",
+          "TASK-CONF-080"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-033"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-033",
+          "title": null,
+          "initial_state": null,
+          "input": "Task-class versions 1.10 and 1.9 are compared without a declared ordering scheme | No lexical or numeric ordering is inferred; exact identity applies",
+          "expected_result": "No lexical or numeric ordering is inferred; exact identity applies"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-033",
+            "requirement_id": "TASK-REQ-136"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "No lexical or numeric ordering is inferred; exact identity applies"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-138-acceptance",
+        "requirement_ref": "TASK-REQ-138",
+        "scenario_refs": [
+          "TASK-CONF-075",
+          "TASK-CONF-076",
+          "TASK-CONF-077",
+          "TASK-CONF-078",
+          "TASK-CONF-079",
+          "TASK-CONF-080"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-047"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-047",
+          "title": null,
+          "initial_state": "A Task is admitted under a specific Task Specification, task-class, and executor definition version.",
+          "input": "Test unknown optional metadata, unknown mandatory fields/classes/semantics, same version text with different meaning, controlled namespaces, retry/reconciliation after a new version is published, and omitted/mismatched required version.",
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-047",
+            "requirement_id": "TASK-REQ-138"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported Task Specification and task-class/executor versions. Unknown optional metadata may be ignored only if semantics unchanged. Unknown mandatory requirements fail explicitly as unsupported_contract; no silent reinterpretation. Definitions use controlled namespaces and versioned compatibility. Admitted Task remains interpreted under original contract throughout lifecycle/retry/reconciliation. Task record preserves spec and class versions plus all required semantic fields, distinguishing omitted required from optional fields. Core v1 requires exact class version; mismatch/unsupported version fails explicitly without fallback."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-139-acceptance",
+        "requirement_ref": "TASK-REQ-139",
+        "scenario_refs": [
+          "TASK-CONF-075",
+          "TASK-CONF-076",
+          "TASK-CONF-077",
+          "TASK-CONF-078",
+          "TASK-CONF-079",
+          "TASK-CONF-080"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-032"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-032",
+          "title": null,
+          "initial_state": null,
+          "input": "Executor versions 1.10 and 1.9 are compared without a declared ordering scheme | No lexical ordering is inferred",
+          "expected_result": "No lexical ordering is inferred"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-032",
+            "requirement_id": "TASK-REQ-139"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "No lexical ordering is inferred"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      },
+      {
+        "id": "task-req-140-acceptance",
+        "requirement_ref": "TASK-REQ-140",
+        "scenario_refs": [
+          "TASK-CONF-081"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-045"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-045",
+          "title": null,
+          "initial_state": "A Task operation fails during admission, placement, execution, result reporting, or reconciliation.",
+          "input": "Inject authorization/policy denial, capability mismatch, resource shortage, executor failure, unavailability, and post-execution reporting failure; expose each to authorized and unauthorized principals.",
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-045",
+            "requirement_id": "TASK-REQ-140"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Failures map to stable Common Error Model categories and preserve distinctions among policy/authorization, capability, resource, executor, and operational causes. Error details do not leak secrets, protected capability values, or host details. Identify before/during/reporting-reconciliation phase when known. Primary/secondary cause selection follows Common Error Model; result outcomes remain distinct from error categories."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "authority_scope",
+          "expected_and_observed_sequence",
+          "buffered_or_applied_event_ids",
+          "reconciliation_record_chain"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "task-req-005-acceptance",
+          "requirement_ref": "TASK-REQ-005",
+          "vector_id": "TASK-V-027",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-007-acceptance",
+          "requirement_ref": "TASK-REQ-007",
+          "vector_id": "TASK-V-034",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-025-acceptance",
+          "requirement_ref": "TASK-REQ-025",
+          "vector_id": "TASK-V-036",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-080-acceptance",
+          "requirement_ref": "TASK-REQ-080",
+          "vector_id": "TASK-V-045",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-081-acceptance",
+          "requirement_ref": "TASK-REQ-081",
+          "vector_id": "TASK-V-045",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-082-acceptance",
+          "requirement_ref": "TASK-REQ-082",
+          "vector_id": "TASK-V-045",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-083-acceptance",
+          "requirement_ref": "TASK-REQ-083",
+          "vector_id": "TASK-V-045",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-092-acceptance",
+          "requirement_ref": "TASK-REQ-092",
+          "vector_id": "TASK-V-047",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-094-acceptance",
+          "requirement_ref": "TASK-REQ-094",
+          "vector_id": "TASK-V-047",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-095-acceptance",
+          "requirement_ref": "TASK-REQ-095",
+          "vector_id": "TASK-V-047",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-096-acceptance",
+          "requirement_ref": "TASK-REQ-096",
+          "vector_id": "TASK-V-047",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-097-acceptance",
+          "requirement_ref": "TASK-REQ-097",
+          "vector_id": "TASK-V-047",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-099-acceptance",
+          "requirement_ref": "TASK-REQ-099",
+          "vector_id": "TASK-V-047",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-100-acceptance",
+          "requirement_ref": "TASK-REQ-100",
+          "vector_id": "TASK-V-047",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-132-acceptance",
+          "requirement_ref": "TASK-REQ-132",
+          "vector_id": "TASK-V-034",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-136-acceptance",
+          "requirement_ref": "TASK-REQ-136",
+          "vector_id": "TASK-V-033",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-138-acceptance",
+          "requirement_ref": "TASK-REQ-138",
+          "vector_id": "TASK-V-047",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-139-acceptance",
+          "requirement_ref": "TASK-REQ-139",
+          "vector_id": "TASK-V-032",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-140-acceptance",
+          "requirement_ref": "TASK-REQ-140",
+          "vector_id": "TASK-V-045",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "protocol_response_or_authoritative_query_projection",
+      "correlated_task_and_attempt_reference",
+      "authority_accepted_event_or_record_sequence",
+      "authority_scope",
+      "expected_and_observed_sequence",
+      "buffered_or_applied_event_ids",
+      "reconciliation_record_chain"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}
