@@ -1956,7 +1956,13 @@
           "$ref": "#/$defs/PrincipalRef"
         },
         "lifecycle_state": {
-          "type": "string"
+          "enum": [
+            "pending",
+            "active",
+            "suspended",
+            "revoked",
+            "retired"
+          ]
         },
         "assigned_roles": {
           "type": "array",
@@ -1981,7 +1987,13 @@
           "$ref": "#/$defs/NodeRef"
         },
         "lifecycle_state": {
-          "type": "string"
+          "enum": [
+            "pending",
+            "active",
+            "suspended",
+            "revoked",
+            "retired"
+          ]
         },
         "roles": {
           "type": "array",
@@ -2052,7 +2064,21 @@
           "$ref": "#/$defs/TaskRef"
         },
         "task_state": {
-          "type": "string"
+          "enum": [
+            "submitted",
+            "rejected",
+            "queued",
+            "assigned",
+            "running",
+            "cancel_requested",
+            "succeeded",
+            "failed",
+            "cancelled",
+            "timed_out",
+            "expired",
+            "unknown",
+            "manual_review"
+          ]
         },
         "accepted_at": {
           "$ref": "#/$defs/Timestamp"
@@ -2075,7 +2101,21 @@
           "$ref": "#/$defs/TaskRef"
         },
         "task_state": {
-          "type": "string"
+          "enum": [
+            "submitted",
+            "rejected",
+            "queued",
+            "assigned",
+            "running",
+            "cancel_requested",
+            "succeeded",
+            "failed",
+            "cancelled",
+            "timed_out",
+            "expired",
+            "unknown",
+            "manual_review"
+          ]
         },
         "attempts": {
           "type": "array",
@@ -2090,7 +2130,18 @@
                 "$ref": "#/$defs/UUIDv7"
               },
               "state": {
-                "type": "string"
+                "enum": [
+                  "created",
+                  "claimed",
+                  "preparing",
+                  "running",
+                  "succeeded",
+                  "failed",
+                  "cancelled",
+                  "timed_out",
+                  "lost",
+                  "rejected"
+                ]
               },
               "worker_node_ref": {
                 "$ref": "#/$defs/NodeRef"
@@ -2111,7 +2162,42 @@
           }
         },
         "result": {
-          "type": "object"
+          "type": "object",
+          "required": [
+            "outcome",
+            "side_effect_certainty",
+            "outputs"
+          ],
+          "properties": {
+            "outcome": {
+              "enum": [
+                "success",
+                "definitive_failure",
+                "cancellation",
+                "timeout",
+                "rejection",
+                "uncertainty"
+              ]
+            },
+            "side_effect_certainty": {
+              "enum": [
+                "none_known",
+                "may_have_occurred",
+                "occurred",
+                "not_applicable"
+              ]
+            },
+            "outputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArtifactRef"
+              }
+            },
+            "error": {
+              "$ref": "#/$defs/ErrorResponse"
+            }
+          },
+          "additionalProperties": false
         },
         "deadline_status": {
           "type": "string"
