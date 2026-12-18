@@ -5,7 +5,7 @@
 - Status: **Draft — not accepted**
 - Document class: Normative cross-cutting core contract
 - Date: 2026-12-17
-- Applies to: Node, Capability, Task, Security, and Execution Specifications
+- Applies to: Node, Capability, Task, Common Error Model, Security, Scheduling, Execution, Communication, and Artifact Specifications
 
 > This document defines shared semantic error causes and result distinctions. It does not define an API envelope, serialization, transport, or human-readable message format.
 
