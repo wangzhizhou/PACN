@@ -355,6 +355,14 @@ Make a required input missing, expired, unauthorized or corrupt immediately befo
 
 Call GET /.well-known/pacn without a client certificate over TLS 1.3 with server authentication. Verify that the returned Service PrincipalRef matches the server certificate SAN, the profile and contract versions match the pinned set, and endpoint paths are the defined relative paths. The endpoint returns no credential, private topology or protected inventory data. An unsupported or mismatched profile declaration is rejected before any protected operation.
 
+### MVP-CONF-015 — Worker assignment and Claim lifecycle
+
+Poll for an assignment, accept it once, retry the same claim acceptance after a lost response, renew at the 20-second target, renew at the exact expiry boundary, and submit an old generation after renewal. One ClaimRef is issued; duplicate acceptance returns the same claim; renewal strictly extends the half-open validity interval and increments generation; equality with expiry is expired; stale generations cannot launch or commit authoritative events.
+
+### MVP-CONF-016 — Attempt event ordering and reconciliation chain
+
+Submit contiguous Worker event sequences, redeliver an identical event, reuse an event ID with different content, submit a stale-claim event, then append reconciliation records with correct, stale and branching expected heads. Identical redelivery is idempotent; conflicting IDs/sequences and stale generations are rejected; reconciliation remains one append-only chain; unresolved evidence never becomes a confirmed outcome or automatic retry.
+
 ## 17. Design acceptance readiness checklist
 
 - [x] All nine contract versions and their dependencies are pinned in one profile.
