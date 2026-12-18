@@ -2593,7 +2593,6 @@
         "task_state": {
           "enum": [
             "submitted",
-            "rejected",
             "queued",
             "assigned",
             "running",
@@ -2604,7 +2603,8 @@
             "timed_out",
             "expired",
             "unknown",
-            "manual_review"
+            "manual_review",
+            "rejected"
           ]
         },
         "accepted_at": {
@@ -3751,7 +3751,8 @@
         "claim_generation",
         "worker_node_ref",
         "claim_started_at",
-        "claim_expires_at"
+        "claim_expires_at",
+        "assignment_id"
       ],
       "properties": {
         "claim_ref": {
@@ -3784,6 +3785,9 @@
           "$ref": "#/$defs/TaskRef"
         },
         "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "assignment_id": {
           "$ref": "#/$defs/UUIDv7"
         }
       },
@@ -4092,10 +4096,35 @@
           "maximum": 9007199254740991
         },
         "attempt_state": {
-          "type": "string"
+          "enum": [
+            "created",
+            "claimed",
+            "preparing",
+            "running",
+            "succeeded",
+            "failed",
+            "cancelled",
+            "timed_out",
+            "lost",
+            "rejected"
+          ]
         },
         "task_state": {
-          "type": "string"
+          "enum": [
+            "submitted",
+            "queued",
+            "assigned",
+            "running",
+            "cancel_requested",
+            "succeeded",
+            "failed",
+            "cancelled",
+            "timed_out",
+            "expired",
+            "unknown",
+            "manual_review",
+            "rejected"
+          ]
         },
         "task_ref": {
           "$ref": "#/$defs/TaskRef"
@@ -4218,7 +4247,21 @@
           "$ref": "#/$defs/UUIDv7"
         },
         "task_state": {
-          "type": "string"
+          "enum": [
+            "submitted",
+            "queued",
+            "assigned",
+            "running",
+            "cancel_requested",
+            "succeeded",
+            "failed",
+            "cancelled",
+            "timed_out",
+            "expired",
+            "unknown",
+            "manual_review",
+            "rejected"
+          ]
         },
         "reconciliation_authority": {
           "$ref": "#/$defs/PrincipalRef"
