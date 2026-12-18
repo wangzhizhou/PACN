@@ -125,7 +125,7 @@ These require separate product justification and design review; they are not imp
 As of 2026-12-18:
 - 544 normative requirements.
 - 303 specification conformance scenarios.
-- 368 human-readable semantic vectors.
+- 379 human-readable semantic vectors.
 - All 544 requirements have at least one scenario and vector reference in the current matrix.
 
 These are document-reference counts only. The vectors are not machine-executable fixtures; no implementation conformance or interoperability result is claimed.
