@@ -1,0 +1,470 @@
+{
+  "fixture_id": "PACN-TASK-L2-RESOURCES-006",
+  "requirement_refs": [
+    "TASK-REQ-026",
+    "TASK-REQ-027",
+    "TASK-REQ-028",
+    "TASK-REQ-029",
+    "TASK-REQ-030",
+    "TASK-REQ-031",
+    "TASK-REQ-032",
+    "TASK-REQ-114"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-008",
+    "TASK-CONF-009",
+    "TASK-CONF-010",
+    "TASK-CONF-011",
+    "TASK-CONF-012",
+    "TASK-CONF-013",
+    "TASK-CONF-033",
+    "TASK-CONF-048",
+    "TASK-CONF-049",
+    "TASK-CONF-050",
+    "TASK-CONF-051",
+    "TASK-CONF-052",
+    "TASK-CONF-053",
+    "TASK-CONF-054"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-037",
+    "TASK-V-048"
+  ],
+  "title": "Task resource bounds, defaults and enforcement contracts",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:task-state-machine-review-v1/0.1.0"
+  },
+  "input": {
+    "test_type": "requirement_linked_semantic_vector_batch",
+    "cases": [
+      {
+        "id": "task-req-026-acceptance",
+        "requirement_ref": "TASK-REQ-026",
+        "scenario_refs": [
+          "TASK-CONF-008",
+          "TASK-CONF-009",
+          "TASK-CONF-010",
+          "TASK-CONF-011",
+          "TASK-CONF-012",
+          "TASK-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-037"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-037",
+          "title": null,
+          "initial_state": "A candidate Worker was eligible at admission but capability, resource, lifecycle, role, or policy evidence changes before launch.",
+          "input": "Test stale/unknown/out-of-scope status, a capability match without authorization, changed resource evidence, and a newly suspended Node before each retry.",
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-037",
+            "requirement_id": "TASK-REQ-026"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "requested_and_effective_resource_values",
+          "admission_or_launch_gate_decision",
+          "enforcement_evidence",
+          "executor_initiation_evidence"
+        ]
+      },
+      {
+        "id": "task-req-027-acceptance",
+        "requirement_ref": "TASK-REQ-027",
+        "scenario_refs": [
+          "TASK-CONF-008",
+          "TASK-CONF-009",
+          "TASK-CONF-010",
+          "TASK-CONF-011",
+          "TASK-CONF-012",
+          "TASK-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-037"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-037",
+          "title": null,
+          "initial_state": "A candidate Worker was eligible at admission but capability, resource, lifecycle, role, or policy evidence changes before launch.",
+          "input": "Test stale/unknown/out-of-scope status, a capability match without authorization, changed resource evidence, and a newly suspended Node before each retry.",
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-037",
+            "requirement_id": "TASK-REQ-027"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "requested_and_effective_resource_values",
+          "admission_or_launch_gate_decision",
+          "enforcement_evidence",
+          "executor_initiation_evidence"
+        ]
+      },
+      {
+        "id": "task-req-028-acceptance",
+        "requirement_ref": "TASK-REQ-028",
+        "scenario_refs": [
+          "TASK-CONF-008",
+          "TASK-CONF-009",
+          "TASK-CONF-010",
+          "TASK-CONF-011",
+          "TASK-CONF-012",
+          "TASK-CONF-013",
+          "TASK-CONF-033"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-037"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-037",
+          "title": null,
+          "initial_state": "A candidate Worker was eligible at admission but capability, resource, lifecycle, role, or policy evidence changes before launch.",
+          "input": "Test stale/unknown/out-of-scope status, a capability match without authorization, changed resource evidence, and a newly suspended Node before each retry.",
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-037",
+            "requirement_id": "TASK-REQ-028"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "requested_and_effective_resource_values",
+          "admission_or_launch_gate_decision",
+          "enforcement_evidence",
+          "executor_initiation_evidence"
+        ]
+      },
+      {
+        "id": "task-req-029-acceptance",
+        "requirement_ref": "TASK-REQ-029",
+        "scenario_refs": [
+          "TASK-CONF-008",
+          "TASK-CONF-009",
+          "TASK-CONF-010",
+          "TASK-CONF-011",
+          "TASK-CONF-012",
+          "TASK-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-037"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-037",
+          "title": null,
+          "initial_state": "A candidate Worker was eligible at admission but capability, resource, lifecycle, role, or policy evidence changes before launch.",
+          "input": "Test stale/unknown/out-of-scope status, a capability match without authorization, changed resource evidence, and a newly suspended Node before each retry.",
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-037",
+            "requirement_id": "TASK-REQ-029"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "requested_and_effective_resource_values",
+          "admission_or_launch_gate_decision",
+          "enforcement_evidence",
+          "executor_initiation_evidence"
+        ]
+      },
+      {
+        "id": "task-req-030-acceptance",
+        "requirement_ref": "TASK-REQ-030",
+        "scenario_refs": [
+          "TASK-CONF-008",
+          "TASK-CONF-009",
+          "TASK-CONF-010",
+          "TASK-CONF-011",
+          "TASK-CONF-012",
+          "TASK-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-037"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-037",
+          "title": null,
+          "initial_state": "A candidate Worker was eligible at admission but capability, resource, lifecycle, role, or policy evidence changes before launch.",
+          "input": "Test stale/unknown/out-of-scope status, a capability match without authorization, changed resource evidence, and a newly suspended Node before each retry.",
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-037",
+            "requirement_id": "TASK-REQ-030"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "requested_and_effective_resource_values",
+          "admission_or_launch_gate_decision",
+          "enforcement_evidence",
+          "executor_initiation_evidence"
+        ]
+      },
+      {
+        "id": "task-req-031-acceptance",
+        "requirement_ref": "TASK-REQ-031",
+        "scenario_refs": [
+          "TASK-CONF-008",
+          "TASK-CONF-009",
+          "TASK-CONF-010",
+          "TASK-CONF-011",
+          "TASK-CONF-012",
+          "TASK-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-037"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-037",
+          "title": null,
+          "initial_state": "A candidate Worker was eligible at admission but capability, resource, lifecycle, role, or policy evidence changes before launch.",
+          "input": "Test stale/unknown/out-of-scope status, a capability match without authorization, changed resource evidence, and a newly suspended Node before each retry.",
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-037",
+            "requirement_id": "TASK-REQ-031"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "requested_and_effective_resource_values",
+          "admission_or_launch_gate_decision",
+          "enforcement_evidence",
+          "executor_initiation_evidence"
+        ]
+      },
+      {
+        "id": "task-req-032-acceptance",
+        "requirement_ref": "TASK-REQ-032",
+        "scenario_refs": [
+          "TASK-CONF-008",
+          "TASK-CONF-009",
+          "TASK-CONF-010",
+          "TASK-CONF-011",
+          "TASK-CONF-012",
+          "TASK-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-037"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-037",
+          "title": null,
+          "initial_state": "A candidate Worker was eligible at admission but capability, resource, lifecycle, role, or policy evidence changes before launch.",
+          "input": "Test stale/unknown/out-of-scope status, a capability match without authorization, changed resource evidence, and a newly suspended Node before each retry.",
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-037",
+            "requirement_id": "TASK-REQ-032"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "requested_and_effective_resource_values",
+          "admission_or_launch_gate_decision",
+          "enforcement_evidence",
+          "executor_initiation_evidence"
+        ]
+      },
+      {
+        "id": "task-req-114-acceptance",
+        "requirement_ref": "TASK-REQ-114",
+        "scenario_refs": [
+          "TASK-CONF-048",
+          "TASK-CONF-049",
+          "TASK-CONF-050",
+          "TASK-CONF-051",
+          "TASK-CONF-052",
+          "TASK-CONF-053",
+          "TASK-CONF-054"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-048"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-048",
+          "title": null,
+          "initial_state": "A Task class may have side effects and resource/retry constraints.",
+          "input": "Compare a class with explicit bounded defaults against one requiring each submission to provide bounded values; omit duration, resource, output, or retry fields.",
+          "expected_result": "Task class declares possible side effects and evidence needed to classify certainty. Undeclared side effects are treated as potentially side-effecting. Class either defines default resource/retry limits or requires explicit bounded fields; omitted fields cannot create unbounded duration, resource consumption, or output."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-048",
+            "requirement_id": "TASK-REQ-114"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Task class declares possible side effects and evidence needed to classify certainty. Undeclared side effects are treated as potentially side-effecting. Class either defines default resource/retry limits or requires explicit bounded fields; omitted fields cannot create unbounded duration, resource consumption, or output."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "requested_and_effective_resource_values",
+          "admission_or_launch_gate_decision",
+          "enforcement_evidence",
+          "executor_initiation_evidence"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "task-req-026-acceptance",
+          "requirement_ref": "TASK-REQ-026",
+          "vector_id": "TASK-V-037",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-027-acceptance",
+          "requirement_ref": "TASK-REQ-027",
+          "vector_id": "TASK-V-037",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-028-acceptance",
+          "requirement_ref": "TASK-REQ-028",
+          "vector_id": "TASK-V-037",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-029-acceptance",
+          "requirement_ref": "TASK-REQ-029",
+          "vector_id": "TASK-V-037",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-030-acceptance",
+          "requirement_ref": "TASK-REQ-030",
+          "vector_id": "TASK-V-037",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-031-acceptance",
+          "requirement_ref": "TASK-REQ-031",
+          "vector_id": "TASK-V-037",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-032-acceptance",
+          "requirement_ref": "TASK-REQ-032",
+          "vector_id": "TASK-V-037",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-114-acceptance",
+          "requirement_ref": "TASK-REQ-114",
+          "vector_id": "TASK-V-048",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "protocol_response_or_authoritative_query_projection",
+      "correlated_task_and_attempt_reference",
+      "authority_accepted_event_or_record_sequence",
+      "requested_and_effective_resource_values",
+      "admission_or_launch_gate_decision",
+      "enforcement_evidence",
+      "executor_initiation_evidence"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}
