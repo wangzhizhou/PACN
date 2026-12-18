@@ -171,6 +171,10 @@ If bytes are stored but metadata publication fails, or metadata exists while byt
 ### ART-REQ-039 — Error mapping
 Artifact errors MUST use the Common Error Model core category and the Artifact detail mapping defined there. Implementations MUST preserve the distinction among authorization denial, invalid reference, unsupported digest, input length/digest mismatch, stored-content integrity failure, transfer-limit rejection, expiry/deletion, unavailable storage, confirmed transfer abort, publication uncertainty and internal failure. A detail code MUST NOT replace the core category, and retryability MUST follow Task policy and the operation's idempotency contract.
 
+### ART-REQ-040 — Required input preflight
+
+Before an Executor is initiated, every required input Artifact MUST be resolved, authorized and verified against its pinned Artifact identity, length and digest. If any required input is missing, expired, deleted, inaccessible, unavailable or integrity-invalid, the Worker MUST NOT initiate the Executor and MUST report a pre-execution failure using the Common Error Model. An input reference MUST NOT be silently substituted or re-resolved to different content.
+
 ## 9. Conformance scenarios
 
 ### ART-CONF-001 — Stable identity and immutable bytes
@@ -208,6 +212,10 @@ Supply an arbitrary external URL as a locator. The service does not fetch it unl
 
 ### ART-CONF-012 — Error classification and privacy
 Trigger denied, missing, expired, corrupt, oversized, unavailable and internal-failure cases. Responses map to Common Error Model and do not leak protected locators or sensitive existence information.
+
+### ART-CONF-013 — Required input preflight
+
+Prepare a Task with required Artifact inputs, then make one input missing, expired, unauthorized or integrity-invalid before launch. The Worker does not initiate the Executor, reports a pre-execution failure and never substitutes different content.
 
 ## 10. Human-readable semantic vectors
 
