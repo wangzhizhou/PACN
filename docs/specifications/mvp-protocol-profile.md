@@ -248,7 +248,63 @@ This profile does not provide:
 
 A successful conformance result for this profile does not establish production availability or security beyond the declared single-domain threat boundary.
 
-## 14. Profile acceptance checklist
+## 14. Profile conformance scenarios
+
+These scenarios validate bindings selected by this profile. They supplement the owning Specification scenarios and do not replace them.
+
+### MVP-CONF-001 — mTLS principal and Node identity binding
+
+Present valid certificates for an Agent Principal, a Service Principal and a Worker Service Principal with a separate NodeRef SAN. A mismatched SAN, unknown PrincipalRef, unexpected NodeRef or invalid certificate MUST be rejected; PrincipalRef MUST NOT be inferred from NodeRef or vice versa.
+
+### MVP-CONF-002 — Single-use bootstrap enrollment
+
+Use a valid bootstrap enrollment certificate for its Pending Node and then replay it, use it after expiry, or present it for another operation. Only the first valid node.enroll request for the bound enrollment may succeed; all reuse or scope mismatch is rejected.
+
+### MVP-CONF-003 — JSON envelope and message bounds
+
+Submit a valid envelope, malformed JSON, an unknown required field, an oversized envelope and an expired message. Only the valid bounded envelope reaches application processing.
+
+### MVP-CONF-004 — Exact profile negotiation
+
+Negotiate pacn:mvp-protocol-v1/0.1.0 with the pinned contract set, then try an unsupported profile version or required Specification version. The matching profile succeeds; unsupported mandatory semantics fail closed with unsupported_contract.
+
+### MVP-CONF-005 — Duplicate request and Operation Key
+
+Redeliver the same Message ID and Operation Key, retry with the same Correlation ID, and reuse an Operation Key with different semantic content. The same operation returns its recorded outcome; conflicting content is rejected; no state transition is applied twice.
+
+### MVP-CONF-006 — Credential revocation and authority outage
+
+Revoke a credential while a TLS connection remains open, then submit another protected operation; repeat while Security credential status cannot be established. The next protected operation is denied or fails closed; an established connection or cached status does not restore validity.
+
+### MVP-CONF-007 — Artifact digest and size boundary
+
+Upload bytes with matching and mismatching SHA-256 digest/length, and test the exact 1 GiB limit plus one byte over the limit. Only matching content within the limit is published; over-limit or corrupt content is rejected before completion.
+
+### MVP-CONF-008 — Interrupted Artifact transfer
+
+Interrupt an upload before completion, query its Transfer ID, and retry after confirmed abort. The old transfer remains aborted; a retry uses a new Transfer ID and Artifact ID. If the old transfer is completed, its existing ArtifactRef is returned; if state remains unknown, no replacement is created.
+
+### MVP-CONF-009 — FIFO scheduling and deterministic candidate choice
+
+Queue multiple Tasks with different Queue Sequences, disable priority, create an unplaceable queue head, and provide otherwise equivalent Workers with distinct NodeRefs. Queue order remains FIFO with no head skipping; candidate selection uses the canonical NodeRef tie-break; admission limits are never exceeded.
+
+### MVP-CONF-010 — Executor allowlist and isolation
+
+Submit both pinned task classes to a Worker with enforceable controls, then submit an unknown Executor or run where a required control cannot be enforced. Only the two profile Executors may launch; unsupported or unenforceable work is rejected before launch.
+
+### MVP-CONF-011 — Capability and status freshness
+
+Evaluate placement with runtime Capability observations at, below and above the 30-second maximum age and Node status at, below and above the 45-second stale threshold. Boundary equality follows the Capability rule; stale/unknown evidence cannot establish eligibility.
+
+### MVP-CONF-012 — Security audit retention
+
+Generate credential, authorization, revocation, Artifact access and deletion events. Authorized audit access can retrieve retained events for at least 30 days; ordinary principals cannot inspect protected audit data or secrets.
+
+### MVP-CONF-013 — Artifact preflight and authoritative result
+
+Make a required input missing, expired, unauthorized or corrupt immediately before launch, and separately publish an output for a superseded Attempt. The first case prevents Executor initiation; the second cannot become an authoritative Task result.
+
+## 15. Profile acceptance checklist
 
 - [ ] All nine pinned Specifications and Common Error Model versions are accepted.
 - [ ] Wire encoding, transport, authentication, identity binding, endpoint and error mappings are independently implementable.
@@ -262,6 +318,6 @@ A successful conformance result for this profile does not establish production a
 This is a Draft profile proposal. Publication does not accept the profile or authorize runtime implementation, infrastructure changes or technical spikes.
 
 
-## 15. Profile binding artifacts
+## 16. Profile binding artifacts
 
 The normative JSON wire schema for the common envelope, references, error object, MVP operation payloads and binary-transfer headers is published at [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json). The schema is the normative field/type binding for this profile's JSON envelope and operation payloads. If schema and prose appear inconsistent, the pinned Specification semantics and this profile's normative semantic prose take precedence; the schema MUST be corrected before the profile is accepted.
