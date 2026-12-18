@@ -3689,9 +3689,7 @@
           ]
         },
         "next_poll_after_ms": {
-          "type": "integer",
-          "minimum": 1000,
-          "maximum": 20000
+          "const": 1000
         },
         "poll_id": {
           "$ref": "#/$defs/UUIDv7"
