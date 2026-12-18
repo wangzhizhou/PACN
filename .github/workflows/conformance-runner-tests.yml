@@ -41,3 +41,5 @@ jobs:
 # Run the expanded negative-result precedence self-test.
 
 # Re-run CI after correcting profile package-relative fixture paths.
+
+# Validate the revised idempotency fixture traceability and concurrency cases.
