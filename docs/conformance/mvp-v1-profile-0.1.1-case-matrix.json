@@ -499,5 +499,77 @@
         }
       ]
     }
+  ],
+  "cross_specification_cases": [
+    {
+      "case_group": "TASK submission idempotency retention",
+      "scenario_refs": [
+        "TASK-CONF-002",
+        "TASK-CONF-003"
+      ],
+      "vector_refs": [
+        "TASK-V-036"
+      ],
+      "requirement_refs": [
+        "TASK-REQ-021",
+        "TASK-REQ-022",
+        "TASK-REQ-023",
+        "TASK-REQ-024",
+        "TASK-REQ-152",
+        "TASK-REQ-153"
+      ],
+      "cases": [
+        {
+          "case_id": "identical-within-24h",
+          "precondition": "Accepted key binding age is less than 24 hours.",
+          "action": "Resubmit identical typed semantic request under same domain, submitter PrincipalRef and idempotency key.",
+          "expected": {
+            "outcome": "same_TaskRef_returned",
+            "reused_acceptance": true
+          }
+        },
+        {
+          "case_id": "conflicting-within-24h",
+          "precondition": "Accepted key binding remains retained.",
+          "action": "Resubmit a different task-affecting semantic request under the same key.",
+          "expected": {
+            "outcome": "rejected",
+            "category": "state_conflict",
+            "phase": "request_validation",
+            "http_status": 409,
+            "new_Task_created": false
+          }
+        },
+        {
+          "case_id": "rejected-before-acceptance",
+          "precondition": "Initial request was rejected before admission linearization.",
+          "action": "Correct the request and submit again.",
+          "expected": {
+            "outcome": "key_not_reserved_by_rejection",
+            "new_valid_submission_may_be_accepted": true
+          }
+        },
+        {
+          "case_id": "uncertain-after-24h",
+          "precondition": "Original submission outcome is uncertain and the 24-hour guaranteed retention window has elapsed.",
+          "action": "Evaluate automatic retry behavior.",
+          "expected": {
+            "outcome": "automatic_retry_prohibited",
+            "client_state": "unresolved",
+            "automatic_new_Task": false
+          }
+        },
+        {
+          "case_id": "explicit-new-task-after-window",
+          "precondition": "Submitter explicitly decides to create a new logical Task after the old outcome remains unresolved.",
+          "action": "Submit using a new Operation Key.",
+          "expected": {
+            "outcome": "new_logical_submission",
+            "new_Operation_Key_required": true,
+            "old_key_reuse_not_assumed_deduplicated": true
+          }
+        }
+      ]
+    }
   ]
 }
