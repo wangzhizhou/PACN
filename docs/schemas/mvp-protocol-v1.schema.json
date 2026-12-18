@@ -4019,6 +4019,23 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "enum": [
+                  "failed",
+                  "timed_out"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          }
         }
       ],
       "additionalProperties": false
