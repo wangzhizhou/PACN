@@ -3164,6 +3164,16 @@
           },
           "then": {
             "properties": {
+              "executor_constraint": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:executor.self-test"
+                  }
+                }
+              },
+              "inputs": {
+                "maxItems": 0
+              },
               "resource_budget": {
                 "properties": {
                   "cpu_millicores": {
@@ -3197,6 +3207,17 @@
           },
           "then": {
             "properties": {
+              "executor_constraint": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:executor.identity-transform"
+                  }
+                }
+              },
+              "inputs": {
+                "minItems": 1,
+                "maxItems": 1
+              },
               "resource_budget": {
                 "properties": {
                   "cpu_millicores": {
