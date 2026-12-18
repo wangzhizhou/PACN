@@ -117,7 +117,7 @@ The following work is intentionally outside the design-acceptance decision and r
 1. Complete a semantic-quality disposition for every one of the 303 specification scenarios against the governance checklist. A scenario is not considered objective merely because it has a requirement ID.
 2. Audit high-risk race, revocation, ordering, stale evidence, replay, interrupted transfer, launch and uncertain-outcome vectors for fixed inputs and decidable outcomes.
 3. Validate the JSON Schema with at least two independent JSON Schema 2020-12 validators and resolve any implementation ambiguity.
-4. Materialize the 317 planned fixtures into machine-readable fixture files; execute all 536 mandatory requirements through the declared adapter/runner contract.
+4. Materialize the 320 planned fixtures into machine-readable fixture files; execute all 536 mandatory requirements through the declared adapter/runner contract.
 5. Test at least two independently developed implementations against the same profile and in both applicable directions.
 6. Record actual failure-injection and recovery results. Do not infer a pass from a planned fixture or human-readable vector.
 
