@@ -1,0 +1,215 @@
+{
+  "fixture_id": "PACN-TASK-L2-ERROR-SEMANTICS-007",
+  "requirement_refs": [
+    "TASK-REQ-031",
+    "TASK-REQ-032",
+    "TASK-REQ-038",
+    "TASK-REQ-040",
+    "TASK-REQ-140"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-008",
+    "TASK-CONF-010",
+    "TASK-CONF-011",
+    "TASK-CONF-024",
+    "TASK-CONF-038",
+    "TASK-CONF-081"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-037",
+    "TASK-V-045"
+  ],
+  "title": "Task Common Error Model mapping and result/error separation",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "normative_status": "candidate_semantics_not_yet_accepted_for_major_findings"
+  },
+  "input": {
+    "test_type": "authority_order_and_result_acceptance",
+    "cases": [
+      {
+        "id": "policy-denial-is-not-capability-mismatch",
+        "initial": {
+          "policy": "deny",
+          "capability": "match",
+          "resource": "available"
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "category": "policy_denied",
+          "phase": "before_execution",
+          "executor_initiated": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      },
+      {
+        "id": "unknown-capability-evidence-fails-closed",
+        "initial": {
+          "capability": "unknown"
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "category": "capability_indeterminate",
+          "phase": "admission_or_pre_execution",
+          "executor_initiated": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      },
+      {
+        "id": "resource-shortage-is-not-operational-unavailability",
+        "initial": {
+          "resource": "insufficient",
+          "policy": "allow",
+          "capability": "match"
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "category": "resource_unavailable",
+          "phase": "before_execution",
+          "executor_initiated": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      },
+      {
+        "id": "result-state-is-not-error-category",
+        "initial": {
+          "task_result": "cancelled",
+          "error": null
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "task_result": "cancelled",
+          "error_category": null
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      },
+      {
+        "id": "common-error-model-primary-secondary-cause",
+        "initial": {
+          "primary": "authorization_denied",
+          "secondary": "resource_unavailable"
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-037"
+          }
+        ],
+        "expect": {
+          "primary_cause": "authorization_denied",
+          "secondary_causes": [
+            "resource_unavailable"
+          ],
+          "secret_or_host_detail_exposed": false
+        },
+        "must_observe": [
+          "authority_order_or_reservation_binding",
+          "protocol_decision",
+          "authoritative_task_projection",
+          "executor_initiation_or_accepted_output_evidence"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "policy-denial-is-not-capability-mismatch",
+          "category": "policy_denied",
+          "phase": "before_execution",
+          "executor_initiated": false
+        },
+        {
+          "case_id": "unknown-capability-evidence-fails-closed",
+          "category": "capability_indeterminate",
+          "phase": "admission_or_pre_execution",
+          "executor_initiated": false
+        },
+        {
+          "case_id": "resource-shortage-is-not-operational-unavailability",
+          "category": "resource_unavailable",
+          "phase": "before_execution",
+          "executor_initiated": false
+        },
+        {
+          "case_id": "result-state-is-not-error-category",
+          "task_result": "cancelled",
+          "error_category": null
+        },
+        {
+          "case_id": "common-error-model-primary-secondary-cause",
+          "primary_cause": "authorization_denied",
+          "secondary_causes": [
+            "resource_unavailable"
+          ],
+          "secret_or_host_detail_exposed": false
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "protocol_response",
+      "authority_order_or_reservation_state",
+      "authoritative_task_and_attempt_projection",
+      "trusted_executor_or_artifact_evidence"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "wall_clock_arrival_order",
+      "unverified_adapter_self_report"
+    ]
+  }
+}
