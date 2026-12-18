@@ -1852,7 +1852,8 @@
         "pacn_profile",
         "pacn_operation",
         "pacn_transfer_id",
-        "pacn_correlation_id"
+        "pacn_correlation_id",
+        "content_type"
       ],
       "properties": {
         "pacn_profile": {
@@ -1877,6 +1878,9 @@
         },
         "pacn_digest": {
           "$ref": "#/$defs/ArtifactDigest"
+        },
+        "content_type": {
+          "const": "application/octet-stream"
         }
       },
       "allOf": [
