@@ -136,23 +136,12 @@
     "Audience": {
       "type": "object",
       "required": [
-        "service_principal",
+        "principal_ref",
         "operation_scope"
       ],
       "properties": {
-        "service_principal": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/PrincipalRef"
-            },
-            {
-              "properties": {
-                "principal_type": {
-                  "const": "service"
-                }
-              }
-            }
-          ]
+        "principal_ref": {
+          "$ref": "#/$defs/PrincipalRef"
         },
         "operation_scope": {
           "type": "string",
@@ -560,6 +549,313 @@
             "properties": {
               "payload": {
                 "$ref": "#/$defs/ArtifactDelete"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "artifact.retention.change"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "operation_key"
+            ],
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/ArtifactRetentionChange"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "node.enroll"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/NodeEnrollResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "node.read"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/NodeReadResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "capability.publish"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/CapabilityPublishResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "node.status.publish"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/NodeStatusResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.submit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskSubmitResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.read"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskReadResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.cancel.request"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskCancelResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "security.authorize"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/SecurityAuthorizeResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "security.launch.consume"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/SecurityLaunchConsumeResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "artifact.create"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/ArtifactCreateResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "artifact.read"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/ArtifactReadResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "artifact.transfer.read"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TransferReadResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "artifact.delete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/ArtifactDeleteResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "artifact.retention.change"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/ArtifactRetentionChange"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "artifact.retention.change"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/ArtifactRetentionChangeResponse"
               }
             }
           }
@@ -1113,7 +1409,8 @@
         "artifact.create",
         "artifact.read",
         "artifact.transfer.read",
-        "artifact.delete"
+        "artifact.delete",
+        "artifact.retention.change"
       ]
     },
     "NodeEnroll": {
@@ -1411,7 +1708,7 @@
             "artifact.delete",
             "artifact.retention.change",
             "executor.launch",
-            "secret.read"
+            "artifact.retention.change"
           ]
         },
         "resource": {
@@ -1455,7 +1752,7 @@
               "artifact.delete",
               "artifact.retention.change",
               "executor.launch",
-              "secret.read"
+              "artifact.retention.change"
             ]
           }
         },
@@ -1614,6 +1911,415 @@
           }
         }
       ],
+      "additionalProperties": false
+    },
+    "ArtifactRetentionChange": {
+      "type": "object",
+      "required": [
+        "administrative_domain_id",
+        "artifact_id",
+        "retention_class",
+        "expires_at"
+      ],
+      "properties": {
+        "administrative_domain_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "retention_class": {
+          "enum": [
+            "task-input",
+            "task-output"
+          ]
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "NodeEnrollResponse": {
+      "type": "object",
+      "required": [
+        "node_ref",
+        "service_principal_ref",
+        "lifecycle_state",
+        "assigned_roles"
+      ],
+      "properties": {
+        "node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "service_principal_ref": {
+          "$ref": "#/$defs/PrincipalRef"
+        },
+        "lifecycle_state": {
+          "type": "string"
+        },
+        "assigned_roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "NodeReadResponse": {
+      "type": "object",
+      "required": [
+        "node_ref",
+        "lifecycle_state",
+        "roles",
+        "status_observations"
+      ],
+      "properties": {
+        "node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "lifecycle_state": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status_observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NodeStatus"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CapabilityPublishResponse": {
+      "type": "object",
+      "required": [
+        "node_ref",
+        "accepted_revision",
+        "accepted_assertion_count"
+      ],
+      "properties": {
+        "node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "accepted_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "accepted_assertion_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "NodeStatusResponse": {
+      "type": "object",
+      "required": [
+        "node_ref",
+        "accepted_sequence"
+      ],
+      "properties": {
+        "node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "accepted_sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskSubmitResponse": {
+      "type": "object",
+      "required": [
+        "task_ref",
+        "task_state",
+        "accepted_at",
+        "idempotency_reused"
+      ],
+      "properties": {
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "task_state": {
+          "type": "string"
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "idempotency_reused": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskReadResponse": {
+      "type": "object",
+      "required": [
+        "task_ref",
+        "task_state",
+        "attempts"
+      ],
+      "properties": {
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "task_state": {
+          "type": "string"
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "attempt_id",
+              "state"
+            ],
+            "properties": {
+              "attempt_id": {
+                "$ref": "#/$defs/UUIDv7"
+              },
+              "state": {
+                "type": "string"
+              },
+              "worker_node_ref": {
+                "$ref": "#/$defs/NodeRef"
+              },
+              "claim_generation": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "started_at": {
+                "$ref": "#/$defs/Timestamp"
+              },
+              "completed_at": {
+                "$ref": "#/$defs/Timestamp"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "result": {
+          "type": "object"
+        },
+        "deadline_status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskCancelResponse": {
+      "type": "object",
+      "required": [
+        "task_ref",
+        "cancellation_state"
+      ],
+      "properties": {
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "cancellation_state": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SecurityAuthorizeResponse": {
+      "type": "object",
+      "required": [
+        "decision_ref",
+        "decision",
+        "action",
+        "resource",
+        "scope",
+        "audience",
+        "issued_at",
+        "expires_at"
+      ],
+      "properties": {
+        "decision_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "enum": [
+            "allow",
+            "deny"
+          ]
+        },
+        "action": {
+          "type": "string"
+        },
+        "resource": {
+          "type": "object"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audience": {
+          "$ref": "#/$defs/Audience"
+        },
+        "issued_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "launch_ref": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "decision_order": {
+          "$ref": "#/$defs/Ordering"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SecurityLaunchConsumeResponse": {
+      "type": "object",
+      "required": [
+        "decision_ref",
+        "launch_ref",
+        "consumed",
+        "consumed_at"
+      ],
+      "properties": {
+        "decision_ref": {
+          "type": "string"
+        },
+        "launch_ref": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "consumed": {
+          "const": true
+        },
+        "consumed_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactCreateResponse": {
+      "type": "object",
+      "required": [
+        "artifact_ref",
+        "transfer_id",
+        "upload_path",
+        "transfer_state"
+      ],
+      "properties": {
+        "artifact_ref": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "transfer_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "upload_path": {
+          "type": "string"
+        },
+        "transfer_state": {
+          "const": "initiated"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactReadResponse": {
+      "type": "object",
+      "required": [
+        "artifact_ref",
+        "download_transfer_id"
+      ],
+      "properties": {
+        "artifact_ref": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "download_transfer_id": {
+          "$ref": "#/$defs/UUIDv7"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransferReadResponse": {
+      "type": "object",
+      "required": [
+        "transfer_id",
+        "transfer_state"
+      ],
+      "properties": {
+        "transfer_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "transfer_state": {
+          "enum": [
+            "initiated",
+            "in_progress",
+            "completed",
+            "failed",
+            "aborted"
+          ]
+        },
+        "artifact_ref": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "detail_code": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactDeleteResponse": {
+      "type": "object",
+      "required": [
+        "artifact_id",
+        "state"
+      ],
+      "properties": {
+        "artifact_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "state": {
+          "const": "deleted"
+        },
+        "deleted_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactRetentionChangeResponse": {
+      "type": "object",
+      "required": [
+        "artifact_ref",
+        "retention_class",
+        "expires_at"
+      ],
+      "properties": {
+        "artifact_ref": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "retention_class": {
+          "enum": [
+            "task-input",
+            "task-output"
+          ]
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
       "additionalProperties": false
     }
   }
