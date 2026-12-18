@@ -635,3 +635,8 @@ Vector-derived predicates are not automatically accepted criteria, executable fi
 The Task review has now individually reviewed all 117/117 Task Scenarios and 84/84 Task Vectors across two review batches. This is a document-level semantic review only. The existing Task review fixture package still represents 62/117 Scenarios and 37/84 Vectors, is structurally validated, and has not been executed. See [Batch 1](../reviews/task-l2-focused-semantic-review-01.md), [Batch 2](../reviews/task-l2-focused-semantic-review-02.md), and [the minimal authority-boundary candidate](../reviews/task-authority-boundary-candidate-01.md).
 
 TASK-L2-MAJOR-001 and F-005 remain Open. The candidate text does not modify accepted Task v0.1.22 or accepted Profile 0.1.0 and is not normative until explicitly accepted.
+
+
+## 2.4 Formal protocol execution readiness (2026-12-19)
+
+The Task fixture package is structurally valid, but formal protocol execution is currently blocked. The existing PACN Reference Runtime exposes only its local `/v1/discovery` and `/v1/protected` HTTP test routes; it does not expose the accepted Profile's `GET /.well-known/pacn` and `POST /pacn/v1/messages` TLS 1.3/mTLS surface or the Task/Security/Artifact operations. Its current adapter also expects a different fixture input shape. No Task protocol request was sent and no Task fixture was executed. See [Formal Protocol-Surface Execution Readiness](../reviews/task-protocol-execution-readiness-01.md).
