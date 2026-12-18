@@ -333,6 +333,12 @@ The Task Authority is the Claim Authority in this profile and coordinates the Sc
 - Claim validity duration: 60 seconds; renewal target: every 20 seconds; grace period: zero. The Task Authority's authoritative ordering decides expiry/renewal races.
 - The Task Authority is the Claim Authority for every Attempt in this profile. No second or competing Claim Authority is permitted.
 - Task idempotency records MUST be retained for at least 24 hours.
+
+### 7.1 Task submission idempotency expiry
+
+The guaranteed Task submission idempotency retention period is at least 24 hours from the admission authority's linearization point that first binds an accepted Operation Key to a semantic request and TaskRef. A submission rejected before acceptance MUST NOT reserve the key. While the binding is retained, an identical semantic request under the same `(Administrative Domain ID, submitter PrincipalRef, idempotency key)` scope MUST return the same TaskRef and identify reused acceptance; a different semantic request MUST be rejected as `state_conflict`, phase `request_validation`, HTTP 409. The comparison rules in TASK-REQ-152 and the atomic first-binding rule in TASK-REQ-153 apply.
+
+The 24-hour value is a minimum guarantee, not a promise that records are deleted at exactly 24 hours. An authority MAY retain a binding longer; while it remains retained, the same idempotency behavior continues. Once the record has expired and been removed, the protocol provides no deduplication guarantee for that key. A client MUST NOT automatically retry an uncertain `task.submit` after the 24-hour guaranteed window. It MUST treat the original outcome as unresolved and require an explicit submitter decision before creating a new logical Task; any new logical submission MUST use a new Operation Key. Reusing an expired key when its binding is no longer retained is not a retry guarantee and MAY be treated as a new submission.
 - These bounds do not turn observed CPU/memory into reservations and do not allow a claim expiry or disconnect to free a Worker slot while a prior process may still be running.
 
 ## 11. Task classes and Execution profile
