@@ -4,7 +4,7 @@
 - Version: 0.1.0
 - Status: **Draft — proposed MVP contract**
 - Date: 2026-12-18
-- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Task Specification v0.1.22; Security Specification v0.1.0; Common Error Model v0.1.3
+- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Task Specification v0.1.22; Security Specification v0.1.0; Common Error Model v0.1.4
 - Related specifications: Capability, Scheduling, Execution, Artifact
 - Profile boundary: One Administrative Domain; authenticated peer-to-peer exchanges; no federation
 
