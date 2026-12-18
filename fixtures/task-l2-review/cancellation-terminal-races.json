@@ -1,0 +1,1939 @@
+{
+  "fixture_id": "PACN-TASK-L2-CANCELLATION-006",
+  "requirement_refs": [
+    "TASK-REQ-033",
+    "TASK-REQ-034",
+    "TASK-REQ-035",
+    "TASK-REQ-036",
+    "TASK-REQ-037",
+    "TASK-REQ-038",
+    "TASK-REQ-039",
+    "TASK-REQ-040",
+    "TASK-REQ-041",
+    "TASK-REQ-042",
+    "TASK-REQ-043",
+    "TASK-REQ-044",
+    "TASK-REQ-045",
+    "TASK-REQ-046",
+    "TASK-REQ-047",
+    "TASK-REQ-048",
+    "TASK-REQ-049",
+    "TASK-REQ-050",
+    "TASK-REQ-051",
+    "TASK-REQ-065",
+    "TASK-REQ-066",
+    "TASK-REQ-067",
+    "TASK-REQ-068",
+    "TASK-REQ-069",
+    "TASK-REQ-073",
+    "TASK-REQ-075",
+    "TASK-REQ-084",
+    "TASK-REQ-085",
+    "TASK-REQ-086",
+    "TASK-REQ-087",
+    "TASK-REQ-088",
+    "TASK-REQ-089",
+    "TASK-REQ-090",
+    "TASK-REQ-091",
+    "TASK-REQ-102",
+    "TASK-REQ-106",
+    "TASK-REQ-113",
+    "TASK-REQ-128"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-009",
+    "TASK-CONF-095",
+    "TASK-CONF-036",
+    "TASK-CONF-037",
+    "TASK-CONF-014",
+    "TASK-CONF-015",
+    "TASK-CONF-016",
+    "TASK-CONF-017",
+    "TASK-CONF-018",
+    "TASK-CONF-019",
+    "TASK-CONF-020",
+    "TASK-CONF-021",
+    "TASK-CONF-022",
+    "TASK-CONF-040",
+    "TASK-CONF-023",
+    "TASK-CONF-024",
+    "TASK-CONF-025",
+    "TASK-CONF-026",
+    "TASK-CONF-027",
+    "TASK-CONF-028",
+    "TASK-CONF-045",
+    "TASK-CONF-029",
+    "TASK-CONF-005",
+    "TASK-CONF-032",
+    "TASK-CONF-033",
+    "TASK-CONF-044",
+    "TASK-CONF-046",
+    "TASK-CONF-047",
+    "TASK-CONF-034",
+    "TASK-CONF-048",
+    "TASK-CONF-049",
+    "TASK-CONF-050",
+    "TASK-CONF-051",
+    "TASK-CONF-052",
+    "TASK-CONF-053",
+    "TASK-CONF-054",
+    "TASK-CONF-065",
+    "TASK-CONF-066",
+    "TASK-CONF-067",
+    "TASK-CONF-068"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-038",
+    "TASK-V-063",
+    "TASK-V-039",
+    "TASK-V-040",
+    "XSP-V-002",
+    "XSP-V-005",
+    "TASK-V-043",
+    "TASK-V-046",
+    "TASK-V-005",
+    "XSP-V-001",
+    "TASK-V-037",
+    "TASK-V-050"
+  ],
+  "title": "Task cancellation, deadline and terminal-state evidence",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:task-state-machine-review-v1/0.1.0"
+  },
+  "input": {
+    "test_type": "requirement_linked_semantic_vector_batch",
+    "cases": [
+      {
+        "id": "task-req-033-acceptance",
+        "requirement_ref": "TASK-REQ-033",
+        "scenario_refs": [
+          "TASK-CONF-009",
+          "TASK-CONF-095"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038",
+          "TASK-V-063"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-038",
+            "requirement_id": "TASK-REQ-033"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-034-acceptance",
+        "requirement_ref": "TASK-REQ-034",
+        "scenario_refs": [
+          "TASK-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-038",
+            "requirement_id": "TASK-REQ-034"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-035-acceptance",
+        "requirement_ref": "TASK-REQ-035",
+        "scenario_refs": [
+          "TASK-CONF-009",
+          "TASK-CONF-036"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-038",
+            "requirement_id": "TASK-REQ-035"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-036-acceptance",
+        "requirement_ref": "TASK-REQ-036",
+        "scenario_refs": [
+          "TASK-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-038",
+            "requirement_id": "TASK-REQ-036"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-037-acceptance",
+        "requirement_ref": "TASK-REQ-037",
+        "scenario_refs": [
+          "TASK-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-038",
+            "requirement_id": "TASK-REQ-037"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-038-acceptance",
+        "requirement_ref": "TASK-REQ-038",
+        "scenario_refs": [
+          "TASK-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-038",
+            "requirement_id": "TASK-REQ-038"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-039-acceptance",
+        "requirement_ref": "TASK-REQ-039",
+        "scenario_refs": [
+          "TASK-CONF-009",
+          "TASK-CONF-037"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-038",
+            "requirement_id": "TASK-REQ-039"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-040-acceptance",
+        "requirement_ref": "TASK-REQ-040",
+        "scenario_refs": [
+          "TASK-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-038",
+            "requirement_id": "TASK-REQ-040"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-041-acceptance",
+        "requirement_ref": "TASK-REQ-041",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019",
+          "TASK-CONF-020",
+          "TASK-CONF-021",
+          "TASK-CONF-022"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-039"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-039",
+          "title": null,
+          "initial_state": "A Task has multiple Attempts with different execution outcomes and outputs.",
+          "input": "One Attempt is rejected before execution; another starts and may cause side effects; results include empty output, absent output, withheld output, usage metrics, and an output Artifact reference; a late result arrives from a superseded claim.",
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-039",
+            "requirement_id": "TASK-REQ-041"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-042-acceptance",
+        "requirement_ref": "TASK-REQ-042",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019",
+          "TASK-CONF-020",
+          "TASK-CONF-021",
+          "TASK-CONF-022"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-039"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-039",
+          "title": null,
+          "initial_state": "A Task has multiple Attempts with different execution outcomes and outputs.",
+          "input": "One Attempt is rejected before execution; another starts and may cause side effects; results include empty output, absent output, withheld output, usage metrics, and an output Artifact reference; a late result arrives from a superseded claim.",
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-039",
+            "requirement_id": "TASK-REQ-042"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-043-acceptance",
+        "requirement_ref": "TASK-REQ-043",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019",
+          "TASK-CONF-020",
+          "TASK-CONF-021",
+          "TASK-CONF-022"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-039"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-039",
+          "title": null,
+          "initial_state": "A Task has multiple Attempts with different execution outcomes and outputs.",
+          "input": "One Attempt is rejected before execution; another starts and may cause side effects; results include empty output, absent output, withheld output, usage metrics, and an output Artifact reference; a late result arrives from a superseded claim.",
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-039",
+            "requirement_id": "TASK-REQ-043"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-044-acceptance",
+        "requirement_ref": "TASK-REQ-044",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019",
+          "TASK-CONF-020",
+          "TASK-CONF-021",
+          "TASK-CONF-022"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-039"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-039",
+          "title": null,
+          "initial_state": "A Task has multiple Attempts with different execution outcomes and outputs.",
+          "input": "One Attempt is rejected before execution; another starts and may cause side effects; results include empty output, absent output, withheld output, usage metrics, and an output Artifact reference; a late result arrives from a superseded claim.",
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-039",
+            "requirement_id": "TASK-REQ-044"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-045-acceptance",
+        "requirement_ref": "TASK-REQ-045",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-040"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-040",
+          "title": null,
+          "initial_state": "A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.",
+          "input": "Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.",
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-040",
+            "requirement_id": "TASK-REQ-045"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-046-acceptance",
+        "requirement_ref": "TASK-REQ-046",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-040"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-040",
+          "title": null,
+          "initial_state": "A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.",
+          "input": "Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.",
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-040",
+            "requirement_id": "TASK-REQ-046"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-047-acceptance",
+        "requirement_ref": "TASK-REQ-047",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019",
+          "TASK-CONF-040"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-040",
+          "XSP-V-002"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-040",
+          "title": null,
+          "initial_state": "A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.",
+          "input": "Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.",
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-040",
+            "requirement_id": "TASK-REQ-047"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-048-acceptance",
+        "requirement_ref": "TASK-REQ-048",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-040"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-040",
+          "title": null,
+          "initial_state": "A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.",
+          "input": "Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.",
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-040",
+            "requirement_id": "TASK-REQ-048"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-049-acceptance",
+        "requirement_ref": "TASK-REQ-049",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-040"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-040",
+          "title": null,
+          "initial_state": "A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.",
+          "input": "Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.",
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-040",
+            "requirement_id": "TASK-REQ-049"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-050-acceptance",
+        "requirement_ref": "TASK-REQ-050",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-040"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-040",
+          "title": null,
+          "initial_state": "A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.",
+          "input": "Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.",
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-040",
+            "requirement_id": "TASK-REQ-050"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-051-acceptance",
+        "requirement_ref": "TASK-REQ-051",
+        "scenario_refs": [
+          "TASK-CONF-014",
+          "TASK-CONF-015",
+          "TASK-CONF-016",
+          "TASK-CONF-017",
+          "TASK-CONF-018",
+          "TASK-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-040",
+          "XSP-V-005"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-040",
+          "title": null,
+          "initial_state": "A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.",
+          "input": "Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.",
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-040",
+            "requirement_id": "TASK-REQ-051"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-065-acceptance",
+        "requirement_ref": "TASK-REQ-065",
+        "scenario_refs": [
+          "TASK-CONF-023",
+          "TASK-CONF-024",
+          "TASK-CONF-025",
+          "TASK-CONF-026",
+          "TASK-CONF-027",
+          "TASK-CONF-028"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-043"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-043",
+          "title": null,
+          "initial_state": "A Task is running when a cancellation request races with Worker completion.",
+          "input": "Test unauthorized cancel, authorized request/acknowledgment, Worker confirmation that execution never started, Worker terminal success/failure, and missing terminal evidence after possible start.",
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-043",
+            "requirement_id": "TASK-REQ-065"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-066-acceptance",
+        "requirement_ref": "TASK-REQ-066",
+        "scenario_refs": [
+          "TASK-CONF-023",
+          "TASK-CONF-024",
+          "TASK-CONF-025",
+          "TASK-CONF-026",
+          "TASK-CONF-027",
+          "TASK-CONF-028"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-043"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-043",
+          "title": null,
+          "initial_state": "A Task is running when a cancellation request races with Worker completion.",
+          "input": "Test unauthorized cancel, authorized request/acknowledgment, Worker confirmation that execution never started, Worker terminal success/failure, and missing terminal evidence after possible start.",
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-043",
+            "requirement_id": "TASK-REQ-066"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-067-acceptance",
+        "requirement_ref": "TASK-REQ-067",
+        "scenario_refs": [
+          "TASK-CONF-023",
+          "TASK-CONF-024",
+          "TASK-CONF-025",
+          "TASK-CONF-026",
+          "TASK-CONF-027",
+          "TASK-CONF-028"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-043"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-043",
+          "title": null,
+          "initial_state": "A Task is running when a cancellation request races with Worker completion.",
+          "input": "Test unauthorized cancel, authorized request/acknowledgment, Worker confirmation that execution never started, Worker terminal success/failure, and missing terminal evidence after possible start.",
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-043",
+            "requirement_id": "TASK-REQ-067"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-068-acceptance",
+        "requirement_ref": "TASK-REQ-068",
+        "scenario_refs": [
+          "TASK-CONF-023",
+          "TASK-CONF-024",
+          "TASK-CONF-025",
+          "TASK-CONF-026",
+          "TASK-CONF-027",
+          "TASK-CONF-028"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-043"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-043",
+          "title": null,
+          "initial_state": "A Task is running when a cancellation request races with Worker completion.",
+          "input": "Test unauthorized cancel, authorized request/acknowledgment, Worker confirmation that execution never started, Worker terminal success/failure, and missing terminal evidence after possible start.",
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-043",
+            "requirement_id": "TASK-REQ-068"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-069-acceptance",
+        "requirement_ref": "TASK-REQ-069",
+        "scenario_refs": [
+          "TASK-CONF-023",
+          "TASK-CONF-024",
+          "TASK-CONF-025",
+          "TASK-CONF-026",
+          "TASK-CONF-027",
+          "TASK-CONF-028"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-043"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-043",
+          "title": null,
+          "initial_state": "A Task is running when a cancellation request races with Worker completion.",
+          "input": "Test unauthorized cancel, authorized request/acknowledgment, Worker confirmation that execution never started, Worker terminal success/failure, and missing terminal evidence after possible start.",
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-043",
+            "requirement_id": "TASK-REQ-069"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Cancellation is authenticated/authorized and exposes requested, acknowledged, and confirmed-complete separately. Worker reports stopped state and possible side effects. Control-plane acceptance alone cannot mark cancelled. Claimed/preparing may become cancelled only with Worker proof execution did not start; after possible start, require execution outcome or uncertain/lost. Completion/cancel race follows explicit ordering/authority; never emit both final outcomes. Cancellation request does not determine Attempt terminal outcome; valid Worker terminal event or accepted reconciliation does."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-073-acceptance",
+        "requirement_ref": "TASK-REQ-073",
+        "scenario_refs": [
+          "TASK-CONF-022",
+          "TASK-CONF-045"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-039"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-039",
+          "title": null,
+          "initial_state": "A Task has multiple Attempts with different execution outcomes and outputs.",
+          "input": "One Attempt is rejected before execution; another starts and may cause side effects; results include empty output, absent output, withheld output, usage metrics, and an output Artifact reference; a late result arrives from a superseded claim.",
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-039",
+            "requirement_id": "TASK-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-075-acceptance",
+        "requirement_ref": "TASK-REQ-075",
+        "scenario_refs": [
+          "TASK-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-039"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-039",
+          "title": null,
+          "initial_state": "A Task has multiple Attempts with different execution outcomes and outputs.",
+          "input": "One Attempt is rejected before execution; another starts and may cause side effects; results include empty output, absent output, withheld output, usage metrics, and an output Artifact reference; a late result arrives from a superseded claim.",
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-039",
+            "requirement_id": "TASK-REQ-075"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each Attempt identifies Worker, executor, sequence, claim/lease, and known start/result times. Distinguish pre-execution rejection from post-start failure and report started/side-effect/outcome certainty. Preserve every Attempt history; later Attempts cannot erase earlier uncertainty. Results bind to exact Task, Attempt, Worker NodeRef, and claim generation. Distinguish success/failure/cancel/timeout/rejection/uncertainty; redact secrets and unrelated host data. Artifact refs follow Artifact Specification and do not imply public visibility. Absent, empty, and withheld outputs differ. Usage/duration have units and scope. Side-effect certainty uses the defined vocabulary."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-084-acceptance",
+        "requirement_ref": "TASK-REQ-084",
+        "scenario_refs": [
+          "TASK-CONF-005"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-046"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-046",
+          "title": null,
+          "initial_state": "A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.",
+          "input": "Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.",
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-046",
+            "requirement_id": "TASK-REQ-084"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-085-acceptance",
+        "requirement_ref": "TASK-REQ-085",
+        "scenario_refs": [
+          "TASK-CONF-005"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-046"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-046",
+          "title": null,
+          "initial_state": "A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.",
+          "input": "Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.",
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-046",
+            "requirement_id": "TASK-REQ-085"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-086-acceptance",
+        "requirement_ref": "TASK-REQ-086",
+        "scenario_refs": [
+          "TASK-CONF-005",
+          "TASK-CONF-040"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-046"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-046",
+          "title": null,
+          "initial_state": "A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.",
+          "input": "Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.",
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-046",
+            "requirement_id": "TASK-REQ-086"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-087-acceptance",
+        "requirement_ref": "TASK-REQ-087",
+        "scenario_refs": [
+          "TASK-CONF-005",
+          "TASK-CONF-032"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-046"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-046",
+          "title": null,
+          "initial_state": "A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.",
+          "input": "Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.",
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-046",
+            "requirement_id": "TASK-REQ-087"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-088-acceptance",
+        "requirement_ref": "TASK-REQ-088",
+        "scenario_refs": [
+          "TASK-CONF-005",
+          "TASK-CONF-032"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-046"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-046",
+          "title": null,
+          "initial_state": "A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.",
+          "input": "Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.",
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-046",
+            "requirement_id": "TASK-REQ-088"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-089-acceptance",
+        "requirement_ref": "TASK-REQ-089",
+        "scenario_refs": [
+          "TASK-CONF-005"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-046"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-046",
+          "title": null,
+          "initial_state": "A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.",
+          "input": "Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.",
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-046",
+            "requirement_id": "TASK-REQ-089"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-090-acceptance",
+        "requirement_ref": "TASK-REQ-090",
+        "scenario_refs": [
+          "TASK-CONF-005",
+          "TASK-CONF-032"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-046"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-046",
+          "title": null,
+          "initial_state": "A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.",
+          "input": "Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.",
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-046",
+            "requirement_id": "TASK-REQ-090"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-091-acceptance",
+        "requirement_ref": "TASK-REQ-091",
+        "scenario_refs": [
+          "TASK-CONF-005",
+          "TASK-CONF-033"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-046"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-046",
+          "title": null,
+          "initial_state": "A Task request declares class, executor, resource/workspace/network scopes, side effects, and secret references.",
+          "input": "Test authenticated-but-unauthorized submitter, a Task attempting to grant privileges, executor outside allowlist, a required isolation/resource control that cannot be enforced with no reviewed exception, the same control with an explicitly approved exception, raw long-lived credentials, unenforceable policy, and cancellation/revocation after execution starts.",
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-046",
+            "requirement_id": "TASK-REQ-091"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Submission authorization is independent of authentication. Task declarations do not grant submitter/Worker/executor privileges. Worker enforces accepted task-class/executor allowlists. Required scopes and controls are declared; when a required control cannot be enforced and no approved exception exists, reject before execution; only an explicitly approved exception may take the separately declared path. Required isolation/resource levels are not silently downgraded. Secrets use separately authorized reference/injection only. Enforcement failure is reported before execution, not claimed as applied. Cancellation/revocation/claim expiry do not prove running processes or side effects stopped."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-102-acceptance",
+        "requirement_ref": "TASK-REQ-102",
+        "scenario_refs": [
+          "TASK-CONF-044",
+          "TASK-CONF-045",
+          "TASK-CONF-046",
+          "TASK-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-005",
+          "XSP-V-001"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-005",
+          "title": null,
+          "initial_state": null,
+          "input": "Any Attempt; result arrives with superseded claim generation | Retain as late evidence if appropriate; do not commit as authoritative current result",
+          "expected_result": "Retain as late evidence if appropriate; do not commit as authoritative current result"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-005",
+            "requirement_id": "TASK-REQ-102"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Retain as late evidence if appropriate; do not commit as authoritative current result"
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-106-acceptance",
+        "requirement_ref": "TASK-REQ-106",
+        "scenario_refs": [
+          "TASK-CONF-044",
+          "TASK-CONF-045",
+          "TASK-CONF-046",
+          "TASK-CONF-047",
+          "TASK-CONF-034"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-037",
+          "XSP-V-001",
+          "XSP-V-005"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-037",
+          "title": null,
+          "initial_state": "A candidate Worker was eligible at admission but capability, resource, lifecycle, role, or policy evidence changes before launch.",
+          "input": "Test stale/unknown/out-of-scope status, a capability match without authorization, changed resource evidence, and a newly suspended Node before each retry.",
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-037",
+            "requirement_id": "TASK-REQ-106"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker must be an eligible Node with required role/lifecycle. Capability match alone never authorizes execution. Required operational status must be current and in scope. Revalidate volatile capability/resource evidence before launch; if conditions fail, do not start and report a pre-execution reason, not execution failure. Policy denial is distinct from mismatch/unavailability. Unknown/missing/stale/conflicting/unauthorized evidence never satisfies a requirement. Each retry re-evaluates current lifecycle, role, authorization, policy, and evidence."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-113-acceptance",
+        "requirement_ref": "TASK-REQ-113",
+        "scenario_refs": [
+          "TASK-CONF-048",
+          "TASK-CONF-049",
+          "TASK-CONF-050",
+          "TASK-CONF-051",
+          "TASK-CONF-052",
+          "TASK-CONF-053",
+          "TASK-CONF-054"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-040"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-040",
+          "title": null,
+          "initial_state": "A Task Attempt is assigned to one Worker through an exclusive claim with fencing generation.",
+          "input": "Test wrong Worker/Attempt/Node, expired and revoked claims, renewal after supersession, two simultaneous Workers, lease expiry after execution may start, proven never-started evidence, and out-of-order fencing generations.",
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-040",
+            "requirement_id": "TASK-REQ-113"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Claim binds one Task/Attempt/Worker/domain, has expiry or revocation, and is required with authorization before execution. Wrong identity/attempt claims are rejected. Renewal is attributable and cannot extend revoked/superseded claims. Prevent concurrent valid exclusive claims. Expiry is not proof execution stopped: authoritative proof that the Executor never started may permit requeue/replacement by policy; absence of such proof leaves the outcome uncertain/lost and blocks blind retry. Lease timing/race behavior is explicit and testable. Do not claim exactly-once without a defined proof mechanism. Fencing generation is monotonic; lower generations never regain authority."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      },
+      {
+        "id": "task-req-128-acceptance",
+        "requirement_ref": "TASK-REQ-128",
+        "scenario_refs": [
+          "TASK-CONF-065",
+          "TASK-CONF-066",
+          "TASK-CONF-067",
+          "TASK-CONF-068"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-050",
+          "XSP-V-001"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-050",
+          "title": null,
+          "initial_state": "A Worker emits terminal events for an Attempt while claims may be renewed/superseded and the Worker may restart.",
+          "input": "Deliver identical duplicate terminal events, conflicting terminal events/event-ID reuse, an event from an expired claim, interleaved Task-authority and Worker event sequences, and a restart with unprovable sequence continuity.",
+          "expected_result": "At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "TASK-V-050",
+            "requirement_id": "TASK-REQ-128"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation."
+        },
+        "must_observe": [
+          "protocol_response_or_authoritative_query_projection",
+          "correlated_task_and_attempt_reference",
+          "authority_accepted_event_or_record_sequence",
+          "cancel_request_state",
+          "worker_stop_or_no_start_evidence",
+          "executor_process_state_from_trusted_boundary",
+          "task_aggregate_state"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "task-req-033-acceptance",
+          "requirement_ref": "TASK-REQ-033",
+          "vector_id": "TASK-V-038",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-034-acceptance",
+          "requirement_ref": "TASK-REQ-034",
+          "vector_id": "TASK-V-038",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-035-acceptance",
+          "requirement_ref": "TASK-REQ-035",
+          "vector_id": "TASK-V-038",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-036-acceptance",
+          "requirement_ref": "TASK-REQ-036",
+          "vector_id": "TASK-V-038",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-037-acceptance",
+          "requirement_ref": "TASK-REQ-037",
+          "vector_id": "TASK-V-038",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-038-acceptance",
+          "requirement_ref": "TASK-REQ-038",
+          "vector_id": "TASK-V-038",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-039-acceptance",
+          "requirement_ref": "TASK-REQ-039",
+          "vector_id": "TASK-V-038",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-040-acceptance",
+          "requirement_ref": "TASK-REQ-040",
+          "vector_id": "TASK-V-038",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-041-acceptance",
+          "requirement_ref": "TASK-REQ-041",
+          "vector_id": "TASK-V-039",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-042-acceptance",
+          "requirement_ref": "TASK-REQ-042",
+          "vector_id": "TASK-V-039",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-043-acceptance",
+          "requirement_ref": "TASK-REQ-043",
+          "vector_id": "TASK-V-039",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-044-acceptance",
+          "requirement_ref": "TASK-REQ-044",
+          "vector_id": "TASK-V-039",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-045-acceptance",
+          "requirement_ref": "TASK-REQ-045",
+          "vector_id": "TASK-V-040",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-046-acceptance",
+          "requirement_ref": "TASK-REQ-046",
+          "vector_id": "TASK-V-040",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-047-acceptance",
+          "requirement_ref": "TASK-REQ-047",
+          "vector_id": "TASK-V-040",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-048-acceptance",
+          "requirement_ref": "TASK-REQ-048",
+          "vector_id": "TASK-V-040",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-049-acceptance",
+          "requirement_ref": "TASK-REQ-049",
+          "vector_id": "TASK-V-040",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-050-acceptance",
+          "requirement_ref": "TASK-REQ-050",
+          "vector_id": "TASK-V-040",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-051-acceptance",
+          "requirement_ref": "TASK-REQ-051",
+          "vector_id": "TASK-V-040",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-065-acceptance",
+          "requirement_ref": "TASK-REQ-065",
+          "vector_id": "TASK-V-043",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-066-acceptance",
+          "requirement_ref": "TASK-REQ-066",
+          "vector_id": "TASK-V-043",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-067-acceptance",
+          "requirement_ref": "TASK-REQ-067",
+          "vector_id": "TASK-V-043",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-068-acceptance",
+          "requirement_ref": "TASK-REQ-068",
+          "vector_id": "TASK-V-043",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-069-acceptance",
+          "requirement_ref": "TASK-REQ-069",
+          "vector_id": "TASK-V-043",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-073-acceptance",
+          "requirement_ref": "TASK-REQ-073",
+          "vector_id": "TASK-V-039",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-075-acceptance",
+          "requirement_ref": "TASK-REQ-075",
+          "vector_id": "TASK-V-039",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-084-acceptance",
+          "requirement_ref": "TASK-REQ-084",
+          "vector_id": "TASK-V-046",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-085-acceptance",
+          "requirement_ref": "TASK-REQ-085",
+          "vector_id": "TASK-V-046",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-086-acceptance",
+          "requirement_ref": "TASK-REQ-086",
+          "vector_id": "TASK-V-046",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-087-acceptance",
+          "requirement_ref": "TASK-REQ-087",
+          "vector_id": "TASK-V-046",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-088-acceptance",
+          "requirement_ref": "TASK-REQ-088",
+          "vector_id": "TASK-V-046",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-089-acceptance",
+          "requirement_ref": "TASK-REQ-089",
+          "vector_id": "TASK-V-046",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-090-acceptance",
+          "requirement_ref": "TASK-REQ-090",
+          "vector_id": "TASK-V-046",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-091-acceptance",
+          "requirement_ref": "TASK-REQ-091",
+          "vector_id": "TASK-V-046",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-102-acceptance",
+          "requirement_ref": "TASK-REQ-102",
+          "vector_id": "TASK-V-005",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-106-acceptance",
+          "requirement_ref": "TASK-REQ-106",
+          "vector_id": "TASK-V-037",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-113-acceptance",
+          "requirement_ref": "TASK-REQ-113",
+          "vector_id": "TASK-V-040",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-128-acceptance",
+          "requirement_ref": "TASK-REQ-128",
+          "vector_id": "TASK-V-050",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "protocol_response_or_authoritative_query_projection",
+      "correlated_task_and_attempt_reference",
+      "authority_accepted_event_or_record_sequence",
+      "cancel_request_state",
+      "worker_stop_or_no_start_evidence",
+      "executor_process_state_from_trusted_boundary",
+      "task_aggregate_state"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}
