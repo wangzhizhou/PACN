@@ -152,3 +152,8 @@ The profile, wire schema and fixture plan now form one pinned review package. Th
 The semantic authority model and selected MVP profile are coherent enough to stop adding new general-purpose specifications. The design package is ready for owner acceptance; remaining work is the owner decision, L2 scenario-quality audit and Phase 4 executable conformance. No separate registry, monitoring, message-broker, distributed-database or general filesystem specification is justified by the reviewed MVP workflow.
 
 This review is Draft evidence only. It does not accept any specification or authorize runtime, device, network or infrastructure changes.
+
+
+## Owner acceptance update — 2026-12-18
+
+The project owner subsequently accepted the exact nine-contract set and `pacn:mvp-protocol-v1/0.1.0` as the PACN MVP v1 design baseline. The acceptance record and exact commit are maintained in [MVP Protocol Design Readiness Assessment](mvp-protocol-design-readiness-assessment.md). This review remains historical cross-specification evidence; owner acceptance does not award L2/L3 or establish implementation conformance. Phase 4 test-only fixtures and Runner/Adapter tooling are authorized; PACN runtime implementation and infrastructure changes remain unauthorized.
