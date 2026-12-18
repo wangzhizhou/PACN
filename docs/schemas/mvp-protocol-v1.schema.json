@@ -112,7 +112,9 @@
         "artifact_id",
         "content_length",
         "media_type",
-        "digest"
+        "digest",
+        "created_at",
+        "expires_at"
       ],
       "properties": {
         "administrative_domain_id": {
@@ -1547,7 +1549,8 @@
         "content_length",
         "media_type",
         "digest",
-        "retention_class"
+        "retention_class",
+        "expires_at"
       ],
       "properties": {
         "artifact_id": {
@@ -1582,6 +1585,9 @@
         },
         "administrative_domain_id": {
           "$ref": "#/$defs/UUIDv7"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Timestamp"
         }
       },
       "additionalProperties": false,
