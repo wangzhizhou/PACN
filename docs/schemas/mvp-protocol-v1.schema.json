@@ -217,8 +217,7 @@
         "message_kind": {
           "enum": [
             "request",
-            "response",
-            "event"
+            "response"
           ]
         },
         "sender": {
