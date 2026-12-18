@@ -140,7 +140,7 @@ All JSON control operations use POST /pacn/v1/messages with one semantic request
 
 The upload/download requests MUST include PACN-Profile, PACN-Operation, PACN-Transfer-ID, PACN-Correlation-ID and Content-Type headers; Content-Type is application/octet-stream. Upload additionally requires Content-Length and PACN-Digest; a download response MUST include Content-Length and PACN-Digest. A successful upload response is a JSON ArtifactUploadResponse containing the completed ArtifactRef and Transfer ID; a successful download response is the raw Artifact bytes. Header names are case-insensitive; header values are compared according to their declared syntax. PACN-Profile is exactly pacn:mvp-protocol-v1/0.1.0. PACN-Transfer-ID and PACN-Correlation-ID are canonical UUIDv7 strings. PACN-Digest is sha-256:<64 lowercase hexadecimal digits>. The PACN-Operation header is exactly artifact.content.upload or artifact.content.download. The upload/download request headers are defined by TransferRequestHeaders; successful download response headers are defined by DownloadResponseHeaders; the successful upload JSON body is defined by ArtifactUploadResponse. These requests use the same mTLS authentication, Security authorization, freshness, size and audit rules as control messages. Transfer state is queried using the artifact.transfer.read control operation.
 
-Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. The JSON envelope operation field MUST use these exact control identifiers: node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel.request, security.authorize, security.launch.consume, artifact.create, artifact.read, artifact.transfer.read, artifact.retention.change and artifact.delete. The binary-transfer PACN-Operation header uses artifact.content.upload or artifact.content.download. Operation identifiers are stable lower_snake_case segments separated by a dot.
+Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. The JSON envelope operation field MUST use these exact control identifiers: node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel.request, task.worker.poll, task.claim.accept, task.claim.renew, task.claim.read, task.attempt.report, task.reconciliation.record, security.authorize, security.launch.consume, artifact.create, artifact.read, artifact.transfer.read, artifact.retention.change and artifact.delete. The binary-transfer PACN-Operation header uses artifact.content.upload or artifact.content.download. Operation identifiers are stable lower_snake_case segments separated by a dot.
 
 Errors use a JSON object with:
 - category: one Common Error Model core category;
@@ -150,7 +150,7 @@ Errors use a JSON object with:
 - message: human-readable text, never parsed as a machine identifier;
 - secondary_causes: optional, ordered and redacted according to Security.
 
-The Security authorization action values used by this profile are node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel, artifact.create, artifact.read, artifact.content.upload, artifact.content.download, artifact.delete, artifact.retention.change and executor.launch. The profile uses the exact scope strings corresponding to these action names, with artifact.publish used for Artifact output publication. A Security decision MUST bind the exact action, resource reference, scope and service audience.
+The Security authorization action values used by this profile are node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel, task.worker.poll, task.claim.accept, task.claim.renew, task.claim.read, task.attempt.report, task.reconcile, artifact.create, artifact.read, artifact.content.upload, artifact.content.download, artifact.delete, artifact.retention.change and executor.launch. The profile uses the exact scope strings corresponding to these action names, with artifact.publish used for Artifact output publication. A Security decision MUST bind the exact action, resource reference, scope and service audience.
 
 The following HTTP status mapping is mandatory: 400 for invalid_request/input_invalid; 401 for unauthenticated; 403 for authorization_denied/policy_denied; 404 for a deliberately non-disclosing resource_unavailable response; 409 for claim_conflict/state_conflict; 413 for profile limit rejection; 415 for unsupported_contract/media type; 429 for bounded admission exhaustion; 500 for internal_error; and 503 for resource_unavailable. outcome_unknown uses the status associated with the operation response when an application response exists; a connection timeout with no response remains delivery uncertainty and MUST NOT be interpreted as non-execution.
 
@@ -162,7 +162,7 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Control-operation response wait: 30 seconds unless the operation table below declares a longer bound.
 - Control operations MUST use the same Message ID on redelivery, the same Correlation ID across retries, and the same Operation Key for one logical operation.
 - Maximum automatic transport retries: 2 retries after the initial attempt, with delays of 250 ms and 1 second. Retry is permitted only where the owning Task/Security/Artifact semantics permit it. outcome_unknown MUST NOT itself authorize retry.
-- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. For security.launch.consume, the Operation Key MUST equal the LaunchRef. Task idempotency records MUST be retained for at least 24 hours.
+- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. For task.attempt.report, the Operation Key MUST equal the event_id. For task.reconciliation.record, it MUST equal the record_id. For security.launch.consume, the Operation Key MUST equal the LaunchRef. Task idempotency records MUST be retained for at least 24 hours.
 - State-changing operations MUST return the previously recorded outcome for a duplicate Operation Key or report explicit uncertainty/conflict; they MUST NOT apply the operation twice.
 - No global message ordering is assumed. Task, Node, Security and Scheduling authority sequences remain authoritative.
 
@@ -181,7 +181,53 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Task input Artifacts MUST have an expiry at least 24 hours after the Task acceptance instant. The Task Authority MUST reject a submission before acceptance if any required input's declared expiry is earlier; Artifact retention is not silently extended at admission. Task output Artifacts MUST be retained for at least 7 days after publication. A profile implementation MAY retain longer. Authorized retention changes MUST NOT shorten an active Task input commitment or the 7-day output floor. The exact expires_at instant MUST be disclosed to authorized callers.
 - Required inputs are preflighted at the LaunchGate. Missing, expired, deleted, unauthorized, unavailable or corrupt input prevents Executor initiation.
 
-## 9. Scheduling and Task bounds
+## 9. Worker assignment, Claim and Attempt protocol
+
+The Task Authority is the Claim Authority in this profile and coordinates the Scheduling Authority. Workers communicate directly with the Task Authority; no message broker or push channel is used.
+
+### 9.1 Worker polling and assignment
+
+- An idle Worker calls task.worker.poll with its authenticated Worker NodeRef and wait_timeout_ms from 0 through 20,000.
+- The Task Authority returns at most one assignment, a cancellation/control instruction for the supplied active Attempt, or neither. It MUST NOT return both an assignment and a control instruction in one response.
+- An idle Worker MUST NOT have more than one unaccepted assignment. A Worker with an active or uncertain Attempt MUST include that Attempt in active_attempt and MUST NOT receive a new assignment.
+- An assignment contains assignment_id, TaskRef, Attempt ID, attempt sequence, assignment expiry, exact task-class and Executor references/versions, requirements, Artifact inputs, resource budget, side-effect declaration, retry policy and deadline.
+- Assignment validity is 30 seconds from assignment creation. A Worker MUST accept it before assignment_expires_at; otherwise it is stale and MUST be rejected.
+- If no assignment/control is available, the response has assignment=null, control=null and next_poll_after_ms=1,000. The Worker MAY use a long poll up to 20 seconds.
+- A control instruction in this profile is cancellation only. The Worker MUST report cancellation as complete only after positive process-stop evidence; otherwise it reports lost/unknown with side-effect certainty.
+- The mTLS certificate NodeRef, the request worker_node_ref and the assigned Worker NodeRef MUST match exactly.
+
+### 9.2 Claim acceptance and renewal
+
+- The Worker MUST call task.claim.accept for the exact assignment_id, TaskRef, Attempt ID, attempt sequence and Worker NodeRef before preparing or launching an Executor.
+- The Claim Authority issues one ClaimRef with generation 1, claim_started_at and claim_expires_at = claim_started_at + 60 seconds.
+- Claim validity is the half-open interval [claim_started_at, claim_expires_at). Equality with expiry is expired.
+- The Worker MUST renew every 20 seconds using task.claim.renew. An accepted renewal preserves ClaimRef and claim_started_at, increments claim_generation by exactly 1 and sets claim_expires_at to the authority acceptance instant plus 60 seconds.
+- A renewal MUST be accepted only before the current expiry. Grace period is zero. A renewal that does not strictly extend expiry is rejected.
+- A retry of claim.accept or claim.renew MUST use the same Message ID, Correlation ID and Operation Key. A lost renewal response is reconciled with task.claim.read; the Worker MUST NOT assume the lease was extended.
+- task.claim.read returns the authoritative current claim state, generation and interval. A superseded/expired generation MUST NOT regain authority.
+- Claim expiry, Worker disconnection or Node revocation does not prove the Executor stopped and does not release the per-Worker execution slot while a process may still run.
+
+### 9.3 Attempt event reporting
+
+- The Worker reports each accepted Attempt event through task.attempt.report. The first Worker event_sequence is 1; subsequent values are contiguous and strictly increasing for that Attempt, including across restart/reconnect.
+- Each report has a stable event_id. The envelope Operation Key MUST equal event_id. Redelivery with the same event_id and identical semantic content is idempotent; reuse with different content or sequence is a conflict.
+- Every event binds TaskRef, Attempt ID, Worker NodeRef, ClaimRef and current claim_generation. A stale/superseded generation MUST NOT commit authoritative Attempt/Task state.
+- Allowed event_type values are preparing, running, succeeded, failed, cancelled, timed_out, rejected and lost. The report includes observed_at, process_state, execution_started, side_effect_certainty and evidence references.
+- preparing means the Executor has not started. running requires positive process-start evidence. succeeded/failed/cancelled/timed_out require process-exit evidence and the task-class result contract. rejected is valid only with proof of no start and side_effect_certainty=none_known. lost represents unknown process state and MUST NOT be reported as stopped or not-started.
+- A succeeded identity-transform Attempt MUST include exactly one accepted output ArtifactRef; a succeeded self-test Attempt has no required Artifact output. A Task MUST NOT become succeeded until required outputs are accepted.
+- The Task Authority assigns the separate Task-level event sequence and returns the accepted Attempt state and Task state. Worker event sequence and Task Authority sequence MUST NOT be conflated.
+- The Worker MUST NOT emit more than one authoritative terminal event for an Attempt.
+
+### 9.4 Reconciliation
+
+- A lost Attempt remains historically lost. It is not rewritten by reconciliation.
+- An authorized administrator/reconciliation authority submits task.reconciliation.record with a unique record_id, exact Task/Attempt/Worker/claim-generation binding, outcome, side-effect certainty, evidence references and expected_head_record_id.
+- The Task Authority assigns a strictly increasing record_sequence beginning at 1 and serializes the append-only reconciliation chain. A first record has expected_head_record_id=null; each later record MUST name the current effective head.
+- The envelope Operation Key MUST equal record_id. Duplicate identical records return the recorded result; stale-head, branched or conflicting records are rejected.
+- Outcomes are confirmed_succeeded, confirmed_failed, confirmed_cancelled, confirmed_timed_out, confirmed_not_started and unresolved. Insufficient/conflicting evidence MUST produce unresolved and leave the Task unknown or manual_review.
+- A Task MAY return to queued only when an accepted confirmed_not_started record establishes safe retry and the pinned retry policy permits it. The profile never automatically retries an uncertain outcome.
+
+## 10. Scheduling and Task bounds
 
 - Queue order is strict FIFO by the Task Authority's Queue Sequence.
 - Priority extensions are disabled.
@@ -199,7 +245,7 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Task idempotency records MUST be retained for at least 24 hours.
 - These bounds do not turn observed CPU/memory into reservations and do not allow a claim expiry or disconnect to free a Worker slot while a prior process may still be running.
 
-## 10. Task classes and Execution profile
+## 11. Task classes and Execution profile
 
 The profile defines two immutable task classes:
 
@@ -210,7 +256,7 @@ The profile defines two immutable task classes:
 
 Both task classes use exact version 1.0.0 in this profile, and both Executor definitions use exact version 1.0.0. They MUST reject unknown parameters. The identity-transform class MUST reject zero or multiple inputs. The node.enroll operation is valid only with the one-time enrollment certificate and matching pending enrollment record. Successful enrollment activates only the pre-provisioned NodeRef and roles approved by the administrator; it does not grant additional roles. Both classes MUST declare retry-safe behavior only while the Task/Artifact idempotency contract can establish that a repeated attempt cannot create an ambiguous authoritative output.
 
-## 11. Execution profile
+## 12. Execution profile
 
 The minimum Executor catalogue contains:
 
@@ -227,7 +273,7 @@ The minimum Executor catalogue contains:
 - If the host cannot enforce a required isolation or resource control, it MUST reject the Task before launch. Silent downgrade is prohibited.
 - The profile defines observable enforcement requirements, not a mandatory OS, container runtime or sandbox product. If a Worker cannot enforce any required control, it rejects the Task before Executor initiation.
 
-## 12. Compatibility and unsupported behavior
+## 13. Compatibility and unsupported behavior
 
 - Every request identifies pacn:mvp-protocol-v1 and its exact version, plus the exact Specification versions relevant to the operation.
 - A peer MUST reject an unsupported profile major version, required contract version or mandatory semantic feature with unsupported_contract.
@@ -235,7 +281,7 @@ The minimum Executor catalogue contains:
 - Profile negotiation MUST complete before a protected operation is accepted.
 - Implementations MUST advertise unsupported optional extensions; absence of an extension is not a failure unless the Task or profile marks it required.
 
-## 13. Exclusions and residual limitations
+## 14. Exclusions and residual limitations
 
 This profile does not provide:
 - federation, cross-domain trust or delegated cross-domain execution;
@@ -249,7 +295,7 @@ This profile does not provide:
 
 A successful conformance result for this profile does not establish production availability or security beyond the declared single-domain threat boundary.
 
-## 14. Profile conformance scenarios
+## 15. Profile conformance scenarios
 
 These scenarios validate bindings selected by this profile. They supplement the owning Specification scenarios and do not replace them.
 
@@ -309,7 +355,7 @@ Make a required input missing, expired, unauthorized or corrupt immediately befo
 
 Call GET /.well-known/pacn without a client certificate over TLS 1.3 with server authentication. Verify that the returned Service PrincipalRef matches the server certificate SAN, the profile and contract versions match the pinned set, and endpoint paths are the defined relative paths. The endpoint returns no credential, private topology or protected inventory data. An unsupported or mismatched profile declaration is rejected before any protected operation.
 
-## 16. Design acceptance readiness checklist
+## 17. Design acceptance readiness checklist
 
 - [x] All nine contract versions and their dependencies are pinned in one profile.
 - [x] Wire encoding, transport, authentication, identity binding, endpoint conventions and error mappings are defined.
@@ -324,6 +370,6 @@ Call GET /.well-known/pacn without a client certificate over TLS 1.3 with server
 
 This checklist establishes readiness to enter owner design acceptance review. It does not claim L2/L3 or authorize runtime implementation, infrastructure changes or technical spikes.
 
-## 17. Profile binding artifacts
+## 18. Profile binding artifacts
 
 The normative JSON wire schema for the common envelope, references, error object, MVP operation payloads and binary-transfer headers is published at [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json). The schema is the normative field/type binding for this profile's JSON envelope and operation payloads. If schema and prose appear inconsistent, the pinned Specification semantics and this profile's normative semantic prose take precedence; the schema MUST be corrected before the profile is accepted.
