@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.44
+- Version: 0.1.45
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-19
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0, Common Error Model v0.1.4
@@ -34,7 +34,8 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 |---|---:|
 | Mandatory requirements | 536 |
 | Mandatory requirements with authored fixture references | 32 |
-| Mandatory requirements with passing Reference Runtime evidence | 5 |
+| Mandatory requirements exercised by local semantic harness | 5 |
+| Mandatory requirements with normative protocol-surface evidence | 0 |
 | Mandatory requirements in authored fixtures but not yet executed | 27 |
 | Mandatory requirements with planned fixtures only | 504 |
 | Planned fixture records | 320 |
@@ -224,7 +225,7 @@ A machine-readable fixture is not automatically an executed test. Only PACN-MVP-
 | NODE-REQ-055 | NODE-CONF-019, NODE-CONF-020, NODE-CONF-025 | NODE-V-041 | Planned fixture only |
 | NODE-REQ-056 | NODE-CONF-019, NODE-CONF-003 | NODE-V-041 | Planned fixture only |
 | NODE-REQ-057 | NODE-CONF-019, NODE-CONF-032 | NODE-V-041 | Planned fixture only |
-| NODE-REQ-058 | NODE-CONF-015, NODE-CONF-034 | NODE-V-042 | Executed: CONF-004 (CI pass) |
+| NODE-REQ-058 | NODE-CONF-015, NODE-CONF-034 | NODE-V-042 | Harness pass; not protocol evidence |
 | NODE-REQ-059 | NODE-CONF-015 | NODE-V-042 | Planned fixture only |
 | NODE-REQ-060 | NODE-CONF-015, NODE-CONF-034 | NODE-V-042 | Executed: CONF-004 (CI pass) |
 | NODE-REQ-061 | NODE-CONF-015 | NODE-V-042 | Optional; not required |
