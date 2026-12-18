@@ -582,7 +582,9 @@
         "COMM-REQ-011",
         "TASK-REQ-056",
         "TASK-REQ-105",
-        "ART-REQ-025"
+        "ART-REQ-025",
+        "TASK-REQ-152",
+        "TASK-REQ-153"
       ],
       "scenario_refs": [
         "MVP-CONF-005"
