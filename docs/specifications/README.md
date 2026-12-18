@@ -21,7 +21,7 @@ This directory contains the normative protocol contracts for independent PACN im
 | [Scheduling](scheduling-specification.md) | 0.1.0 | Draft | Domain-local eligibility, deterministic placement, bounded admission and Claim Authority handoff |
 | [Execution](execution-specification.md) | 0.1.0 | Draft | Executor catalogue, validation, launch gate, isolation, resource enforcement and process evidence |
 | [Communication](communication-specification.md) | 0.1.0 | Draft | Message envelope, authenticated identity/audience binding, correlation, compatibility, integrity, replay and duplicate semantics |
-| Artifact | — | Not drafted | Artifact references, integrity, access control, transfer and retention |
+| [Artifact](artifact-specification.md) | 0.1.0 | Draft | Immutable identity, references, integrity, authorization, bounded transfer, Task result binding and retention |
 
 Security and Execution drafts establish only the minimum semantic contracts needed to close the Task launch boundary. They do not define wire formats, cryptographic suites, platform-specific sandbox implementations or a runtime deployment. Observability requirements remain deliberately minimal and are embedded in the relevant contracts. Agent integration is a generic client boundary, not a required framework-specific system contract.
 
@@ -32,7 +32,7 @@ Security and Execution drafts establish only the minimum semantic contracts need
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
 | [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.39 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
-[Core semantic conformance vectors v1.30.0](../conformance/core-semantic-test-vectors.md) currently contains 367 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
+[Core semantic conformance vectors v1.31.0](../conformance/core-semantic-test-vectors.md) currently contains 367 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
 
 ## Dependency and authority
 
