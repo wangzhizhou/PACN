@@ -3043,15 +3043,12 @@
     "ArtifactCreateResponse": {
       "type": "object",
       "required": [
-        "artifact_ref",
+        "artifact_reservation",
         "transfer_id",
         "upload_path",
         "transfer_state"
       ],
       "properties": {
-        "artifact_ref": {
-          "$ref": "#/$defs/ArtifactRef"
-        },
         "transfer_id": {
           "$ref": "#/$defs/UUIDv7"
         },
@@ -3060,6 +3057,9 @@
         },
         "transfer_state": {
           "const": "initiated"
+        },
+        "artifact_reservation": {
+          "$ref": "#/$defs/ArtifactReservation"
         }
       },
       "additionalProperties": false
@@ -4581,6 +4581,71 @@
         }
       },
       "additionalProperties": false
+    },
+    "ArtifactReservation": {
+      "type": "object",
+      "required": [
+        "administrative_domain_id",
+        "artifact_id",
+        "content_length",
+        "media_type",
+        "digest",
+        "retention_class",
+        "expires_at"
+      ],
+      "properties": {
+        "administrative_domain_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "content_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1073741824
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "$ref": "#/$defs/ArtifactDigest"
+        },
+        "retention_class": {
+          "enum": [
+            "task-input",
+            "task-output"
+          ]
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retention_class": {
+                "const": "task-output"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "task_ref",
+              "attempt_id"
+            ]
+          }
+        }
+      ]
     }
   }
 }
