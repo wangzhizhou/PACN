@@ -163,14 +163,14 @@ MVP v1 is ready for release consideration only when:
 
 ## 11. Current baseline and next work
 
-As of 2026-12-17, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0 and Common Error Model v0.1.3 contracts; 504 normative requirements, 290 specification conformance scenarios and 328 human-readable semantic vectors are represented in the current documentation baseline. Security, Scheduling, Execution, and Communication are initial drafts only. All 504 normative requirements now have at least one human-readable semantic vector; these vectors are not yet machine-executable fixtures. These are traceability/review counts, not executable test coverage or conformance results.
+As of 2026-12-18, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0 and Common Error Model v0.1.3 contracts; 543 normative requirements, 302 specification conformance scenarios and 367 human-readable semantic vectors are represented in the current documentation baseline. All five required MVP system specifications now have initial Drafts. All 543 normative requirements have at least one human-readable semantic vector; these vectors are not yet machine-executable fixtures. These are traceability/review counts, not executable test coverage or conformance results.
 
 The next work is documentation and contract design only:
 
 1. Reconcile core contract versions, counts and stale references.
 2. Close core cross-specification review and obtain explicit acceptance.
-3. Review the Security/Execution/Scheduling minimum contracts together; review Communication, then draft Artifact in dependency-aware increments.
-4. Turn the existing safety-critical vectors into executable fixtures and define the smallest runner/adaptation contract.
-5. Only then seek approval for a bounded reference-profile implementation and interoperability exercise.
+3. Review Security, Scheduling, Execution, Communication and Artifact together, then close cross-specification authority, lifecycle, error and recovery inconsistencies.
+4. Define the MVP Protocol Profile and turn safety-critical requirements into executable fixtures with the smallest runner/adaptation contract.
+5. Complete independent-implementation readiness review and seek explicit acceptance of the MVP protocol design; implementation/profile validation remains a later, separately authorized phase.
 
 Do not begin runtime implementation, install services, change devices/network settings or run a technical spike under this scope document alone.
