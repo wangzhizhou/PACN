@@ -134,21 +134,31 @@ The accepted `pacn:mvp-protocol-v1/0.1.0` Profile and `mvp-protocol-v1.schema.js
 
 The candidate is not active protocol authority. Its schema, Profile text, fixture package, and all 17 Profile scenarios must be cross-checked before owner acceptance. If any proposal changes accepted semantics rather than constraining ambiguity, it requires an explicit semantic revision decision; it must not be silently backported.
 
-## 11. Third targeted review — Task idempotency expiry
+
+
+## 9. Second completed L2 review batch — Artifact
+
+- 13/13 Artifact scenarios individually reviewed.
+- 40/40 Artifact vectors individually reviewed.
+- Review artifact: `docs/reviews/artifact-l2-scenario-vector-audit.md`.
+- F-005 now distinguishes ArtifactReservation, published ArtifactRef, and Task-Authority-accepted output in the candidate schema/profile.
+- New Major finding F-007 covers exact Artifact size, concurrency and transfer-duration boundaries; candidate profile and case matrix updated.
+
+## 10. Third targeted review — Task idempotency expiry
 
 - Reviewed TASK-REQ-021–024, TASK-REQ-152–153, TASK-CONF-002/003, and TASK-V-036.
 - Found F-009: the Profile guaranteed at least 24 hours of idempotency retention but did not state client behavior after that minimum window.
 - Profile 0.1.1 now defines the guaranteed window, behavior while a record remains retained, and prohibits automatic retry of an uncertain submission after the window. A new logical submission requires an explicit submitter decision and a new Operation Key.
 - Updated TASK-V-036 and added cross-specification case definitions. This targeted review is not a complete Task L2 audit.
 
-## 12. Full audit progress
+## 11. Full audit progress
 
 | Workstream | Status |
 |---|---|
 | Structural inventory of 303 Scenarios / 379 Vectors | Verified |
 | Individual L2 review of 303 Scenarios | 23 reviewed (Communication 10 + Artifact 13); 280 remaining |
 | Individual L2 review of 379 Vectors | 66 reviewed (Communication 26 + Artifact 40); 313 remaining |
-| Profile P0 review | 5 findings recorded; 4 have draft clarification proposals; F-004 remains environment-blocked |
+| Profile P0 review | F-001–F-003 and F-005 have draft clarifications; F-004 remains environment-blocked; F-007/F-009 are additional Major findings with draft clarifications |
 | Requirement-level acceptance criteria for 536 Mandatory Requirements | Not complete |
 | Blocker/Major closure across all nine specifications | Not complete; F-004 remains environment-blocked; F-007 and F-009 added |
 | Formal protocol-surface CONF-004 implementation evidence | 0 |
