@@ -1544,6 +1544,19 @@
               }
             }
           }
+        },
+        {
+          "properties": {
+            "inputs": {
+              "items": {
+                "properties": {
+                  "retention_class": {
+                    "const": "task-input"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -2728,6 +2741,12 @@
               },
               "error": {
                 "$ref": "#/$defs/ErrorResponse"
+              },
+              "task_class": {
+                "$ref": "#/$defs/TaskClassRef"
+              },
+              "executor_constraint": {
+                "$ref": "#/$defs/ExecutorConstraint"
               }
             },
             "additionalProperties": true
@@ -3465,6 +3484,19 @@
               "maxContains": 1
             }
           }
+        },
+        {
+          "properties": {
+            "inputs": {
+              "items": {
+                "properties": {
+                  "retention_class": {
+                    "const": "task-input"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -3824,7 +3856,9 @@
         "execution_started",
         "side_effect_certainty",
         "evidence_refs",
-        "outputs"
+        "outputs",
+        "task_class",
+        "executor_constraint"
       ],
       "properties": {
         "event_id": {
@@ -3931,6 +3965,12 @@
         },
         "completed_at": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "task_class": {
+          "$ref": "#/$defs/TaskClassRef"
+        },
+        "executor_constraint": {
+          "$ref": "#/$defs/ExecutorConstraint"
         }
       },
       "allOf": [
@@ -4074,6 +4114,106 @@
             "required": [
               "error"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.self-test"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "executor_constraint": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:executor.self-test"
+                  }
+                }
+              },
+              "outputs": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.identity-transform"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "executor_constraint": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:executor.identity-transform"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "succeeded"
+              },
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.identity-transform"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outputs": {
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "retention_class": {
+                      "const": "task-output"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "not": {
+                  "const": "succeeded"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outputs": {
+                "maxItems": 0
+              }
+            }
           }
         }
       ],
