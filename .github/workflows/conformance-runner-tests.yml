@@ -1,0 +1,34 @@
+name: Conformance Runner Self-Test
+
+on:
+  pull_request:
+    paths:
+      - "tools/conformance/**"
+      - ".github/workflows/conformance-runner-tests.yml"
+  push:
+    branches:
+      - "conformance/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run runner unit tests
+        working-directory: tools/conformance
+        run: python -m unittest discover -s tests -v
+      - name: Validate and execute self-test package
+        working-directory: tools/conformance
+        run: |
+          python -m pacn_conformance.runner validate self-test-package
+          python -m pacn_conformance.runner run self-test-package --adapter python tests/fake_adapter.py --output /tmp/pacn-conformance-report.json
+          python -c "import json; r=json.load(open('/tmp/pacn-conformance-report.json')); assert r['overall_result']=='conformant'; assert r['executed_fixture_count']==1"
+
+# Updated after the self-test package was committed.
