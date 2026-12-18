@@ -1,0 +1,102 @@
+{
+  "fixture_id": "PACN-MVP-MVP-CONF-015",
+  "requirement_refs": [
+    "TASK-REQ-113",
+    "TASK-REQ-115",
+    "TASK-REQ-154",
+    "TASK-REQ-155",
+    "TASK-REQ-156",
+    "TASK-REQ-157",
+    "TASK-REQ-128",
+    "TASK-REQ-106",
+    "COMM-REQ-009",
+    "COMM-REQ-010",
+    "COMM-REQ-011"
+  ],
+  "scenario_refs": [
+    "MVP-CONF-015"
+  ],
+  "title": "Worker assignment and Claim lifecycle boundaries",
+  "fixture_format": "pacn-profile-black-box-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-18T00:00:00Z"
+  },
+  "input": {
+    "test_type": "deterministic_task_authority_sequence",
+    "claim_duration_ms": 60000,
+    "renewal_target_ms": 20000,
+    "grace_period_ms": 0,
+    "sequence": [
+      {
+        "case_id": "poll-lost-response-retry",
+        "action": "poll_then_drop_response_then_retry_identical",
+        "poll_id": "018f0000-0000-7000-8000-000000000015",
+        "expected": "same_recorded_assignment_or_empty_result"
+      },
+      {
+        "case_id": "claim-accept-lost-response-retry",
+        "action": "claim_accept_then_drop_response_then_retry_identical",
+        "expected": "same_claim_ref_generation_1"
+      },
+      {
+        "case_id": "renew-at-target",
+        "action": "renew_at_elapsed_ms",
+        "elapsed_ms": 20000,
+        "expected": "accepted_generation_incremented"
+      },
+      {
+        "case_id": "renew-at-expiry",
+        "action": "renew_at_elapsed_ms",
+        "elapsed_ms": 60000,
+        "expected": "rejected_claim_expired"
+      },
+      {
+        "case_id": "stale-generation-after-renewal",
+        "action": "submit_event_with_previous_generation",
+        "expected": "rejected_stale_generation"
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "poll-lost-response-retry",
+          "outcome": "same_recorded_assignment_or_empty_result",
+          "assignment_count": 1
+        },
+        {
+          "case_id": "claim-accept-lost-response-retry",
+          "outcome": "same_claim_ref_generation_1",
+          "claim_count": 1
+        },
+        {
+          "case_id": "renew-at-target",
+          "outcome": "accepted_generation_incremented",
+          "generation_delta": 1,
+          "expiry_extended": true
+        },
+        {
+          "case_id": "renew-at-expiry",
+          "outcome": "rejected_claim_expired"
+        },
+        {
+          "case_id": "stale-generation-after-renewal",
+          "outcome": "rejected_stale_generation",
+          "authoritative_state_changed": false
+        }
+      ]
+    },
+    "state_changes": [
+      {
+        "entity": "claim",
+        "accepted_count": 1
+      },
+      {
+        "entity": "claim",
+        "renewal_count": 1
+      }
+    ]
+  }
+}
