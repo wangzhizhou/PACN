@@ -6,7 +6,9 @@
     "COMM-REQ-011",
     "TASK-REQ-056",
     "TASK-REQ-105",
-    "ART-REQ-025"
+    "ART-REQ-025",
+    "TASK-REQ-152",
+    "TASK-REQ-153"
   ],
   "scenario_refs": [
     "MVP-CONF-005"
@@ -77,6 +79,58 @@
         "reference": "initial-submit",
         "operation_key": "018f0000-0000-7000-8000-000000000006",
         "expected": "rejected"
+      },
+      {
+        "case_id": "concurrent-identical-submissions",
+        "action": "submit_concurrently",
+        "requests": [
+          {
+            "operation_key": "018f0000-0000-7000-8000-000000000007",
+            "semantic_payload": {
+              "task_class": "pacn:task.self-test",
+              "parameters": {},
+              "inputs": [],
+              "idempotency_key": "018f0000-0000-7000-8000-000000000007"
+            }
+          },
+          {
+            "operation_key": "018f0000-0000-7000-8000-000000000007",
+            "semantic_payload": {
+              "task_class": "pacn:task.self-test",
+              "parameters": {},
+              "inputs": [],
+              "idempotency_key": "018f0000-0000-7000-8000-000000000007"
+            }
+          }
+        ],
+        "expected": "one_task_ref_reused"
+      },
+      {
+        "case_id": "concurrent-conflicting-submissions",
+        "action": "submit_concurrently",
+        "requests": [
+          {
+            "operation_key": "018f0000-0000-7000-8000-000000000008",
+            "semantic_payload": {
+              "task_class": "pacn:task.self-test",
+              "parameters": {},
+              "inputs": [],
+              "idempotency_key": "018f0000-0000-7000-8000-000000000008"
+            }
+          },
+          {
+            "operation_key": "018f0000-0000-7000-8000-000000000008",
+            "semantic_payload": {
+              "task_class": "pacn:task.identity-transform",
+              "parameters": {},
+              "inputs": [
+                "different-artifact"
+              ],
+              "idempotency_key": "018f0000-0000-7000-8000-000000000008"
+            }
+          }
+        ],
+        "expected": "one_task_ref_and_one_idempotency_conflict"
       }
     ]
   },
@@ -103,6 +157,17 @@
         {
           "case_id": "same-message-id-different-operation-key",
           "outcome": "rejected"
+        },
+        {
+          "case_id": "concurrent-identical-submissions",
+          "outcome": "one_task_ref_reused",
+          "task_count": 1
+        },
+        {
+          "case_id": "concurrent-conflicting-submissions",
+          "outcome": "one_task_ref_and_one_idempotency_conflict",
+          "task_count": 1,
+          "conflict_count": 1
         }
       ]
     },
@@ -110,6 +175,11 @@
       {
         "entity": "task",
         "operation": "task.submit",
+        "count": 1
+      },
+      {
+        "entity": "task",
+        "operation": "concurrent_task.submit",
         "count": 1
       }
     ]
