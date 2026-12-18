@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:pacn:schema:mvp-protocol-v1",
   "title": "PACN MVP Protocol Profile v0.1.0",
-  "description": "Common JSON wire schemas for pacn:mvp-protocol-v1. Binary transfer request headers are represented by TransferHeaders; operation payloads are selected by the operation identifier.",
+  "description": "Common JSON wire schemas for pacn:mvp-protocol-v1. TransferHeaders is a normalized representation of the required HTTP headers for binary Artifact streaming.",
   "oneOf": [
     {
       "$ref": "#/$defs/Envelope"
@@ -693,6 +693,7 @@
       "type": "object",
       "required": [
         "task_class",
+        "executor_constraint",
         "requirements",
         "inputs",
         "parameters",
@@ -711,7 +712,7 @@
         "requirements": {
           "type": "array",
           "items": {
-            "type": "object"
+            "$ref": "#/$defs/CapabilityPredicate"
           }
         },
         "inputs": {
@@ -721,13 +722,16 @@
           }
         },
         "parameters": {
-          "type": "object"
+          "type": "object",
+          "maxProperties": 0,
+          "additionalProperties": false
         },
         "resource_budget": {
           "$ref": "#/$defs/ResourceBudget"
         },
         "side_effects": {
           "type": "array",
+          "maxItems": 0,
           "items": {
             "type": "string"
           }
@@ -742,11 +746,91 @@
           "$ref": "#/$defs/UUIDv7"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.self-test"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "executor_constraint": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:executor.self-test"
+                  }
+                }
+              },
+              "inputs": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.identity-transform"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "executor_constraint": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:executor.identity-transform"
+                  }
+                }
+              },
+              "inputs": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "deadline": {
+                "properties": {
+                  "mode": {
+                    "const": "duration"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "deadline": {
+                "required": [
+                  "reference_event"
+                ]
+              }
+            }
+          }
+        }
+      ]
     },
     "ArtifactCreate": {
       "type": "object",
       "required": [
+        "administrative_domain_id",
         "artifact_id",
         "transfer_id",
         "content_length",
@@ -783,6 +867,9 @@
           "$ref": "#/$defs/TaskRef"
         },
         "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "administrative_domain_id": {
           "$ref": "#/$defs/UUIDv7"
         }
       },
@@ -891,12 +978,49 @@
       ],
       "properties": {
         "category": {
-          "type": "string",
-          "minLength": 1
+          "enum": [
+            "invalid_request",
+            "unsupported_contract",
+            "unauthenticated",
+            "authorization_denied",
+            "policy_denied",
+            "node_not_found",
+            "node_identity_conflict",
+            "enrollment_required",
+            "enrollment_rejected",
+            "node_lifecycle_denied",
+            "role_not_assigned",
+            "trust_not_established",
+            "node_unavailable",
+            "capability_unsatisfied",
+            "capability_indeterminate",
+            "invalid_requirement",
+            "resource_unavailable",
+            "claim_conflict",
+            "executor_unavailable",
+            "input_invalid",
+            "execution_failed",
+            "execution_timed_out",
+            "outcome_unknown",
+            "state_conflict",
+            "internal_error"
+          ]
         },
         "phase": {
-          "type": "string",
-          "minLength": 1
+          "enum": [
+            "request_validation",
+            "contract_compatibility",
+            "authentication",
+            "authorization_policy",
+            "identity_resolution_enrollment",
+            "node_eligibility",
+            "capability_evaluation",
+            "resource_admission",
+            "claim_validation",
+            "executor_preparation",
+            "execution",
+            "result_reconciliation"
+          ]
         },
         "detail_code": {
           "type": "string"
@@ -1217,7 +1341,27 @@
           "minLength": 1
         },
         "resource": {
-          "type": "object"
+          "type": "object",
+          "required": [
+            "resource_type",
+            "resource_ref"
+          ],
+          "properties": {
+            "resource_type": {
+              "enum": [
+                "node",
+                "task",
+                "artifact",
+                "executor",
+                "principal",
+                "policy"
+              ]
+            },
+            "resource_ref": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
         },
         "scope": {
           "type": "array",
