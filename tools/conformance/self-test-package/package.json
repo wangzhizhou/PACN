@@ -1,0 +1,29 @@
+{
+  "package_format": "pacn-conformance-package",
+  "format_version": "1.0",
+  "package_id": "pacn:harness-self-test",
+  "revision": "0.1.0",
+  "profile": {
+    "id": "pacn:harness-self-test-v1",
+    "version": "1.0"
+  },
+  "contract_versions": {
+    "Conformance Harness": "0.1.4"
+  },
+  "required_requirement_ids": [
+    "CONF-REQ-001"
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "PACN-TEST-001",
+      "file": "fixtures/one.json",
+      "requirement_refs": [
+        "CONF-REQ-001"
+      ],
+      "scenario_refs": [
+        "CONF-CONF-001"
+      ],
+      "classification": "required"
+    }
+  ]
+}
