@@ -2,7 +2,7 @@
 
 - Document ID: PACN-ARTIFACT
 - Version: 0.1.0
-- Status: **Draft — proposed MVP contract**
+- Status: **Accepted — PACN MVP v1 baseline**
 - Date: 2026-12-18
 - Normative language: MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as requirements terms.
 - Depends on: Design Foundation v1.0, Node, Capability, Task, Common Error Model, Security, Execution and Communication specifications.
