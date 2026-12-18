@@ -78,7 +78,7 @@ Every protected control request MUST contain:
 | message_id | UUIDv7 string | Stable logical Message ID |
 | message_kind | string | request, response or event |
 | sender | PrincipalRef object | Authenticated acting principal |
-| audience | Audience object | Intended service principal and operation scope |
+| audience | Audience object | service_principal PrincipalRef and operation_scope exact operation identifier |
 | operation | string | Exact profile operation identifier |
 | profile | object | profile_id and profile_version |
 | contract_versions | object | Exact versions relevant to this operation |
@@ -106,22 +106,22 @@ The principal_type values for the two required Security principals are agent and
 ### 4.5 Time and ordering
 
 - Timestamps MUST be RFC 3339 UTC instants with an explicit Z suffix and up to nine fractional decimal digits. Local-time timestamps and timezone-less values are invalid.
-- Sequence values MUST be unsigned 64-bit integers.
+- Sequence values MUST be integers in the inclusive range 0 through 9,007,199,254,740,991 so every JSON implementation can represent them exactly. A sequence MUST NOT wrap; a new authority ordering scope MUST be established before exhaustion.
 - Authority-issued sequence/order identities, not wall-clock timestamps or message arrival order, determine state and revocation ordering.
 - A receiver MUST reject an expired message. Clock uncertainty that prevents safe validity evaluation MUST fail closed for protected operations.
 
 ## 5. Authentication and authorization binding
 
 - The Security Authority issues X.509 client certificates to Agent and Service Principals. A Node is not itself a Principal; a Worker process certificate carries separate PrincipalRef and NodeRef SAN values.
-- Each normal certificate MUST contain exactly one URI SAN identifying its PrincipalRef using: urn:pacn:principal:<domain-id>:<principal-type>:<principal-id>. A Worker certificate MUST contain exactly one additional NodeRef URI SAN. A bootstrap enrollment certificate instead contains one URI SAN of the form urn:pacn:enrollment:<domain-id>:<enrollment-id> and is valid only for the node.enroll operation.
-- A Worker certificate MUST additionally contain one URI SAN identifying its NodeRef using: urn:pacn:node:<domain-id>:<node-id>. A certificate without a NodeRef MUST NOT be treated as a Worker Node identity.
+- Each normal certificate MUST contain exactly one URI SAN identifying its PrincipalRef using: urn:pacn:principal:<domain-id>:<principal-type>:<principal-id>. A Worker certificate MUST contain exactly one additional NodeRef URI SAN using: urn:pacn:node:<domain-id>:<node-id>. A bootstrap enrollment certificate instead contains one URI SAN of the form urn:pacn:enrollment:<domain-id>:<enrollment-id> and is valid only for the node.enroll operation. A certificate without a NodeRef MUST NOT be treated as a Worker Node identity.
 - Each URI component is UTF-8 percent-encoded according to RFC 3986. Decoding occurs exactly once. Invalid or ambiguous encodings are rejected.
 - An administrator MUST provision a Pending Node and a single-use enrollment credential out of band before first enrollment. The bootstrap credential MUST be an mTLS client certificate, bound to one enrollment ID and domain, with a maximum validity of 15 minutes; it MUST be consumed once and MUST NOT authorize any operation other than node.enroll. Successful enrollment binds the assigned NodeRef to a Service Principal and causes the Security Authority to issue its normal client certificate. Agent Principals are provisioned by an authorized administrator and receive their own certificates. Certificate issuance, rotation and revocation are controlled by the Security Authority. Maximum normal certificate validity is 24 hours.
 - The receiving service MUST validate that the presented certificate fingerprint is currently active for the mapped PrincipalRef on every protected request. If current credential status cannot be established, the request fails closed. A previously established TLS connection MUST NOT bypass per-request credential-status and authorization checks.
 - mTLS authentication establishes the acting PrincipalRef only. It does not establish Node lifecycle eligibility, role assignment, task authorization or permission to access an Artifact.
 - Every protected operation MUST receive an operation/resource/scope/audience-specific Security authorization decision. Node role, capability claims and network reachability are never authorization substitutes.
 - At the Execution LaunchGate, the Worker MUST directly contact the Security Authority over mTLS to validate and atomically consume the single-use decision for the exact LaunchRef. If the Security Authority is unavailable or consumption is uncertain, launch fails closed. A previously consumed decision MUST NOT authorize a second process start.
-- Raw long-lived credentials MUST NOT appear in Task payloads, command arguments, message diagnostics or Artifacts.\n- Security audit events MUST be retained for at least 30 days. Authorized export MAY be performed as UTF-8 JSON Lines; export is disabled to ordinary principals and is not a prerequisite for an authorization decision.
+- Raw long-lived credentials MUST NOT appear in Task payloads, command arguments, message diagnostics or Artifacts.
+- Security audit events MUST be retained for at least 30 days. Authorized export MAY be performed as UTF-8 JSON Lines; export is disabled to ordinary principals and is not a prerequisite for an authorization decision.
 
 ## 6. HTTP endpoint and error binding
 
@@ -137,7 +137,7 @@ All JSON control operations use POST /pacn/v1/messages with one semantic request
 | Upload Artifact bytes | PUT /pacn/v1/artifacts/{artifact_id}/content | application/octet-stream |
 | Download Artifact bytes | GET /pacn/v1/artifacts/{artifact_id}/content | application/octet-stream response |
 
-The upload/download requests MUST include PACN-Profile, PACN-Operation, PACN-Transfer-ID and PACN-Correlation-ID headers; upload additionally requires Content-Length and Digest. These requests use the same mTLS authentication, Security authorization, freshness, size and audit rules as control messages. Transfer state is queried using the artifact.transfer.read control operation.
+The upload/download requests MUST include PACN-Profile, PACN-Operation, PACN-Transfer-ID and PACN-Correlation-ID headers; upload additionally requires Content-Length and Digest. The PACN-Operation header is exactly artifact.content.upload or artifact.content.download. The upload/download header set is defined by the TransferHeaders schema. These requests use the same mTLS authentication, Security authorization, freshness, size and audit rules as control messages. Transfer state is queried using the artifact.transfer.read control operation.
 
 Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. The operation field MUST use these exact identifiers: node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel.request, security.authorize, security.launch.consume, artifact.create, artifact.content.upload, artifact.read, artifact.content.download, artifact.transfer.read and artifact.delete. Operation identifiers are stable lower_snake_case segments separated by a dot.
 
@@ -183,13 +183,17 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Queue order is strict FIFO by the Task Authority's Queue Sequence.
 - Priority extensions are disabled.
 - The profile does not skip an unplaceable queue head; later Tasks remain queued until the head becomes placeable, is rejected, is cancelled or expires.
-- Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Every candidate has administrator preference rank 0 in this profile; no local or learned preference is permitted. Canonical NodeRef byte ordering is therefore the deterministic final tie-break.\n- Dynamic runtime Capability observations used for placement MUST have max_age_ms of 30,000 or an earlier valid_until; equality with max_age_ms remains fresh as defined by Capability.\n- Worker status MUST be refreshed at least every 15 seconds and MUST be considered stale 45 seconds after the last authoritative observation. The reported status values are online, degraded, unavailable, maintenance and unknown. A stale/unknown status excludes the Worker when current availability is required.
+- Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Every candidate has administrator preference rank 0 in this profile; no local or learned preference is permitted. Canonical NodeRef byte ordering is therefore the deterministic final tie-break.
+- Dynamic runtime Capability observations used for placement MUST have max_age_ms of 30,000 or an earlier valid_until; equality with max_age_ms remains fresh as defined by Capability.
+- Worker status MUST be refreshed at least every 15 seconds and MUST be considered stale 45 seconds after the last authoritative observation. The reported status values are online, degraded, unavailable, maintenance and unknown. A stale/unknown status excludes the Worker when current availability is required.
 - Maximum queued Tasks per Administrative Domain: 1,000.
 - Maximum active Attempts per Administrative Domain: 64.
 - Maximum concurrently active Attempts per Worker Node: 1.
-- Maximum Attempts per Task, including the initial Attempt: 3.\n- The profile default retry policy permits a retry only after authoritative evidence establishes no Executor start or when the pinned task class is side-effect-free and its output publication is idempotent. Uncertain execution is never automatically retried.
+- Maximum Attempts per Task, including the initial Attempt: 3.
+- The profile default retry policy permits a retry only after authoritative evidence establishes no Executor start or when the pinned task class is side-effect-free and its output publication is idempotent. Uncertain execution is never automatically retried.
 - Claim validity duration: 60 seconds; renewal target: every 20 seconds; grace period: zero. The Task Authority's authoritative ordering decides expiry/renewal races.
-- The Task Authority is the Claim Authority for every Attempt in this profile. No second or competing Claim Authority is permitted.\n- Task idempotency records MUST be retained for at least 24 hours.
+- The Task Authority is the Claim Authority for every Attempt in this profile. No second or competing Claim Authority is permitted.
+- Task idempotency records MUST be retained for at least 24 hours.
 - These bounds do not turn observed CPU/memory into reservations and do not allow a claim expiry or disconnect to free a Worker slot while a prior process may still be running.
 
 ## 10. Task classes and Execution profile
@@ -203,7 +207,7 @@ The profile defines two immutable task classes:
 
 Both task classes use exact version 1.0.0 in this profile. They MUST reject unknown parameters. The identity-transform class MUST reject zero or multiple inputs. Both classes MUST declare retry-safe behavior only while the Task/Artifact idempotency contract can establish that a repeated attempt cannot create an ambiguous authoritative output.
 
-## 10. Execution profile
+## 11. Execution profile
 
 The minimum Executor catalogue contains:
 
@@ -220,7 +224,7 @@ The minimum Executor catalogue contains:
 - If the host cannot enforce a required isolation or resource control, it MUST reject the Task before launch. Silent downgrade is prohibited.
 - The profile defines observable enforcement requirements, not a mandatory OS, container runtime or sandbox product.
 
-## 11. Compatibility and unsupported behavior
+## 12. Compatibility and unsupported behavior
 
 - Every request identifies pacn:mvp-protocol-v1 and its exact version, plus the exact Specification versions relevant to the operation.
 - A peer MUST reject an unsupported profile major version, required contract version or mandatory semantic feature with unsupported_contract.
@@ -228,7 +232,7 @@ The minimum Executor catalogue contains:
 - Profile negotiation MUST complete before a protected operation is accepted.
 - Implementations MUST advertise unsupported optional extensions; absence of an extension is not a failure unless the Task or profile marks it required.
 
-## 12. Exclusions and residual limitations
+## 13. Exclusions and residual limitations
 
 This profile does not provide:
 - federation, cross-domain trust or delegated cross-domain execution;
@@ -242,7 +246,7 @@ This profile does not provide:
 
 A successful conformance result for this profile does not establish production availability or security beyond the declared single-domain threat boundary.
 
-## 13. Profile acceptance checklist
+## 14. Profile acceptance checklist
 
 - [ ] All nine pinned Specifications and Common Error Model versions are accepted.
 - [ ] Wire encoding, transport, authentication, identity binding, endpoint and error mappings are independently implementable.
@@ -256,6 +260,6 @@ A successful conformance result for this profile does not establish production a
 This is a Draft profile proposal. Publication does not accept the profile or authorize runtime implementation, infrastructure changes or technical spikes.
 
 
-## 14. Profile binding artifacts
+## 15. Profile binding artifacts
 
-The normative JSON wire schema for the common envelope, references, error object and MVP operation payloads is published at [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json). If prose and schema appear inconsistent, the pinned Specification semantics and this profile's normative prose take precedence; the schema is a validation aid and MUST be corrected before the profile is accepted.
+The normative JSON wire schema for the common envelope, references, error object, MVP operation payloads and binary-transfer headers is published at [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json). If prose and schema appear inconsistent, the pinned Specification semantics and this profile's normative prose take precedence; the schema is a validation aid and MUST be corrected before the profile is accepted.
