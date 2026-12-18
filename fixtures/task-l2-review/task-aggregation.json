@@ -217,6 +217,155 @@
             "manual_review"
           ]
         }
+      },
+      {
+        "id": "lost-attempt-cannot-return-to-running",
+        "initial": {
+          "attempt": "A1",
+          "state": "lost"
+        },
+        "actions": [
+          {
+            "op": "attempt_transition",
+            "to": "running"
+          }
+        ],
+        "expect": {
+          "accepted": false,
+          "error_category": "state_conflict",
+          "attempt": "lost"
+        }
+      },
+      {
+        "id": "cancellation-request-does-not-override-worker-success",
+        "initial": {
+          "task": "cancel_requested",
+          "attempt": "A1",
+          "attempt_state": "running"
+        },
+        "actions": [
+          {
+            "op": "worker_terminal_event",
+            "outcome": "succeeded"
+          }
+        ],
+        "expect": {
+          "attempt": "succeeded",
+          "task": "succeeded_or_aggregate_by_remaining_attempts",
+          "cancelled": false
+        }
+      },
+      {
+        "id": "conflicting-terminal-events-remain-unresolved",
+        "initial": {
+          "attempt": "A1",
+          "event_sequence_next": 4
+        },
+        "actions": [
+          {
+            "op": "deliver_terminal_events",
+            "events": [
+              {
+                "id": "E4",
+                "sequence": 4,
+                "outcome": "succeeded"
+              },
+              {
+                "id": "E5",
+                "sequence": 5,
+                "outcome": "failed"
+              }
+            ]
+          }
+        ],
+        "expect": {
+          "attempt_outcome": "unresolved",
+          "task": "unknown_or_manual_review",
+          "last_arrival_not_authoritative": true
+        }
+      },
+      {
+        "id": "sequence-gap-buffers-later-attempt-event",
+        "initial": {
+          "attempt": "A1",
+          "next_sequence": 2
+        },
+        "actions": [
+          {
+            "op": "deliver_attempt_event",
+            "sequence": 3
+          },
+          {
+            "op": "query_attempt"
+          },
+          {
+            "op": "deliver_attempt_event",
+            "sequence": 2
+          }
+        ],
+        "expect": {
+          "after_first": {
+            "sequence_3_applied": false
+          },
+          "after_gap_filled": {
+            "applied_order": [
+              2,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "id": "task-and-attempt-sequence-domains-are-independent",
+        "initial": {
+          "task_sequence_next": 5,
+          "attempt_sequence_next": 2
+        },
+        "actions": [
+          {
+            "op": "deliver_events",
+            "events": [
+              {
+                "scope": "attempt",
+                "sequence": 2
+              },
+              {
+                "scope": "task",
+                "sequence": 5
+              }
+            ]
+          }
+        ],
+        "expect": {
+          "task_sequence": 5,
+          "attempt_sequence": 2,
+          "sequence_domains_not_compared": true
+        }
+      },
+      {
+        "id": "confirmed-timeout-reconciliation-requires-stop-evidence",
+        "initial": {
+          "attempt": "A1",
+          "state": "lost"
+        },
+        "actions": [
+          {
+            "op": "reconcile_timeout",
+            "evidence_cases": [
+              "deadline_passed_only",
+              "enforced_limit_without_stop_proof",
+              "enforced_limit_and_executor_stopped_and_result_evidence"
+            ]
+          }
+        ],
+        "expect": {
+          "outcomes": [
+            "unresolved",
+            "unresolved",
+            "confirmed_timed_out"
+          ],
+          "attempt_state_remains": "lost"
+        }
       }
     ]
   },
@@ -266,6 +415,51 @@
             "manual_review",
             "manual_review"
           ]
+        },
+        {
+          "case_id": "lost-attempt-cannot-return-to-running",
+          "accepted": false,
+          "error_category": "state_conflict",
+          "attempt": "lost"
+        },
+        {
+          "case_id": "cancellation-request-does-not-override-worker-success",
+          "attempt": "succeeded",
+          "task": "succeeded_or_aggregate_by_remaining_attempts",
+          "cancelled": false
+        },
+        {
+          "case_id": "conflicting-terminal-events-remain-unresolved",
+          "attempt_outcome": "unresolved",
+          "task": "unknown_or_manual_review",
+          "last_arrival_not_authoritative": true
+        },
+        {
+          "case_id": "sequence-gap-buffers-later-attempt-event",
+          "after_first": {
+            "sequence_3_applied": false
+          },
+          "after_gap_filled": {
+            "applied_order": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "case_id": "task-and-attempt-sequence-domains-are-independent",
+          "task_sequence": 5,
+          "attempt_sequence": 2,
+          "sequence_domains_not_compared": true
+        },
+        {
+          "case_id": "confirmed-timeout-reconciliation-requires-stop-evidence",
+          "outcomes": [
+            "unresolved",
+            "unresolved",
+            "confirmed_timed_out"
+          ],
+          "attempt_state_remains": "lost"
         }
       ]
     },
