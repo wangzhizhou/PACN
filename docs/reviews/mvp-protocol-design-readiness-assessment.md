@@ -1,9 +1,9 @@
 # PACN MVP Protocol Design Readiness Assessment
 
 - Review ID: PACN-MVP-PROTOCOL-READINESS-2026-12-18
-- Version: 0.1.0
+- Version: 0.1.1
 - Date: 2026-12-18
-- Status: **Ready for owner MVP Protocol Design Acceptance review — decision pending**
+- Status: **Accepted — PACN MVP v1 design baseline**
 - Governance basis: [Specification Readiness and Acceptance](../governance/specification-readiness-and-acceptance.md)
 - Source branch: draft/artifact-minimum-contract
 - Acceptance package: [Draft PR #16](https://github.com/wangzhizhou/PACN/pull/16)
@@ -11,16 +11,16 @@
 
 ## 1. Decision
 
-The MVP protocol design package is sufficiently assembled to enter owner acceptance review.
+The project owner accepted the complete MVP protocol design package on 2026-12-18 as the PACN MVP v1 design baseline, pinned to commit 9bb80be670692a79015239722f4b0e2d53c03be (PR #16 head at the time of acceptance). The package includes the exact nine-contract set, the pacn:mvp-protocol-v1/0.1.0 profile, machine-readable wire schema, conformance harness and fixture plan.
 
-This conclusion means the project has one pinned candidate contract set, one concrete interoperability profile, machine-readable JSON bindings, a completed cross-specification authority review, and a requirement-to-fixture plan. It does **not** mean that the owner has accepted the contracts, that L2 Independent Implementation Ready has been awarded, or that any implementation conforms.
+This owner decision freezes the named versions as the design baseline. It does **not** award L2 Independent Implementation Ready, establish implementation conformance, or prove interoperability.
 
 **Readiness disposition:**
-- Design package: ready for owner acceptance review.
+- Design package: owner-accepted PACN MVP v1 baseline.
 - L1: coherent L1 candidate; formal L1 award remains pending a complete six-dimension review and owner record.
 - L2: **not demonstrated**. Scenario-by-scenario semantic-quality disposition is not complete for all 303 specification scenarios.
 - L3: **not claimed**. No independent implementation pair or interoperability run exists.
-- Runtime implementation: not authorized.
+- Phase 4 test tooling: authorized (machine-readable fixtures, Runner/Adapter and conformance validation tooling only).\n- PACN runtime implementation, privileged execution, deployment and infrastructure changes: not authorized.
 
 The governance baseline explicitly separates owner acceptance from readiness level. Acceptance of this package must not be described as L2 or L3.
 
@@ -30,15 +30,15 @@ The governance baseline explicitly separates owner acceptance from readiness lev
 
 | Contract | Exact version | Current status |
 |---|---:|---|
-| Node | 0.1.13 | Draft |
-| Capability | 0.1.8 | Draft |
-| Task | 0.1.22 | Draft |
-| Common Error Model | 0.1.4 | Draft |
-| Security | 0.1.0 | Draft |
-| Scheduling | 0.1.0 | Draft |
-| Execution | 0.1.0 | Draft |
-| Communication | 0.1.0 | Draft |
-| Artifact | 0.1.0 | Draft |
+| Node | 0.1.13 | Accepted |
+| Capability | 0.1.8 | Accepted |
+| Task | 0.1.22 | Accepted |
+| Common Error Model | 0.1.4 | Accepted |
+| Security | 0.1.0 | Accepted |
+| Scheduling | 0.1.0 | Accepted |
+| Execution | 0.1.0 | Accepted |
+| Communication | 0.1.0 | Accepted |
+| Artifact | 0.1.0 | Accepted |
 
 ### 2.2 Profile and conformance artifacts
 
@@ -131,22 +131,23 @@ The governance baseline does not require fixture execution for L2, but it does r
 - No exactly-once execution, universal external-resource fencing or inference that a timeout/disconnect proves process termination.
 - No arbitrary shell, unrestricted network access, secret injection or general script execution in the pinned Task classes.
 - No resumable Artifact transfer, distributed filesystem or guaranteed physical erasure.
-- No executable fixtures, runtime, deployment, or independent interoperability evidence yet.
+- At acceptance time, no executable protocol fixtures, PACN runtime, deployment or independent interoperability evidence existed. The later Runner bootstrap is tracked separately in PR #17 and is not PACN protocol-conformance evidence.
 
 These exclusions are explicit profile boundaries, not implicit promises.
 
 ## 8. Owner acceptance record
 
-- Candidate contract/profile set: the exact versions in Section 2.
-- Proposed decision: accept the MVP protocol design baseline for Phase 4 executable-conformance work, or return specific versioned revisions.
-- Owner decision: **Pending**.
-- Acceptance date: Pending.
-- Accepted commit: Pending.
+- Accepted contract/profile set: the exact versions in Section 2, including pacn:mvp-protocol-v1/0.1.0.
+- Owner decision: **Accepted**.
+- Acceptance date: 2026-12-18.
+- Accepted baseline commit: 9bb80be670692a79015239722f4b0e2d53c03be (PR #16 head at acceptance).
+- Authorization: Phase 4 machine-executable fixtures and test-only Runner/Adapter/conformance tooling.
+- Not authorized: PACN runtime implementation, privileged fixture execution, production services, deployment, host/device/network changes or infrastructure changes.
 
-Acceptance freezes only the exact normative/profile baseline. It does not award L2/L3 and does not authorize runtime, Runner, Adapter, deployment, service installation, device/network changes or infrastructure work.
+Acceptance freezes only the exact normative/profile baseline. It does not award L2/L3 or establish implementation conformance.
 
 ## 9. Conclusion
 
-**The package is ready to enter MVP Protocol Design Acceptance review.**
+**The PACN MVP v1 design baseline is accepted.**
 
-The remaining blockers are no longer missing protocol subsystems or unresolved profile choices. They are the owner decision, the full L2 scenario-quality audit, and subsequent executable/interoperability validation. No additional general-purpose specification is justified for MVP v1 at this point.
+The next work is Phase 4 executable-conformance validation, followed by the complete L2 scenario-quality audit and independent implementation/interoperability evidence. No additional general-purpose specification is justified for MVP v1 at this point.
