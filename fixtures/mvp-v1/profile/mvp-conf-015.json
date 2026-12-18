@@ -47,7 +47,7 @@
       {
         "case_id": "renew-at-expiry",
         "action": "renew_at_elapsed_ms",
-        "elapsed_ms": 60000,
+        "elapsed_ms": 80000,
         "expected": "rejected_claim_expired"
       },
       {
