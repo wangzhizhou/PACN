@@ -4219,6 +4219,40 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "running"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "started_at"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "cancelled",
+                  "timed_out",
+                  "rejected"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "completed_at"
+            ]
+          }
         }
       ],
       "additionalProperties": false
