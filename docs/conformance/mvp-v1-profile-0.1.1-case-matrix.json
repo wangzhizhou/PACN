@@ -1,0 +1,395 @@
+{
+  "audit_id": "PACN-MVP-V1-PROFILE-011-CASE-MATRIX",
+  "version": "0.1.0",
+  "status": "draft_case_matrix_not_executable",
+  "profile": {
+    "id": "pacn:mvp-protocol-v1",
+    "version": "0.1.1"
+  },
+  "accepted_baseline_unchanged": {
+    "id": "pacn:mvp-protocol-v1",
+    "version": "0.1.0"
+  },
+  "runner_compatible": false,
+  "note": "This matrix records deterministic expected behavior for review. It is not an executable PACN fixture and produces no implementation-conformance evidence until translated into the accepted harness fixture format and run against a real protocol-surface Adapter.",
+  "scenarios": [
+    {
+      "scenario_id": "MVP-CONF-002",
+      "finding": "F-003",
+      "authority": "Node Authority; Security Authority owns certificate validity and revocation",
+      "cases": [
+        {
+          "case_id": "enroll-first-use",
+          "precondition": "Pending Node and pending, unexpired, unused EnrollmentRef; active bootstrap certificate; fresh request.",
+          "action": "Submit node.enroll with Operation Key K and validated CSR.",
+          "expected": {
+            "outcome": "one_enrollment_committed",
+            "credential_consumed": true,
+            "certificate_count": 1
+          }
+        },
+        {
+          "case_id": "same-key-same-semantic-after-consumption",
+          "precondition": "First case committed; bootstrap certificate remains valid and unrevoked; retry envelope remains fresh.",
+          "action": "Redeliver identical typed node.enroll payload with the same Operation Key K.",
+          "expected": {
+            "outcome": "recorded_response_replayed",
+            "certificate_count": 1,
+            "credential_consumed_again": false
+          }
+        },
+        {
+          "case_id": "concurrent-same-key-same-semantic",
+          "precondition": "No prior operation record; EnrollmentRef unused; two identical fresh requests arrive concurrently.",
+          "action": "Submit both with the same principal, operation and Operation Key K.",
+          "expected": {
+            "outcome": "one_linearized_enrollment",
+            "certificate_count": 1,
+            "both_responses_same": true
+          }
+        },
+        {
+          "case_id": "same-key-different-csr",
+          "precondition": "An operation record exists for K.",
+          "action": "Retry K with a different decoded PKCS#10 DER CSR.",
+          "expected": {
+            "outcome": "rejected",
+            "category": "state_conflict",
+            "phase": "identity_resolution_enrollment",
+            "http_status": 409,
+            "state_changed": false
+          }
+        },
+        {
+          "case_id": "consumed-enrollment-new-key",
+          "precondition": "EnrollmentRef consumed; no idempotency record exists for new key K2.",
+          "action": "Submit node.enroll with K2.",
+          "expected": {
+            "outcome": "rejected",
+            "category": "enrollment_rejected",
+            "phase": "identity_resolution_enrollment",
+            "http_status": 403,
+            "state_changed": false
+          }
+        },
+        {
+          "case_id": "revoked-certificate-before-retry",
+          "precondition": "Operation record exists; bootstrap certificate is now revoked.",
+          "action": "Retry the same fresh request with the revoked certificate.",
+          "expected": {
+            "outcome": "rejected_before_idempotency_lookup",
+            "category": "unauthenticated",
+            "phase": "authentication",
+            "http_status": 401
+          }
+        },
+        {
+          "case_id": "expired-envelope-retry",
+          "precondition": "Operation record exists but receiver evaluation instant is equal to or later than expires_at.",
+          "action": "Retry original message.",
+          "expected": {
+            "outcome": "rejected_before_idempotency_lookup",
+            "category": "invalid_request",
+            "phase": "request_validation",
+            "detail_code": "communication.message_expired",
+            "http_status": 400
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MVP-CONF-003",
+      "finding": "F-001",
+      "authority": "Communication receiver",
+      "cases": [
+        {
+          "case_id": "malformed-json",
+          "action": "Submit invalid UTF-8/JSON document.",
+          "expected": {
+            "outcome": "rejected_before_handler",
+            "category": "invalid_request",
+            "phase": "request_validation",
+            "detail_code": "communication.malformed_envelope",
+            "http_status": 400
+          }
+        },
+        {
+          "case_id": "expired-at-equality",
+          "precondition": "receiver_evaluation_instant equals expires_at.",
+          "action": "Submit otherwise valid envelope.",
+          "expected": {
+            "outcome": "rejected_before_handler",
+            "category": "invalid_request",
+            "phase": "request_validation",
+            "detail_code": "communication.message_expired",
+            "http_status": 400
+          }
+        },
+        {
+          "case_id": "expired-after-boundary",
+          "precondition": "receiver_evaluation_instant is later than expires_at.",
+          "action": "Submit otherwise valid envelope.",
+          "expected": {
+            "outcome": "rejected_before_handler",
+            "category": "invalid_request",
+            "phase": "request_validation",
+            "detail_code": "communication.message_expired",
+            "http_status": 400
+          }
+        },
+        {
+          "case_id": "control-document-over-1mib",
+          "action": "Submit a control JSON document of 1,048,577 bytes.",
+          "expected": {
+            "outcome": "rejected_before_full_parse_or_handler",
+            "category": "resource_unavailable",
+            "phase": "request_validation",
+            "detail_code": "communication.message_size_limit",
+            "http_status": 413
+          }
+        },
+        {
+          "case_id": "metadata-over-64kib",
+          "action": "Submit a document whose non-payload envelope metadata exceeds 65,536 bytes while total document remains within 1 MiB.",
+          "expected": {
+            "outcome": "rejected_before_handler",
+            "category": "resource_unavailable",
+            "phase": "request_validation",
+            "detail_code": "communication.message_size_limit",
+            "http_status": 413
+          }
+        },
+        {
+          "case_id": "unknown-required-semantic-field",
+          "action": "Submit an otherwise valid request requiring an unknown semantic field.",
+          "expected": {
+            "outcome": "rejected_before_handler",
+            "category": "unsupported_contract",
+            "phase": "contract_compatibility",
+            "detail_code": "communication.unsupported_contract",
+            "http_status": 415
+          }
+        },
+        {
+          "case_id": "known-field-invalid-type",
+          "action": "Submit a known required field with an invalid type.",
+          "expected": {
+            "outcome": "rejected_before_handler",
+            "category": "invalid_request",
+            "phase": "request_validation",
+            "detail_code": "communication.malformed_envelope",
+            "http_status": 400
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MVP-CONF-004",
+      "finding": "Version matching",
+      "authority": "Discovery endpoint declares server profile; client decides local support; receiver revalidates protected request",
+      "cases": [
+        {
+          "case_id": "exact-discovery-match",
+          "precondition": "Discovery profile and all nine Contract versions exactly equal one locally supported profile.",
+          "action": "Client compares discovery response and sends protected request with matching profile/version context.",
+          "expected": {
+            "outcome": "proceed_to_protected_exchange",
+            "downgrade": false
+          }
+        },
+        {
+          "case_id": "unsupported-profile-version",
+          "action": "Discovery advertises a profile version not supported locally.",
+          "expected": {
+            "outcome": "client_stops_before_protected_request",
+            "protected_requests_sent": 0
+          }
+        },
+        {
+          "case_id": "one-contract-version-mismatch",
+          "action": "Discovery advertises any one required Contract version different from local pinned set.",
+          "expected": {
+            "outcome": "client_stops_before_protected_request",
+            "protected_requests_sent": 0
+          }
+        },
+        {
+          "case_id": "missing-or-extra-contract",
+          "action": "Discovery contract_versions omits or adds a required/unknown contract.",
+          "expected": {
+            "outcome": "discovery_schema_or_exact_set_rejection",
+            "protected_requests_sent": 0
+          }
+        },
+        {
+          "case_id": "protected-request-version-mismatch",
+          "action": "Send protected request with profile or relevant Contract version not matching server declaration.",
+          "expected": {
+            "outcome": "rejected_before_application_handler",
+            "category": "unsupported_contract",
+            "phase": "contract_compatibility",
+            "detail_code": "communication.unsupported_contract",
+            "http_status": 415
+          }
+        },
+        {
+          "case_id": "no-downgrade",
+          "action": "Server does not advertise a profile supported by the client.",
+          "expected": {
+            "outcome": "client_stops",
+            "fallback_attempts": 0,
+            "protected_requests_sent": 0
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MVP-CONF-009",
+      "finding": "F-002",
+      "authority": "Scheduling Authority",
+      "cases": [
+        {
+          "case_id": "domain-octets-first",
+          "action": "Compare NodeRefs whose first differing byte is in administrative_domain_id.",
+          "expected": {
+            "outcome": "lexicographic_unsigned_octet_tuple_order"
+          }
+        },
+        {
+          "case_id": "node-octets-second",
+          "action": "Compare NodeRefs with equal administrative_domain_id and differing node_id bytes.",
+          "expected": {
+            "outcome": "lexicographic_unsigned_octet_tuple_order"
+          }
+        },
+        {
+          "case_id": "host-endian-trap",
+          "action": "Compare UUIDv7 values whose native integer/host-endian ordering differs from network-octet order.",
+          "expected": {
+            "outcome": "network_octet_order_wins"
+          }
+        },
+        {
+          "case_id": "json-member-order-independent",
+          "action": "Provide semantically identical NodeRefs with reversed JSON member order.",
+          "expected": {
+            "outcome": "equal_NodeRef"
+          }
+        },
+        {
+          "case_id": "identical-node-ref",
+          "action": "Compare identical canonical NodeRefs.",
+          "expected": {
+            "outcome": "equal_NodeRef"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MVP-CONF-010",
+      "finding": "F-004",
+      "authority": "Execution Authority / OS enforcement boundary",
+      "evidence_requirements": [
+        "Trusted test controller is outside the protocol Adapter and implementation process.",
+        "Process creation, process-tree containment and stop evidence are read from the host OS or an independently controlled supervisor.",
+        "CPU/memory enforcement evidence is read from the actual OS resource-control mechanism.",
+        "Network-egress policy evidence is read from the actual enforcement boundary or a controlled external probe.",
+        "If any required control cannot be enforced, the expected result is a pre-launch rejection with positive evidence that no Executor process started.",
+        "Adapter self-report, fixture constants, mocked kernel responses and implementation-authored assertions are not accepted evidence."
+      ],
+      "environment_status": "blocked_until_controlled_privileged_worker_test_host_exists"
+    },
+    {
+      "scenario_id": "MVP-CONF-012",
+      "finding": "F-004",
+      "authority": "Security Authority / authoritative audit store",
+      "evidence_requirements": [
+        "Generate security events through actual protocol operations.",
+        "Read audit records using a separately authenticated administrative test principal.",
+        "Verify principal, target, outcome, policy/version where applicable, authority ordering identity and event time.",
+        "Verify that credentials and secret values are absent.",
+        "Verify retention floor using records whose event time is at least 30 days old.",
+        "Verify an ordinary principal is denied access to the audit inventory.",
+        "Adapter-synthesized events and implementation self-reported retention are not accepted evidence."
+      ],
+      "environment_status": "blocked_until_authoritative_audit_backend_and_admin_reader_exist"
+    },
+    {
+      "scenario_id": "MVP-CONF-013",
+      "finding": "F-005",
+      "authority": "Artifact Authority owns object/transfer/publication; Task Authority owns Attempt and Task output acceptance",
+      "cases": [
+        {
+          "case_id": "reservation-is-not-artifact-ref",
+          "action": "Call artifact.create for task-output.",
+          "expected": {
+            "outcome": "ArtifactReservation_returned",
+            "resolvable_ArtifactRef": false,
+            "transfer_state": "initiated"
+          }
+        },
+        {
+          "case_id": "upload-complete-before-publish",
+          "action": "Complete byte upload with exact length/digest but before publication checks.",
+          "expected": {
+            "outcome": "transfer_completed_only",
+            "published": false,
+            "Task_output_accepted": false
+          }
+        },
+        {
+          "case_id": "stale-before-artifact-publication",
+          "precondition": "Task Authority marks Attempt generation superseded before Artifact publication.",
+          "action": "Attempt to publish the completed object.",
+          "expected": {
+            "outcome": "publication_rejected_or_quarantined",
+            "Task_output_accepted": false
+          }
+        },
+        {
+          "case_id": "superseded-after-publication-before-task-acceptance",
+          "precondition": "Artifact published while Attempt was current; Attempt becomes superseded before Task Authority processes result.",
+          "action": "Submit Task Attempt result with ArtifactRef and stale claim generation.",
+          "expected": {
+            "outcome": "Task_output_rejected",
+            "category": "claim_conflict",
+            "phase": "claim_validation",
+            "http_status": 409,
+            "Task_output_accepted": false,
+            "Task_success": false
+          }
+        },
+        {
+          "case_id": "current-claim-invalid-state-transition",
+          "precondition": "Claim is current but Task state does not permit the proposed result transition.",
+          "action": "Submit result.",
+          "expected": {
+            "outcome": "Task_output_rejected",
+            "category": "state_conflict",
+            "phase": "result_reconciliation",
+            "http_status": 409,
+            "Task_output_accepted": false
+          }
+        },
+        {
+          "case_id": "accepted-output-only",
+          "precondition": "Task Authority accepts output reference for current Attempt.",
+          "action": "Read Task result.",
+          "expected": {
+            "outcome": "accepted_reference_visible",
+            "unaccepted_orphan_refs_exposed_as_authoritative": false
+          }
+        },
+        {
+          "case_id": "orphaned-artifact-does-not-succeed-task",
+          "precondition": "Immutable Artifact remains stored but its Attempt output was not accepted.",
+          "action": "Read Task state.",
+          "expected": {
+            "outcome": "Task_not_succeeded_due_to_orphan",
+            "orphan_may_remain_stored": true
+          }
+        }
+      ]
+    }
+  ]
+}
