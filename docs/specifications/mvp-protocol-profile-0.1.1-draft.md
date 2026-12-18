@@ -194,14 +194,14 @@ The HTTP status mapping is mandatory:
 | 404 | node_not_found; resource_unavailable only when detail_code identifies a deliberately non-disclosing missing/hidden resource |
 | 408 | resource_unavailable with detail_code artifact.transfer_limit_exceeded when the transfer duration expires |
 | 409 | node_identity_conflict, claim_conflict, state_conflict |
-| 413 | resource_unavailable with detail_code artifact.size_limit or communication.message_size_limit |
+| 413 | resource_unavailable with detail_code artifact.transfer_limit_exceeded or communication.message_size_limit |
 | 415 | unsupported_contract |
 | 422 | capability_unsatisfied |
 | 429 | resource_unavailable with detail_code admission.limit |
 | 500 | internal_error |
 | 503 | node_unavailable, capability_indeterminate, executor_unavailable; resource_unavailable with detail_code service.unavailable |
 
-execution_failed, execution_timed_out and outcome_unknown are Task result categories for an accepted Task and MUST be represented in the Task result/TaskReadResponse, not converted into a transport failure. For resource_unavailable, the detail_code determines the applicable 404/413/429/503 mapping. A connection timeout with no response remains delivery uncertainty and MUST NOT be interpreted as non-execution.
+execution_failed, execution_timed_out and outcome_unknown are Task result categories for an accepted Task and MUST be represented in the Task result/TaskReadResponse, not converted into a transport failure. For resource_unavailable, the HTTP status and detail_code together identify the applicable mapping. A connection timeout with no response remains delivery uncertainty and MUST NOT be interpreted as non-execution.
 
 
 
@@ -263,7 +263,7 @@ An immutable Artifact object that was validly published before its Attempt becam
 
 ### 8.2 Transfer limit boundary semantics
 
-The maximum Artifact size is inclusive: a declared length of exactly 1,073,741,824 bytes is admissible; a larger declared length MUST be rejected before the request body is accepted as a transfer. The error is `resource_unavailable`, phase `resource_admission`, detail code `artifact.size_limit`, HTTP 413.
+The maximum Artifact size is inclusive: a declared length of exactly 1,073,741,824 bytes is admissible; a larger declared length MUST be rejected before the request body is accepted as a transfer. The error is `resource_unavailable`, phase `resource_admission`, detail code `artifact.transfer_limit_exceeded`, HTTP 413.
 
 The concurrent-transfer limit is counted per authenticated Worker NodeRef across its active upload and download transfers. A transfer becomes active when the Artifact Authority accepts its initiation and remains active until the Authority records it completed or aborted. With two active transfers, a third initiation MUST be rejected before a Transfer ID is admitted; the error is `resource_unavailable`, phase `resource_admission`, detail code `artifact.transfer_limit_exceeded`, HTTP 429. A completed or confirmed-aborted transfer releases its slot; an unknown transfer state does not release the slot.
 
