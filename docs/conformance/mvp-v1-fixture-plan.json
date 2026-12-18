@@ -2866,7 +2866,9 @@
       ],
       "fixture_refs": [
         "PACN-MVP-COMM-CONF-005",
-        "PACN-MVP-MVP-CONF-005"
+        "PACN-MVP-MVP-CONF-005",
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-MVP-MVP-CONF-017"
       ]
     },
     {
@@ -2883,7 +2885,9 @@
       ],
       "fixture_refs": [
         "PACN-MVP-COMM-CONF-004",
-        "PACN-MVP-MVP-CONF-005"
+        "PACN-MVP-MVP-CONF-005",
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-MVP-MVP-CONF-017"
       ]
     },
     {
@@ -2900,7 +2904,9 @@
       ],
       "fixture_refs": [
         "PACN-MVP-COMM-CONF-007",
-        "PACN-MVP-MVP-CONF-005"
+        "PACN-MVP-MVP-CONF-005",
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-MVP-MVP-CONF-017"
       ]
     },
     {
@@ -18080,9 +18086,15 @@
         "TASK-REQ-156",
         "TASK-REQ-157",
         "TASK-REQ-128",
-        "TASK-REQ-106"
+        "TASK-REQ-106",
+        "COMM-REQ-009",
+        "COMM-REQ-010",
+        "COMM-REQ-011"
       ],
       "semantic_vector_refs": [
+        "COMM-V-009",
+        "COMM-V-010",
+        "COMM-V-011",
         "TASK-V-009",
         "TASK-V-016",
         "TASK-V-037",
@@ -18158,9 +18170,15 @@
         "TASK-REQ-115",
         "TASK-REQ-118",
         "TASK-REQ-127",
-        "TASK-REQ-129"
+        "TASK-REQ-129",
+        "COMM-REQ-009",
+        "COMM-REQ-010",
+        "COMM-REQ-011"
       ],
       "semantic_vector_refs": [
+        "COMM-V-009",
+        "COMM-V-010",
+        "COMM-V-011",
         "TASK-V-009",
         "TASK-V-016",
         "TASK-V-018",
