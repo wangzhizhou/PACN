@@ -76,7 +76,7 @@ Create only the five contracts required to close the MVP workflow:
 2. Scheduling — initial Draft v0.1.0 now exists; review eligibility, deterministic candidate selection, admission limits and Claim/Lease handoff.
 3. Execution — initial Draft v0.1.0 exists; review allowlisted Executors, validation, workspace/process lifecycle, limits and recovery evidence.
 4. Communication — initial Draft v0.1.0 now exists; review message identity, authenticated sender/audience binding, correlation, idempotency, ordering, timeout uncertainty, version compatibility, integrity and replay.
-5. Artifact — not yet drafted; define references, integrity, access, bounded transfer and retention.
+5. Artifact — initial Draft v0.1.0 now exists; review immutable identity, references, integrity, operation-scoped access, bounded transfer, Task Attempt binding, retention, deletion and partial-failure recovery.
 
 Keep observability requirements small and embedded in the relevant contracts. Agent integration remains a thin generic client boundary. Do not create separate large subsystems unless a demonstrated MVP requirement needs them.
 
