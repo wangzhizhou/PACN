@@ -192,6 +192,7 @@ The HTTP status mapping is mandatory:
 | 401 | unauthenticated |
 | 403 | authorization_denied, policy_denied, enrollment_required, enrollment_rejected, node_lifecycle_denied, role_not_assigned, trust_not_established |
 | 404 | node_not_found; resource_unavailable only when detail_code identifies a deliberately non-disclosing missing/hidden resource |
+| 408 | resource_unavailable with detail_code artifact.transfer_limit_exceeded when the transfer duration expires |
 | 409 | node_identity_conflict, claim_conflict, state_conflict |
 | 413 | resource_unavailable with detail_code artifact.size_limit or communication.message_size_limit |
 | 415 | unsupported_contract |
@@ -236,9 +237,9 @@ A repeated Message ID with identical semantic content inside the freshness windo
 - Content digest algorithm: SHA-256. The wire value is sha-256:<64 lowercase hexadecimal digits>.
 - Artifact bytes use application/octet-stream and are streamed separately from the JSON control envelope.
 - Content-Length and PACN-Digest are mandatory. The Content-Type is application/octet-stream. The declared digest and exact byte length MUST be verified before publication and on download.
-- Maximum Artifact size: 1 GiB (1,073,741,824 bytes).
+- Maximum Artifact size: 1 GiB (1,073,741,824 bytes), inclusive.
 - Maximum concurrent Artifact transfers: 2 per Worker Node.
-- Maximum duration for one transfer: 30 minutes.
+- Maximum duration for one transfer: 30 minutes, measured from the Artifact Authority's accepted transfer-initiation instant.
 - Resumable byte-range transfer is disabled in this profile. A transfer interrupted before completion is aborted. The sender queries transfer state before deciding whether a new transfer is safe.
 - The artifact.create response returns the Artifact ID, Transfer ID and relative upload path. The PUT response marks the Artifact complete only after exact length, digest and durable-commit verification; it returns the published ArtifactRef. The artifact.read response returns metadata and a newly issued download Transfer ID. Transfer IDs are idempotency identities. Repeated status/completion requests for the same Transfer ID return the same effective transfer state. A completed transfer MUST NOT create a second Artifact or alter its bytes.
 - An upload with uncertain completion MUST be reconciled by querying its Transfer ID. If the transfer is completed, the sender MUST use the existing ArtifactRef. If it is confirmed aborted, a retry MUST use a new Transfer ID and Artifact ID. If its state remains unknown, the sender MUST stop and MUST NOT create a replacement Artifact or repeat publication.
@@ -257,6 +258,16 @@ For a `task-output` Artifact, the Artifact service MUST bind immutable metadata 
 After publication, the Worker MUST submit the output reference through the Task Authority's normal Attempt-result path. The Task Authority MUST independently validate the exact TaskRef, Attempt ID, Worker NodeRef, ClaimRef and current claim generation, and MUST atomically record whether each output reference is accepted for that Attempt. Only references accepted by the Task Authority are authoritative Task outputs. A stale, expired, superseded, cancelled, or otherwise ineligible Attempt MUST NOT have its output accepted; a superseded claim/generation is rejected as `claim_conflict` in `claim_validation` (HTTP 409), while a current claim attempting an invalid Task state transition is rejected as `state_conflict` in `result_reconciliation` (HTTP 409).
 
 An immutable Artifact object that was validly published before its Attempt became superseded MAY remain stored under its own Artifact identity, subject to Security and retention policy, but it is orphaned/non-authoritative: it MUST NOT appear in the Task's accepted output set, MUST NOT satisfy a required output, and MUST NOT cause the Task to become succeeded. `TaskReadResponse` and any Task result MUST expose only Task-Authority-accepted output references as authoritative outputs. Artifact existence or readability MUST NOT imply Task acceptance.
+
+
+
+### 8.2 Transfer limit boundary semantics
+
+The maximum Artifact size is inclusive: a declared length of exactly 1,073,741,824 bytes is admissible; a larger declared length MUST be rejected before the request body is accepted as a transfer. The error is `resource_unavailable`, phase `resource_admission`, detail code `artifact.size_limit`, HTTP 413.
+
+The concurrent-transfer limit is counted per authenticated Worker NodeRef across its active upload and download transfers. A transfer becomes active when the Artifact Authority accepts its initiation and remains active until the Authority records it completed or aborted. With two active transfers, a third initiation MUST be rejected before a Transfer ID is admitted; the error is `resource_unavailable`, phase `resource_admission`, detail code `artifact.transfer_limit_exceeded`, HTTP 429. A completed or confirmed-aborted transfer releases its slot; an unknown transfer state does not release the slot.
+
+The duration clock starts at the Artifact Authority's accepted transfer-initiation instant. The transfer MUST reach its durable completed state strictly before `transfer_started_at + 30 minutes`; the interval is half-open and equality is expired. If the durable completion commit has not occurred before that instant, the Authority MUST abort the transfer and MUST NOT publish a completed Artifact. The duration-limit response is `resource_unavailable`, phase `resource_admission`, detail code `artifact.transfer_limit_exceeded`, HTTP 408. The sender MUST query the Transfer ID after an uncertain response and MUST NOT create a replacement until the prior state is confirmed aborted.
 
 ## 9. Worker assignment, Claim and Attempt protocol
 
@@ -400,9 +411,9 @@ Redeliver the same Message ID and Operation Key, retry with the same Correlation
 
 Revoke a credential through an authorized Security Authority administrative operation while a TLS connection remains open, then submit another protected operation; repeat while Security credential status cannot be established. The next protected operation is denied or fails closed; an established connection or cached status does not restore validity.
 
-### MVP-CONF-007 — Artifact digest and size boundary
+### MVP-CONF-007 — Artifact integrity and transfer bounds
 
-Upload bytes with matching and mismatching SHA-256 digest/length, and test the exact 1 GiB limit plus one byte over the limit. Only matching content within the limit is published; over-limit or corrupt content is rejected before completion.
+Upload bytes with matching and mismatching SHA-256 digest/length; test exact 1 GiB and one byte over; initiate two concurrent transfers for one Worker NodeRef and reject a third; release a slot only after completion or confirmed abort; and test transfer completion immediately before, exactly at, and immediately after the 30-minute deadline measured from the accepted initiation instant. Only matching content within all bounds is published. Assert exact error category, phase, detail code and HTTP status for each limit.
 
 ### MVP-CONF-008 — Interrupted Artifact transfer
 
