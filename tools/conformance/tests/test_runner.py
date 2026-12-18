@@ -41,6 +41,18 @@ class RunnerTests(unittest.TestCase):
             report=run_package(root,[sys.executable,str(fake)])
             self.assertEqual(report["overall_result"],"conformant"); self.assertEqual(report["executed_fixture_count"],1)
 
+    def test_unsupported_is_non_conformant_even_with_missing_coverage(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); self.make_package(root)
+            manifest_path=root/"package.json"; manifest=json.loads(manifest_path.read_text())
+            manifest["required_requirement_ids"].append("CONF-REQ-002")
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            fake=Path(__file__).with_name("fake_adapter.py")
+            report=run_package(root,[sys.executable,str(fake),"unsupported"])
+            self.assertEqual(report["missing_requirement_ids"],["CONF-REQ-002"])
+            self.assertEqual(report["overall_result"],"non_conformant")
+            self.assertEqual(report["counts"]["unsupported"],1)
+
     def test_partial_mvp_requirement_set_is_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); self.make_package(root); p=root/"package.json"; m=json.loads(p.read_text())
