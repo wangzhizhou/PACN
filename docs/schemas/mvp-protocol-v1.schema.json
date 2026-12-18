@@ -867,6 +867,256 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "enum": [
+                  "task.claim.accept",
+                  "task.claim.renew",
+                  "task.attempt.report",
+                  "task.reconciliation.record"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "operation_key"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "task.worker.poll"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskWorkerPollRequest"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.worker.poll"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskWorkerPollResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "task.claim.accept"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskClaimAccept"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.claim.accept"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskClaimAcceptResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "task.claim.renew"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskClaimRenew"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.claim.renew"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskClaimRenewResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "task.claim.read"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskClaimRead"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.claim.read"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskClaimReadResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "task.attempt.report"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskAttemptReport"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.attempt.report"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskAttemptReportResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "request"
+              },
+              "operation": {
+                "const": "task.reconciliation.record"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskReconciliationRecord"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "message_kind": {
+                "const": "response"
+              },
+              "operation": {
+                "const": "task.reconciliation.record"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/TaskReconciliationRecordResponse"
+              }
+            }
+          }
         }
       ],
       "additionalProperties": false
@@ -1453,7 +1703,13 @@
         "artifact.read",
         "artifact.transfer.read",
         "artifact.delete",
-        "artifact.retention.change"
+        "artifact.retention.change",
+        "task.worker.poll",
+        "task.claim.accept",
+        "task.claim.renew",
+        "task.claim.read",
+        "task.attempt.report",
+        "task.reconciliation.record"
       ]
     },
     "NodeEnroll": {
@@ -2661,6 +2917,770 @@
             }
           },
           "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskAssignment": {
+      "type": "object",
+      "required": [
+        "assignment_id",
+        "task_ref",
+        "attempt_id",
+        "attempt_sequence",
+        "assignment_expires_at",
+        "task_class",
+        "executor_constraint",
+        "requirements",
+        "inputs",
+        "parameters",
+        "resource_budget",
+        "side_effects",
+        "retry_policy"
+      ],
+      "properties": {
+        "assignment_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "attempt_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "assignment_expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "task_class": {
+          "$ref": "#/$defs/TaskClassRef"
+        },
+        "executor_constraint": {
+          "$ref": "#/$defs/ExecutorConstraint"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CapabilityPredicate"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "maxProperties": 0,
+          "additionalProperties": false
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/ResourceBudget"
+        },
+        "side_effects": {
+          "type": "array",
+          "maxItems": 0,
+          "items": {
+            "type": "string"
+          }
+        },
+        "retry_policy": {
+          "$ref": "#/$defs/RetryPolicy"
+        },
+        "deadline": {
+          "$ref": "#/$defs/Deadline"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskControl": {
+      "type": "object",
+      "required": [
+        "task_ref",
+        "attempt_id",
+        "claim_generation",
+        "action",
+        "requested_at"
+      ],
+      "properties": {
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "claim_generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "action": {
+          "const": "cancel"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "requested_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskWorkerPollRequest": {
+      "type": "object",
+      "required": [
+        "worker_node_ref",
+        "wait_timeout_ms"
+      ],
+      "properties": {
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "wait_timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "active_attempt": {
+          "type": "object",
+          "required": [
+            "task_ref",
+            "attempt_id",
+            "claim_ref",
+            "claim_generation"
+          ],
+          "properties": {
+            "task_ref": {
+              "$ref": "#/$defs/TaskRef"
+            },
+            "attempt_id": {
+              "$ref": "#/$defs/UUIDv7"
+            },
+            "claim_ref": {
+              "$ref": "#/$defs/UUIDv7"
+            },
+            "claim_generation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskWorkerPollResponse": {
+      "type": "object",
+      "required": [
+        "assignment",
+        "control",
+        "next_poll_after_ms"
+      ],
+      "properties": {
+        "assignment": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/TaskAssignment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "control": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/TaskControl"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "next_poll_after_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 20000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "assignment": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "control": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "control": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assignment": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "TaskClaimAccept": {
+      "type": "object",
+      "required": [
+        "task_ref",
+        "attempt_id",
+        "worker_node_ref",
+        "assignment_id",
+        "attempt_sequence"
+      ],
+      "properties": {
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "assignment_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "attempt_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskClaim": {
+      "type": "object",
+      "required": [
+        "claim_ref",
+        "claim_generation",
+        "worker_node_ref",
+        "claim_started_at",
+        "claim_expires_at"
+      ],
+      "properties": {
+        "claim_ref": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "claim_generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "claim_started_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "claim_expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskClaimAcceptResponse": {
+      "$ref": "#/$defs/TaskClaim"
+    },
+    "TaskClaimRenew": {
+      "type": "object",
+      "required": [
+        "task_ref",
+        "attempt_id",
+        "worker_node_ref",
+        "claim_ref",
+        "claim_generation"
+      ],
+      "properties": {
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "claim_ref": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "claim_generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskClaimRenewResponse": {
+      "$ref": "#/$defs/TaskClaim"
+    },
+    "TaskClaimRead": {
+      "type": "object",
+      "required": [
+        "task_ref",
+        "attempt_id",
+        "claim_ref"
+      ],
+      "properties": {
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "claim_ref": {
+          "$ref": "#/$defs/UUIDv7"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskClaimReadResponse": {
+      "type": "object",
+      "required": [
+        "claim_ref",
+        "claim_state",
+        "claim_generation",
+        "worker_node_ref",
+        "claim_started_at",
+        "claim_expires_at"
+      ],
+      "properties": {
+        "claim_ref": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "claim_state": {
+          "enum": [
+            "active",
+            "expired",
+            "revoked",
+            "superseded",
+            "unknown"
+          ]
+        },
+        "claim_generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "claim_started_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "claim_expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskAttemptReport": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_sequence",
+        "task_ref",
+        "attempt_id",
+        "worker_node_ref",
+        "claim_ref",
+        "claim_generation",
+        "event_type",
+        "observed_at",
+        "process_state",
+        "execution_started",
+        "side_effect_certainty",
+        "evidence_refs",
+        "outputs"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "event_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "claim_ref": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "claim_generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "event_type": {
+          "enum": [
+            "preparing",
+            "running",
+            "succeeded",
+            "failed",
+            "cancelled",
+            "timed_out",
+            "rejected",
+            "lost"
+          ]
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "process_state": {
+          "enum": [
+            "not_started",
+            "running",
+            "exited",
+            "unknown"
+          ]
+        },
+        "execution_started": {
+          "type": "boolean"
+        },
+        "side_effect_certainty": {
+          "enum": [
+            "none_known",
+            "may_have_occurred",
+            "occurred",
+            "not_applicable"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          }
+        },
+        "error": {
+          "$ref": "#/$defs/ErrorResponse"
+        },
+        "resource_usage": {
+          "type": "object",
+          "properties": {
+            "cpu_time_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "peak_memory_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "output_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "process_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "process_exit_code": {
+          "type": "integer"
+        },
+        "started_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "completed_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "preparing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "process_state": {
+                "const": "not_started"
+              },
+              "execution_started": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "running"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "process_state": {
+                "const": "running"
+              },
+              "execution_started": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "cancelled",
+                  "timed_out"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "process_state": {
+                "const": "exited"
+              },
+              "execution_started": {
+                "const": true
+              },
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "process_state": {
+                "const": "not_started"
+              },
+              "execution_started": {
+                "const": false
+              },
+              "side_effect_certainty": {
+                "const": "none_known"
+              },
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "lost"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "process_state": {
+                "const": "unknown"
+              },
+              "side_effect_certainty": {
+                "const": "may_have_occurred"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "TaskAttemptReportResponse": {
+      "type": "object",
+      "required": [
+        "accepted",
+        "event_id",
+        "event_sequence",
+        "task_authority_sequence",
+        "attempt_state",
+        "task_state"
+      ],
+      "properties": {
+        "accepted": {
+          "const": true
+        },
+        "event_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "event_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "task_authority_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "attempt_state": {
+          "type": "string"
+        },
+        "task_state": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskReconciliationRecord": {
+      "type": "object",
+      "required": [
+        "record_id",
+        "task_ref",
+        "attempt_id",
+        "worker_node_ref",
+        "claim_generation",
+        "outcome",
+        "side_effect_certainty",
+        "evidence_refs",
+        "expected_head_record_id"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "claim_generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "outcome": {
+          "enum": [
+            "confirmed_succeeded",
+            "confirmed_failed",
+            "confirmed_cancelled",
+            "confirmed_timed_out",
+            "confirmed_not_started",
+            "unresolved"
+          ]
+        },
+        "side_effect_certainty": {
+          "enum": [
+            "none_known",
+            "may_have_occurred",
+            "occurred",
+            "not_applicable"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          }
+        },
+        "expected_head_record_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/UUIDv7"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "TaskReconciliationRecordResponse": {
+      "type": "object",
+      "required": [
+        "record_id",
+        "record_sequence",
+        "effective_head_record_id",
+        "task_state",
+        "accepted_at"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "record_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "effective_head_record_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/UUIDv7"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "task_state": {
+          "type": "string"
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/Timestamp"
         }
       },
       "additionalProperties": false
