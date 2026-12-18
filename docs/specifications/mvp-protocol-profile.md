@@ -152,7 +152,23 @@ Errors use a JSON object with:
 
 The Security authorization action values used by this profile are node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel, task.worker.poll, task.claim.accept, task.claim.renew, task.claim.read, task.attempt.report, task.reconcile, artifact.create, artifact.read, artifact.content.upload, artifact.content.download, artifact.delete, artifact.retention.change and executor.launch. The profile uses the exact scope strings corresponding to these action names, with artifact.publish used for Artifact output publication. A Security decision MUST bind the exact action, resource reference, scope and service audience.
 
-The following HTTP status mapping is mandatory: 400 for invalid_request/input_invalid; 401 for unauthenticated; 403 for authorization_denied/policy_denied; 404 for a deliberately non-disclosing resource_unavailable response; 409 for claim_conflict/state_conflict; 413 for profile limit rejection; 415 for unsupported_contract/media type; 429 for bounded admission exhaustion; 500 for internal_error; and 503 for resource_unavailable. outcome_unknown uses the status associated with the operation response when an application response exists; a connection timeout with no response remains delivery uncertainty and MUST NOT be interpreted as non-execution.
+The HTTP status mapping is mandatory:
+
+| HTTP status | Common Error Model category / condition |
+|---:|---|
+| 400 | invalid_request, input_invalid, invalid_requirement |
+| 401 | unauthenticated |
+| 403 | authorization_denied, policy_denied, enrollment_required, enrollment_rejected, node_lifecycle_denied, role_not_assigned, trust_not_established |
+| 404 | node_not_found; resource_unavailable only when detail_code identifies a deliberately non-disclosing missing/hidden resource |
+| 409 | node_identity_conflict, claim_conflict, state_conflict |
+| 413 | resource_unavailable with detail_code artifact.size_limit |
+| 415 | unsupported_contract |
+| 422 | capability_unsatisfied |
+| 429 | resource_unavailable with detail_code admission.limit |
+| 500 | internal_error |
+| 503 | node_unavailable, capability_indeterminate, executor_unavailable; resource_unavailable with detail_code service.unavailable |
+
+execution_failed, execution_timed_out and outcome_unknown are Task result categories for an accepted Task and MUST be represented in the Task result/TaskReadResponse, not converted into a transport failure. For resource_unavailable, the detail_code determines the applicable 404/413/429/503 mapping. A connection timeout with no response remains delivery uncertainty and MUST NOT be interpreted as non-execution.
 
 ## 7. Communication and retry bounds
 
