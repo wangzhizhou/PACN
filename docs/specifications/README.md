@@ -2,7 +2,7 @@
 
 This directory contains the normative protocol contracts for independent PACN implementations.
 
-**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. Security, Scheduling, Execution, and Communication now have initial Draft contracts; they are not accepted implementation authority. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
+**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. Security, Scheduling, Execution, Communication, and Artifact now have initial Draft contracts; they are not accepted implementation authority. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
 
 ## Core specifications
 
@@ -30,9 +30,9 @@ Security and Execution drafts establish only the minimum semantic contracts need
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
-| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.37 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
+| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.39 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
-[Core semantic conformance vectors v1.28.0](../conformance/core-semantic-test-vectors.md) currently contains 302 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
+[Core semantic conformance vectors v1.30.0](../conformance/core-semantic-test-vectors.md) currently contains 367 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
 
 ## Dependency and authority
 
@@ -53,7 +53,7 @@ The sequence expresses semantic dependencies. Security review is cross-cutting. 
 - Scheduling defines candidate selection and ranking. Capability match and Node eligibility are inputs, not scheduling algorithms.
 - Execution defines executor catalogues, isolation and enforcement mechanisms. Task contracts declare requirements and observable outcomes.
 - Communication binds messages to authenticated peers and operation audiences, and defines correlation, compatibility, integrity, replay, duplicate, timeout and delivery-uncertainty semantics without changing application authority.
-- Artifact defines artifact storage, transfer, access, integrity and retention.
+- Artifact defines immutable artifact identity, references, integrity, operation-scoped access, bounded transfer, Task result binding, retention and deletion semantics.
 
 ## Implementation independence
 
