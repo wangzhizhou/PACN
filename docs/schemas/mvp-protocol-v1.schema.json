@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:pacn:schema:mvp-protocol-v1",
   "title": "PACN MVP Protocol Profile v0.1.0",
-  "description": "Common JSON wire schemas for pacn:mvp-protocol-v1. TransferHeaders is a normalized representation of the required HTTP headers for binary Artifact streaming.",
+  "description": "Common JSON wire schemas for pacn:mvp-protocol-v1. TransferRequestHeaders and DownloadResponseHeaders are normalized representations of the required HTTP headers for binary Artifact streaming; ArtifactUploadResponse is the JSON body returned after successful upload.",
   "oneOf": [
     {
       "$ref": "#/$defs/Envelope"
