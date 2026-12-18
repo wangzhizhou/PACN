@@ -169,7 +169,7 @@ When the backing store is unavailable, the service MUST report an explicit retry
 If bytes are stored but metadata publication fails, or metadata exists while bytes are unavailable, the Artifact MUST remain non-readable as a completed valid Artifact until reconciliation verifies both sides. The service MUST expose a recoverable or terminal failure state.
 
 ### ART-REQ-039 — Error mapping
-Artifact errors MUST map to the Common Error Model while preserving the distinction among authorization denial, invalid reference, integrity failure, size/limit rejection, expiry, unavailable storage, incomplete transfer and internal failure.
+Artifact errors MUST use the Common Error Model core category and the Artifact detail mapping defined there. Implementations MUST preserve the distinction among authorization denial, invalid reference, unsupported digest, input length/digest mismatch, stored-content integrity failure, transfer-limit rejection, expiry/deletion, unavailable storage, confirmed transfer abort, publication uncertainty and internal failure. A detail code MUST NOT replace the core category, and retryability MUST follow Task policy and the operation's idempotency contract.
 
 ## 9. Conformance scenarios
 
