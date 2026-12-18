@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.39
+- Version: 0.1.40
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-18
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0, Common Error Model v0.1.3
@@ -541,41 +541,41 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | ART-REQ-001 | ART-CONF-001 | ART-V-001 | Human-readable vector |
 | ART-REQ-002 | ART-CONF-001 | ART-V-002 | Human-readable vector |
 | ART-REQ-003 | ART-CONF-001 | ART-V-003 | Human-readable vector |
-| ART-REQ-004 | ART-CONF-001 | ART-V-004 | Human-readable vector |
-| ART-REQ-005 | ART-CONF-001 | ART-V-005 | Human-readable vector |
+| ART-REQ-004 | ART-CONF-002 | ART-V-004 | Human-readable vector |
+| ART-REQ-005 | ART-CONF-002 | ART-V-005 | Human-readable vector |
 | ART-REQ-006 | ART-CONF-001 | ART-V-006 | Human-readable vector |
-| ART-REQ-007 | ART-CONF-001 | ART-V-007 | Human-readable vector |
-| ART-REQ-008 | ART-CONF-001 | ART-V-008 | Human-readable vector |
-| ART-REQ-009 | ART-CONF-002 | ART-V-009 | Human-readable vector |
-| ART-REQ-010 | ART-CONF-002 | ART-V-010 | Human-readable vector |
-| ART-REQ-011 | ART-CONF-002 | ART-V-011 | Human-readable vector |
+| ART-REQ-007 | ART-CONF-007 | ART-V-007 | Human-readable vector |
+| ART-REQ-008 | ART-CONF-012 | ART-V-008 | Human-readable vector |
+| ART-REQ-009 | ART-CONF-003 | ART-V-009 | Human-readable vector |
+| ART-REQ-010 | ART-CONF-003 | ART-V-010 | Human-readable vector |
+| ART-REQ-011 | ART-CONF-003 | ART-V-011 | Human-readable vector |
 | ART-REQ-012 | ART-CONF-002 | ART-V-012 | Human-readable vector |
-| ART-REQ-013 | ART-CONF-002 | ART-V-013 | Human-readable vector |
+| ART-REQ-013 | ART-CONF-012 | ART-V-013 | Human-readable vector |
 | ART-REQ-014 | ART-CONF-004 | ART-V-014 | Human-readable vector |
 | ART-REQ-015 | ART-CONF-004 | ART-V-015 | Human-readable vector |
 | ART-REQ-016 | ART-CONF-004 | ART-V-016 | Human-readable vector |
-| ART-REQ-017 | ART-CONF-004 | ART-V-017 | Human-readable vector |
+| ART-REQ-017 | ART-CONF-012 | ART-V-017 | Human-readable vector |
 | ART-REQ-018 | ART-CONF-004 | ART-V-018 | Human-readable vector |
 | ART-REQ-019 | ART-CONF-004 | ART-V-019 | Human-readable vector |
 | ART-REQ-020 | ART-CONF-005 | ART-V-020 | Human-readable vector |
 | ART-REQ-021 | ART-CONF-005 | ART-V-021 | Human-readable vector |
-| ART-REQ-022 | ART-CONF-005 | ART-V-022 | Human-readable vector |
-| ART-REQ-023 | ART-CONF-005 | ART-V-023 | Human-readable vector |
-| ART-REQ-024 | ART-CONF-005 | ART-V-024 | Human-readable vector |
-| ART-REQ-025 | ART-CONF-005 | ART-V-025 | Human-readable vector |
-| ART-REQ-026 | ART-CONF-005 | ART-V-026 | Human-readable vector |
+| ART-REQ-022 | ART-CONF-006 | ART-V-022 | Human-readable vector |
+| ART-REQ-023 | ART-CONF-002 | ART-V-023 | Human-readable vector |
+| ART-REQ-024 | ART-CONF-006 | ART-V-024 | Human-readable vector |
+| ART-REQ-025 | ART-CONF-006 | ART-V-025 | Human-readable vector |
+| ART-REQ-026 | ART-CONF-011 | ART-V-026 | Human-readable vector |
 | ART-REQ-027 | ART-CONF-007 | ART-V-027 | Human-readable vector |
 | ART-REQ-028 | ART-CONF-007 | ART-V-028 | Human-readable vector |
 | ART-REQ-029 | ART-CONF-007 | ART-V-029 | Human-readable vector |
 | ART-REQ-030 | ART-CONF-007 | ART-V-030 | Human-readable vector |
-| ART-REQ-031 | ART-CONF-007 | ART-V-031 | Human-readable vector |
+| ART-REQ-031 | ART-CONF-008 | ART-V-031 | Human-readable vector |
 | ART-REQ-032 | ART-CONF-009 | ART-V-032 | Human-readable vector |
 | ART-REQ-033 | ART-CONF-009 | ART-V-033 | Human-readable vector |
 | ART-REQ-034 | ART-CONF-009 | ART-V-034 | Human-readable vector |
 | ART-REQ-035 | ART-CONF-009 | ART-V-035 | Human-readable vector |
 | ART-REQ-036 | ART-CONF-009 | ART-V-036 | Human-readable vector |
-| ART-REQ-037 | ART-CONF-009 | ART-V-037 | Human-readable vector |
-| ART-REQ-038 | ART-CONF-009 | ART-V-038 | Human-readable vector |
+| ART-REQ-037 | ART-CONF-010 | ART-V-037 | Human-readable vector |
+| ART-REQ-038 | ART-CONF-010 | ART-V-038 | Human-readable vector |
 | ART-REQ-039 | ART-CONF-012 | ART-V-039 | Human-readable vector |
 
 ## 4. Completion criteria
