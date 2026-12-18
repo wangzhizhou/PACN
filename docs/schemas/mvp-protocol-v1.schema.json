@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pacn.example/specifications/mvp-protocol-v1.schema.json",
+  "title": "PACN MVP Protocol Profile v0.1.0",
+  "description": "Common wire-level JSON schemas for pacn:mvp-protocol-v1. Operation payloads are validated against the schema selected by the operation identifier.",
+  "oneOf": [
+    { "$ref": "#/$defs/Envelope" },
+    { "$ref": "#/$defs/ErrorResponse" }
+  ],
+  "$defs": {
+    "UUIDv7": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "PrincipalRef": {
+      "type": "object",
+      "required": ["administrative_domain_id", "principal_type", "principal_id"],
+      "properties": {
+        "administrative_domain_id": { "type": "string", "minLength": 1 },
+        "principal_type": { "enum": ["agent", "service"] },
+        "principal_id": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "NodeRef": {
+      "type": "object",
+      "required": ["administrative_domain_id", "node_id"],
+      "properties": {
+        "administrative_domain_id": { "type": "string", "minLength": 1 },
+        "node_id": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "TaskRef": {
+      "type": "object",
+      "required": ["administrative_domain_id", "task_id"],
+      "properties": {
+        "administrative_domain_id": { "type": "string", "minLength": 1 },
+        "task_id": { "$ref": "#/$defs/UUIDv7" }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactDigest": {
+      "type": "object",
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "const": "sha-256" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactRef": {
+      "type": "object",
+      "required": ["administrative_domain_id", "artifact_id", "content_length", "media_type", "digest"],
+      "properties": {
+        "administrative_domain_id": { "type": "string", "minLength": 1 },
+        "artifact_id": { "$ref": "#/$defs/UUIDv7" },
+        "content_length": { "type": "integer", "minimum": 0, "maximum": 1073741824 },
+        "media_type": { "type": "string", "minLength": 1 },
+        "digest": { "$ref": "#/$defs/ArtifactDigest" },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "expires_at": { "$ref": "#/$defs/Timestamp" }
+      },
+      "additionalProperties": false
+    },
+    "Audience": {
+      "type": "object",
+      "required": ["service_principal", "operation_scope"],
+      "properties": {
+        "service_principal": { "$ref": "#/$defs/PrincipalRef" },
+        "operation_scope": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "Ordering": {
+      "type": "object",
+      "required": ["authority_id", "scope", "sequence"],
+      "properties": {
+        "authority_id": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 },
+        "sequence": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 }
+      },
+      "additionalProperties": false
+    },
+    "ProfileRef": {
+      "type": "object",
+      "required": ["profile_id", "profile_version"],
+      "properties": {
+        "profile_id": { "const": "pacn:mvp-protocol-v1" },
+        "profile_version": { "const": "0.1.0" }
+      },
+      "additionalProperties": false
+    },
+    "Envelope": {
+      "type": "object",
+      "required": ["message_id", "message_kind", "sender", "audience", "operation", "profile", "contract_versions", "created_at", "expires_at", "payload"],
+      "properties": {
+        "message_id": { "$ref": "#/$defs/UUIDv7" },
+        "message_kind": { "enum": ["request", "response", "event"] },
+        "sender": { "$ref": "#/$defs/PrincipalRef" },
+        "audience": { "$ref": "#/$defs/Audience" },
+        "operation": {
+          "enum": [
+            "node.enroll", "node.read", "capability.publish", "node.status.publish",
+            "task.submit", "task.read", "task.cancel.request",
+            "security.authorize", "security.launch.consume",
+            "artifact.create", "artifact.content.upload", "artifact.read",
+            "artifact.content.download", "artifact.transfer.read", "artifact.delete"
+          ]
+        },
+        "profile": { "$ref": "#/$defs/ProfileRef" },
+        "contract_versions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "expires_at": { "$ref": "#/$defs/Timestamp" },
+        "correlation_id": { "$ref": "#/$defs/UUIDv7" },
+        "operation_key": { "$ref": "#/$defs/UUIDv7" },
+        "ordering": { "oneOf": [{ "$ref": "#/$defs/Ordering" }, { "type": "null" }] },
+        "payload": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "message_kind": { "enum": ["request", "response"] } } },
+          "then": { "required": ["correlation_id"] }
+        },
+        {
+          "if": { "properties": { "message_kind": { "const": "request" }, "operation": { "enum": ["task.submit", "task.cancel.request", "node.enroll", "capability.publish", "node.status.publish", "security.authorize", "security.launch.consume", "artifact.create", "artifact.content.upload", "artifact.delete"] } } },
+          "then": { "required": ["operation_key"] }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "TaskClassRef": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "enum": ["pacn:task.self-test", "pacn:task.identity-transform"] },
+        "version": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "ExecutorConstraint": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "enum": ["pacn:executor.self-test", "pacn:executor.identity-transform"] },
+        "version": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "RetryPolicy": {
+      "type": "object",
+      "required": ["max_attempts", "retry_uncertain"],
+      "properties": {
+        "max_attempts": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "retryable_categories": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "retry_uncertain": { "const": false }
+      },
+      "additionalProperties": false
+    },
+    "ResourceBudget": {
+      "type": "object",
+      "required": ["cpu_millicores", "memory_bytes", "max_duration_ms", "max_output_bytes"],
+      "properties": {
+        "cpu_millicores": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "memory_bytes": { "type": "integer", "minimum": 1, "maximum": 536870912 },
+        "max_duration_ms": { "type": "integer", "minimum": 1, "maximum": 60000 },
+        "max_output_bytes": { "type": "integer", "minimum": 0, "maximum": 1073741824 }
+      },
+      "additionalProperties": false
+    },
+    "Deadline": {
+      "type": "object",
+      "required": ["kind", "mode", "value"],
+      "properties": {
+        "kind": { "enum": ["admission", "start", "completion"] },
+        "mode": { "enum": ["absolute", "duration"] },
+        "value": { "oneOf": [{ "$ref": "#/$defs/Timestamp" }, { "type": "integer", "minimum": 1 }] },
+        "reference_event": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "TaskSubmit": {
+      "type": "object",
+      "required": ["task_class", "requirements", "inputs", "parameters", "resource_budget", "side_effects", "retry_policy", "idempotency_key"],
+      "properties": {
+        "task_class": { "$ref": "#/$defs/TaskClassRef" },
+        "executor_constraint": { "$ref": "#/$defs/ExecutorConstraint" },
+        "requirements": { "type": "array", "items": { "type": "object" } },
+        "inputs": { "type": "array", "items": { "$ref": "#/$defs/ArtifactRef" } },
+        "parameters": { "type": "object" },
+        "resource_budget": { "$ref": "#/$defs/ResourceBudget" },
+        "side_effects": { "type": "array", "items": { "type": "string" } },
+        "retry_policy": { "$ref": "#/$defs/RetryPolicy" },
+        "deadline": { "$ref": "#/$defs/Deadline" },
+        "idempotency_key": { "$ref": "#/$defs/UUIDv7" }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactCreate": {
+      "type": "object",
+      "required": ["artifact_id", "transfer_id", "content_length", "media_type", "digest", "retention_class"],
+      "properties": {
+        "artifact_id": { "$ref": "#/$defs/UUIDv7" },
+        "transfer_id": { "$ref": "#/$defs/UUIDv7" },
+        "content_length": { "type": "integer", "minimum": 0, "maximum": 1073741824 },
+        "media_type": { "type": "string", "minLength": 1 },
+        "digest": { "$ref": "#/$defs/ArtifactDigest" },
+        "retention_class": { "enum": ["task-input", "task-output"] },
+        "task_ref": { "$ref": "#/$defs/TaskRef" },
+        "attempt_id": { "$ref": "#/$defs/UUIDv7" }
+      },
+      "additionalProperties": false
+    },
+    "TaskRead": {
+      "type": "object",
+      "required": ["task_ref"],
+      "properties": {
+        "task_ref": { "$ref": "#/$defs/TaskRef" }
+      },
+      "additionalProperties": false
+    },
+    "TaskCancel": {
+      "type": "object",
+      "required": ["task_ref", "reason"],
+      "properties": {
+        "task_ref": { "$ref": "#/$defs/TaskRef" },
+        "reason": { "type": "string", "maxLength": 512 }
+      },
+      "additionalProperties": false
+    },
+    "NodeStatus": {
+      "type": "object",
+      "required": ["node_ref", "scope", "status", "observed_at", "sequence", "lifecycle_revision"],
+      "properties": {
+        "node_ref": { "$ref": "#/$defs/NodeRef" },
+        "scope": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["available", "unavailable", "unknown"] },
+        "observed_at": { "$ref": "#/$defs/Timestamp" },
+        "sequence": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+        "lifecycle_revision": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 }
+      },
+      "additionalProperties": false
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "required": ["category", "phase", "message"],
+      "properties": {
+        "category": { "type": "string", "minLength": 1 },
+        "phase": { "type": "string", "minLength": 1 },
+        "detail_code": { "type": "string" },
+        "correlation_id": { "$ref": "#/$defs/UUIDv7" },
+        "message": { "type": "string" },
+        "secondary_causes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}
