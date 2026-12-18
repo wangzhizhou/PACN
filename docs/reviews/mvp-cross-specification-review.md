@@ -1,10 +1,10 @@
 # PACN MVP Cross-Specification Review
 
 - Document ID: PACN-MVP-CROSS-SPEC-REVIEW
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: **Draft — review evidence, not owner acceptance**
 - Date: 2026-12-18
-- Review baseline: Node v0.1.13; Capability v0.1.8; Task v0.1.22; Common Error Model v0.1.4; Security v0.1.0; Scheduling v0.1.0; Execution v0.1.0; Communication v0.1.0; Artifact v0.1.0; Conformance Harness v0.1.0.
+- Review baseline: Node v0.1.13; Capability v0.1.8; Task v0.1.22; Common Error Model v0.1.4; Security v0.1.0; Scheduling v0.1.0; Execution v0.1.0; Communication v0.1.0; Artifact v0.1.0; Conformance Harness v0.1.4.
 
 ## 1. Review objective
 
@@ -62,9 +62,9 @@ No authority inversion was found in the reviewed MVP vertical slice. The separat
 ### CS-003 — The Conformance Harness profile catalogue predates the required system specifications
 
 - Severity: Major
-- Status: **Open**
-- Evidence: Conformance Harness v0.1.0 lists only Node, Capability, Task and Common Error Model profiles; it does not yet define a full MVP profile containing Security, Scheduling, Execution, Communication and Artifact.
-- Required action: Add a pinned full-contract MVP profile and make its exact specification versions explicit.
+- Status: **Closed in this Draft**
+- Evidence: Conformance Harness v0.1.4 defines `pacn:mvp-protocol-v1` and points to the exact nine-contract version set in MVP Protocol Profile v0.1.0.
+- Resolution: The full profile is registered without changing the semantics of the individual contracts.
 
 ### CS-004 — Wire binding and authentication representation were intentionally unresolved
 
