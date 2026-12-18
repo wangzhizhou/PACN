@@ -199,7 +199,7 @@ The HTTP status mapping is mandatory:
 | 422 | capability_unsatisfied |
 | 429 | resource_unavailable with detail_code admission.limit or artifact.transfer_limit_exceeded |
 | 500 | internal_error |
-| 503 | node_unavailable, capability_indeterminate, executor_unavailable; resource_unavailable with detail_code service.unavailable |
+| 503 | node_unavailable, capability_indeterminate, executor_unavailable; resource_unavailable with detail_code service.unavailable or communication.replay_state_unavailable |
 
 execution_failed, execution_timed_out and outcome_unknown are Task result categories for an accepted Task and MUST be represented in the Task result/TaskReadResponse, not converted into a transport failure. For resource_unavailable, the HTTP status and detail_code together identify the applicable mapping. A connection timeout with no response remains delivery uncertainty and MUST NOT be interpreted as non-execution.
 
