@@ -2,7 +2,7 @@
 
 - Specification ID: PACN-ERROR
 - Version: 0.1.4
-- Status: **Draft — not accepted**
+- Status: **Accepted — PACN MVP v1 baseline**
 - Document class: Normative cross-cutting core contract
 - Date: 2026-12-17
 - Applies to: Node, Capability, Task, Security, Scheduling, Execution, Communication, and Artifact Specifications
