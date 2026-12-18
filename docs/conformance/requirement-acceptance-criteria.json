@@ -16,8 +16,8 @@
     "mandatory_requirements": 536,
     "with_candidate_vector_predicates": 536,
     "with_no_extracted_vector_block": 0,
-    "reviewed_candidate_not_approved": 72,
-    "not_reviewed": 464,
+    "reviewed_candidate_not_approved": 142,
+    "not_reviewed": 394,
     "owner_approved": 0,
     "unique_vector_records_extracted": 379
   },
