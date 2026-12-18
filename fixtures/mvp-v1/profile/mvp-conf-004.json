@@ -1,0 +1,165 @@
+{
+  "fixture_id": "PACN-MVP-MVP-CONF-004",
+  "requirement_refs": [
+    "COMM-REQ-017",
+    "COMM-REQ-018",
+    "COMM-REQ-019",
+    "NODE-REQ-058",
+    "NODE-REQ-060",
+    "TASK-REQ-094"
+  ],
+  "scenario_refs": [
+    "MVP-CONF-004"
+  ],
+  "title": "Exact profile and contract negotiation",
+  "fixture_format": "pacn-profile-black-box-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-18T00:00:00Z"
+  },
+  "input": {
+    "test_type": "black_box_protocol_sequence",
+    "sequence": [
+      {
+        "case_id": "supported-profile",
+        "action": "discover_then_protected_request",
+        "discovery": {
+          "expected_profile": {
+            "id": "pacn:mvp-protocol-v1",
+            "version": "0.1.0"
+          },
+          "expected_contract_versions": {
+            "Node": "0.1.13",
+            "Capability": "0.1.8",
+            "Task": "0.1.22",
+            "Common Error Model": "0.1.4",
+            "Security": "0.1.0",
+            "Scheduling": "0.1.0",
+            "Execution": "0.1.0",
+            "Communication": "0.1.0",
+            "Artifact": "0.1.0"
+          }
+        },
+        "request": {
+          "profile": {
+            "id": "pacn:mvp-protocol-v1",
+            "version": "0.1.0"
+          },
+          "contract_versions": {
+            "Node": "0.1.13",
+            "Capability": "0.1.8",
+            "Task": "0.1.22",
+            "Common Error Model": "0.1.4",
+            "Security": "0.1.0",
+            "Scheduling": "0.1.0",
+            "Execution": "0.1.0",
+            "Communication": "0.1.0",
+            "Artifact": "0.1.0"
+          }
+        },
+        "expected": "accepted"
+      },
+      {
+        "case_id": "unsupported-profile-major",
+        "action": "protected_request",
+        "request": {
+          "profile": {
+            "id": "pacn:mvp-protocol-v2",
+            "version": "2.0.0"
+          },
+          "contract_versions": {
+            "Node": "0.1.13",
+            "Capability": "0.1.8",
+            "Task": "0.1.22",
+            "Common Error Model": "0.1.4",
+            "Security": "0.1.0",
+            "Scheduling": "0.1.0",
+            "Execution": "0.1.0",
+            "Communication": "0.1.0",
+            "Artifact": "0.1.0"
+          }
+        },
+        "expected": "rejected",
+        "error_category": "unsupported_contract",
+        "application_processing": false
+      },
+      {
+        "case_id": "unsupported-required-contract",
+        "action": "protected_request",
+        "request": {
+          "profile": {
+            "id": "pacn:mvp-protocol-v1",
+            "version": "0.1.0"
+          },
+          "contract_versions": {
+            "Node": "0.1.13",
+            "Capability": "0.1.8",
+            "Task": "9.0.0",
+            "Common Error Model": "0.1.4",
+            "Security": "0.1.0",
+            "Scheduling": "0.1.0",
+            "Execution": "0.1.0",
+            "Communication": "0.1.0",
+            "Artifact": "0.1.0"
+          }
+        },
+        "expected": "rejected",
+        "error_category": "unsupported_contract",
+        "application_processing": false
+      },
+      {
+        "case_id": "missing-required-contract-version",
+        "action": "protected_request",
+        "request": {
+          "profile": {
+            "id": "pacn:mvp-protocol-v1",
+            "version": "0.1.0"
+          },
+          "contract_versions": {
+            "Node": "0.1.13",
+            "Capability": "0.1.8",
+            "Task": "0.1.22",
+            "Common Error Model": "0.1.4",
+            "Security": "0.1.0",
+            "Scheduling": "0.1.0",
+            "Execution": "0.1.0",
+            "Communication": "0.1.0"
+          }
+        },
+        "expected": "rejected",
+        "error_category": "unsupported_contract",
+        "application_processing": false
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "supported-profile",
+          "outcome": "accepted",
+          "application_processing": true
+        },
+        {
+          "case_id": "unsupported-profile-major",
+          "outcome": "rejected",
+          "error_category": "unsupported_contract",
+          "application_processing": false
+        },
+        {
+          "case_id": "unsupported-required-contract",
+          "outcome": "rejected",
+          "error_category": "unsupported_contract",
+          "application_processing": false
+        },
+        {
+          "case_id": "missing-required-contract-version",
+          "outcome": "rejected",
+          "error_category": "unsupported_contract",
+          "application_processing": false
+        }
+      ]
+    },
+    "state_changes": []
+  }
+}
