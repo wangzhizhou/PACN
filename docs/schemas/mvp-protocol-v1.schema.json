@@ -1388,9 +1388,44 @@
         "secondary_causes": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "object",
+            "required": [
+              "category",
+              "phase"
+            ],
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "detail_code": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "affected_resource": {
+          "type": "object",
+          "required": [
+            "resource_type",
+            "resource_ref"
+          ],
+          "properties": {
+            "resource_type": {
+              "type": "string"
+            },
+            "resource_ref": {
+              "type": "object"
+            }
           },
-          "uniqueItems": true
+          "additionalProperties": false
+        },
+        "event_reference": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false
@@ -1957,7 +1992,18 @@
           "$ref": "#/$defs/NodeRef"
         },
         "service_principal_ref": {
-          "$ref": "#/$defs/PrincipalRef"
+          "allOf": [
+            {
+              "$ref": "#/$defs/PrincipalRef"
+            },
+            {
+              "properties": {
+                "principal_type": {
+                  "const": "service"
+                }
+              }
+            }
+          ]
         },
         "lifecycle_state": {
           "enum": [
