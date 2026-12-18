@@ -244,7 +244,7 @@ The result `incomplete` MUST be used when required fixtures or requirement cover
 
 ## 13. Current coverage status
 
-As of 2026-12-17, the core semantic vector package contains 212 human-readable vectors and references all 379 normative requirement IDs across Node v0.1.13, Capability v0.1.8, Task v0.1.16, and Common Error Model v0.1.2. This is 100% requirement-reference coverage only. The vectors remain human-readable; no machine-executable fixture coverage, runner execution, or implementation conformance is established. Overall conformance status remains **incomplete**.
+At the 2026-12-18 MVP v1 design acceptance baseline, the package contains 379 human-readable semantic vectors covering 544 normative requirement IDs across the nine accepted contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Common Error Model v0.1.4, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0 and Artifact v0.1.0. This is requirement-reference coverage only. The fixture plan contains 320 planned protocol fixtures for 536 mandatory requirements; no protocol fixture has yet been executed against a PACN implementation. Overall protocol conformance remains **incomplete**.
 
 The next conformance work MUST expand fixtures until every mandatory requirement is covered, then implement the test adapter and run at least two independently developed implementations through the semantic and pairwise interoperability suites.
 
