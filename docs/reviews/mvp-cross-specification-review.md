@@ -149,6 +149,6 @@ Actual execution of the fixtures, two independent implementations, pairwise inte
 
 The profile, wire schema and fixture plan now form one pinned review package. The readiness disposition is recorded in [MVP Protocol Design Readiness Assessment](mvp-protocol-design-readiness-assessment.md). The remaining action is owner review of the exact version set and explicit acceptance or requested revisions.
 
-The semantic authority model is coherent enough to stop adding new general-purpose specifications. Remaining work is profile selection, conformance packaging and one final consistency pass. No separate registry, monitoring, message-broker, distributed-database or general filesystem specification is justified by the reviewed MVP workflow.
+The semantic authority model and selected MVP profile are coherent enough to stop adding new general-purpose specifications. The design package is ready for owner acceptance; remaining work is the owner decision, L2 scenario-quality audit and Phase 4 executable conformance. No separate registry, monitoring, message-broker, distributed-database or general filesystem specification is justified by the reviewed MVP workflow.
 
 This review is Draft evidence only. It does not accept any specification or authorize runtime, device, network or infrastructure changes.
