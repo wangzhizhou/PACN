@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.41
+- Version: 0.1.42
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-18
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0, Common Error Model v0.1.4
@@ -245,7 +245,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | NODE-REQ-092 | NODE-CONF-045 | NODE-V-051 | Human-readable vector |
 | NODE-REQ-093 | NODE-CONF-040, NODE-CONF-021 | NODE-V-051 | Human-readable vector |
 | NODE-REQ-094 | NODE-CONF-046 | NODE-V-051 | Human-readable vector |
-| NODE-REQ-095 | NODE-CONF-038, NODE-CONF-036 | ID-001, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
+| NODE-REQ-095 | NODE-CONF-038, NODE-CONF-036, NODE-CONF-047 | ID-001, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
 | NODE-REQ-096 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | NODE-V-010 | Human-readable vector |
 | NODE-REQ-097 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051, NODE-CONF-031 | NODE-V-052 | Human-readable vector |
 | NODE-REQ-098 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051, NODE-CONF-031 | NODE-V-052 | Human-readable vector |
