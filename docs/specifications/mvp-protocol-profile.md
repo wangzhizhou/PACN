@@ -66,7 +66,7 @@ A profile implementation MUST NOT silently substitute another version. A future 
 - JSON object member names use lower_snake_case.
 - JSON numbers MUST be exact integers within the declared range. Decimal quantities MUST use a decimal string plus an explicit semantic type; binary floating-point conversion MUST NOT change a value.
 - Unknown fields are rejected unless the owning contract/profile explicitly marks them as safely ignorable optional extensions.
-- A control message MUST NOT exceed 1 MiB. The semantic envelope MUST NOT exceed 64 KiB, excluding any separately streamed Artifact bytes.
+- A control JSON document MUST NOT exceed 1 MiB. The envelope metadata fields other than payload MUST NOT exceed 64 KiB; payload is bounded by the overall 1 MiB document limit. Artifact bytes are streamed separately.
 - A receiver MUST reject malformed, over-limit or unsupported required fields before application processing.
 
 ### 4.3 Semantic envelope
@@ -89,7 +89,7 @@ Every protected control request MUST contain:
 | ordering | object or null | Authority identity, ordering scope and sequence when the owning contract requires it |
 | payload | object | Operation-specific semantic content |
 
-Responses MUST echo message correlation and identify the request outcome. A transport-level HTTP success MUST NOT be treated as application-level success.
+A successful control response MUST use message_kind=response, a new Message ID, the same Correlation ID, the same Operation Key when present, the same operation identifier, the server Service Principal as sender, and the original request sender as audience.principal_ref. Successful control responses use HTTP 200; Task acceptance/rejection and Artifact transfer state are represented in the response payload, not inferred from HTTP status. A transport-level HTTP success MUST NOT be treated as application-level success.
 
 ### 4.4 Reference encoding
 
@@ -99,6 +99,7 @@ The following reference objects are used consistently:
 - NodeRef: object with administrative_domain_id and node_id.
 - TaskRef: object with administrative_domain_id and task_id.
 - ArtifactRef: object with administrative_domain_id and artifact_id plus the immutable content metadata required by Artifact.
+- Audience: object with principal_ref (the recipient PrincipalRef) and operation_scope (the exact operation identifier). For a request, principal_ref is the receiving Service Principal; for a response, it is the original request sender.
 - IDs are opaque strings unless a specific identifier rule below applies. Implementations MUST compare opaque identifiers exactly and MUST NOT normalize case or Unicode.
 
 The principal_type values for the two required Security principals are agent and service. A request audience MUST identify a Service Principal; a response audience MUST identify the original request sender PrincipalRef. Administrative Domain IDs, Principal IDs, Node IDs, Task IDs, Attempt IDs, LaunchRefs, Message IDs, Correlation IDs, Operation Keys, Artifact IDs and Transfer IDs MUST use UUIDv7 lowercase canonical text. NodeRef and PrincipalRef MUST remain separate even when one Worker process is associated with both.
