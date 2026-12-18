@@ -18,6 +18,9 @@
     },
     {
       "$ref": "#/$defs/ArtifactUploadResponse"
+    },
+    {
+      "$ref": "#/$defs/DiscoveryResponse"
     }
   ],
   "$defs": {
@@ -1458,7 +1461,8 @@
       "required": [
         "enrollment_id",
         "node_ref",
-        "requested_roles"
+        "requested_roles",
+        "csr_pem"
       ],
       "properties": {
         "enrollment_id": {
@@ -1484,6 +1488,12 @@
         "display_name": {
           "type": "string",
           "maxLength": 128
+        },
+        "csr_pem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192,
+          "pattern": "-----BEGIN CERTIFICATE REQUEST-----"
         }
       },
       "additionalProperties": false
@@ -1824,7 +1834,13 @@
       "type": "object",
       "required": [
         "decision_ref",
-        "launch_ref"
+        "launch_ref",
+        "task_ref",
+        "attempt_id",
+        "worker_node_ref",
+        "executor_ref",
+        "task_class_version",
+        "scope"
       ],
       "properties": {
         "decision_ref": {
@@ -1833,6 +1849,30 @@
         },
         "launch_ref": {
           "$ref": "#/$defs/UUIDv7"
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "executor_ref": {
+          "$ref": "#/$defs/ExecutorConstraint"
+        },
+        "task_class_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false
@@ -1919,7 +1959,11 @@
         "node_ref",
         "service_principal_ref",
         "lifecycle_state",
-        "assigned_roles"
+        "assigned_roles",
+        "client_certificate_pem",
+        "certificate_chain_pem",
+        "certificate_not_after",
+        "certificate_fingerprint_sha256"
       ],
       "properties": {
         "node_ref": {
@@ -1954,6 +1998,25 @@
           "items": {
             "type": "string"
           }
+        },
+        "client_certificate_pem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "certificate_chain_pem": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "certificate_not_after": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "certificate_fingerprint_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "additionalProperties": false
@@ -2210,10 +2273,14 @@
       "required": [
         "decision_ref",
         "decision",
+        "acting_principal",
         "action",
         "resource",
         "scope",
         "audience",
+        "policy_ref",
+        "policy_version",
+        "decision_order",
         "issued_at",
         "expires_at"
       ],
@@ -2254,6 +2321,31 @@
         },
         "decision_order": {
           "$ref": "#/$defs/Ordering"
+        },
+        "acting_principal": {
+          "$ref": "#/$defs/PrincipalRef"
+        },
+        "originating_principal": {
+          "$ref": "#/$defs/PrincipalRef"
+        },
+        "policy_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "node_lifecycle_state": {
+          "type": "string"
+        },
+        "node_lifecycle_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
         }
       },
       "additionalProperties": false
@@ -2264,7 +2356,8 @@
         "decision_ref",
         "launch_ref",
         "consumed",
-        "consumed_at"
+        "consumed_at",
+        "decision_order"
       ],
       "properties": {
         "decision_ref": {
@@ -2278,6 +2371,9 @@
         },
         "consumed_at": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "decision_order": {
+          "$ref": "#/$defs/Ordering"
         }
       },
       "additionalProperties": false
@@ -2504,6 +2600,67 @@
         },
         "transfer_state": {
           "const": "completed"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DiscoveryResponse": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "profile",
+        "service_principal_ref",
+        "contract_versions",
+        "base_path",
+        "endpoints"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "PACN"
+        },
+        "profile": {
+          "$ref": "#/$defs/ProfileRef"
+        },
+        "service_principal_ref": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/PrincipalRef"
+            },
+            {
+              "properties": {
+                "principal_type": {
+                  "const": "service"
+                }
+              }
+            }
+          ]
+        },
+        "contract_versions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "base_path": {
+          "const": "/pacn/v1"
+        },
+        "endpoints": {
+          "type": "object",
+          "required": [
+            "messages",
+            "artifact_content"
+          ],
+          "properties": {
+            "messages": {
+              "const": "/pacn/v1/messages"
+            },
+            "artifact_content": {
+              "const": "/pacn/v1/artifacts/{artifact_id}/content"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
