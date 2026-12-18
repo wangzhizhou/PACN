@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.29.0
+- Version: 1.30.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-18
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Common Error Model v0.1.3
@@ -2282,3 +2282,319 @@ These vectors describe semantic outcomes only; they do not prescribe a wire enco
 - Initial state: Authorized and unauthorized principals request exchange diagnostics.
 - Input: Deliver/evaluate the described message exchange.
 - Expected result: Authorized context can correlate the exchange; unauthorized views disclose no protected data.
+
+
+## Artifact semantic vectors (ART-V-001–039)
+
+### ART-V-001 — Domain-scoped stable identity
+
+- Requirements: ART-REQ-001
+- Conformance scenarios: ART-CONF-001
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-002 — Immutable content identity
+
+- Requirements: ART-REQ-002
+- Conformance scenarios: ART-CONF-001
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-003 — Required publication metadata
+
+- Requirements: ART-REQ-003
+- Conformance scenarios: ART-CONF-001
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-004 — Exact digest semantics
+
+- Requirements: ART-REQ-004
+- Conformance scenarios: ART-CONF-002
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-005 — Exact byte length
+
+- Requirements: ART-REQ-005
+- Conformance scenarios: ART-CONF-002
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-006 — No mutable aliasing
+
+- Requirements: ART-REQ-006
+- Conformance scenarios: ART-CONF-001
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-007 — Task/Attempt provenance
+
+- Requirements: ART-REQ-007
+- Conformance scenarios: ART-CONF-007
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-008 — Metadata minimization
+
+- Requirements: ART-REQ-008
+- Conformance scenarios: ART-CONF-012
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-009 — Reference is not authority
+
+- Requirements: ART-REQ-009
+- Conformance scenarios: ART-CONF-003
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-010 — Deterministic reference resolution
+
+- Requirements: ART-REQ-010
+- Conformance scenarios: ART-CONF-002
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-011 — Opaque implementation locator
+
+- Requirements: ART-REQ-011
+- Conformance scenarios: ART-CONF-002
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-012 — Reference integrity verification
+
+- Requirements: ART-REQ-012
+- Conformance scenarios: ART-CONF-002
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-013 — Explicit unavailable resolution
+
+- Requirements: ART-REQ-013
+- Conformance scenarios: ART-CONF-012
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-014 — Operation-scoped authorization
+
+- Requirements: ART-REQ-014
+- Conformance scenarios: ART-CONF-004
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-015 — Authenticated publisher binding
+
+- Requirements: ART-REQ-015
+- Conformance scenarios: ART-CONF-004
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-016 — Authorized consumer access
+
+- Requirements: ART-REQ-016
+- Conformance scenarios: ART-CONF-004
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-017 — Least metadata disclosure
+
+- Requirements: ART-REQ-017
+- Conformance scenarios: ART-CONF-012
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-018 — Authorization revocation ordering
+
+- Requirements: ART-REQ-018
+- Conformance scenarios: ART-CONF-004
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-019 — Security audit events
+
+- Requirements: ART-REQ-019
+- Conformance scenarios: ART-CONF-004
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-020 — Finite transfer limits
+
+- Requirements: ART-REQ-020
+- Conformance scenarios: ART-CONF-005
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-021 — Transfer admission bounds
+
+- Requirements: ART-REQ-021
+- Conformance scenarios: ART-CONF-005
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-022 — Explicit transfer states
+
+- Requirements: ART-REQ-022
+- Conformance scenarios: ART-CONF-006
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-023 — Verified transfer completion
+
+- Requirements: ART-REQ-023
+- Conformance scenarios: ART-CONF-002
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-024 — Interrupted transfer safety
+
+- Requirements: ART-REQ-024
+- Conformance scenarios: ART-CONF-006
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-025 — Idempotent duplicate completion
+
+- Requirements: ART-REQ-025
+- Conformance scenarios: ART-CONF-006
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-026 — No implicit external URL fetch
+
+- Requirements: ART-REQ-026
+- Conformance scenarios: ART-CONF-011
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-027 — Exact Task result Artifact binding
+
+- Requirements: ART-REQ-027
+- Conformance scenarios: ART-CONF-007
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-028 — Task Attempt authority
+
+- Requirements: ART-REQ-028
+- Conformance scenarios: ART-CONF-007
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-029 — Stale Attempt output rejection
+
+- Requirements: ART-REQ-029
+- Conformance scenarios: ART-CONF-007
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-030 — No exactly-once inference
+
+- Requirements: ART-REQ-030
+- Conformance scenarios: ART-CONF-007
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-031 — Immutable input snapshot
+
+- Requirements: ART-REQ-031
+- Conformance scenarios: ART-CONF-008
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-032 — Finite declared retention
+
+- Requirements: ART-REQ-032
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-033 — Authorized retention changes
+
+- Requirements: ART-REQ-033
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-034 — Explicit expiry outcome
+
+- Requirements: ART-REQ-034
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-035 — Deletion semantics
+
+- Requirements: ART-REQ-035
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-036 — No reference retarget after deletion
+
+- Requirements: ART-REQ-036
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-037 — Backing-store outage behavior
+
+- Requirements: ART-REQ-037
+- Conformance scenarios: ART-CONF-010
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-038 — Partial metadata/byte failure
+
+- Requirements: ART-REQ-038
+- Conformance scenarios: ART-CONF-010
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
+### ART-V-039 — Artifact error classification
+
+- Requirements: ART-REQ-039
+- Conformance scenarios: ART-CONF-012
+- Initial state: Artifact metadata, authorization, transfer, Task binding or storage state is prepared to exercise this requirement.
+- Input: Execute the operation and boundary/failure condition described by the requirement.
+- Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
+
