@@ -94,6 +94,8 @@ The five Profile P0 findings remain the initial Blocker/Major closure queue. The
 | F-005 | MVP-CONF-013 | Separate Artifact object/transfer/publication state from Task Authority accepted-output state | Draft clarification in Profile/schema 0.1.1; ArtifactReservation split added; race fixture translation pending |
 | F-006 | COMM specification status | Header marked Accepted while final Change Control text called the specification Draft | Corrected on the review branch; editorial/status contradiction only |
 | F-007 | MVP-CONF-007 / ART-CONF-005 | Artifact transfer size, concurrency and duration limits lacked exact active interval, duration origin and equality/release rules | Clarified in Profile 0.1.1 Draft; boundary case matrix added; not yet accepted or executed |
+| F-008 | Nine-specification status text | Seven accepted specifications retained contradictory Draft status/acceptance statements; Communication and Artifact had related stale text | Corrected on review branch against the explicit 2026-12-18 owner acceptance record; no normative version change |
+| F-009 | TASK-REQ-023 / TASK-V-036 | Task idempotency expiry behavior was not explicit after the Profile's 24-hour minimum retention window | Clarified in Profile 0.1.1 Draft and TASK-V-036; case matrix added; not yet accepted or executed |
 
 ### F-001 — error binding
 
@@ -132,7 +134,14 @@ The accepted `pacn:mvp-protocol-v1/0.1.0` Profile and `mvp-protocol-v1.schema.js
 
 The candidate is not active protocol authority. Its schema, Profile text, fixture package, and all 17 Profile scenarios must be cross-checked before owner acceptance. If any proposal changes accepted semantics rather than constraining ambiguity, it requires an explicit semantic revision decision; it must not be silently backported.
 
-## 10. Full audit progress
+## 11. Third targeted review — Task idempotency expiry
+
+- Reviewed TASK-REQ-021–024, TASK-REQ-152–153, TASK-CONF-002/003, and TASK-V-036.
+- Found F-009: the Profile guaranteed at least 24 hours of idempotency retention but did not state client behavior after that minimum window.
+- Profile 0.1.1 now defines the guaranteed window, behavior while a record remains retained, and prohibits automatic retry of an uncertain submission after the window. A new logical submission requires an explicit submitter decision and a new Operation Key.
+- Updated TASK-V-036 and added cross-specification case definitions. This targeted review is not a complete Task L2 audit.
+
+## 12. Full audit progress
 
 | Workstream | Status |
 |---|---|
@@ -141,7 +150,7 @@ The candidate is not active protocol authority. Its schema, Profile text, fixtur
 | Individual L2 review of 379 Vectors | 66 reviewed (Communication 26 + Artifact 40); 313 remaining |
 | Profile P0 review | 5 findings recorded; 4 have draft clarification proposals; F-004 remains environment-blocked |
 | Requirement-level acceptance criteria for 536 Mandatory Requirements | Not complete |
-| Blocker/Major closure across all nine specifications | Not complete; F-004 remains environment-blocked and F-007 added |
+| Blocker/Major closure across all nine specifications | Not complete; F-004 remains environment-blocked; F-007 and F-009 added |
 | Formal protocol-surface CONF-004 implementation evidence | 0 |
 | Second independent implementation | Not started |
 | Bidirectional interoperability evidence | 0 |
