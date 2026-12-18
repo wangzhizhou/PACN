@@ -2621,7 +2621,9 @@
       "required": [
         "task_ref",
         "task_state",
-        "attempts"
+        "attempts",
+        "reconciliation_records",
+        "effective_reconciliation_head_record_id"
       ],
       "properties": {
         "task_ref": {
