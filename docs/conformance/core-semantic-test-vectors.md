@@ -643,12 +643,12 @@ The following additional vectors cover the remaining Capability requirements. Un
 
 ### TASK-V-036
 
-- Requirements: TASK-REQ-019, TASK-REQ-020, TASK-REQ-021, TASK-REQ-022, TASK-REQ-023, TASK-REQ-024, TASK-REQ-025, TASK-REQ-105, TASK-REQ-110
+- Requirements: TASK-REQ-019, TASK-REQ-020, TASK-REQ-021, TASK-REQ-022, TASK-REQ-023, TASK-REQ-024, TASK-REQ-105, TASK-REQ-110, TASK-REQ-152, TASK-REQ-153
 - Conformance scenarios: TASK-CONF-002, TASK-CONF-003, TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013, TASK-CONF-042, TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054
-- Fixed evaluation context: 2026-01-01T12:00:00.000Z; Task and Attempt order uses authoritative sequence/claim generation, never local wall-clock arrival order.
-- Initial state: A submitter sends a Task request with an idempotency key and a defined retention policy.
-- Input: Repeat the semantically identical request, reuse the key with changed task-affecting fields, omit the key, and retry after the declared idempotency retention expires.
-- Expected result: Admission validates structure, task class, authorization, policy, and mandatory compatibility before execution. Unsupported mandatory semantics are rejected. Identical keyed submissions resolve to one logical Task and identify duplicate acceptance; semantic changes conflict. Retention and expiry are explicit. Admission is not Worker selection or execution authorization. Semantic idempotency includes all task-affecting fields and excludes transport-only metadata. Without a key, explicitly state retries are not deduplicated.
+- Fixed evaluation context: first accepted key-binding instant is t0; guaranteed retention boundary is t0 + 24 hours. A retry decision MUST use the admission authority's recorded binding time, not the sender's local clock.
+- Initial state: A submitter sends a Task request with an idempotency key. The admission authority may accept and bind the key, or reject before acceptance.
+- Input: Repeat the identical typed semantic request and then a changed task-affecting request within the guaranteed 24-hour window; retry after the guaranteed window when the original outcome is still uncertain; and explicitly submit a new logical Task after that window using a new Operation Key.
+- Expected result: Before the guaranteed window expires, an identical accepted request resolves to the same TaskRef and identifies reused acceptance; a different semantic request conflicts. A request rejected before acceptance does not reserve the key. After the 24-hour guaranteed window, the client MUST NOT automatically retry an uncertain submission; it treats the original outcome as unresolved and requires an explicit submitter decision. A new logical Task MUST use a new Operation Key. If the old binding is still retained, its original idempotency behavior continues; after it is removed, the protocol provides no deduplication guarantee for that expired key. Semantic equality uses TASK-REQ-152; first binding is atomic under TASK-REQ-153. Transport-only metadata is excluded.
 
 ### TASK-V-037
 
