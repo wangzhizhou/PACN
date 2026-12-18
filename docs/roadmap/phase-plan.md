@@ -58,6 +58,7 @@ Current artifacts:
 - [MVP Protocol Profile v0.1.0](../specifications/mvp-protocol-profile.md) — candidate HTTPS/mTLS + JSON control-message binding, streamed Artifact content, finite limits, FIFO scheduling and two minimal Executors.
 - [Machine-readable wire schema](../schemas/mvp-protocol-v1.schema.json) — envelope, references, operation payloads, errors and transfer headers.
 - [MVP Cross-Specification Review](../reviews/mvp-cross-specification-review.md) — authority review and acceptance entry criteria.
+- [MVP Protocol Design Readiness Assessment](../reviews/mvp-protocol-design-readiness-assessment.md) — ready for owner acceptance review; L2/L3 not awarded.
 - [Artifact Specification v0.1.0](../specifications/artifact-specification.md) and [Communication Specification v0.1.0](../specifications/communication-specification.md).
 
 Exit gate — **MVP Protocol Design Acceptance** (all design-package criteria below are met; owner decision is pending):
