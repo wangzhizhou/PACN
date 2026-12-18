@@ -2163,49 +2163,13 @@
         },
         "assertions": {
           "type": "array",
-          "minItems": 2,
+          "minItems": 1,
           "items": {
-            "$ref": "#/$defs/CapabilityAssertion"
-          },
-          "uniqueItems": true,
-          "contains": {
             "$ref": "#/$defs/CapabilityAssertion"
           }
         }
       },
-      "additionalProperties": false,
-      "allOf": [
-        {
-          "properties": {
-            "assertions": {
-              "contains": {
-                "properties": {
-                  "capability_id": {
-                    "const": "pacn:resource.cpu.available_millicores"
-                  }
-                }
-              },
-              "minContains": 1,
-              "maxContains": 1
-            }
-          }
-        },
-        {
-          "properties": {
-            "assertions": {
-              "contains": {
-                "properties": {
-                  "capability_id": {
-                    "const": "pacn:resource.memory.available_bytes"
-                  }
-                }
-              },
-              "minContains": 1,
-              "maxContains": 1
-            }
-          }
-        }
-      ]
+      "additionalProperties": false
     },
     "SecurityAuthorize": {
       "type": "object",
