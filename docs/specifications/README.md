@@ -32,7 +32,7 @@ Security and Execution drafts establish only the minimum semantic contracts need
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
 | [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.39 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
-[Core semantic conformance vectors v1.31.0](../conformance/core-semantic-test-vectors.md) currently contains 368 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
+[Core semantic conformance vectors v1.32.0](../conformance/core-semantic-test-vectors.md) currently contains 368 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
 
 ## Dependency and authority
 
