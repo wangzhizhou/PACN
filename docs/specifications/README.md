@@ -2,7 +2,7 @@
 
 This directory contains the normative protocol contracts for independent PACN implementations.
 
-**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. Security, Scheduling, and Execution now have initial Draft contracts; they are not accepted implementation authority. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
+**Current status:** Design Foundation v1.0 is Accepted. Node, Capability, Task and the shared Common Error Model remain Draft and are not yet accepted. Security, Scheduling, Execution, and Communication now have initial Draft contracts; they are not accepted implementation authority. The MVP v1 boundary is proposed in [MVP v1 Scope & Acceptance Criteria](../roadmap/mvp-v1-scope-and-acceptance.md).
 
 ## Core specifications
 
@@ -20,7 +20,7 @@ This directory contains the normative protocol contracts for independent PACN im
 | [Security](security-specification.md) | 0.1.0 | Draft | Principal taxonomy, authentication, credentials, authorization decisions, revocation and audit |
 | [Scheduling](scheduling-specification.md) | 0.1.0 | Draft | Domain-local eligibility, deterministic placement, bounded admission and Claim Authority handoff |
 | [Execution](execution-specification.md) | 0.1.0 | Draft | Executor catalogue, validation, launch gate, isolation, resource enforcement and process evidence |
-| Communication | — | Not drafted | Message semantics, identity binding, compatibility, integrity and replay/duplicate handling |
+| [Communication](communication-specification.md) | 0.1.0 | Draft | Message envelope, authenticated identity/audience binding, correlation, compatibility, integrity, replay and duplicate semantics |
 | Artifact | — | Not drafted | Artifact references, integrity, access control, transfer and retention |
 
 Security and Execution drafts establish only the minimum semantic contracts needed to close the Task launch boundary. They do not define wire formats, cryptographic suites, platform-specific sandbox implementations or a runtime deployment. Observability requirements remain deliberately minimal and are embedded in the relevant contracts. Agent integration is a generic client boundary, not a required framework-specific system contract.
@@ -52,7 +52,7 @@ The sequence expresses semantic dependencies. Security review is cross-cutting. 
 - Security defines principal taxonomy, authentication, credential lifecycle and authorization decisions.
 - Scheduling defines candidate selection and ranking. Capability match and Node eligibility are inputs, not scheduling algorithms.
 - Execution defines executor catalogues, isolation and enforcement mechanisms. Task contracts declare requirements and observable outcomes.
-- Communication binds semantics to message exchange, version negotiation and replay protection without changing their meaning.
+- Communication binds messages to authenticated peers and operation audiences, and defines correlation, compatibility, integrity, replay, duplicate, timeout and delivery-uncertainty semantics without changing application authority.
 - Artifact defines artifact storage, transfer, access, integrity and retention.
 
 ## Implementation independence
