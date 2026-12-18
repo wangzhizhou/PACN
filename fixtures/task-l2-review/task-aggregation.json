@@ -1,0 +1,289 @@
+{
+  "fixture_id": "PACN-TASK-L2-AGGREGATION-001",
+  "requirement_refs": [
+    "TASK-REQ-101",
+    "TASK-REQ-103",
+    "TASK-REQ-107",
+    "TASK-REQ-115",
+    "TASK-REQ-116",
+    "TASK-REQ-117",
+    "TASK-REQ-118",
+    "TASK-REQ-119",
+    "TASK-REQ-124",
+    "TASK-REQ-127",
+    "TASK-REQ-151"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-043",
+    "TASK-CONF-055",
+    "TASK-CONF-056",
+    "TASK-CONF-057",
+    "TASK-CONF-063",
+    "TASK-CONF-093",
+    "TASK-CONF-094",
+    "TASK-CONF-095",
+    "TASK-CONF-097"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-038",
+    "TASK-V-043",
+    "TASK-V-049",
+    "TASK-V-061",
+    "TASK-V-062",
+    "TASK-V-063",
+    "TASK-V-064",
+    "TASK-V-065"
+  ],
+  "title": "Attempt lifecycle and Task aggregate-state precedence",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false
+  },
+  "input": {
+    "test_type": "ordered_state_machine_sequence",
+    "cases": [
+      {
+        "id": "pre-execution-attempt-is-assigned",
+        "initial": {
+          "task": "queued",
+          "attempts": []
+        },
+        "actions": [
+          {
+            "op": "create_attempt",
+            "attempt": "A1"
+          },
+          {
+            "op": "claim_attempt",
+            "attempt": "A1"
+          },
+          {
+            "op": "prepare_attempt",
+            "attempt": "A1"
+          }
+        ],
+        "expect": {
+          "task": "assigned",
+          "attempts": {
+            "A1": "preparing"
+          },
+          "executor_started": false
+        }
+      },
+      {
+        "id": "lost-only-is-unknown",
+        "initial": {
+          "task": "running",
+          "attempts": {
+            "A1": "lost"
+          }
+        },
+        "actions": [
+          {
+            "op": "recompute_task_state"
+          }
+        ],
+        "expect": {
+          "task": "unknown",
+          "attempts": {
+            "A1": "lost"
+          }
+        }
+      },
+      {
+        "id": "running-plus-lost-remains-running-but-not-terminal",
+        "initial": {
+          "task": "running",
+          "attempts": {
+            "A1": "running",
+            "A2": "lost"
+          }
+        },
+        "actions": [
+          {
+            "op": "recompute_task_state"
+          },
+          {
+            "op": "attempt_terminal",
+            "attempt": "A1",
+            "outcome": "succeeded"
+          }
+        ],
+        "expect": {
+          "before_terminal": {
+            "task": "running"
+          },
+          "after_terminal": {
+            "task": "unknown"
+          },
+          "terminalization_blocked": true
+        }
+      },
+      {
+        "id": "manual-review-precedes-cancel-and-running",
+        "initial": {
+          "task": "manual_review",
+          "attempts": {
+            "A1": "running",
+            "A2": "lost"
+          }
+        },
+        "actions": [
+          {
+            "op": "accept_conflicting_terminal_evidence",
+            "attempt": "A2"
+          },
+          {
+            "op": "recompute_task_state"
+          }
+        ],
+        "expect": {
+          "task": "manual_review"
+        }
+      },
+      {
+        "id": "sequential-default-blocks-second-active-attempt",
+        "initial": {
+          "task": "running",
+          "attempts": {
+            "A1": "running"
+          }
+        },
+        "actions": [
+          {
+            "op": "create_attempt",
+            "attempt": "A2",
+            "class_concurrency": null
+          }
+        ],
+        "expect": {
+          "second_attempt_created": false,
+          "error_category": "state_conflict"
+        }
+      },
+      {
+        "id": "total-aggregation-independent-of-delivery-order",
+        "initial": {
+          "task": "assigned",
+          "attempts": {
+            "A1": "running",
+            "A2": "running",
+            "A3": "running"
+          },
+          "class_rule": {
+            "success_min": 2,
+            "failure_min": 2,
+            "otherwise": "manual_review"
+          }
+        },
+        "actions": [
+          {
+            "op": "deliver_terminal_outcomes",
+            "orders": [
+              [
+                "succeeded",
+                "failed",
+                "succeeded"
+              ],
+              [
+                "succeeded",
+                "failed",
+                "succeeded"
+              ],
+              [
+                "succeeded",
+                "failed",
+                "cancelled"
+              ],
+              [
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "permutation_results": [
+            "succeeded",
+            "succeeded",
+            "manual_review",
+            "manual_review"
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "pre-execution-attempt-is-assigned",
+          "task": "assigned",
+          "attempts": {
+            "A1": "preparing"
+          },
+          "executor_started": false
+        },
+        {
+          "case_id": "lost-only-is-unknown",
+          "task": "unknown",
+          "attempts": {
+            "A1": "lost"
+          }
+        },
+        {
+          "case_id": "running-plus-lost-remains-running-but-not-terminal",
+          "before_terminal": {
+            "task": "running"
+          },
+          "after_terminal": {
+            "task": "unknown"
+          },
+          "terminalization_blocked": true
+        },
+        {
+          "case_id": "manual-review-precedes-cancel-and-running",
+          "task": "manual_review"
+        },
+        {
+          "case_id": "sequential-default-blocks-second-active-attempt",
+          "second_attempt_created": false,
+          "error_category": "state_conflict"
+        },
+        {
+          "case_id": "total-aggregation-independent-of-delivery-order",
+          "permutation_results": [
+            "succeeded",
+            "succeeded",
+            "manual_review",
+            "manual_review"
+          ]
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "authoritative_task_projection",
+      "attempt_projection",
+      "accepted_event_or_record_sequence",
+      "executor_initiation_evidence_where_applicable"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}
