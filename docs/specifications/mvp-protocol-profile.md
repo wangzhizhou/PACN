@@ -162,7 +162,7 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Control-operation response wait: 30 seconds unless the operation table below declares a longer bound.
 - Control operations MUST use the same Message ID on redelivery, the same Correlation ID across retries, and the same Operation Key for one logical operation.
 - Maximum automatic transport retries: 2 retries after the initial attempt, with delays of 250 ms and 1 second. Retry is permitted only where the owning Task/Security/Artifact semantics permit it. outcome_unknown MUST NOT itself authorize retry.
-- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. For task.attempt.report, the Operation Key MUST equal the event_id. For task.reconciliation.record, it MUST equal the record_id. For security.launch.consume, the Operation Key MUST equal the LaunchRef. Task idempotency records MUST be retained for at least 24 hours.
+- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request. For task.submit, the envelope Operation Key and payload idempotency_key MUST be the same UUIDv7 value. task.claim.accept and task.claim.renew require stable Operation Keys across retries. For task.attempt.report, the Operation Key MUST equal event_id; for task.reconciliation.record, it MUST equal record_id; for security.launch.consume, it MUST equal LaunchRef. task.worker.poll, task.claim.read, task.read, node.read, artifact.read and artifact.transfer.read are read/poll operations and do not use Operation Keys. Task idempotency records MUST be retained for at least 24 hours.
 - State-changing operations MUST return the previously recorded outcome for a duplicate Operation Key or report explicit uncertainty/conflict; they MUST NOT apply the operation twice.
 - No global message ordering is assumed. Task, Node, Security and Scheduling authority sequences remain authoritative.
 
@@ -363,7 +363,7 @@ Poll for an assignment, accept it once, retry the same claim acceptance after a 
 
 Submit contiguous Worker event sequences, redeliver an identical event, reuse an event ID with different content, submit a stale-claim event, then append reconciliation records with correct, stale and branching expected heads. Identical redelivery is idempotent; conflicting IDs/sequences and stale generations are rejected; reconciliation remains one append-only chain; unresolved evidence never becomes a confirmed outcome or automatic retry.
 
-## 17. Design acceptance readiness checklist
+## 16. Design acceptance readiness checklist
 
 - [x] All nine contract versions and their dependencies are pinned in one profile.
 - [x] Wire encoding, transport, authentication, identity binding, endpoint conventions and error mappings are defined.
@@ -378,6 +378,6 @@ Submit contiguous Worker event sequences, redeliver an identical event, reuse an
 
 This checklist establishes readiness to enter owner design acceptance review. It does not claim L2/L3 or authorize runtime implementation, infrastructure changes or technical spikes.
 
-## 18. Profile binding artifacts
+## 17. Profile binding artifacts
 
 The normative JSON wire schema for the common envelope, references, error object, MVP operation payloads and binary-transfer headers is published at [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json). The schema is the normative field/type binding for this profile's JSON envelope and operation payloads. If schema and prose appear inconsistent, the pinned Specification semantics and this profile's normative semantic prose take precedence; the schema MUST be corrected before the profile is accepted.
