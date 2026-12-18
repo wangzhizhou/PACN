@@ -305,7 +305,11 @@ Generate credential, authorization, revocation, Artifact access and deletion eve
 
 Make a required input missing, expired, unauthorized or corrupt immediately before launch, and separately publish an output for a superseded Attempt. The first case prevents Executor initiation; the second cannot become an authoritative Task result.
 
-## 15. Design acceptance readiness checklist
+### MVP-CONF-014 — Discovery metadata and server identity
+
+Call GET /.well-known/pacn without a client certificate over TLS 1.3 with server authentication. Verify that the returned Service PrincipalRef matches the server certificate SAN, the profile and contract versions match the pinned set, and endpoint paths are the defined relative paths. The endpoint returns no credential, private topology or protected inventory data. An unsupported or mismatched profile declaration is rejected before any protected operation.
+
+## 16. Design acceptance readiness checklist
 
 - [x] All nine contract versions and their dependencies are pinned in one profile.
 - [x] Wire encoding, transport, authentication, identity binding, endpoint conventions and error mappings are defined.
@@ -320,6 +324,6 @@ Make a required input missing, expired, unauthorized or corrupt immediately befo
 
 This checklist establishes readiness to enter owner design acceptance review. It does not claim L2/L3 or authorize runtime implementation, infrastructure changes or technical spikes.
 
-## 16. Profile binding artifacts
+## 17. Profile binding artifacts
 
 The normative JSON wire schema for the common envelope, references, error object, MVP operation payloads and binary-transfer headers is published at [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json). The schema is the normative field/type binding for this profile's JSON envelope and operation payloads. If schema and prose appear inconsistent, the pinned Specification semantics and this profile's normative semantic prose take precedence; the schema MUST be corrected before the profile is accepted.
