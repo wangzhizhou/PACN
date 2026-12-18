@@ -171,7 +171,7 @@ Next work:
 
 1. Owner reviews and accepts the exact G1/G2 contract and profile versions, or requests specific versioned revisions.
 2. Complete the L2 scenario-quality audit for all 303 specification scenarios; do not infer L2 from reference coverage.
-3. Materialize the 317 planned fixture files and execute all 536 MUST/MUST NOT requirements under the Phase 4 conformance work.
+3. Materialize the 320 planned fixture files and execute all 536 MUST/MUST NOT requirements under the Phase 4 conformance work.
 4. Validate two independent implementations against the same profile and run cross-implementation failure/recovery tests in the later interoperability phase.
 
 No additional general-purpose specification is planned unless the owner review identifies a concrete normative gap. Do not begin runtime implementation, install services, change devices/network settings or run a technical spike under this scope document alone.
