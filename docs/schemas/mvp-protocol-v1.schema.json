@@ -1189,7 +1189,8 @@
       "type": "object",
       "required": [
         "max_attempts",
-        "retry_uncertain"
+        "retry_uncertain",
+        "retryable_categories"
       ],
       "properties": {
         "max_attempts": {
