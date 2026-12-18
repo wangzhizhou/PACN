@@ -2019,7 +2019,8 @@
             "task.claim.renew",
             "task.claim.read",
             "task.attempt.report",
-            "task.reconcile"
+            "task.reconcile",
+            "artifact.publish"
           ]
         },
         "resource": {
