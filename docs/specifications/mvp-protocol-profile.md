@@ -1,0 +1,255 @@
+# PACN MVP Protocol Profile
+
+- Profile ID: pacn:mvp-protocol-v1
+- Version: 0.1.0
+- Status: **Draft — candidate interoperability profile**
+- Date: 2026-12-18
+- Scope: One Administrative Domain, one logical Control Plane and Security Authority, multiple independently enrolled Nodes and Workers.
+- Authority: Subordinate to the listed normative Specifications. This profile selects interoperable bindings and finite values; it MUST NOT redefine their semantic authority.
+
+## 1. Purpose
+
+This profile selects one deliberately small, interoperable PACN v1 protocol configuration. It turns the generic Node, Capability, Task, Security, Scheduling, Execution, Communication, Artifact and Common Error Model contracts into one concrete implementation target without prescribing a programming language, database, host OS, source layout or deployment vendor.
+
+The profile is intentionally conservative:
+- direct authenticated HTTPS exchanges; no message broker or mandatory relay;
+- JSON control messages; streamed binary Artifact content;
+- one logical authority for Task state, Security decisions and Scheduling;
+- FIFO scheduling with no optional priority extension;
+- a small, deterministic Executor catalogue;
+- finite limits and explicit failure behavior.
+
+## 2. Pinned contract set
+
+A conforming implementation MUST implement the following exact versions for this profile:
+
+| Contract | Required version |
+|---|---:|
+| Node | 0.1.13 |
+| Capability | 0.1.8 |
+| Task | 0.1.22 |
+| Common Error Model | 0.1.4 |
+| Security | 0.1.0 |
+| Scheduling | 0.1.0 |
+| Execution | 0.1.0 |
+| Communication | 0.1.0 |
+| Artifact | 0.1.0 |
+
+A profile implementation MUST NOT silently substitute another version. A future patch/minor contract version requires a new profile revision or an explicitly published compatible profile declaration. A major contract change requires a new profile major version.
+
+## 3. Domain and authority topology
+
+- Exactly one Administrative Domain is in scope.
+- There is one logical Control Plane, one logical Task Authority, one logical Security Authority and one logical Scheduling Authority. They MAY be hosted by one process or multiple services.
+- The Task Authority is the Claim Authority for each Attempt in this profile. Each Attempt has exactly one Claim Authority.
+- There are zero or more Workers; at least two Workers SHOULD be used for interoperability validation.
+- A Node MAY have multiple independently assigned roles. The core identifiers remain exactly: pacn:control-plane, pacn:worker, pacn:storage-endpoint, pacn:gateway and pacn:relay.
+- Gateway and Relay remain distinct. Neither is required for this profile. Protected application messages MUST NOT be forwarded or rewritten by an intermediary. A deployment that uses a Relay for transport requires a separately reviewed profile revision that preserves original sender authentication and audience binding.
+- Federation, cross-domain delegation, multiple active Control Planes and consensus are out of scope.
+
+## 4. Transport and wire encoding
+
+### 4.1 Transport
+
+- Protected control and Artifact operations MUST use HTTPS over TLS 1.3.
+- Mutual TLS (mTLS) is REQUIRED for every protected request.
+- TLS 1.3 early data / 0-RTT MUST be disabled.
+- The mandatory TLS cipher suite is TLS_AES_128_GCM_SHA256. TLS_CHACHA20_POLY1305_SHA256 MAY also be supported.
+- The mandatory certificate public-key type is ECDSA P-256. Certificate signatures MUST use SHA-256 or stronger.
+- TLS server identity MUST be verified against the configured PACN service endpoint. Insecure certificate validation bypasses are prohibited.
+- HTTP/1.1 is the mandatory baseline. HTTP/2 MAY be supported when it preserves the same request, response, authentication and streaming semantics.
+- The profile does not require a message broker, WebSocket, gRPC, QUIC, or an application-level message signature. Direct mTLS protects the complete request/response exchange. Protected messages are not relayed in this profile.
+
+### 4.2 JSON control messages
+
+- Control request and response bodies MUST use UTF-8 JSON conforming to RFC 8259 and the profile's field definitions.
+- JSON object member names use lower_snake_case.
+- JSON numbers MUST be exact integers within the declared range. Decimal quantities MUST use a decimal string plus an explicit semantic type; binary floating-point conversion MUST NOT change a value.
+- Unknown fields are rejected unless the owning contract/profile explicitly marks them as safely ignorable optional extensions.
+- A control message MUST NOT exceed 1 MiB. The semantic envelope MUST NOT exceed 64 KiB, excluding any separately streamed Artifact bytes.
+- A receiver MUST reject malformed, over-limit or unsupported required fields before application processing.
+
+### 4.3 Semantic envelope
+
+Every protected control request MUST contain:
+
+| Field | Type | Meaning |
+|---|---|---|
+| message_id | UUIDv7 string | Stable logical Message ID |
+| message_kind | string | request, response or event |
+| sender | PrincipalRef object | Authenticated acting principal |
+| audience | string or scoped reference | Intended service/operation audience |
+| operation | string | Exact profile operation identifier |
+| profile | object | profile_id and profile_version |
+| contract_versions | object | Exact versions relevant to this operation |
+| created_at | RFC 3339 UTC timestamp | Message creation instant |
+| expires_at | RFC 3339 UTC timestamp | Finite message validity bound |
+| correlation_id | UUIDv7 string | Required for request/response and correlated events |
+| operation_key | UUIDv7 string | Required for state-changing operations |
+| ordering | object or null | Authority identity, ordering scope and sequence when the owning contract requires it |
+| payload | object | Operation-specific semantic content |
+
+Responses MUST echo message correlation and identify the request outcome. A transport-level HTTP success MUST NOT be treated as application-level success.
+
+### 4.4 Reference encoding
+
+The following reference objects are used consistently:
+
+- PrincipalRef: object with administrative_domain_id, principal_type and principal_id.
+- NodeRef: object with administrative_domain_id and node_id.
+- TaskRef: object with administrative_domain_id and task_id.
+- ArtifactRef: object with administrative_domain_id and artifact_id plus the immutable content metadata required by Artifact.
+- IDs are opaque strings unless a specific identifier rule below applies. Implementations MUST compare opaque identifiers exactly and MUST NOT normalize case or Unicode.
+
+The principal_type values for the two required Security principals are agent and service. NodeRef and PrincipalRef MUST remain separate even when one Worker process is associated with both.
+
+### 4.5 Time and ordering
+
+- Timestamps MUST be RFC 3339 UTC instants with an explicit Z suffix and up to nine fractional decimal digits. Local-time timestamps and timezone-less values are invalid.
+- Sequence values MUST be unsigned 64-bit integers.
+- Authority-issued sequence/order identities, not wall-clock timestamps or message arrival order, determine state and revocation ordering.
+- A receiver MUST reject an expired message. Clock uncertainty that prevents safe validity evaluation MUST fail closed for protected operations.
+
+## 5. Authentication and authorization binding
+
+- The Security Authority issues X.509 client certificates to Agent and Service Principals.
+- Each certificate MUST contain exactly one URI SAN identifying its PrincipalRef using: urn:pacn:principal:<domain-id>:<principal-type>:<principal-id>.
+- A Worker certificate MUST additionally contain one URI SAN identifying its NodeRef using: urn:pacn:node:<domain-id>:<node-id>. A certificate without a NodeRef MUST NOT be treated as a Worker Node identity.
+- Each URI component is UTF-8 percent-encoded according to RFC 3986. Decoding occurs exactly once. Invalid or ambiguous encodings are rejected.
+- Certificate issuance, rotation and revocation are controlled by the Security Authority. Maximum certificate validity is 24 hours.
+- The receiving service MUST validate that the presented certificate fingerprint is currently active for the mapped PrincipalRef on every protected request. If current credential status cannot be established, the request fails closed. A previously established TLS connection MUST NOT bypass per-request credential-status and authorization checks.
+- mTLS authentication establishes the acting PrincipalRef only. It does not establish Node lifecycle eligibility, role assignment, task authorization or permission to access an Artifact.
+- Every protected operation MUST receive an operation/resource/scope/audience-specific Security authorization decision. Node role, capability claims and network reachability are never authorization substitutes.
+- At the Execution LaunchGate, the Worker MUST directly contact the Security Authority over mTLS to validate and atomically consume the single-use decision for the exact LaunchRef. If the Security Authority is unavailable or consumption is uncertain, launch fails closed. A previously consumed decision MUST NOT authorize a second process start.
+- Raw long-lived credentials MUST NOT appear in Task payloads, command arguments, message diagnostics or Artifacts.
+
+## 6. HTTP endpoint and error binding
+
+The PACN service base path is /pacn/v1. The configured service base URL is obtained out of band or from the authenticated discovery document.
+
+The authenticated discovery endpoint is GET /.well-known/pacn and returns the supported profile identifiers/versions, contract versions and service endpoint paths. It MUST NOT disclose credentials, private topology or protected inventory.
+
+The minimum operation paths are:
+
+| Operation | Method and path |
+|---|---|
+| Submit Task | POST /pacn/v1/tasks |
+| Read Task | GET /pacn/v1/tasks/{task_id} |
+| Request cancellation | POST /pacn/v1/tasks/{task_id}/cancel |
+| Enroll Node | POST /pacn/v1/nodes/enroll |
+| Read Node | GET /pacn/v1/nodes/{node_id} |
+| Publish Capability observation | POST /pacn/v1/nodes/{node_id}/capabilities |
+| Report Worker status | POST /pacn/v1/nodes/{node_id}/status |
+| Request authorization | POST /pacn/v1/security/authorize |
+| Consume launch decision | POST /pacn/v1/security/decisions/{decision_id}/consume |
+| Create Artifact/transfer | POST /pacn/v1/artifacts |
+| Upload Artifact bytes | PUT /pacn/v1/artifacts/{artifact_id}/content |
+| Read Artifact metadata | GET /pacn/v1/artifacts/{artifact_id} |
+| Download Artifact bytes | GET /pacn/v1/artifacts/{artifact_id}/content |
+| Read transfer state | GET /pacn/v1/transfers/{transfer_id} |
+| Delete Artifact | DELETE /pacn/v1/artifacts/{artifact_id} |
+
+Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. Operation identifiers are stable lower_snake_case names matching the operation purpose.
+
+Errors use a JSON object with:
+- category: one Common Error Model core category;
+- phase: the Common Error Model validation phase;
+- detail_code: optional owning-specification detail code;
+- correlation_id: when available;
+- message: human-readable text, never parsed as a machine identifier;
+- secondary_causes: optional, ordered and redacted according to Security.
+
+The following HTTP status mapping is mandatory: 400 for invalid_request/input_invalid; 401 for unauthenticated; 403 for authorization_denied/policy_denied; 404 for a deliberately non-disclosing resource_unavailable response; 409 for claim_conflict/state_conflict; 413 for profile limit rejection; 415 for unsupported_contract/media type; 429 for bounded admission exhaustion; 500 for internal_error; and 503 for resource_unavailable. outcome_unknown uses the status associated with the operation response when an application response exists; a connection timeout with no response remains delivery uncertainty and MUST NOT be interpreted as non-execution.
+
+## 7. Communication and retry bounds
+
+- Maximum message validity: 5 minutes.
+- Duplicate Message ID and replay outcome retention: at least 24 hours.
+- A message outside its freshness window MUST be rejected. If replay/duplicate status cannot be determined safely, fail closed.
+- Control-operation response wait: 30 seconds unless the operation table below declares a longer bound.
+- Control operations MUST use the same Message ID on redelivery, the same Correlation ID across retries, and the same Operation Key for one logical operation.
+- Maximum automatic transport retries: 2 retries after the initial attempt, with delays of 250 ms and 1 second. Retry is permitted only where the owning Task/Security/Artifact semantics permit it. outcome_unknown MUST NOT itself authorize retry.
+- Task submission retries MUST reuse the same submitter-scoped idempotency key and semantic request.
+- State-changing operations MUST return the previously recorded outcome for a duplicate Operation Key or report explicit uncertainty/conflict; they MUST NOT apply the operation twice.
+- No global message ordering is assumed. Task, Node, Security and Scheduling authority sequences remain authoritative.
+
+## 8. Artifact binding
+
+- Artifact IDs and Transfer IDs MUST use UUIDv7 lowercase canonical text.
+- Content digest algorithm: SHA-256. The wire value is sha-256:<64 lowercase hexadecimal digits>.
+- Artifact bytes use application/octet-stream and are streamed separately from the JSON control envelope.
+- Content-Length is mandatory. The declared digest and exact byte length MUST be verified before publication.
+- Maximum Artifact size: 1 GiB (1,073,741,824 bytes).
+- Maximum concurrent Artifact transfers: 2 per Worker Node.
+- Maximum duration for one transfer: 30 minutes.
+- Resumable byte-range transfer is disabled in this profile. A transfer interrupted before completion is aborted. The sender queries transfer state before deciding whether a new transfer is safe.
+- Transfer IDs are idempotency identities. Repeated status/completion requests for the same Transfer ID return the same effective transfer state. A completed transfer MUST NOT create a second Artifact or alter its bytes.
+- An upload with uncertain completion MUST be reconciled by querying its Transfer ID. The sender MUST NOT create a new Artifact ID or repeat a non-idempotent publication until the previous transfer outcome is established.
+- Default Task input retention: at least 24 hours after Task acceptance. Default Task output retention: at least 7 days after Task completion. A profile implementation MAY retain longer. It MUST disclose expiry and MUST NOT silently extend or shorten an accepted retention commitment.
+- Required inputs are preflighted at the LaunchGate. Missing, expired, deleted, unauthorized, unavailable or corrupt input prevents Executor initiation.
+
+## 9. Scheduling and Task bounds
+
+- Queue order is strict FIFO by the Task Authority's Queue Sequence.
+- Priority extensions are disabled.
+- The profile does not skip an unplaceable queue head; later Tasks remain queued until the head becomes placeable, is rejected, is cancelled or expires.
+- Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Where candidates are otherwise equivalent, canonical NodeRef byte ordering is the final deterministic tie-break.
+- Maximum queued Tasks per Administrative Domain: 1,000.
+- Maximum active Attempts per Administrative Domain: 64.
+- Maximum concurrently active Attempts per Worker Node: 1.
+- Maximum Attempts per Task, including the initial Attempt: 3.
+- Claim validity duration: 60 seconds; renewal target: every 20 seconds; grace period: zero. The Task Authority's authoritative ordering decides expiry/renewal races.
+- The Task Authority is the Claim Authority for every Attempt in this profile. No second or competing Claim Authority is permitted.
+- These bounds do not turn observed CPU/memory into reservations and do not allow a claim expiry or disconnect to free a Worker slot while a prior process may still be running.
+
+## 10. Execution profile
+
+The minimum Executor catalogue contains:
+
+| Executor ID | Required behavior | Side effects |
+|---|---|---|
+| pacn:executor/self-test | Return a bounded deterministic health/result record for the assigned Worker and profile support | None |
+| pacn:executor/identity-transform | Read exactly one required input Artifact and publish one byte-identical output Artifact | No external side effects |
+
+- Arbitrary shell, unrestricted script execution and privileged host operations are not supported.
+- Every Executor definition and parameter schema is immutable and version-pinned for a Task.
+- Every Worker MUST enforce a non-privileged execution identity, isolated workspace, process-tree tracking, CPU/memory/time/output bounds and no network egress for these two Executors.
+- The identity-transform Executor MUST NOT read or write outside its assigned workspace and declared Artifact input/output boundary.
+- Maximum identity-transform execution time: 60 seconds; memory: 512 MiB; CPU: 1 vCPU; output: no more than the input size and never above the Artifact maximum.
+- If the host cannot enforce a required isolation or resource control, it MUST reject the Task before launch. Silent downgrade is prohibited.
+- The profile defines observable enforcement requirements, not a mandatory OS, container runtime or sandbox product.
+
+## 11. Compatibility and unsupported behavior
+
+- Every request identifies pacn:mvp-protocol-v1 and its exact version, plus the exact Specification versions relevant to the operation.
+- A peer MUST reject an unsupported profile major version, required contract version or mandatory semantic feature with unsupported_contract.
+- Unknown required fields or semantics MUST be rejected. Only explicitly declared optional extensions may be ignored.
+- Profile negotiation MUST complete before a protected operation is accepted.
+- Implementations MUST advertise unsupported optional extensions; absence of an extension is not a failure unless the Task or profile marks it required.
+
+## 12. Exclusions and residual limitations
+
+This profile does not provide:
+- federation, cross-domain trust or delegated cross-domain execution;
+- multiple active Control Planes, consensus or high availability;
+- message broker delivery guarantees or global ordering;
+- exactly-once execution or universal external-resource fencing;
+- arbitrary shell/script execution, unrestricted network access or privileged host operations;
+- resumable Artifact transfers, distributed filesystem semantics or guaranteed physical erasure;
+- mandatory Gateway/Relay forwarding;
+- a particular programming language, database, OS, container runtime or deployment vendor.
+
+A successful conformance result for this profile does not establish production availability or security beyond the declared single-domain threat boundary.
+
+## 13. Profile acceptance checklist
+
+- [ ] All nine pinned Specifications and Common Error Model versions are accepted.
+- [ ] Wire encoding, transport, authentication, identity binding, endpoint and error mappings are independently implementable.
+- [ ] Every finite limit and retry/retention value has a deterministic boundary test.
+- [ ] Task, Scheduling, Security, Execution, Communication and Artifact authority boundaries remain unchanged.
+- [ ] Required Artifact preflight and publication uncertainty are covered by fixtures.
+- [ ] The profile has a machine-readable fixture manifest and no mandatory requirement is counted as tested without execution.
+- [ ] Two independent implementations can implement the same profile without private assumptions.
+- [ ] Residual risks and exclusions are explicitly accepted by the project owner.
+
+This is a Draft profile proposal. Publication does not accept the profile or authorize runtime implementation, infrastructure changes or technical spikes.
