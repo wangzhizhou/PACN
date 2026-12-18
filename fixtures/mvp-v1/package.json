@@ -565,8 +565,7 @@
         "COMM-REQ-018",
         "COMM-REQ-019",
         "NODE-REQ-058",
-        "NODE-REQ-060",
-        "TASK-REQ-094"
+        "NODE-REQ-060"
       ],
       "scenario_refs": [
         "MVP-CONF-004"
