@@ -604,3 +604,17 @@ A machine-readable fixture is not automatically an executed test. Only PACN-MVP-
 - A human-readable vector MUST NOT be counted as an executed fixture.
 - Missing vector or fixture coverage MUST be reported as incomplete, never as pass.
 - Regenerate and review this matrix whenever a specification requirement, scenario, or semantic vector changes.
+
+
+## Requirement-level acceptance criteria inventory
+
+A companion machine-readable inventory now contains one record for each of the 536 Mandatory Requirements:
+
+- `docs/conformance/requirement-acceptance-criteria.json`
+- Every Mandatory Requirement carries its exact statement, source, Scenario/Vector/Fixture references, and candidate predicates extracted from all 379 semantic vectors.
+- 536/536 Mandatory Requirements have at least one linked vector-derived candidate predicate.
+- 72 records are marked `reviewed_candidate_not_approved` (Communication 26 Requirements, Artifact 40 Requirements, and six targeted Task idempotency Requirements).
+- 464 remain `draft_from_vector_not_reviewed`.
+- 0 criteria are owner-approved; required observable evidence fields still need requirement-by-requirement review.
+
+Vector-derived predicates are not automatically accepted criteria, executable fixtures, or conformance evidence. This inventory does not change the existing Requirement → Fixture → Runtime → Evidence status counts.
