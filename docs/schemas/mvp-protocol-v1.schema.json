@@ -1578,7 +1578,7 @@
           "minimum": 0,
           "maximum": 1073741824
         },
-        "digest": {
+        "pacn_digest": {
           "$ref": "#/$defs/ArtifactDigest"
         }
       },
@@ -1594,7 +1594,22 @@
           "then": {
             "required": [
               "content_length",
-              "digest"
+              "pacn_digest"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pacn_operation": {
+                "const": "artifact.content.download"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "content_length",
+              "pacn_digest"
             ]
           }
         }
