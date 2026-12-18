@@ -56,7 +56,8 @@
       "ci_conclusion": "success",
       "overall_profile_result": "incomplete",
       "task_l2_review_fixture_package": "fixtures/task-l2-review/package.json",
-      "task_l2_review_commit": "41a79d790795cce47840ba2bbb90f11fdb1f6c2b"
+      "task_l2_review_commit": "41a79d790795cce47840ba2bbb90f11fdb1f6c2b",
+      "task_l2_review_fixture_package_commit": "7a201f825a872ca31151428c8a36e96f64e20828"
     },
     "mandatory_requirements_with_harness_semantic_pass": 5,
     "mandatory_requirements_with_normative_protocol_surface_evidence": 0
