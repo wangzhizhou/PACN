@@ -50,7 +50,7 @@ The governance baseline explicitly separates owner acceptance from readiness lev
 | Requirement Coverage Matrix | 0.1.43 | Requirement → scenario/vector traceability |
 | Core Semantic Test Vectors | 1.33.0 | Human-readable semantic test designs |
 | MVP v1 Fixture Plan | 0.1.0 | Machine-readable requirement/scenario/vector/fixture mapping |
-| Cross-Specification Review | 0.1.0 | Authority-boundary and profile blocker disposition |
+| Cross-Specification Review | 0.1.1 | Authority-boundary and profile blocker disposition |
 
 The profile pins the exact nine-contract set above. A conforming implementation cannot silently substitute a different contract version.
 
