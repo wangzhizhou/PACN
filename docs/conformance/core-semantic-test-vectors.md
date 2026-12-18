@@ -1,7 +1,7 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.31.0
+- Version: 1.32.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-18
 - Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Common Error Model v0.1.3
@@ -2598,3 +2598,11 @@ These vectors describe semantic outcomes only; they do not prescribe a wire enco
 - Input: Execute the operation and boundary/failure condition described by the requirement.
 - Expected result: The service preserves immutable identity, authorization, integrity, boundedness and explicit failure semantics; it never silently substitutes content or overrides Task/Security authority.
 
+
+### ART-V-040 — Required input preflight before launch
+
+- Requirements: ART-REQ-040
+- Conformance scenarios: ART-CONF-013
+- Initial state: A Task is ready to launch with one or more required Artifact inputs.
+- Input: Make one input missing, expired, unauthorized, or integrity-invalid before the launch gate.
+- Expected result: The Worker does not initiate the Executor; the input failure is reported as a pre-execution outcome using the Common Error Model, and no input is silently substituted.
