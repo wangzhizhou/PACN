@@ -2,7 +2,7 @@
 
 - Document ID: PACN-MVP-SCOPE
 - Version: 0.1.0
-- Status: **Proposed baseline — pending owner acceptance**
+- Status: **Accepted — PACN MVP v1 design baseline**
 - Date: 2026-12-18
 - Authority: subordinate to the accepted Design Foundation and normative Specifications
 
@@ -163,7 +163,7 @@ MVP v1 is ready for release consideration only when:
 
 ## 11. Current baseline and next work
 
-As of 2026-12-18, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0 and Common Error Model v0.1.4 contracts, plus MVP Protocol Profile v0.1.0 Draft; 544 normative requirements, 303 specification conformance scenarios and 379 human-readable semantic vectors are represented in the current documentation baseline. All five required MVP system specifications now have initial Drafts. All 544 normative requirements have at least one human-readable semantic vector; these vectors are not yet machine-executable fixtures. These are traceability/review counts, not executable test coverage or conformance results.
+As of 2026-12-18, the owner has accepted Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0 and Common Error Model v0.1.4, together with MVP Protocol Profile v0.1.0. The baseline contains 544 normative requirements, 303 specification conformance scenarios and 379 human-readable semantic vectors. The fixture plan maps all 536 mandatory requirements to 320 planned fixtures; none of those protocol fixtures is yet executable. These are traceability/planning counts, not executed test coverage or conformance results.
 
 The documentation package is ready to enter MVP Protocol Design Acceptance review. The consolidated evidence is in [MVP Protocol Design Readiness Assessment](../reviews/mvp-protocol-design-readiness-assessment.md), with the exact contract set, [MVP Protocol Profile](../specifications/mvp-protocol-profile.md), [wire schema](../schemas/mvp-protocol-v1.schema.json), [cross-specification review](../reviews/mvp-cross-specification-review.md) and [machine-readable fixture plan](../conformance/mvp-v1-fixture-plan.json).
 
