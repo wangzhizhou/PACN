@@ -130,6 +130,28 @@ TASK-REQ-094 was removed from this fixture because it concerns unknown mandatory
 
 **Disposition: the six-case CONF-004 semantic fixture passes in the local harness, but CONF-004 is NOT accepted as implementation conformance.** The current Runtime does not exercise the normative PACN public protocol surface required by the Adapter Integration Contract. It proves a compatibility-gate behavior in a local test transport only; it does not prove a conforming PACN Discovery or protected-message exchange.
 
+
+### 6.0 Scenario and vector inventory
+
+The nine specifications contain 303 uniquely identified conformance scenarios. The current inventory is:
+
+| Specification | Scenarios |
+|---|---:|
+| Node | 58 |
+| Capability | 55 |
+| Task | 117 |
+| Common Error Model | 12 |
+| Security | 12 |
+| Scheduling | 12 |
+| Execution | 14 |
+| Communication | 10 |
+| Artifact | 13 |
+| **Total** | **303** |
+
+The MVP Profile adds 17 profile-binding scenarios. The conformance package contains 379 unique human-readable semantic vectors. Structural linkage is present, but the full 303-scenario / 379-vector L2 quality disposition is not complete. The 17 profile scenarios have a separate audit, but that audit still has the five open P0 findings listed below.
+
+A first scenario-quality spot check also found that COMM-CONF-010 is a broad umbrella scenario covering bounds, error classification, secret redaction and diagnostics. Its linked vectors provide some expected outcomes, but exact expired/oversized-message category and HTTP mapping remain open under F-001. This is not counted as a new independent defect; it is part of the same closure item.
+
 ## 6. Independent implementation readiness — open work
 
 The accepted design baseline and prior cross-specification reviews provide a coherent starting point. However, the project has not completed the full L2 Independent Implementation Ready assessment.
