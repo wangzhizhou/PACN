@@ -1,11 +1,11 @@
 # PACN Conformance Harness Specification
 
 - Specification ID: PACN-CONFORMANCE-HARNESS
-- Version: 0.1.3
+- Version: 0.1.4
 - Status: **Draft — not accepted**
 - Document class: Normative conformance and test-interface contract
 - Date: 2026-12-16
-- Applies to: Node, Capability, Task, and Common Error Model conformance
+- Applies to: Node, Capability, Task, Common Error Model, Security, Scheduling, Execution, Communication, and Artifact conformance
 
 > This specification defines a test-only interface and conformance evidence format. It does not define PACN runtime APIs, messages, transports, or serialization.
 
