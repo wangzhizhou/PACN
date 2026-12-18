@@ -5,7 +5,7 @@
 - Status: **Draft — not accepted**
 - Document class: Normative draft
 - Date: 2026-12-17
-- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Capability Specification v0.1.8; Task Specification v0.1.22; Common Error Model v0.1.3; Security Specification v0.1.0
+- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Capability Specification v0.1.8; Task Specification v0.1.22; Common Error Model v0.1.4; Security Specification v0.1.0
 - Related specifications: Scheduling, Communication, Artifact
 
 > This specification defines portable Executor, launch, enforcement and process-observation semantics. It does not mandate containers, virtual machines, operating-system APIs, programming languages, process supervisors or a particular sandbox technology.
