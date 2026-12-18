@@ -285,4 +285,4 @@ No universal guarantee of physical erasure, durable replication, high availabili
 - [ ] No storage technology or locator format has leaked into normative semantics.
 - [ ] Independent implementers can implement and test the contract without private implementation knowledge.
 
-Draft publication is not owner acceptance and does not authorize runtime or infrastructure changes.
+The project owner accepted Artifact v0.1.0 as part of the PACN MVP v1 design baseline. That design acceptance does not authorize runtime or infrastructure changes.
