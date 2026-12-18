@@ -194,3 +194,7 @@ The follow-on materialization is recorded in [Task Requirement Fixture Batch 01]
 - The package contains 12 fixture files and 164 cases.
 - Fixture structure validation passed; no fixture execution or protocol-surface conformance is claimed.
 - TASK-L2-MAJOR-001 and F-005 remain Open; the dedicated authority-order and output-acceptance fixtures encode candidate assertions only.
+
+## 8. Formal protocol execution gate
+
+Structural validation is complete. Formal execution is blocked by the current Reference Runtime's missing public protocol surface and Task/Security/Artifact operations; no protocol test was sent. See [Formal Protocol-Surface Execution Readiness](task-protocol-execution-readiness-01.md).
