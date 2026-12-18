@@ -39,3 +39,5 @@ jobs:
 # Updated after the self-test package was committed.
 
 # Run the expanded negative-result precedence self-test.
+
+# Re-run CI after correcting profile package-relative fixture paths.
