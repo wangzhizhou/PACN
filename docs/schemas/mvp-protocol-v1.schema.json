@@ -1419,6 +1419,72 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.self-test"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resource_budget": {
+                "properties": {
+                  "cpu_millicores": {
+                    "maximum": 250
+                  },
+                  "memory_bytes": {
+                    "maximum": 67108864
+                  },
+                  "max_duration_ms": {
+                    "maximum": 10000
+                  },
+                  "max_output_bytes": {
+                    "maximum": 65536
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.identity-transform"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resource_budget": {
+                "properties": {
+                  "cpu_millicores": {
+                    "maximum": 1000
+                  },
+                  "memory_bytes": {
+                    "maximum": 536870912
+                  },
+                  "max_duration_ms": {
+                    "maximum": 60000
+                  },
+                  "max_output_bytes": {
+                    "maximum": 1073741824
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -2519,6 +2585,77 @@
         },
         "deadline_status": {
           "type": "string"
+        },
+        "reconciliation_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "record_id",
+              "record_sequence",
+              "reconciliation_authority",
+              "outcome",
+              "side_effect_certainty",
+              "decision_time"
+            ],
+            "properties": {
+              "record_id": {
+                "$ref": "#/$defs/UUIDv7"
+              },
+              "record_sequence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "reconciliation_authority": {
+                "$ref": "#/$defs/PrincipalRef"
+              },
+              "outcome": {
+                "enum": [
+                  "confirmed_succeeded",
+                  "confirmed_failed",
+                  "confirmed_cancelled",
+                  "confirmed_timed_out",
+                  "confirmed_not_started",
+                  "unresolved"
+                ]
+              },
+              "side_effect_certainty": {
+                "enum": [
+                  "none_known",
+                  "may_have_occurred",
+                  "occurred",
+                  "not_applicable"
+                ]
+              },
+              "decision_time": {
+                "$ref": "#/$defs/Timestamp"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/ArtifactRef"
+                }
+              },
+              "supersedes_record_id": {
+                "$ref": "#/$defs/UUIDv7"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "effective_reconciliation_head": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/UUIDv7"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -3011,7 +3148,75 @@
           "$ref": "#/$defs/Deadline"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.self-test"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resource_budget": {
+                "properties": {
+                  "cpu_millicores": {
+                    "maximum": 250
+                  },
+                  "memory_bytes": {
+                    "maximum": 67108864
+                  },
+                  "max_duration_ms": {
+                    "maximum": 10000
+                  },
+                  "max_output_bytes": {
+                    "maximum": 65536
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_class": {
+                "properties": {
+                  "id": {
+                    "const": "pacn:task.identity-transform"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resource_budget": {
+                "properties": {
+                  "cpu_millicores": {
+                    "maximum": 1000
+                  },
+                  "memory_bytes": {
+                    "maximum": 536870912
+                  },
+                  "max_duration_ms": {
+                    "maximum": 60000
+                  },
+                  "max_output_bytes": {
+                    "maximum": 1073741824
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "TaskControl": {
       "type": "object",
@@ -3603,6 +3808,8 @@
         "attempt_id",
         "worker_node_ref",
         "claim_generation",
+        "reconciliation_authority",
+        "reason",
         "outcome",
         "side_effect_certainty",
         "evidence_refs",
@@ -3659,6 +3866,14 @@
               "type": "null"
             }
           ]
+        },
+        "reconciliation_authority": {
+          "$ref": "#/$defs/PrincipalRef"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
         }
       },
       "additionalProperties": false
@@ -3670,6 +3885,8 @@
         "record_sequence",
         "effective_head_record_id",
         "task_state",
+        "reconciliation_authority",
+        "decision_time",
         "accepted_at"
       ],
       "properties": {
@@ -3695,6 +3912,12 @@
           "type": "string"
         },
         "accepted_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "reconciliation_authority": {
+          "$ref": "#/$defs/PrincipalRef"
+        },
+        "decision_time": {
           "$ref": "#/$defs/Timestamp"
         }
       },
