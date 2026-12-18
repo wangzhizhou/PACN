@@ -246,11 +246,47 @@
         },
         "contract_versions": {
           "type": "object",
-          "minProperties": 1,
-          "additionalProperties": {
-            "type": "string",
-            "minLength": 1
-          }
+          "required": [
+            "node",
+            "capability",
+            "task",
+            "common_error_model",
+            "security",
+            "scheduling",
+            "execution",
+            "communication",
+            "artifact"
+          ],
+          "properties": {
+            "node": {
+              "const": "0.1.13"
+            },
+            "capability": {
+              "const": "0.1.8"
+            },
+            "task": {
+              "const": "0.1.22"
+            },
+            "common_error_model": {
+              "const": "0.1.4"
+            },
+            "security": {
+              "const": "0.1.0"
+            },
+            "scheduling": {
+              "const": "0.1.0"
+            },
+            "execution": {
+              "const": "0.1.0"
+            },
+            "communication": {
+              "const": "0.1.0"
+            },
+            "artifact": {
+              "const": "0.1.0"
+            }
+          },
+          "additionalProperties": false
         },
         "created_at": {
           "$ref": "#/$defs/Timestamp"
@@ -3263,11 +3299,47 @@
         },
         "contract_versions": {
           "type": "object",
-          "minProperties": 1,
-          "additionalProperties": {
-            "type": "string",
-            "minLength": 1
-          }
+          "required": [
+            "node",
+            "capability",
+            "task",
+            "common_error_model",
+            "security",
+            "scheduling",
+            "execution",
+            "communication",
+            "artifact"
+          ],
+          "properties": {
+            "node": {
+              "const": "0.1.13"
+            },
+            "capability": {
+              "const": "0.1.8"
+            },
+            "task": {
+              "const": "0.1.22"
+            },
+            "common_error_model": {
+              "const": "0.1.4"
+            },
+            "security": {
+              "const": "0.1.0"
+            },
+            "scheduling": {
+              "const": "0.1.0"
+            },
+            "execution": {
+              "const": "0.1.0"
+            },
+            "communication": {
+              "const": "0.1.0"
+            },
+            "artifact": {
+              "const": "0.1.0"
+            }
+          },
+          "additionalProperties": false
         },
         "base_path": {
           "const": "/pacn/v1"
