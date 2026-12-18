@@ -2,7 +2,7 @@
 
 - Specification ID: PACN-CONFORMANCE-HARNESS
 - Version: 0.1.4
-- Status: **Draft — not accepted**
+- Status: **Accepted — PACN MVP v1 conformance contract**
 - Document class: Normative conformance and test-interface contract
 - Date: 2026-12-16
 - Applies to: Node, Capability, Task, Common Error Model, Security, Scheduling, Execution, Communication, and Artifact conformance
@@ -255,7 +255,7 @@ The next conformance work MUST expand fixtures until every mandatory requirement
 - CI execution profile, sandbox requirements, and resource limits for the runner.
 - Interoperability adapter details after the Communication Specification is accepted.
 
-This document remains Draft until explicitly accepted by the project owner. It does not authorize runtime implementation or privileged execution.
+This specification is accepted for the test-only conformance contract. It does not authorize PACN runtime implementation, privileged fixture execution, deployment, or infrastructure changes.
 
 ## 15. Change control
 
