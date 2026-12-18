@@ -72,11 +72,12 @@ Current first-batch materialization and execution status:
 | Authored machine-readable fixtures in the package | 4 |
 | Planned fixtures not yet authored | 316 |
 | Mandatory requirements referenced by the four authored fixtures | 32 |
-| Mandatory requirements with passing Reference Runtime evidence | 5 |
+| Mandatory requirements exercised by the local semantic harness | 5 |
+| Mandatory requirements with valid normative protocol-surface evidence | 0 |
 | Authored-fixture requirements not yet executed | 27 |
 | Mandatory requirements with planned fixtures only | 504 |
 
-Only `PACN-MVP-MVP-CONF-004` has passing Reference Runtime evidence. The other first-batch fixtures (`MVP-CONF-005`, `MVP-CONF-011`, and `MVP-CONF-015`) remain explicitly unexecuted errors under the current Adapter. The CI harness asserts this partial state and rejects a false full-conformance result. The overall Profile result remains `incomplete`.
+Only `PACN-MVP-MVP-CONF-004` passes in the local semantic harness. It does not yet have valid normative protocol-surface implementation evidence. The other first-batch fixtures (`MVP-CONF-005`, `MVP-CONF-011`, and `MVP-CONF-015`) remain explicitly unexecuted errors under the current Adapter. The CI harness asserts this partial state and rejects a false full-conformance result. The overall Profile result remains `incomplete`.
 
 The complete requirement-level chain is recorded in [requirement-execution-traceability.json](../conformance/requirement-execution-traceability.json). Each requirement records its source statement, scenarios, vectors, planned fixtures, authored fixtures, executed fixtures, case references, and evidence status.
 
@@ -116,6 +117,7 @@ TASK-REQ-094 was removed from this fixture because it concerns unknown mandatory
 | Runtime returned HTTP 409 for `unsupported_contract` | Changed to HTTP 415, matching the accepted Profile's mandatory HTTP status mapping |
 | Coverage report did not distinguish planned, authored and executed fixtures | Added execution status to the Requirement Coverage Matrix and a machine-readable execution traceability artifact |
 | CI could pass while other fixtures were merely unsupported | CI now asserts exactly one executed passing fixture, keeps the other three explicitly unexecuted errors, and requires overall Profile result `incomplete` |
+| The Runtime uses local HTTP test endpoints instead of the Profile's normative Discovery and message endpoints, TLS 1.3/mTLS and Envelope/ErrorResponse bindings | Recorded as harness-only evidence; no implementation-conformance credit is awarded until the normative public protocol surface is exercised |
 
 ### 5.3 Evidence
 
@@ -123,9 +125,10 @@ TASK-REQ-094 was removed from this fixture because it concerns unknown mandatory
 - Runtime commit: `d12fee05f76e0077569fec187b8556f572a48412`
 - PACN fixture baseline pinned by CI: `0f8bee1ab17f47143dbddb62bc92f35e90875902`
 - CI run: https://github.com/wangzhizhou/PACN-Reference-Runtime/actions/runs/50347892975
-- Result: all CI steps passed; CONF-004 passed; overall Profile remained incomplete.
+- Result: all CI steps passed; the local CONF-004 semantic fixture passed; the overall Profile remained incomplete.
+- Evidence class: local harness semantic test only. No normative Discovery endpoint, PACN Envelope, TLS 1.3/mTLS protected request or schema-conforming ErrorResponse was exercised.
 
-**Disposition: CONF-004 is accepted as a passing, bounded implementation slice. It is not full MVP Profile conformance and does not establish L2 or interoperability.**
+**Disposition: the six-case CONF-004 semantic fixture passes in the local harness, but CONF-004 is NOT accepted as implementation conformance.** The current Runtime does not exercise the normative PACN public protocol surface required by the Adapter Integration Contract. It proves a compatibility-gate behavior in a local test transport only; it does not prove a conforming PACN Discovery or protected-message exchange.
 
 ## 6. Independent implementation readiness — open work
 
@@ -158,14 +161,15 @@ No second implementation or pairwise interoperability run is claimed by this aud
 1. Finish the 303 + 17 scenario semantic-quality audit; record only concrete normative defects.
 2. Expand machine-readable fixtures from the four authored first-batch fixtures toward all 320 planned fixtures, prioritizing mandatory security, identity, Task, retry, scheduling, execution and Artifact boundaries.
 3. Extend Reference Runtime coverage only after a separate scope authorization for each new scenario group.
-4. Establish an independent second implementation and a shared conformance test environment.
-5. Run both implementations against the same package, then run bidirectional interoperability and failure/recovery tests.
+4. Complete the normative CONF-004 protocol binding in a separately authorized scope: `GET /.well-known/pacn`, the full `DiscoveryResponse`, `POST /pacn/v1/messages`, the normative Envelope and ErrorResponse, and TLS 1.3/mTLS as required by the accepted Profile.
+5. Establish an independent second implementation and a shared conformance test environment.
+6. Run both implementations against the same package, then run bidirectional interoperability and failure/recovery tests.
 6. Publish a final evidence report with explicit pass/fail/incomplete results and no unsupported L2/L3 claims.
 
 ## 9. Governance and non-claims
 
 - PACN PR #20 remains Draft and is not merged.
 - PACN-Reference-Runtime PR #1 remains Draft and is not merged.
-- CONF-005 and other new Runtime scenarios are not authorized by this CONF-004 acceptance. Obtain a separate, scenario-specific implementation scope before changing Runtime behavior.
+- CONF-005 and other new Runtime scenarios are not authorized. Completing the normative public protocol binding for CONF-004 also requires a separately reviewed implementation scope because the current authorization covered only the local HTTP semantic harness. Obtain a separate, scenario-specific implementation scope before changing Runtime behavior.
 - No production deployment, home-device access, public service binding, credentials, or network changes are included.
 - This audit is a living review artifact, not a new normative specification.
