@@ -106,6 +106,31 @@
         "application_processing": false
       },
       {
+        "case_id": "unsupported-required-semantic-field",
+        "action": "protected_request",
+        "request": {
+          "profile": {
+            "id": "pacn:mvp-protocol-v1",
+            "version": "0.1.0"
+          },
+          "contract_versions": {
+            "Node": "0.1.13",
+            "Capability": "0.1.8",
+            "Task": "0.1.22",
+            "Common Error Model": "0.1.4",
+            "Security": "0.1.0",
+            "Scheduling": "0.1.0",
+            "Execution": "0.1.0",
+            "Communication": "0.1.0",
+            "Artifact": "0.1.0"
+          },
+          "required_semantic_feature": "pacn:future-required-feature"
+        },
+        "expected": "rejected",
+        "error_category": "unsupported_contract",
+        "application_processing": false
+      },
+      {
         "case_id": "unsupported-required-contract",
         "action": "protected_request",
         "request": {
@@ -171,6 +196,12 @@
         },
         {
           "case_id": "unsupported-required-node-contract",
+          "outcome": "rejected",
+          "error_category": "unsupported_contract",
+          "application_processing": false
+        },
+        {
+          "case_id": "unsupported-required-semantic-field",
           "outcome": "rejected",
           "error_category": "unsupported_contract",
           "application_processing": false
