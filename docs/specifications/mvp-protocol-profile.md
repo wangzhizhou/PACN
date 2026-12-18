@@ -78,14 +78,14 @@ Every protected control request MUST contain:
 | message_id | UUIDv7 string | Stable logical Message ID |
 | message_kind | string | request, response or event |
 | sender | PrincipalRef object | Authenticated acting principal |
-| audience | string or scoped reference | Intended service/operation audience |
+| audience | Audience object | Intended service principal and operation scope |
 | operation | string | Exact profile operation identifier |
 | profile | object | profile_id and profile_version |
 | contract_versions | object | Exact versions relevant to this operation |
 | created_at | RFC 3339 UTC timestamp | Message creation instant |
 | expires_at | RFC 3339 UTC timestamp | Finite message validity bound |
 | correlation_id | UUIDv7 string | Required for request/response and correlated events |
-| operation_key | UUIDv7 string | Required for state-changing operations |
+| operation_key | UUIDv7 string | Required for state-changing operations; equals Task idempotency_key for task.submit |
 | ordering | object or null | Authority identity, ordering scope and sequence when the owning contract requires it |
 | payload | object | Operation-specific semantic content |
 
@@ -101,7 +101,7 @@ The following reference objects are used consistently:
 - ArtifactRef: object with administrative_domain_id and artifact_id plus the immutable content metadata required by Artifact.
 - IDs are opaque strings unless a specific identifier rule below applies. Implementations MUST compare opaque identifiers exactly and MUST NOT normalize case or Unicode.
 
-The principal_type values for the two required Security principals are agent and service. Task IDs, Attempt IDs, LaunchRefs, Message IDs, Correlation IDs, Operation Keys, Artifact IDs and Transfer IDs MUST use UUIDv7 lowercase canonical text. NodeRef and PrincipalRef MUST remain separate even when one Worker process is associated with both.
+The principal_type values for the two required Security principals are agent and service. Administrative Domain IDs, Principal IDs, Node IDs, Task IDs, Attempt IDs, LaunchRefs, Message IDs, Correlation IDs, Operation Keys, Artifact IDs and Transfer IDs MUST use UUIDv7 lowercase canonical text. NodeRef and PrincipalRef MUST remain separate even when one Worker process is associated with both.
 
 ### 4.5 Time and ordering
 
@@ -112,11 +112,11 @@ The principal_type values for the two required Security principals are agent and
 
 ## 5. Authentication and authorization binding
 
-- The Security Authority issues X.509 client certificates to Agent and Service Principals.
-- Each certificate MUST contain exactly one URI SAN identifying its PrincipalRef using: urn:pacn:principal:<domain-id>:<principal-type>:<principal-id>.
+- The Security Authority issues X.509 client certificates to Agent and Service Principals. A Node is not itself a Principal; a Worker process certificate carries separate PrincipalRef and NodeRef SAN values.
+- Each normal certificate MUST contain exactly one URI SAN identifying its PrincipalRef using: urn:pacn:principal:<domain-id>:<principal-type>:<principal-id>. A Worker certificate MUST contain exactly one additional NodeRef URI SAN. A bootstrap enrollment certificate instead contains one URI SAN of the form urn:pacn:enrollment:<domain-id>:<enrollment-id> and is valid only for the node.enroll operation.
 - A Worker certificate MUST additionally contain one URI SAN identifying its NodeRef using: urn:pacn:node:<domain-id>:<node-id>. A certificate without a NodeRef MUST NOT be treated as a Worker Node identity.
 - Each URI component is UTF-8 percent-encoded according to RFC 3986. Decoding occurs exactly once. Invalid or ambiguous encodings are rejected.
-- Certificate issuance, rotation and revocation are controlled by the Security Authority. Maximum certificate validity is 24 hours.
+- An administrator MUST provision a Pending Node and a single-use enrollment credential out of band before first enrollment. The bootstrap credential MUST be an mTLS client certificate, bound to one enrollment ID and domain, with a maximum validity of 15 minutes; it MUST be consumed once and MUST NOT authorize any operation other than node.enroll. Successful enrollment binds the assigned NodeRef to a Service Principal and causes the Security Authority to issue its normal client certificate. Agent Principals are provisioned by an authorized administrator and receive their own certificates. Certificate issuance, rotation and revocation are controlled by the Security Authority. Maximum normal certificate validity is 24 hours.
 - The receiving service MUST validate that the presented certificate fingerprint is currently active for the mapped PrincipalRef on every protected request. If current credential status cannot be established, the request fails closed. A previously established TLS connection MUST NOT bypass per-request credential-status and authorization checks.
 - mTLS authentication establishes the acting PrincipalRef only. It does not establish Node lifecycle eligibility, role assignment, task authorization or permission to access an Artifact.
 - Every protected operation MUST receive an operation/resource/scope/audience-specific Security authorization decision. Node role, capability claims and network reachability are never authorization substitutes.
@@ -129,25 +129,15 @@ The PACN service base path is /pacn/v1. The configured service base URL is obtai
 
 The authenticated discovery endpoint is GET /.well-known/pacn and returns the supported profile identifiers/versions, contract versions and service endpoint paths. It MUST NOT disclose credentials, private topology or protected inventory.
 
-The minimum operation paths are:
+All JSON control operations use POST /pacn/v1/messages with one semantic request envelope. This avoids requiring request bodies on HTTP GET and gives all operations one correlation, version and error contract. The envelope operation field selects the operation. Artifact byte streaming is the only exception:
 
-| Operation | Method and path |
-|---|---|
-| Submit Task | POST /pacn/v1/tasks |
-| Read Task | GET /pacn/v1/tasks/{task_id} |
-| Request cancellation | POST /pacn/v1/tasks/{task_id}/cancel |
-| Enroll Node | POST /pacn/v1/nodes/enroll |
-| Read Node | GET /pacn/v1/nodes/{node_id} |
-| Publish Capability observation | POST /pacn/v1/nodes/{node_id}/capabilities |
-| Report Worker status | POST /pacn/v1/nodes/{node_id}/status |
-| Request authorization | POST /pacn/v1/security/authorize |
-| Consume launch decision | POST /pacn/v1/security/decisions/{decision_id}/consume |
-| Create Artifact/transfer | POST /pacn/v1/artifacts |
-| Upload Artifact bytes | PUT /pacn/v1/artifacts/{artifact_id}/content |
-| Read Artifact metadata | GET /pacn/v1/artifacts/{artifact_id} |
-| Download Artifact bytes | GET /pacn/v1/artifacts/{artifact_id}/content |
-| Read transfer state | GET /pacn/v1/transfers/{transfer_id} |
-| Delete Artifact | DELETE /pacn/v1/artifacts/{artifact_id} |
+| Operation | Method and path | Body |
+|---|---|---|
+| Any JSON control operation | POST /pacn/v1/messages | JSON semantic envelope |
+| Upload Artifact bytes | PUT /pacn/v1/artifacts/{artifact_id}/content | application/octet-stream |
+| Download Artifact bytes | GET /pacn/v1/artifacts/{artifact_id}/content | application/octet-stream response |
+
+The upload/download requests MUST include PACN-Profile, PACN-Operation, PACN-Transfer-ID and PACN-Correlation-ID headers; upload additionally requires Content-Length and Digest. These requests use the same mTLS authentication, Security authorization, freshness, size and audit rules as control messages. Transfer state is queried using the artifact.transfer.read control operation.
 
 Each operation uses the semantic request envelope and the exact payload fields defined by its owning Specification. The operation field MUST use these exact identifiers: node.enroll, node.read, capability.publish, node.status.publish, task.submit, task.read, task.cancel.request, security.authorize, security.launch.consume, artifact.create, artifact.content.upload, artifact.read, artifact.content.download, artifact.transfer.read and artifact.delete. Operation identifiers are stable lower_snake_case segments separated by a dot.
 
@@ -193,14 +183,25 @@ The following HTTP status mapping is mandatory: 400 for invalid_request/input_in
 - Queue order is strict FIFO by the Task Authority's Queue Sequence.
 - Priority extensions are disabled.
 - The profile does not skip an unplaceable queue head; later Tasks remain queued until the head becomes placeable, is rejected, is cancelled or expires.
-- Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Every candidate has administrator preference rank 0 in this profile; no local or learned preference is permitted. Canonical NodeRef byte ordering is therefore the deterministic final tie-break.\n- Dynamic runtime Capability observations used for placement MUST have max_age_ms of 30,000 or an earlier valid_until; equality with max_age_ms remains fresh as defined by Capability.\n- Worker status MUST be refreshed at least every 15 seconds and MUST be considered stale 45 seconds after the last authoritative observation. A stale/unknown status excludes the Worker when current availability is required.
+- Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Every candidate has administrator preference rank 0 in this profile; no local or learned preference is permitted. Canonical NodeRef byte ordering is therefore the deterministic final tie-break.\n- Dynamic runtime Capability observations used for placement MUST have max_age_ms of 30,000 or an earlier valid_until; equality with max_age_ms remains fresh as defined by Capability.\n- Worker status MUST be refreshed at least every 15 seconds and MUST be considered stale 45 seconds after the last authoritative observation. The reported status values are online, degraded, unavailable, maintenance and unknown. A stale/unknown status excludes the Worker when current availability is required.
 - Maximum queued Tasks per Administrative Domain: 1,000.
 - Maximum active Attempts per Administrative Domain: 64.
 - Maximum concurrently active Attempts per Worker Node: 1.
 - Maximum Attempts per Task, including the initial Attempt: 3.\n- The profile default retry policy permits a retry only after authoritative evidence establishes no Executor start or when the pinned task class is side-effect-free and its output publication is idempotent. Uncertain execution is never automatically retried.
 - Claim validity duration: 60 seconds; renewal target: every 20 seconds; grace period: zero. The Task Authority's authoritative ordering decides expiry/renewal races.
-- The Task Authority is the Claim Authority for every Attempt in this profile. No second or competing Claim Authority is permitted.
+- The Task Authority is the Claim Authority for every Attempt in this profile. No second or competing Claim Authority is permitted.\n- Task idempotency records MUST be retained for at least 24 hours.
 - These bounds do not turn observed CPU/memory into reservations and do not allow a claim expiry or disconnect to free a Worker slot while a prior process may still be running.
+
+## 10. Task classes and Execution profile
+
+The profile defines two immutable task classes:
+
+| Task class | Executor | Input/output contract | Parameters |
+|---|---|---|---|
+| pacn:task.self-test | pacn:executor.self-test | No Artifact input required; returns a bounded structured result and no external side effects | Empty object |
+| pacn:task.identity-transform | pacn:executor.identity-transform | Exactly one input Artifact; returns one byte-identical output Artifact; no external side effects | Empty object |
+
+Both task classes use exact version 1.0.0 in this profile. They MUST reject unknown parameters. The identity-transform class MUST reject zero or multiple inputs. Both classes MUST declare retry-safe behavior only while the Task/Artifact idempotency contract can establish that a repeated attempt cannot create an ambiguous authoritative output.
 
 ## 10. Execution profile
 
