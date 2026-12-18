@@ -129,7 +129,7 @@ As of 2026-12-18:
 - 379 human-readable semantic vectors.
 - All 544 requirements have at least one scenario and vector reference in the current matrix.
 
-These are document-reference counts only. All 303 specification scenarios now map to requirements; the fixture plan contains 317 planned fixtures and zero executable fixtures. The vectors are not machine-executable tests; no implementation conformance or interoperability result is claimed.
+These are document-reference counts only. All 303 specification scenarios now map to requirements; the fixture plan contains 320 planned fixtures and zero executable fixtures. The vectors are not machine-executable tests; no implementation conformance or interoperability result is claimed.
 
 ## Authorization rule
 
