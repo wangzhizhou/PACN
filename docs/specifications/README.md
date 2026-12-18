@@ -34,6 +34,8 @@ Security and Execution drafts establish only the minimum semantic contracts need
 
 The machine-readable binding is [mvp-protocol-v1.schema.json](../schemas/mvp-protocol-v1.schema.json); the [MVP v1 fixture plan](../conformance/mvp-v1-fixture-plan.json) maps all normative requirements to planned fixture files.
 
+[MVP Protocol Design Readiness Assessment](../reviews/mvp-protocol-design-readiness-assessment.md) — ready for owner acceptance review; L2/L3 not awarded.
+
 ## Conformance specifications
 
 | Specification | Version | Status | Responsibility |
