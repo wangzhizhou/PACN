@@ -1,17 +1,17 @@
 # PACN Common Error Model
 
 - Specification ID: PACN-ERROR
-- Version: 0.1.3
-- Status: **Draft — not accepted**
+- Version: 0.1.4
+- Status: **Accepted — PACN MVP v1 baseline**
 - Document class: Normative cross-cutting core contract
 - Date: 2026-12-17
-- Applies to: Node, Capability, Task, Security, and Execution Specifications
+- Applies to: Node, Capability, Task, Security, Scheduling, Execution, Communication, and Artifact Specifications
 
 > This document defines shared semantic error causes and result distinctions. It does not define an API envelope, serialization, transport, or human-readable message format.
 
 ## 1. Purpose and scope
 
-Independent PACN implementations MUST classify the same failure consistently even when their internal error types, exception systems, and transports differ. This specification defines the shared error categories, validation phases, primary/secondary cause selection, and mappings used by Node, Capability, Task, Security, and Execution.
+Independent PACN implementations MUST classify the same failure consistently even when their internal error types, exception systems, and transports differ. This specification defines the shared error categories, validation phases, primary/secondary cause selection, and mappings used by Node, Capability, Task, Security, Scheduling, Execution, Communication, and Artifact.
 
 The Common Error Model is a shared semantic contract for the core and system specifications listed above. The owning specification defines the underlying condition; this document defines how that condition is classified when exposed as an error or decision result.
 
@@ -163,6 +163,25 @@ Capability outcomes such as `match` and `no_match` are not errors. `no_match` ma
 **ERR-REQ-014** A Capability `not_authorized` result MUST map to the applicable Security-owned denial category without changing stored capability evidence.
 
 **ERR-REQ-015** Implementations MUST preserve the cross-specification mappings in this section.
+
+### Artifact outcome mapping
+
+Artifact operations use the same core categories as the rest of PACN. The Artifact Specification's stable detail codes preserve the specific Artifact failure without expanding or redefining the shared core category vocabulary.
+
+| Artifact condition | Core category | Required Artifact detail |
+|---|---|---|
+| Malformed Artifact ID/reference or invalid transfer parameters | `invalid_request` | `artifact.invalid_reference` or `artifact.invalid_transfer` |
+| Unsupported required digest or Artifact semantic | `unsupported_contract` | `artifact.unsupported_digest` or `artifact.unsupported_semantic` |
+| Principal is not permitted to inspect/read/publish/change retention/delete | `authorization_denied` or `policy_denied` according to Security | `artifact.access_denied` |
+| Referenced input is missing, expired, deleted or unavailable from the store | `resource_unavailable` | `artifact.not_found`, `artifact.expired`, `artifact.deleted` or `artifact.store_unavailable` |
+| Supplied input bytes fail declared length/digest or task-class input constraints | `input_invalid` | `artifact.length_mismatch`, `artifact.digest_mismatch` or `artifact.input_constraint_failed` |
+| Stored bytes fail integrity verification after publication | `internal_error` | `artifact.stored_integrity_failure` |
+| Transfer exceeds a profile-enforced size/concurrency/duration limit | `resource_unavailable` | `artifact.transfer_limit_exceeded` |
+| Transfer is confirmed aborted before completion | `resource_unavailable` | `artifact.transfer_aborted` |
+| Completion/publication outcome cannot be established after partial failure | `outcome_unknown` | `artifact.publication_outcome_unknown` |
+| Transfer or Artifact state conflicts with an accepted immutable identity | `state_conflict` | `artifact.identity_or_state_conflict` |
+
+A detail code MUST NOT replace the core category. Retryability remains governed by Task policy and the Artifact operation's idempotency contract; in particular, `outcome_unknown` MUST NOT trigger blind publication retry.
 
 ## 8. Error record semantics
 

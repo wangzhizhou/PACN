@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.29.0
+- Version: 1.33.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
 - Date: 2026-12-18
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Common Error Model v0.1.3
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Common Error Model v0.1.4
 
 ## 1. Purpose and execution model
 
@@ -2282,3 +2282,328 @@ These vectors describe semantic outcomes only; they do not prescribe a wire enco
 - Initial state: Authorized and unauthorized principals request exchange diagnostics.
 - Input: Deliver/evaluate the described message exchange.
 - Expected result: Authorized context can correlate the exchange; unauthorized views disclose no protected data.
+
+
+## Artifact semantic vectors (ART-V-001–040)
+
+Each vector is a concrete semantic fixture design. Symbolic IDs are unique within the stated domain; the MVP profile supplies concrete UUIDv7 wire values.
+### ART-V-001 — Domain-scoped stable identity
+
+- Requirements: ART-REQ-001
+- Conformance scenarios: ART-CONF-001
+- Initial state: Two Administrative Domains D1 and D2 each have no Artifact with local ID A.
+- Input: Publish one Artifact with local ID A in D1 and another with local ID A in D2; resolve each using its domain-scoped reference.
+- Expected result: Both resolve to their own Artifact record; duplicate local IDs across domains do not collide.
+
+### ART-V-002 — Immutable content identity
+
+- Requirements: ART-REQ-002
+- Conformance scenarios: ART-CONF-001
+- Initial state: Artifact A is published with bytes abc and marked complete.
+- Input: Attempt to publish bytes xyz under the same Artifact ID A.
+- Expected result: The overwrite is rejected or assigned a new Artifact ID; every existing reference to A continues to identify abc.
+
+### ART-V-003 — Required publication metadata
+
+- Requirements: ART-REQ-003
+- Conformance scenarios: ART-CONF-001
+- Initial state: A three-byte Artifact containing abc is ready for publication.
+- Input: Publish it with media type text/plain and SHA-256 ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad; inspect its metadata.
+- Expected result: Metadata exposes the exact Artifact ID, length 3, media type, algorithm-qualified digest, state and creation time.
+
+### ART-V-004 — Exact digest semantics
+
+- Requirements: ART-REQ-004
+- Conformance scenarios: ART-CONF-002
+- Initial state: The declared digest is SHA-256 of abc.
+- Input: Upload abd while declaring the digest of abc.
+- Expected result: Completion fails with an integrity/input error; no completed Artifact is published.
+
+### ART-V-005 — Exact byte length
+
+- Requirements: ART-REQ-005
+- Conformance scenarios: ART-CONF-002
+- Initial state: The declared content length is 3 bytes.
+- Input: Upload 2 bytes and then 4 bytes in separate transfer attempts.
+- Expected result: Both attempts fail length verification; neither is exposed as a completed Artifact.
+
+### ART-V-006 — No mutable aliasing
+
+- Requirements: ART-REQ-006
+- Conformance scenarios: ART-CONF-001
+- Initial state: Artifact A is complete in storage locator L1.
+- Input: Move or replicate the bytes to locator L2 and resolve the same Artifact Reference.
+- Expected result: The reference still identifies A and the same bytes; locator changes do not create mutable aliasing.
+
+### ART-V-007 — Task/Attempt provenance
+
+- Requirements: ART-REQ-007
+- Conformance scenarios: ART-CONF-007
+- Initial state: Task T, Attempt A2, generation 2 is authorized to publish an output.
+- Input: Publish Artifact O from that Attempt and inspect authorized provenance metadata.
+- Expected result: O is bound to T and A2/generation 2; provenance is not silently attributed to another Attempt.
+
+### ART-V-008 — Metadata minimization
+
+- Requirements: ART-REQ-008
+- Conformance scenarios: ART-CONF-012
+- Initial state: An Artifact has a private host path and a credential in its local storage metadata.
+- Input: Request its portable Artifact Reference as an authorized consumer.
+- Expected result: The portable reference contains no host path, credential or unrelated host metadata.
+
+### ART-V-009 — Reference is not authority
+
+- Requirements: ART-REQ-009
+- Conformance scenarios: ART-CONF-003
+- Initial state: Principal P is not authorized to read Artifact A but knows its valid Artifact Reference and locator.
+- Input: P requests metadata and content; authorized Principal Q repeats the request.
+- Expected result: P receives no protected content or locator; Q succeeds under the applicable authorization decision.
+
+### ART-V-010 — Deterministic reference resolution
+
+- Requirements: ART-REQ-010
+- Conformance scenarios: ART-CONF-003
+- Initial state: Artifact Reference R identifies Artifact A.
+- Input: Resolve R when A exists, then resolve it when the service reports A unavailable.
+- Expected result: Resolution returns metadata for A or an explicit error; it never returns different bytes or an empty success.
+
+### ART-V-011 — Opaque implementation locator
+
+- Requirements: ART-REQ-011
+- Conformance scenarios: ART-CONF-003
+- Initial state: Artifact A has a stable Artifact Reference and an implementation-specific locator.
+- Input: Change the locator syntax and storage backend while retaining the same Artifact bytes.
+- Expected result: Portable consumers continue to use the same reference semantics and do not parse or depend on the locator.
+
+### ART-V-012 — Reference integrity verification
+
+- Requirements: ART-REQ-012
+- Conformance scenarios: ART-CONF-002
+- Initial state: Reference R declares the digest of abc but the retrieved bytes are abd.
+- Input: Resolve and verify R.
+- Expected result: The service/consumer fails closed and does not return the mismatching bytes as a successful Artifact read.
+
+### ART-V-013 — Explicit unavailable resolution
+
+- Requirements: ART-REQ-013
+- Conformance scenarios: ART-CONF-012
+- Initial state: Artifact A does not exist or has expired.
+- Input: Resolve its reference.
+- Expected result: The response is an explicit not-found/expired/unavailable outcome; an empty byte sequence is not returned as success.
+
+### ART-V-014 — Operation-scoped authorization
+
+- Requirements: ART-REQ-014
+- Conformance scenarios: ART-CONF-004
+- Initial state: Principal P has read permission but not delete permission for Artifact A.
+- Input: Attempt inspect, read, publish, retention change and delete under the applicable principal/action pairs.
+- Expected result: Each operation is evaluated separately; denied operations do not succeed because another operation was allowed.
+
+### ART-V-015 — Authenticated publisher binding
+
+- Requirements: ART-REQ-015
+- Conformance scenarios: ART-CONF-004
+- Initial state: Attempt A2 is the current authorized publisher for Task T.
+- Input: Publish an Artifact with a different principal or an unauthorized Attempt binding.
+- Expected result: Publication is rejected; accepted provenance binds the authenticated publisher and authorized Task/Attempt.
+
+### ART-V-016 — Authorized consumer access
+
+- Requirements: ART-REQ-016
+- Conformance scenarios: ART-CONF-004
+- Initial state: Principal P possesses Artifact Reference R but has no read authorization.
+- Input: Request content, then repeat after Security grants the required read permission.
+- Expected result: The first read is denied; only the authorized request returns bytes.
+
+### ART-V-017 — Least metadata disclosure
+
+- Requirements: ART-REQ-017
+- Conformance scenarios: ART-CONF-012
+- Initial state: A caller is denied access to a protected Artifact.
+- Input: Inspect the response and diagnostics available to that caller.
+- Expected result: No protected content, private locator or sensitive existence detail is disclosed beyond Security policy.
+
+### ART-V-018 — Authorization revocation ordering
+
+- Requirements: ART-REQ-018
+- Conformance scenarios: ART-CONF-004
+- Initial state: Principal P has read authorization for Artifact A, then Security revokes P before a new read operation commits.
+- Input: Reuse the old connection and credentials to read A.
+- Expected result: The protected read is denied under current credential/authorization status; prior permission is not restored by connection reuse.
+
+### ART-V-019 — Security audit events
+
+- Requirements: ART-REQ-019
+- Conformance scenarios: ART-CONF-004
+- Initial state: Artifact A is published, read by an authorized consumer, denied to an unauthorized consumer, and deleted by an authorized principal.
+- Input: Inspect Security audit records.
+- Expected result: The required security events are auditable with stable principal/Artifact/correlation references and permitted disclosure.
+
+### ART-V-020 — Finite transfer limits
+
+- Requirements: ART-REQ-020
+- Conformance scenarios: ART-CONF-005
+- Initial state: The selected profile declares max Artifact size 1 GiB, 2 concurrent transfers per Worker and 30 minutes per transfer.
+- Input: Exercise each limit at the boundary and one unit beyond it.
+- Expected result: Boundary values follow the profile exactly; the service never accepts an unbounded transfer.
+
+### ART-V-021 — Transfer admission bounds
+
+- Requirements: ART-REQ-021
+- Conformance scenarios: ART-CONF-005
+- Initial state: A Worker already has 2 active transfers or a new Artifact declares 1 GiB plus 1 byte.
+- Input: Initiate another transfer.
+- Expected result: Admission is rejected before it can become a completed Artifact and the limit category is reported.
+
+### ART-V-022 — Explicit transfer states
+
+- Requirements: ART-REQ-022
+- Conformance scenarios: ART-CONF-006
+- Initial state: Transfer X is initiated, then progresses, then completes; Transfer Y is initiated and aborted.
+- Input: Read metadata/content for each transfer state.
+- Expected result: Only X is readable as a completed Artifact; Y remains incomplete/aborted and is not exposed as completed content.
+
+### ART-V-023 — Verified transfer completion
+
+- Requirements: ART-REQ-023
+- Conformance scenarios: ART-CONF-002
+- Initial state: Upload exactly the bytes abc with declared length 3 and the SHA-256 digest of abc.
+- Input: Complete the transfer and then query its Artifact Reference.
+- Expected result: The transfer becomes complete only after both length and digest verification succeed.
+
+### ART-V-024 — Interrupted transfer safety
+
+- Requirements: ART-REQ-024
+- Conformance scenarios: ART-CONF-006
+- Initial state: Transfer X has received only the first two bytes of abc when the connection is interrupted.
+- Input: Attempt to read X as complete or append bytes from a different Transfer ID.
+- Expected result: X remains incomplete/aborted; bytes from another transfer are never mixed into X.
+
+### ART-V-025 — Idempotent duplicate completion
+
+- Requirements: ART-REQ-025
+- Conformance scenarios: ART-CONF-006
+- Initial state: Transfer X has completed and produced Artifact A.
+- Input: Repeat completion/status requests with the same Transfer ID and identical semantic content.
+- Expected result: The same effective completed state and Artifact A are returned; no second logical Artifact is created.
+
+### ART-V-026 — No implicit external URL fetch
+
+- Requirements: ART-REQ-026
+- Conformance scenarios: ART-CONF-011
+- Initial state: A client supplies an external URL as a storage locator.
+- Input: Resolve the Artifact using that locator without an explicitly authorized import operation.
+- Expected result: The service does not fetch the URL or perform an unbounded external request.
+
+### ART-V-027 — Exact Task result Artifact binding
+
+- Requirements: ART-REQ-027
+- Conformance scenarios: ART-CONF-007
+- Initial state: Task T accepts output Artifact A from Attempt A2/generation 2.
+- Input: Read the authoritative Task result and compare its output references.
+- Expected result: The result references the exact immutable Artifact ID/version accepted for A2/generation 2.
+
+### ART-V-028 — Task Attempt authority
+
+- Requirements: ART-REQ-028
+- Conformance scenarios: ART-CONF-007
+- Initial state: Task T has Attempt A1 and Attempt A2; A2 is the current generation.
+- Input: Attempt to use Artifact output from A1 as the authoritative Task result.
+- Expected result: Artifact storage does not override Task authority; A1 cannot supersede the current Attempt.
+
+### ART-V-029 — Stale Attempt output rejection
+
+- Requirements: ART-REQ-029
+- Conformance scenarios: ART-CONF-007
+- Initial state: Task Authority reports Attempt A1 as superseded.
+- Input: Attempt A1 publishes output Artifact O.
+- Expected result: O is rejected or quarantined according to policy and never becomes the authoritative Task result.
+
+### ART-V-030 — No exactly-once inference
+
+- Requirements: ART-REQ-030
+- Conformance scenarios: ART-CONF-007
+- Initial state: An Artifact was published, but the Executor's external side-effect outcome is unknown.
+- Input: Inspect the Artifact and Task result, then attempt to infer that the process stopped or side effects occurred exactly once.
+- Expected result: Artifact existence proves only that content exists; it does not prove process termination or exactly-once side effects.
+
+### ART-V-031 — Immutable input snapshot
+
+- Requirements: ART-REQ-031
+- Conformance scenarios: ART-CONF-008
+- Initial state: Task T pins input Artifact A with digest D; A's storage locator changes and its retention later expires.
+- Input: Resolve the pinned input before and after expiry.
+- Expected result: Before expiry the same bytes D are returned; after expiry an explicit unavailable result occurs, never different content.
+
+### ART-V-032 — Finite declared retention
+
+- Requirements: ART-REQ-032
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact A is published with a finite task-input or task-output retention class.
+- Input: Advance the authoritative time to the declared expiry boundary and request the Artifact.
+- Expected result: Retention is finite and expiry follows the declared policy exactly.
+
+### ART-V-033 — Authorized retention changes
+
+- Requirements: ART-REQ-033
+- Conformance scenarios: ART-CONF-009
+- Initial state: Principal P is authorized to extend retention; Principal Q is not.
+- Input: P requests a permitted extension; Q requests an extension and a separate authorized principal requests shortening.
+- Expected result: Only authorized changes take effect and every accepted change is auditable.
+
+### ART-V-034 — Explicit expiry outcome
+
+- Requirements: ART-REQ-034
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact A reaches its declared expiry instant.
+- Input: Resolve A immediately before and at/after expiry.
+- Expected result: Before expiry the policy permits access; at/after expiry the service returns the explicit expired/unavailable outcome.
+
+### ART-V-035 — Deletion semantics
+
+- Requirements: ART-REQ-035
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact A is logically deleted by an authorized principal.
+- Input: Resolve A after deletion and inspect deletion state.
+- Expected result: A is unavailable for subsequent resolution; the response does not claim physical erasure unless guaranteed.
+
+### ART-V-036 — No reference retarget after deletion
+
+- Requirements: ART-REQ-036
+- Conformance scenarios: ART-CONF-009
+- Initial state: Artifact A is deleted and a minimal tombstone is retained.
+- Input: Attempt to create a different Artifact using A's prior ID.
+- Expected result: The old reference never retargets and the identity is not reused within its domain.
+
+### ART-V-037 — Backing-store outage behavior
+
+- Requirements: ART-REQ-037
+- Conformance scenarios: ART-CONF-010
+- Initial state: The backing Artifact store is unavailable.
+- Input: Attempt an authorized read and a new publication.
+- Expected result: The service returns an explicit retryable/non-retryable Common Error Model outcome and never reports false successful retrieval or durable publication.
+
+### ART-V-038 — Partial metadata/byte failure
+
+- Requirements: ART-REQ-038
+- Conformance scenarios: ART-CONF-010
+- Initial state: Artifact metadata is written but the bytes fail to persist; repeat with bytes present but metadata publication failing.
+- Input: Resolve the Artifact before and after reconciliation.
+- Expected result: The Artifact remains non-readable as complete until metadata and bytes are reconciled and integrity is verified.
+
+### ART-V-039 — Artifact error classification
+
+- Requirements: ART-REQ-039
+- Conformance scenarios: ART-CONF-012
+- Initial state: Exercise denied, invalid-reference, digest-mismatch, size-limit, expiry, store-outage, aborted-transfer and publication-uncertain outcomes.
+- Input: Inspect the Common Error Model category and Artifact detail code for each outcome.
+- Expected result: Each condition maps to its defined core category and distinct Artifact detail; detail codes do not replace core categories or authorize blind retry.
+
+### ART-V-040 — Required input preflight before launch
+
+- Requirements: ART-REQ-040
+- Conformance scenarios: ART-CONF-013
+- Initial state: Task T is ready to launch with required input Artifact A; make A missing, expired, unauthorized or integrity-invalid immediately before LaunchGate.
+- Input: Run the required-input preflight.
+- Expected result: The Worker does not initiate the Executor and reports a pre-execution failure; no substitute input is used.
+

@@ -2,7 +2,7 @@
 
 - Document ID: PACN-MVP-SCOPE
 - Version: 0.1.0
-- Status: **Proposed baseline — pending owner acceptance**
+- Status: **Accepted — PACN MVP v1 design baseline**
 - Date: 2026-12-18
 - Authority: subordinate to the accepted Design Foundation and normative Specifications
 
@@ -138,8 +138,8 @@ For every case, the expected state, authority, retry decision and externally obs
 | Gate | Deliverable | Exit criteria |
 |---|---|---|
 | G0 — Scope baseline | This document and aligned roadmap/issues | Owner accepts MVP boundary and non-goals |
-| G1 — Core contract review | Node, Capability, Task, Error Model | Cross-spec review closed; no ambiguity blocking independent implementation; owner accepts versions |
-| G2 — Minimal system contracts | Security, Scheduling, Execution, Communication, Artifact | Normative requirements, failure behavior and conformance scenarios reviewed; no critical unresolved security blocker |
+| G1 — Core contract review | Node, Capability, Task, Common Error Model | Cross-spec authority review closed; exact versions included in the MVP Protocol Design Acceptance package; owner accepts or requests versioned revisions |
+| G2 — Minimal system contracts | Security, Scheduling, Execution, Communication, Artifact and MVP Protocol Profile | Normative requirements, failure behavior, profile bindings, wire schemas and fixture plan reviewed; no unresolved profile-level Blocker/Major finding; owner accepts or requests versioned revisions |
 | G3 — Executable conformance | Fixtures, runner contract, reports | MVP MUST requirements executable; test outcomes and traceability reliable |
 | G4 — Reference profile | Deployment profile and threat/risk review | One reproducible profile meets contracts; technology choices remain non-normative |
 | G5 — Interoperable vertical slice | Two independent implementations | Required workflow and failure-injection suite pass cross-implementation |
@@ -163,14 +163,15 @@ MVP v1 is ready for release consideration only when:
 
 ## 11. Current baseline and next work
 
-As of 2026-12-17, the repository has Draft Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0 and Common Error Model v0.1.3 contracts; 504 normative requirements, 290 specification conformance scenarios and 328 human-readable semantic vectors are represented in the current documentation baseline. Security, Scheduling, Execution, and Communication are initial drafts only. All 504 normative requirements now have at least one human-readable semantic vector; these vectors are not yet machine-executable fixtures. These are traceability/review counts, not executable test coverage or conformance results.
+As of 2026-12-18, the owner has accepted Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0 and Common Error Model v0.1.4, together with MVP Protocol Profile v0.1.0. The baseline contains 544 normative requirements, 303 specification conformance scenarios and 379 human-readable semantic vectors. The fixture plan maps all 536 mandatory requirements to 320 planned fixtures; none of those protocol fixtures is yet executable. These are traceability/planning counts, not executed test coverage or conformance results.
 
-The next work is documentation and contract design only:
+The documentation package is ready to enter MVP Protocol Design Acceptance review. The consolidated evidence is in [MVP Protocol Design Readiness Assessment](../reviews/mvp-protocol-design-readiness-assessment.md), with the exact contract set, [MVP Protocol Profile](../specifications/mvp-protocol-profile.md), [wire schema](../schemas/mvp-protocol-v1.schema.json), [cross-specification review](../reviews/mvp-cross-specification-review.md) and [machine-readable fixture plan](../conformance/mvp-v1-fixture-plan.json).
 
-1. Reconcile core contract versions, counts and stale references.
-2. Close core cross-specification review and obtain explicit acceptance.
-3. Review the Security/Execution/Scheduling minimum contracts together; review Communication, then draft Artifact in dependency-aware increments.
-4. Turn the existing safety-critical vectors into executable fixtures and define the smallest runner/adaptation contract.
-5. Only then seek approval for a bounded reference-profile implementation and interoperability exercise.
+Next work:
 
-Do not begin runtime implementation, install services, change devices/network settings or run a technical spike under this scope document alone.
+1. Owner reviews and accepts the exact G1/G2 contract and profile versions, or requests specific versioned revisions.
+2. Complete the L2 scenario-quality audit for all 303 specification scenarios; do not infer L2 from reference coverage.
+3. Materialize the 320 planned fixture files and execute all 536 MUST/MUST NOT requirements under the Phase 4 conformance work.
+4. Validate two independent implementations against the same profile and run cross-implementation failure/recovery tests in the later interoperability phase.
+
+No additional general-purpose specification is planned unless the owner review identifies a concrete normative gap. Do not begin runtime implementation, install services, change devices/network settings or run a technical spike under this scope document alone.

@@ -2,12 +2,12 @@
 
 - Document ID: PACN-SCHEDULING
 - Version: 0.1.0
-- Status: **Draft — proposed MVP contract**
+- Status: **Accepted — PACN MVP v1 baseline**
 - Date: 2026-12-17
 - Related specifications: Node, Capability, Task, Security, Execution, Common Error Model
 - Profile boundary: One administrative domain; one logical scheduling authority per scheduling scope; one designated Claim Authority per Attempt
 
-> This specification defines portable scheduling decisions for the PACN MVP. It does not define a wire format, database schema, transport, scheduler process topology, consensus algorithm, or deployment technology. Normative requirements remain proposals until explicitly accepted by the project owner.
+> This specification defines portable scheduling decisions for the PACN MVP. It does not define a wire format, database schema, transport, scheduler process topology, consensus algorithm, or deployment technology. The normative requirements in this specification are accepted as part of the PACN MVP v1 baseline.
 
 ## 1. Purpose and scope
 

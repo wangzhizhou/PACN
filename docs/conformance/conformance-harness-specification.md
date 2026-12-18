@@ -1,11 +1,11 @@
 # PACN Conformance Harness Specification
 
 - Specification ID: PACN-CONFORMANCE-HARNESS
-- Version: 0.1.3
-- Status: **Draft — not accepted**
+- Version: 0.1.4
+- Status: **Accepted — PACN MVP v1 conformance contract**
 - Document class: Normative conformance and test-interface contract
 - Date: 2026-12-16
-- Applies to: Node, Capability, Task, and Common Error Model conformance
+- Applies to: Node, Capability, Task, Common Error Model, Security, Scheduling, Execution, Communication, and Artifact conformance
 
 > This specification defines a test-only interface and conformance evidence format. It does not define PACN runtime APIs, messages, transports, or serialization.
 
@@ -31,8 +31,9 @@ The initial profile identifiers are:
 | `pacn:core-task-v1` | Task Specification |
 | `pacn:core-errors-v1` | Common Error Model |
 | `pacn:core-v1` | All four specifications above |
+| `pacn:mvp-protocol-v1` | Node, Capability, Task, Common Error Model, Security, Scheduling, Execution, Communication and Artifact |
 
-A profile MUST pin exact specification versions. A profile MUST declare whether extension requirements are included. An implementation MUST NOT claim a profile version it has not tested.
+A profile MUST pin exact specification versions. A profile MUST declare whether extension requirements are included. The full MVP profile is defined by [PACN MVP Protocol Profile](../specifications/mvp-protocol-profile.md); its versioned contract set is authoritative for the pacn:mvp-protocol-v1 conformance profile. An implementation MUST NOT claim a profile version it has not tested.
 
 ## 3. Conformance package format
 
@@ -243,7 +244,7 @@ The result `incomplete` MUST be used when required fixtures or requirement cover
 
 ## 13. Current coverage status
 
-As of 2026-12-17, the core semantic vector package contains 212 human-readable vectors and references all 379 normative requirement IDs across Node v0.1.13, Capability v0.1.8, Task v0.1.16, and Common Error Model v0.1.2. This is 100% requirement-reference coverage only. The vectors remain human-readable; no machine-executable fixture coverage, runner execution, or implementation conformance is established. Overall conformance status remains **incomplete**.
+At the 2026-12-18 MVP v1 design acceptance baseline, the package contains 379 human-readable semantic vectors covering 544 normative requirement IDs across the nine accepted contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Common Error Model v0.1.4, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0 and Artifact v0.1.0. This is requirement-reference coverage only. The fixture plan contains 320 planned protocol fixtures for 536 mandatory requirements; no protocol fixture has yet been executed against a PACN implementation. Overall protocol conformance remains **incomplete**.
 
 The next conformance work MUST expand fixtures until every mandatory requirement is covered, then implement the test adapter and run at least two independently developed implementations through the semantic and pairwise interoperability suites.
 
@@ -254,7 +255,7 @@ The next conformance work MUST expand fixtures until every mandatory requirement
 - CI execution profile, sandbox requirements, and resource limits for the runner.
 - Interoperability adapter details after the Communication Specification is accepted.
 
-This document remains Draft until explicitly accepted by the project owner. It does not authorize runtime implementation or privileged execution.
+This specification is accepted for the test-only conformance contract. It does not authorize PACN runtime implementation, privileged fixture execution, deployment, or infrastructure changes.
 
 ## 15. Change control
 

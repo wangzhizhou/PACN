@@ -2,13 +2,13 @@
 
 - Specification ID: PACN-NODE
 - Version: 0.1.13
-- Status: **Draft — not accepted**
-- Document class: Normative draft
+- Status: **Accepted — PACN MVP v1 baseline**
+- Document class: Accepted normative specification
 - Date: 2026-12-16
 - Depends on: Design Foundation v1.0
-- Related specifications: Capability Specification v0.1.8 Draft; Task Specification v0.1.11 Draft
+- Related specifications: Capability Specification v0.1.8 Accepted; Task Specification v0.1.22 Accepted
 
-> This document is a reviewable design draft. It does not authorize runtime implementation and does not freeze a wire format, schema language, transport, database, operating system, or implementation technology. Normative requirements below are proposed for owner review; they become binding only after explicit acceptance.
+> This specification is accepted as part of the PACN MVP v1 design baseline. Its normative requirements are binding within their defined scope; the MVP Protocol Profile supplies the selected interoperable bindings. Acceptance does not authorize PACN runtime implementation.
 
 ## 1. Purpose and scope
 

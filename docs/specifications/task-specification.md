@@ -2,13 +2,13 @@
 
 - Specification ID: PACN-TASK
 - Version: 0.1.22
-- Status: **Draft — not accepted**
-- Document class: Normative draft
+- Status: **Accepted — PACN MVP v1 baseline**
+- Document class: Accepted normative specification
 - Date: 2026-12-17
-- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Capability Specification v0.1.8; Common Error Model v0.1.3
+- Depends on: Design Foundation v1.0; Node Specification v0.1.13; Capability Specification v0.1.8; Common Error Model v0.1.4
 - Related specifications: Security, Scheduling, Execution, Communication, Artifact, Observability
 
-> This document defines the portable task contract and externally observable lifecycle. It does not define a wire protocol, API, scheduler algorithm, executor implementation, sandbox mechanism, or artifact-transfer protocol. Normative requirements remain proposals until explicitly accepted by the project owner.
+> This accepted specification defines the portable task contract and externally observable lifecycle. It does not define a wire protocol, API, scheduler algorithm, executor implementation, sandbox mechanism, or artifact-transfer protocol; those bindings are supplied by the accepted MVP profile and system specifications.
 
 ## 1. Purpose and scope
 
