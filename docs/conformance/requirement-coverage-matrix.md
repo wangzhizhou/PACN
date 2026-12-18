@@ -1,7 +1,7 @@
 # PACN Core Requirement Coverage Matrix
 
 - Document ID: PACN-REQUIREMENT-COVERAGE
-- Version: 0.1.45
+- Version: 0.1.46
 - Status: **Draft — generated review artifact**
 - Date: 2026-12-19
 - Source contracts: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Artifact v0.1.0, Common Error Model v0.1.4
@@ -33,18 +33,18 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | Measure | Current value |
 |---|---:|
 | Mandatory requirements | 536 |
-| Mandatory requirements with authored fixture references | 32 |
+| Mandatory requirements with authored fixture references | 99 |
 | Mandatory requirements exercised by local semantic harness | 5 |
 | Mandatory requirements with normative protocol-surface evidence | 0 |
-| Mandatory requirements in authored fixtures but not yet executed | 27 |
-| Mandatory requirements with planned fixtures only | 504 |
+| Mandatory requirements in authored fixtures but not yet executed | 94 |
+| Mandatory requirements with planned fixtures only | 437 |
 | Planned fixture records | 320 |
-| Authored machine-readable fixtures in the current package | 4 |
+| Authored machine-readable fixtures across review packages | 9 |
 | Planned fixtures not yet authored | 316 |
 
 A machine-readable fixture is not automatically an executed test. Only PACN-MVP-MVP-CONF-004 currently passes in the local semantic harness; it is not normative protocol-surface implementation evidence. The other three first-batch fixtures are deliberately reported as unexecuted errors by the current Adapter. The overall Profile result remains incomplete.
 
-## 3. Requirement-level matrix
+## 2.2 Task L2 focused review package (2026-12-19)\n\nFive Task state-machine fixture files now cover 77 Mandatory Task Requirement IDs and 62 of 117 Task scenarios / 37 of 84 Task vectors. The package is structurally validated but not executed. See [Task L2 focused semantic review](../reviews/task-l2-focused-semantic-review-01.md) and `fixtures/task-l2-review/package.json`.\n\n## 3. Requirement-level matrix
 
 | Requirement | Conformance scenarios | Semantic vectors | Current fixture status |
 |---|---|---|---|
@@ -292,20 +292,20 @@ A machine-readable fixture is not automatically an executed test. Only PACN-MVP-
 | TASK-REQ-016 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-035 | Planned fixture only |
 | TASK-REQ-017 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-035 | Planned fixture only |
 | TASK-REQ-018 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-039 | TASK-V-035 | Planned fixture only |
-| TASK-REQ-019 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-036 | Planned fixture only |
-| TASK-REQ-020 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-035 | TASK-V-036 | Planned fixture only |
-| TASK-REQ-021 | TASK-CONF-002 | TASK-V-036 | Planned fixture only |
-| TASK-REQ-022 | TASK-CONF-002, TASK-CONF-042 | TASK-V-036 | Planned fixture only |
+| TASK-REQ-019 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-036 | Authored fixture; not executed |
+| TASK-REQ-020 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-035 | TASK-V-036 | Authored fixture; not executed |
+| TASK-REQ-021 | TASK-CONF-002 | TASK-V-036 | Authored fixture; not executed |
+| TASK-REQ-022 | TASK-CONF-002, TASK-CONF-042 | TASK-V-036 | Authored fixture; not executed |
 | TASK-REQ-023 | TASK-CONF-002 | TASK-V-036 | Planned fixture only |
-| TASK-REQ-024 | TASK-CONF-002 | TASK-V-036 | Planned fixture only |
+| TASK-REQ-024 | TASK-CONF-002 | TASK-V-036 | Authored fixture; not executed |
 | TASK-REQ-025 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-036 | Planned fixture only |
-| TASK-REQ-026 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Planned fixture only |
-| TASK-REQ-027 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Planned fixture only |
+| TASK-REQ-026 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Authored fixture; not executed |
+| TASK-REQ-027 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Authored fixture; not executed |
 | TASK-REQ-028 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013, TASK-CONF-033 | TASK-V-037 | Planned fixture only |
 | TASK-REQ-029 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Planned fixture only |
 | TASK-REQ-030 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Planned fixture only |
-| TASK-REQ-031 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Planned fixture only |
-| TASK-REQ-032 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Planned fixture only |
+| TASK-REQ-031 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Authored fixture; not executed |
+| TASK-REQ-032 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Authored fixture; not executed |
 | TASK-REQ-033 | TASK-CONF-009, TASK-CONF-095 | TASK-V-038, TASK-V-063 | Planned fixture only |
 | TASK-REQ-034 | TASK-CONF-009 | TASK-V-038 | Planned fixture only |
 | TASK-REQ-035 | TASK-CONF-009, TASK-CONF-036 | TASK-V-038 | Planned fixture only |
@@ -320,46 +320,46 @@ A machine-readable fixture is not automatically an executed test. Only PACN-MVP-
 | TASK-REQ-044 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022 | TASK-V-039 | Planned fixture only |
 | TASK-REQ-045 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Planned fixture only |
 | TASK-REQ-046 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Planned fixture only |
-| TASK-REQ-047 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-040 | TASK-V-040, XSP-V-002 | Planned fixture only |
+| TASK-REQ-047 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-040 | TASK-V-040, XSP-V-002 | Authored fixture; not executed |
 | TASK-REQ-048 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Planned fixture only |
 | TASK-REQ-049 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Planned fixture only |
 | TASK-REQ-050 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Planned fixture only |
 | TASK-REQ-051 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040, XSP-V-005 | Planned fixture only |
-| TASK-REQ-052 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040, XSP-V-001, XSP-V-002, XSP-V-005 | Planned fixture only |
+| TASK-REQ-052 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040, XSP-V-001, XSP-V-002, XSP-V-005 | Authored fixture; not executed |
 | TASK-REQ-053 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Optional; not required |
-| TASK-REQ-054 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Planned fixture only |
-| TASK-REQ-055 | TASK-CONF-016 | TASK-V-041 | Planned fixture only |
+| TASK-REQ-054 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Authored fixture; not executed |
+| TASK-REQ-055 | TASK-CONF-016 | TASK-V-041 | Authored fixture; not executed |
 | TASK-REQ-056 | TASK-CONF-016 | TASK-V-041 | Authored fixture; not executed |
 | TASK-REQ-057 | TASK-CONF-016 | TASK-V-041 | Planned fixture only |
-| TASK-REQ-058 | TASK-CONF-016 | TASK-V-041 | Planned fixture only |
-| TASK-REQ-059 | TASK-CONF-016, TASK-CONF-062 | TASK-V-008 | Planned fixture only |
-| TASK-REQ-060 | TASK-CONF-016, TASK-CONF-062 | TASK-V-042 | Planned fixture only |
-| TASK-REQ-061 | TASK-CONF-016 | TASK-V-042 | Planned fixture only |
-| TASK-REQ-062 | TASK-CONF-016, TASK-CONF-034 | TASK-V-042 | Planned fixture only |
-| TASK-REQ-063 | TASK-CONF-016, TASK-CONF-062 | TASK-V-042 | Planned fixture only |
-| TASK-REQ-064 | TASK-CONF-016 | TASK-V-042 | Planned fixture only |
+| TASK-REQ-058 | TASK-CONF-016 | TASK-V-041 | Authored fixture; not executed |
+| TASK-REQ-059 | TASK-CONF-016, TASK-CONF-062 | TASK-V-008 | Authored fixture; not executed |
+| TASK-REQ-060 | TASK-CONF-016, TASK-CONF-062 | TASK-V-042 | Authored fixture; not executed |
+| TASK-REQ-061 | TASK-CONF-016 | TASK-V-042 | Authored fixture; not executed |
+| TASK-REQ-062 | TASK-CONF-016, TASK-CONF-034 | TASK-V-042 | Authored fixture; not executed |
+| TASK-REQ-063 | TASK-CONF-016, TASK-CONF-062 | TASK-V-042 | Authored fixture; not executed |
+| TASK-REQ-064 | TASK-CONF-016 | TASK-V-042 | Authored fixture; not executed |
 | TASK-REQ-065 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-043 | Planned fixture only |
 | TASK-REQ-066 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-043 | Planned fixture only |
 | TASK-REQ-067 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-043 | Planned fixture only |
 | TASK-REQ-068 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-043 | Planned fixture only |
 | TASK-REQ-069 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-043 | Planned fixture only |
-| TASK-REQ-070 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Planned fixture only |
-| TASK-REQ-071 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Planned fixture only |
-| TASK-REQ-072 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Planned fixture only |
+| TASK-REQ-070 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Authored fixture; not executed |
+| TASK-REQ-071 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Authored fixture; not executed |
+| TASK-REQ-072 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-044 | Authored fixture; not executed |
 | TASK-REQ-073 | TASK-CONF-022, TASK-CONF-045 | TASK-V-039 | Planned fixture only |
-| TASK-REQ-074 | TASK-CONF-022, TASK-CONF-024, TASK-CONF-027, TASK-CONF-082, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Planned fixture only |
+| TASK-REQ-074 | TASK-CONF-022, TASK-CONF-024, TASK-CONF-027, TASK-CONF-082, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Authored fixture; not executed |
 | TASK-REQ-075 | TASK-CONF-029 | TASK-V-039 | Planned fixture only |
-| TASK-REQ-076 | TASK-CONF-031, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Planned fixture only |
-| TASK-REQ-077 | TASK-CONF-030, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Planned fixture only |
-| TASK-REQ-078 | TASK-CONF-022 | TASK-V-039 | Planned fixture only |
-| TASK-REQ-079 | TASK-CONF-019, TASK-CONF-021, TASK-CONF-109 | TASK-V-039, TASK-V-077 | Planned fixture only |
+| TASK-REQ-076 | TASK-CONF-031, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Authored fixture; not executed |
+| TASK-REQ-077 | TASK-CONF-030, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Authored fixture; not executed |
+| TASK-REQ-078 | TASK-CONF-022 | TASK-V-039 | Authored fixture; not executed |
+| TASK-REQ-079 | TASK-CONF-019, TASK-CONF-021, TASK-CONF-109 | TASK-V-039, TASK-V-077 | Authored fixture; not executed |
 | TASK-REQ-080 | TASK-CONF-006, TASK-CONF-038 | TASK-V-045 | Planned fixture only |
 | TASK-REQ-081 | TASK-CONF-006, TASK-CONF-038 | TASK-V-045 | Planned fixture only |
 | TASK-REQ-082 | TASK-CONF-006 | TASK-V-045 | Planned fixture only |
 | TASK-REQ-083 | TASK-CONF-006 | TASK-V-045 | Planned fixture only |
 | TASK-REQ-084 | TASK-CONF-005 | TASK-V-046 | Planned fixture only |
 | TASK-REQ-085 | TASK-CONF-005 | TASK-V-046 | Planned fixture only |
-| TASK-REQ-086 | TASK-CONF-005, TASK-CONF-040 | TASK-V-046 | Planned fixture only |
+| TASK-REQ-086 | TASK-CONF-005, TASK-CONF-040 | TASK-V-046 | Authored fixture; not executed |
 | TASK-REQ-087 | TASK-CONF-005, TASK-CONF-032 | TASK-V-046 | Planned fixture only |
 | TASK-REQ-088 | TASK-CONF-005, TASK-CONF-032 | TASK-V-046 | Planned fixture only |
 | TASK-REQ-089 | TASK-CONF-005 | TASK-V-046 | Planned fixture only |
@@ -374,33 +374,33 @@ A machine-readable fixture is not automatically an executed test. Only PACN-MVP-
 | TASK-REQ-098 | TASK-CONF-041 | ID-003, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Planned fixture only |
 | TASK-REQ-099 | TASK-CONF-041 | TASK-V-047 | Planned fixture only |
 | TASK-REQ-100 | TASK-CONF-041 | TASK-V-047 | Planned fixture only |
-| TASK-REQ-101 | TASK-CONF-043 | TASK-V-001, TASK-V-002, TASK-V-003, TASK-V-004 | Planned fixture only |
+| TASK-REQ-101 | TASK-CONF-043 | TASK-V-001, TASK-V-002, TASK-V-003, TASK-V-004 | Authored fixture; not executed |
 | TASK-REQ-102 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-005, XSP-V-001 | Planned fixture only |
-| TASK-REQ-103 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-036, TASK-CONF-070 | TASK-V-022, TASK-V-024, XSP-V-003 | Planned fixture only |
-| TASK-REQ-104 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-039, XSP-V-001 | Planned fixture only |
+| TASK-REQ-103 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-036, TASK-CONF-070 | TASK-V-022, TASK-V-024, XSP-V-003 | Authored fixture; not executed |
+| TASK-REQ-104 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-039, XSP-V-001 | Authored fixture; not executed |
 | TASK-REQ-105 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-042 | TASK-V-036 | Authored fixture; not executed |
 | TASK-REQ-106 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-034 | TASK-V-037, XSP-V-001, XSP-V-005 | Authored fixture; not executed |
-| TASK-REQ-107 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-019 | Planned fixture only |
-| TASK-REQ-108 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-048, XSP-V-002 | Planned fixture only |
+| TASK-REQ-107 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-019 | Authored fixture; not executed |
+| TASK-REQ-108 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-048, XSP-V-002 | Authored fixture; not executed |
 | TASK-REQ-109 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-006, TASK-V-007 | Planned fixture only |
-| TASK-REQ-110 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-036 | Planned fixture only |
+| TASK-REQ-110 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-036 | Authored fixture; not executed |
 | TASK-REQ-111 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-043, XSP-V-005 | Optional; not required |
 | TASK-REQ-112 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054, TASK-CONF-036, TASK-CONF-070 | TASK-V-038, XSP-V-003 | Planned fixture only |
 | TASK-REQ-113 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-040 | Authored fixture; not executed |
 | TASK-REQ-114 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-048 | Authored fixture; not executed |
 | TASK-REQ-115 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-009, TASK-V-016 | Authored fixture; not executed |
-| TASK-REQ-116 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-010 | Planned fixture only |
-| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-092, TASK-CONF-097, TASK-CONF-062 | TASK-V-011, TASK-V-017, TASK-V-060, TASK-V-065 | Planned fixture only |
-| TASK-REQ-118 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-062 | TASK-V-018, TASK-V-020 | Planned fixture only |
-| TASK-REQ-119 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-012, TASK-V-013 | Planned fixture only |
-| TASK-REQ-120 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-089, TASK-CONF-090, TASK-CONF-091, TASK-CONF-092 | TASK-V-014, TASK-V-015, TASK-V-057, TASK-V-058, TASK-V-059, TASK-V-060 | Planned fixture only |
-| TASK-REQ-121 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-096 | TASK-V-049, TASK-V-064 | Planned fixture only |
-| TASK-REQ-122 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-089, TASK-CONF-090, TASK-CONF-091, TASK-CONF-092 | TASK-V-049, TASK-V-057, TASK-V-058, TASK-V-059, TASK-V-060 | Planned fixture only |
-| TASK-REQ-123 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-049 | Planned fixture only |
-| TASK-REQ-124 | TASK-CONF-063, TASK-CONF-094, TASK-CONF-095, TASK-CONF-096, TASK-CONF-097 | TASK-V-038, TASK-V-049, TASK-V-062, TASK-V-063, TASK-V-064, TASK-V-065 | Planned fixture only |
+| TASK-REQ-116 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-010 | Authored fixture; not executed |
+| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-092, TASK-CONF-097, TASK-CONF-062 | TASK-V-011, TASK-V-017, TASK-V-060, TASK-V-065 | Authored fixture; not executed |
+| TASK-REQ-118 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-062 | TASK-V-018, TASK-V-020 | Authored fixture; not executed |
+| TASK-REQ-119 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-012, TASK-V-013 | Authored fixture; not executed |
+| TASK-REQ-120 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-089, TASK-CONF-090, TASK-CONF-091, TASK-CONF-092 | TASK-V-014, TASK-V-015, TASK-V-057, TASK-V-058, TASK-V-059, TASK-V-060 | Authored fixture; not executed |
+| TASK-REQ-121 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-096 | TASK-V-049, TASK-V-064 | Authored fixture; not executed |
+| TASK-REQ-122 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-089, TASK-CONF-090, TASK-CONF-091, TASK-CONF-092 | TASK-V-049, TASK-V-057, TASK-V-058, TASK-V-059, TASK-V-060 | Authored fixture; not executed |
+| TASK-REQ-123 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-049 | Authored fixture; not executed |
+| TASK-REQ-124 | TASK-CONF-063, TASK-CONF-094, TASK-CONF-095, TASK-CONF-096, TASK-CONF-097 | TASK-V-038, TASK-V-049, TASK-V-062, TASK-V-063, TASK-V-064, TASK-V-065 | Authored fixture; not executed |
 | TASK-REQ-125 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | TASK-V-021, TASK-V-023, XSP-V-003 | Planned fixture only |
 | TASK-REQ-126 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | TASK-V-050 | Planned fixture only |
-| TASK-REQ-127 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | TASK-V-043, TASK-V-050, XSP-V-005 | Planned fixture only |
+| TASK-REQ-127 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | TASK-V-043, TASK-V-050, XSP-V-005 | Authored fixture; not executed |
 | TASK-REQ-128 | TASK-CONF-065, TASK-CONF-066, TASK-CONF-067, TASK-CONF-068 | TASK-V-050, XSP-V-001 | Authored fixture; not executed |
 | TASK-REQ-129 | TASK-CONF-069 | TASK-V-050, XSP-V-003 | Planned fixture only |
 | TASK-REQ-130 | TASK-CONF-069 | TASK-V-050 | Planned fixture only |
@@ -414,34 +414,34 @@ A machine-readable fixture is not automatically an executed test. Only PACN-MVP-
 | TASK-REQ-138 | TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080 | TASK-V-047 | Planned fixture only |
 | TASK-REQ-139 | TASK-CONF-075, TASK-CONF-076, TASK-CONF-077, TASK-CONF-078, TASK-CONF-079, TASK-CONF-080 | TASK-V-032 | Planned fixture only |
 | TASK-REQ-140 | TASK-CONF-081 | TASK-V-045 | Planned fixture only |
-| TASK-REQ-141 | TASK-CONF-083, TASK-CONF-084, TASK-CONF-085, TASK-CONF-088 | TASK-V-051, TASK-V-052, TASK-V-054 | Planned fixture only |
-| TASK-REQ-142 | TASK-CONF-083, TASK-CONF-086, TASK-CONF-087 | TASK-V-051, TASK-V-053, TASK-V-055, TASK-V-056 | Planned fixture only |
-| TASK-REQ-143 | TASK-CONF-084, TASK-CONF-085, TASK-CONF-088 | TASK-V-052, TASK-V-053, TASK-V-054 | Planned fixture only |
-| TASK-REQ-144 | TASK-CONF-085, TASK-CONF-088 | TASK-V-054 | Planned fixture only |
-| TASK-REQ-145 | TASK-CONF-086 | TASK-V-055 | Planned fixture only |
-| TASK-REQ-146 | TASK-CONF-087 | TASK-V-056 | Planned fixture only |
-| TASK-REQ-147 | TASK-CONF-058, TASK-CONF-089 | TASK-V-057 | Planned fixture only |
-| TASK-REQ-148 | TASK-CONF-060, TASK-CONF-061, TASK-CONF-090 | TASK-V-058 | Planned fixture only |
-| TASK-REQ-149 | TASK-CONF-060, TASK-CONF-091 | TASK-V-059 | Planned fixture only |
-| TASK-REQ-150 | TASK-CONF-059, TASK-CONF-067, TASK-CONF-092, TASK-CONF-037 | TASK-V-060 | Planned fixture only |
-| TASK-REQ-151 | TASK-CONF-055, TASK-CONF-093 | TASK-V-061 | Planned fixture only |
+| TASK-REQ-141 | TASK-CONF-083, TASK-CONF-084, TASK-CONF-085, TASK-CONF-088 | TASK-V-051, TASK-V-052, TASK-V-054 | Authored fixture; not executed |
+| TASK-REQ-142 | TASK-CONF-083, TASK-CONF-086, TASK-CONF-087 | TASK-V-051, TASK-V-053, TASK-V-055, TASK-V-056 | Authored fixture; not executed |
+| TASK-REQ-143 | TASK-CONF-084, TASK-CONF-085, TASK-CONF-088 | TASK-V-052, TASK-V-053, TASK-V-054 | Authored fixture; not executed |
+| TASK-REQ-144 | TASK-CONF-085, TASK-CONF-088 | TASK-V-054 | Authored fixture; not executed |
+| TASK-REQ-145 | TASK-CONF-086 | TASK-V-055 | Authored fixture; not executed |
+| TASK-REQ-146 | TASK-CONF-087 | TASK-V-056 | Authored fixture; not executed |
+| TASK-REQ-147 | TASK-CONF-058, TASK-CONF-089 | TASK-V-057 | Authored fixture; not executed |
+| TASK-REQ-148 | TASK-CONF-060, TASK-CONF-061, TASK-CONF-090 | TASK-V-058 | Authored fixture; not executed |
+| TASK-REQ-149 | TASK-CONF-060, TASK-CONF-091 | TASK-V-059 | Authored fixture; not executed |
+| TASK-REQ-150 | TASK-CONF-059, TASK-CONF-067, TASK-CONF-092, TASK-CONF-037 | TASK-V-060 | Authored fixture; not executed |
+| TASK-REQ-151 | TASK-CONF-055, TASK-CONF-093 | TASK-V-061 | Authored fixture; not executed |
 | TASK-REQ-152 | TASK-CONF-002, TASK-CONF-098 | TASK-V-036, TASK-V-066 | Authored fixture; not executed |
 | TASK-REQ-153 | TASK-CONF-002, TASK-CONF-003, TASK-CONF-099, TASK-CONF-042 | TASK-V-036, TASK-V-067 | Authored fixture; not executed |
 | TASK-REQ-154 | TASK-CONF-100 | TASK-V-068 | Authored fixture; not executed |
 | TASK-REQ-155 | TASK-CONF-101 | TASK-V-069 | Authored fixture; not executed |
 | TASK-REQ-156 | TASK-CONF-102 | TASK-V-070 | Authored fixture; not executed |
 | TASK-REQ-157 | TASK-CONF-020, TASK-CONF-058, TASK-CONF-103 | TASK-V-071 | Authored fixture; not executed |
-| TASK-REQ-158 | TASK-CONF-104 | TASK-V-072 | Planned fixture only |
-| TASK-REQ-159 | TASK-CONF-105 | TASK-V-073 | Planned fixture only |
-| TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 | TASK-V-074 | Planned fixture only |
-| TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 | TASK-V-075 | Planned fixture only |
-| TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 | TASK-V-076 | Planned fixture only |
-| TASK-REQ-163 | TASK-CONF-111, TASK-CONF-040 | TASK-V-079 | Planned fixture only |
-| TASK-REQ-164 | TASK-CONF-112, TASK-CONF-114 | TASK-V-080 | Planned fixture only |
-| TASK-REQ-165 | TASK-CONF-112–114, TASK-CONF-113 | TASK-V-081 | Planned fixture only |
-| TASK-REQ-166 | TASK-CONF-116 | TASK-V-082 | Planned fixture only |
-| TASK-REQ-167 | TASK-CONF-115, TASK-CONF-040 | TASK-V-083 | Planned fixture only |
-| TASK-REQ-168 | TASK-CONF-117 | TASK-V-084 | Planned fixture only |
+| TASK-REQ-158 | TASK-CONF-104 | TASK-V-072 | Authored fixture; not executed |
+| TASK-REQ-159 | TASK-CONF-105 | TASK-V-073 | Authored fixture; not executed |
+| TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 | TASK-V-074 | Authored fixture; not executed |
+| TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 | TASK-V-075 | Authored fixture; not executed |
+| TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 | TASK-V-076 | Authored fixture; not executed |
+| TASK-REQ-163 | TASK-CONF-111, TASK-CONF-040 | TASK-V-079 | Authored fixture; not executed |
+| TASK-REQ-164 | TASK-CONF-112, TASK-CONF-114 | TASK-V-080 | Authored fixture; not executed |
+| TASK-REQ-165 | TASK-CONF-112–114, TASK-CONF-113 | TASK-V-081 | Authored fixture; not executed |
+| TASK-REQ-166 | TASK-CONF-116 | TASK-V-082 | Authored fixture; not executed |
+| TASK-REQ-167 | TASK-CONF-115, TASK-CONF-040 | TASK-V-083 | Authored fixture; not executed |
+| TASK-REQ-168 | TASK-CONF-117 | TASK-V-084 | Authored fixture; not executed |
 | SEC-REQ-001 | SEC-CONF-001, SEC-CONF-002 | SEC-V-001 | Planned fixture only |
 | SEC-REQ-002 | SEC-CONF-001, SEC-CONF-003 | SEC-V-002 | Planned fixture only |
 | SEC-REQ-003 | SEC-CONF-002, SEC-CONF-009 | SEC-V-003 | Planned fixture only |
