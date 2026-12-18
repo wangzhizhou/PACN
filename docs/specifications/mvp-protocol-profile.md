@@ -233,7 +233,9 @@ The Task Authority is the Claim Authority in this profile and coordinates the Sc
 - Priority extensions are disabled.
 - The profile does not skip an unplaceable queue head; later Tasks remain queued until the head becomes placeable, is rejected, is cancelled or expires.
 - Candidate selection first applies the mandatory Node lifecycle, role, capability, authorization and resource eligibility predicates. Every candidate has administrator preference rank 0 in this profile; no local or learned preference is permitted. Canonical NodeRef byte ordering is therefore the deterministic final tie-break.
-- Dynamic runtime Capability observations used for placement MUST have max_age_ms of 30,000 or an earlier valid_until; equality with max_age_ms remains fresh as defined by Capability.
+- Every Worker MUST publish two host-measured runtime Capability observations at least every 15 seconds: pacn:resource.cpu.available_millicores v1.0.0 (integer millicores) and pacn:resource.memory.available_bytes v1.0.0 (integer bytes). Both use information_class=runtime_observation, state=supported, source.category=host_measured and scope=execution. Their revisions MUST increase monotonically per Node/capability. Each observation MUST have max_age_ms=30,000; an earlier valid_until shortens that interval. Equality at max_age_ms remains fresh as defined by Capability.
+- TaskSubmit carries an empty requirements array; the Task Authority derives exactly two predicates for the assignment: greater_than_or_equal against the selected Task class's CPU and memory budget, with scope=execution and max_age_ms=30,000. The TaskAssignment returns those two predicates. A Worker is eligible only when both observations are supported, fresh and at least the required values. Missing, stale, unknown, unavailable or insufficient observations exclude the Worker.
+- Resource observations are eligibility evidence, not reservations. The Task Authority MUST re-evaluate them at assignment and Claim acceptance; the Worker MUST enforce the fixed local budget at launch and reject before start if actual resources are insufficient.
 - Worker status MUST be refreshed at least every 15 seconds and MUST be considered stale 45 seconds after the last authoritative observation. The reported JSON status values are unknown, online, degraded, unavailable and maintenance; they map one-to-one to the Node Specification's corresponding status terms. Worker execution availability uses scope execution. Unavailable, maintenance, unknown or stale status excludes the Worker for execution. Degraded status is eligible only when all mandatory capability and resource predicates remain satisfied for the requested execution scope.
 - Maximum queued Tasks per Administrative Domain: 1,000.
 - Maximum active Attempts per Administrative Domain: 64.
@@ -249,12 +251,12 @@ The Task Authority is the Claim Authority in this profile and coordinates the Sc
 
 The profile defines two immutable task classes:
 
-| Task class | Executor | Input/output contract | Parameters |
-|---|---|---|---|
-| pacn:task.self-test | pacn:executor.self-test | No Artifact input required; returns a bounded structured result and no external side effects | Empty object |
-| pacn:task.identity-transform | pacn:executor.identity-transform | Exactly one input Artifact; returns one byte-identical output Artifact; no external side effects | Empty object |
+| Task class | Executor | Fixed resource budget | Input/output contract | Parameters |
+|---|---|---|---|---|
+| pacn:task.self-test | pacn:executor.self-test | 250 millicores; 67,108,864 bytes memory; 10,000 ms; 65,536 output bytes | No Artifact input; returns a bounded structured result and no external side effects | Empty object |
+| pacn:task.identity-transform | pacn:executor.identity-transform | 1,000 millicores; 536,870,912 bytes memory; 60,000 ms; 1,073,741,824 output bytes | Exactly one input Artifact; returns one byte-identical output Artifact no larger than the input; no external side effects | Empty object |
 
-Both task classes use exact version 1.0.0 in this profile, and both Executor definitions use exact version 1.0.0. They MUST reject unknown parameters. self-test is bounded to 250 millicores, 64 MiB memory, 10 seconds and 64 KiB result output. identity-transform is bounded to 1,000 millicores, 512 MiB memory, 60 seconds and 1 GiB output; its output length MUST equal its input length and MUST NOT exceed the input bytes. The Task Authority MUST reject a request exceeding the selected class limits. The identity-transform class MUST reject zero or multiple inputs. The node.enroll operation is valid only with the one-time enrollment certificate and matching pending enrollment record. Successful enrollment activates only the pre-provisioned NodeRef and roles approved by the administrator; it does not grant additional roles. Both classes MUST declare retry-safe behavior only while the Task/Artifact idempotency contract can establish that a repeated attempt cannot create an ambiguous authoritative output.
+Both task classes use exact version 1.0.0 in this profile, and both Executor definitions use exact version 1.0.0. Every Worker admitted to this profile MUST implement both Executors. Resource budgets are fixed by class and MUST NOT be overridden by submitters. TaskSubmit.requirements is empty; the Task Authority derives the two CPU/memory predicates for scheduling. They MUST reject unknown parameters. self-test is bounded to 250 millicores, 64 MiB memory, 10 seconds and 64 KiB result output. identity-transform is bounded to 1,000 millicores, 512 MiB memory, 60 seconds and 1 GiB output; its output length MUST equal its input length and MUST NOT exceed the input bytes. The Task Authority MUST reject a request exceeding the selected class limits. The identity-transform class MUST reject zero or multiple inputs. The node.enroll operation is valid only with the one-time enrollment certificate and matching pending enrollment record. Successful enrollment activates only the pre-provisioned NodeRef and roles approved by the administrator; it does not grant additional roles. Both classes MUST declare retry-safe behavior only while the Task/Artifact idempotency contract can establish that a repeated attempt cannot create an ambiguous authoritative output.
 
 ## 12. Execution profile
 
@@ -341,7 +343,7 @@ Submit both pinned task classes to a Worker with enforceable controls, then subm
 
 ### MVP-CONF-011 — Capability and status freshness
 
-Evaluate placement with runtime Capability observations at, below and above the 30-second maximum age and Node status at, below and above the 45-second stale threshold. Boundary equality follows the Capability rule; stale/unknown evidence cannot establish eligibility.
+Evaluate the exact CPU/memory Capability IDs with values below, equal to and above each Task class budget; test observations at, below and above the 30-second maximum age and Node status at, below and above the 45-second stale threshold. Boundary equality follows the Capability rule; missing, stale, unknown or insufficient evidence cannot establish eligibility.
 
 ### MVP-CONF-012 — Security audit retention
 
