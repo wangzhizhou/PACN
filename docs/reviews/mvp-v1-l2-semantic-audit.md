@@ -83,15 +83,16 @@ The inventory was cross-checked against the nine specification files, `core-sema
 
 ## 6. Initial confirmed findings
 
-The five Profile P0 findings remain the initial Blocker/Major closure queue:
+The five Profile P0 findings remain the initial Blocker/Major closure queue. The first full scenario/vector review batch also found one cross-specification status contradiction:
 
 | Finding | Scenario | Required closure | Status |
 |---|---|---|---|
-| F-001 | MVP-CONF-003 | Exact expiry, size-limit, malformed-envelope and unsupported-required-field category/phase/detail/HTTP mappings | Draft clarification in Profile 0.1.1; schema consistency check pending |
+| F-001 | MVP-CONF-003 | Exact malformed/expiry/size/unsupported/integrity/replay and Message ID collision outcomes, including pre-HTTP TLS failure | Draft clarification in Profile 0.1.1; schema consistency check pending |
 | F-002 | MVP-CONF-009 | Canonical NodeRef comparator defined over two 16-octet UUIDv7 values | Draft clarification in Profile 0.1.1; boundary vectors pending |
 | F-003 | MVP-CONF-002 | Certificate authentication/revocation before idempotency lookup; same-key retry before consumed-credential rejection; atomic consume/result record | Draft clarification in Profile 0.1.1; concurrency fixture pending |
 | F-004 | MVP-CONF-010 / 012 | Trusted external OS/process/network enforcement and authoritative audit evidence | **Open — requires controlled privileged test environment** |
 | F-005 | MVP-CONF-013 | Separate Artifact object/transfer/publication state from Task Authority accepted-output state | Draft clarification in Profile 0.1.1; two-stage race fixtures pending |
+| F-006 | COMM specification status | Header marked Accepted while final Change Control text called the specification Draft | Corrected on the review branch; editorial/status contradiction only |
 
 ### F-001 — error binding
 
@@ -113,7 +114,15 @@ The protocol Adapter cannot be the authority for OS enforcement, process-start/s
 
 The draft 0.1.1 proposal separates Artifact creation/transfer/publication from Task Authority acceptance of output references. Only Task-Authority-accepted references may appear as authoritative Task outputs or satisfy Task success. A stored immutable Artifact may remain orphaned after its Attempt is superseded, but it cannot become the Task result.
 
-## 7. Version governance
+## 7. First completed L2 review batch — Communication
+
+- 10/10 Communication scenarios individually reviewed.
+- 26/26 Communication vectors individually reviewed.
+- Review artifact: `docs/reviews/communication-l2-scenario-vector-audit.md`.
+- The review identified explicit Message ID collision and TLS integrity/replay mapping gaps; these are proposed in Profile 0.1.1 Draft and are not yet active protocol authority.
+- The Communication specification's contradictory final Draft-status sentence was corrected on this branch to match its Accepted header. This does not alter protocol semantics.
+
+## 8. Version governance
 
 The accepted `pacn:mvp-protocol-v1/0.1.0` Profile and `mvp-protocol-v1.schema.json` are not modified by this audit. The clarification candidate is a separate Draft document and schema:
 
@@ -122,7 +131,7 @@ The accepted `pacn:mvp-protocol-v1/0.1.0` Profile and `mvp-protocol-v1.schema.js
 
 The candidate is not active protocol authority. Its schema, Profile text, fixture package, and all 17 Profile scenarios must be cross-checked before owner acceptance. If any proposal changes accepted semantics rather than constraining ambiguity, it requires an explicit semantic revision decision; it must not be silently backported.
 
-## 8. Full audit progress
+## 9. Full audit progress
 
 | Workstream | Status |
 |---|---|
