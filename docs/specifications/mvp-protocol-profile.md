@@ -305,19 +305,20 @@ Generate credential, authorization, revocation, Artifact access and deletion eve
 
 Make a required input missing, expired, unauthorized or corrupt immediately before launch, and separately publish an output for a superseded Attempt. The first case prevents Executor initiation; the second cannot become an authoritative Task result.
 
-## 15. Profile acceptance checklist
+## 15. Design acceptance readiness checklist
 
-- [ ] All nine pinned Specifications and Common Error Model versions are accepted.
-- [ ] Wire encoding, transport, authentication, identity binding, endpoint and error mappings are independently implementable.
-- [ ] Every finite limit and retry/retention value has a deterministic boundary test.
-- [ ] Task, Scheduling, Security, Execution, Communication and Artifact authority boundaries remain unchanged.
-- [ ] Required Artifact preflight and publication uncertainty are covered by fixtures.
-- [ ] The profile has a machine-readable fixture manifest and no mandatory requirement is counted as tested without execution.
-- [ ] Two independent implementations can implement the same profile without private assumptions.
-- [ ] Residual risks and exclusions are explicitly accepted by the project owner.
+- [x] All nine contract versions and their dependencies are pinned in one profile.
+- [x] Wire encoding, transport, authentication, identity binding, endpoint conventions and error mappings are defined.
+- [x] Operation request/response schemas and binary-transfer headers are machine-readable.
+- [x] Every finite limit, retry, retention and ordering choice has a deterministic profile scenario.
+- [x] Task, Scheduling, Security, Execution, Communication and Artifact authority boundaries remain unchanged.
+- [x] Required Artifact preflight, publication uncertainty and stale-Attempt behavior have explicit outcomes and planned fixtures.
+- [x] The machine-readable fixture plan maps all 536 MUST/MUST NOT requirements; planned fixtures are not reported as executed.
+- [x] Residual risks, exclusions and unsupported guarantees are explicit.
+- [ ] Owner acceptance of the exact contract/profile set is pending.
+- [ ] L2 scenario-quality audit and L3 implementation/interoperability evidence remain later gates.
 
-This is a Draft profile proposal. Publication does not accept the profile or authorize runtime implementation, infrastructure changes or technical spikes.
-
+This checklist establishes readiness to enter owner design acceptance review. It does not claim L2/L3 or authorize runtime implementation, infrastructure changes or technical spikes.
 
 ## 16. Profile binding artifacts
 
