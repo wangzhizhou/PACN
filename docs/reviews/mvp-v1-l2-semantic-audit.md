@@ -1,0 +1,139 @@
+# PACN MVP v1 L2 Semantic Audit Method and Findings
+
+- Audit ID: `PACN-MVP-V1-L2-SEMANTIC-AUDIT`
+- Revision: 0.1.0
+- Date: 2026-12-19
+- Status: **In progress — no L2 award**
+- Normative baseline: `0f8bee1ab17f47143dbddb62bc92f35e90875902`
+- Accepted profile baseline: `pacn:mvp-protocol-v1/0.1.0`
+- Candidate profile: `pacn:mvp-protocol-v1/0.1.1` (Draft; not accepted)
+- Scope: 9 normative specifications, 303 specification scenarios, 17 Profile scenarios, 379 semantic vectors, 536 Mandatory Requirements.
+
+## 1. Decision rule
+
+This audit evaluates whether an independent implementer can derive one interoperable externally observable behavior from the normative contract without relying on author intent, private implementation details, or unstated assumptions.
+
+No L2 claim is made until every in-scope scenario and vector has an individual disposition, every Mandatory Requirement has a deterministic acceptance criterion, and all Blocker/Major findings are closed against a pinned accepted baseline. A structurally complete traceability graph is necessary but not sufficient.
+
+## 2. L2 review dimensions
+
+Each Scenario and Vector is reviewed against the dimensions below. A dimension may be marked `N/A` only with a short reason tied to the scenario's scope.
+
+| Dimension | Required review question |
+|---|---|
+| Actor and authority | Is the acting principal/Node and the state authority explicit? Are ownership boundaries preserved? |
+| Preconditions | Are initial states, required evidence and relevant versions explicit? |
+| Trigger and action | Is the input/event sequence precise enough to reproduce? |
+| Linearization and concurrency | Is the authoritative commit point identified where operations can race? Are duplicate/concurrent requests deterministic? |
+| State transition | Are permitted and forbidden transitions explicit, including stale/superseded generations? |
+| Observable outcome | Can a black-box test distinguish pass, reject, incomplete, and uncertain outcomes without private state? |
+| Error semantics | Is the exact core category, phase, detail binding and profile HTTP status determinable where an error is observable? |
+| Time and boundaries | Are clock source, interval inclusivity, equality behavior, expiry, timeout and ordering rules explicit? |
+| Retry and idempotency | Are key scope, semantic equality, retention, replay order and uncertain-result handling explicit? |
+| Security and disclosure | Are authentication, authorization, revocation ordering, audience, secret handling and non-disclosure boundaries testable? |
+| Extension behavior | Are unknown required/optional fields and unsupported versions handled deterministically? |
+| Evidence quality | Does the proposed evidence come from the authority that owns the fact, rather than a fake Adapter or self-reported assertion? |
+| Traceability | Does the Scenario/Vector exercise the linked Requirement statement, and does the planned fixture assert its actual normative outcome? |
+
+## 3. Severity and closure rules
+
+- **Blocker:** two independent implementations can reasonably produce different externally observable behavior, or the required authority/security boundary cannot be verified.
+- **Major:** a required input, state transition, error, timing/retry boundary, or observable result is underspecified enough to cause incompatible behavior or an untestable Mandatory Requirement.
+- **Minor:** ambiguity is bounded and does not alter protocol behavior or the ability to determine conformance; it still receives a documented disposition.
+- **Editorial:** wording/structure only; no semantic change.
+
+A Blocker or Major closes only when:
+1. the owning normative document or profile contains the precise rule;
+2. the schema is consistent where the rule is wire-visible;
+3. the Scenario and Vector specify positive and negative/boundary cases;
+4. the Requirement acceptance criterion and traceability links are updated;
+5. a machine-readable fixture is authored where the harness can represent the behavior; and
+6. the change is reviewed under the correct version/acceptance process.
+
+A test-environment prerequisite is not closed by replacing real evidence with a fake. If the required trusted environment is unavailable, the finding remains open and the related scenario remains blocked.
+
+## 4. Mandatory Requirement acceptance standard
+
+Each of the 536 Mandatory Requirements must have a requirement-level acceptance record with:
+
+- the exact normative statement and source version;
+- one or more observable acceptance predicates;
+- the actor and authority whose behavior is being tested;
+- explicit preconditions and relevant state;
+- exact expected state/result/error, including phase and profile HTTP mapping when applicable;
+- applicable time, concurrency, retry, revocation, and boundary conditions;
+- evidence source and why that source is authoritative;
+- positive and negative fixture case references;
+- an explicit N/A reason for any non-applicable dimension.
+
+A Requirement is not objectively accepted merely because it has a Scenario ID, Vector ID, or planned fixture ID. The acceptance predicate must distinguish a conforming result from at least one plausible non-conforming implementation.
+
+## 5. Verified inventory
+
+| Item | Count | Current meaning |
+|---|---:|---|
+| Normative Requirements | 544 | 536 Mandatory + 8 Optional |
+| Mandatory Requirements | 536 | Full required conformance set |
+| Specification Scenarios | 303 | Unique IDs across nine specifications |
+| Profile Scenarios | 17 | MVP Profile binding cases |
+| Semantic Vectors | 379 | Human-readable vector inventory in the fixture plan |
+| Planned fixtures | 320 | 303 specification + 17 Profile scenario records |
+
+The inventory was cross-checked against the nine specification files, `core-semantic-test-vectors.md`, and `mvp-v1-fixture-plan.json`. This is an inventory check, not a semantic pass.
+
+## 6. Initial confirmed findings
+
+The five Profile P0 findings remain the initial Blocker/Major closure queue:
+
+| Finding | Scenario | Required closure | Status |
+|---|---|---|---|
+| F-001 | MVP-CONF-003 | Exact expiry, size-limit, malformed-envelope and unsupported-required-field category/phase/detail/HTTP mappings | Draft clarification in Profile 0.1.1; schema consistency check pending |
+| F-002 | MVP-CONF-009 | Canonical NodeRef comparator defined over two 16-octet UUIDv7 values | Draft clarification in Profile 0.1.1; boundary vectors pending |
+| F-003 | MVP-CONF-002 | Certificate authentication/revocation before idempotency lookup; same-key retry before consumed-credential rejection; atomic consume/result record | Draft clarification in Profile 0.1.1; concurrency fixture pending |
+| F-004 | MVP-CONF-010 / 012 | Trusted external OS/process/network enforcement and authoritative audit evidence | **Open — requires controlled privileged test environment** |
+| F-005 | MVP-CONF-013 | Separate Artifact object/transfer/publication state from Task Authority accepted-output state | Draft clarification in Profile 0.1.1; two-stage race fixtures pending |
+
+### F-001 — error binding
+
+The current accepted 0.1.0 Profile does not bind expiry and generic control-message size excess to exact Common Error Model outcomes. The draft 0.1.1 proposal distinguishes malformed input, expired message, message-size limit, and unsupported required semantics. The 0.1.0 accepted baseline remains unchanged.
+
+### F-002 — deterministic NodeRef order
+
+The draft 0.1.1 proposal compares the tuple of canonical UUIDv7 octets in network order: Administrative Domain ID first, then Node ID, lexicographically as unsigned bytes. JSON serialization, display text, locale and host endianness are excluded.
+
+### F-003 — enrollment authorization/idempotency race
+
+The draft 0.1.1 proposal revalidates the presented certificate and current revocation state on every delivery, then checks the recorded operation outcome before treating the single-use EnrollmentRef as unused. Same key/same semantic request returns one recorded result; same key/different semantic request conflicts; a new key cannot reuse a consumed EnrollmentRef. The envelope freshness check still precedes idempotency lookup.
+
+### F-004 — evidence provenance
+
+The protocol Adapter cannot be the authority for OS enforcement, process-start/stop evidence, network-egress policy, or audit-store contents. The fixture requires an independently controlled test controller and an independently authenticated audit reader. Until that environment exists, F-004 remains open.
+
+### F-005 — Artifact versus Task authority
+
+The draft 0.1.1 proposal separates Artifact creation/transfer/publication from Task Authority acceptance of output references. Only Task-Authority-accepted references may appear as authoritative Task outputs or satisfy Task success. A stored immutable Artifact may remain orphaned after its Attempt is superseded, but it cannot become the Task result.
+
+## 7. Version governance
+
+The accepted `pacn:mvp-protocol-v1/0.1.0` Profile and `mvp-protocol-v1.schema.json` are not modified by this audit. The clarification candidate is a separate Draft document and schema:
+
+- `docs/specifications/mvp-protocol-profile-0.1.1-draft.md`
+- `docs/schemas/mvp-protocol-v1-0.1.1.schema.json`
+
+The candidate is not active protocol authority. Its schema, Profile text, fixture package, and all 17 Profile scenarios must be cross-checked before owner acceptance. If any proposal changes accepted semantics rather than constraining ambiguity, it requires an explicit semantic revision decision; it must not be silently backported.
+
+## 8. Full audit progress
+
+| Workstream | Status |
+|---|---|
+| Structural inventory of 303 Scenarios / 379 Vectors | Verified |
+| Individual L2 review of 303 Scenarios | Not complete |
+| Individual L2 review of 379 Vectors | Not complete |
+| Profile P0 review | 5 findings recorded; 4 have draft clarification proposals; F-004 remains environment-blocked |
+| Requirement-level acceptance criteria for 536 Mandatory Requirements | Not complete |
+| Blocker/Major closure across all nine specifications | Not complete |
+| Formal protocol-surface CONF-004 implementation evidence | 0 |
+| Second independent implementation | Not started |
+| Bidirectional interoperability evidence | 0 |
+
+No L2, full conformance, or L3 claim is made by this audit.
