@@ -32,7 +32,8 @@
     "requirements_without_fixture": [],
     "scenarios_without_requirement_mapping": [],
     "unknown_profile_requirement_refs": [],
-    "specification_scenarios_with_requirement_mapping": 303
+    "specification_scenarios_with_requirement_mapping": 303,
+    "authored_fixtures": 4
   },
   "requirements": [
     {
@@ -17816,8 +17817,9 @@
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-004.json",
       "classification": "required",
-      "status": "planned",
-      "executable": false
+      "status": "authored-awaiting-adapter",
+      "executable": false,
+      "audit_notes": "Authored; awaits real black-box Adapter execution. Sequence includes discovery then protected operation."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-005",
@@ -17842,8 +17844,9 @@
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-005.json",
       "classification": "required",
-      "status": "planned",
-      "executable": false
+      "status": "authored-awaiting-adapter",
+      "executable": false,
+      "audit_notes": "Authored; awaits real black-box Adapter execution. Operation Key is bound to TaskSubmit idempotency_key."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-006",
@@ -17999,8 +18002,9 @@
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-011.json",
       "classification": "required",
-      "status": "planned",
-      "executable": false
+      "status": "authored-awaiting-adapter",
+      "executable": false,
+      "audit_notes": "Authored; awaits real black-box Adapter execution. Pins 30s Capability freshness and 45s Node status staleness boundaries."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-012",
@@ -18109,8 +18113,9 @@
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-015.json",
       "classification": "required",
-      "status": "planned",
-      "executable": false
+      "status": "authored-awaiting-adapter",
+      "executable": false,
+      "audit_notes": "Authored; awaits real black-box Adapter execution. Expiry equality is tested at the renewed lease expiry (80s from initial claim)."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-016",
