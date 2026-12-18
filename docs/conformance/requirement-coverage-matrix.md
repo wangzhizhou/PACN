@@ -33,16 +33,16 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 |---|---|---|---|
 | CAP-REQ-001 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
 | CAP-REQ-002 | CAP-CONF-001 | CAP-V-026 | Human-readable vector |
-| CAP-REQ-003 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
-| CAP-REQ-004 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-003 | CAP-CONF-001, CAP-CONF-017, CAP-CONF-026 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-004 | CAP-CONF-001, CAP-CONF-002 | CAP-V-034 | Human-readable vector |
 | CAP-REQ-005 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
 | CAP-REQ-006 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
-| CAP-REQ-007 | CAP-CONF-001 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-007 | CAP-CONF-001, CAP-CONF-025 | CAP-V-034 | Human-readable vector |
 | CAP-REQ-008 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
 | CAP-REQ-009 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
 | CAP-REQ-010 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
 | CAP-REQ-011 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
-| CAP-REQ-012 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
+| CAP-REQ-012 | CAP-CONF-003, CAP-CONF-005, CAP-CONF-024 | CAP-V-035 | Human-readable vector |
 | CAP-REQ-013 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
 | CAP-REQ-014 | CAP-CONF-003 | CAP-V-035 | Human-readable vector |
 | CAP-REQ-015 | CAP-CONF-006 | CAP-V-001, CAP-V-021 | Human-readable vector |
@@ -57,32 +57,32 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | CAP-REQ-024 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
 | CAP-REQ-025 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
 | CAP-REQ-026 | CAP-CONF-009 | CAP-V-037, XSP-V-002 | Human-readable vector |
-| CAP-REQ-027 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
-| CAP-REQ-028 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-027 | CAP-CONF-009, CAP-CONF-015 | CAP-V-037 | Human-readable vector |
+| CAP-REQ-028 | CAP-CONF-009, CAP-CONF-015 | CAP-V-037 | Human-readable vector |
 | CAP-REQ-029 | CAP-CONF-009 | CAP-V-037 | Human-readable vector |
-| CAP-REQ-030 | CAP-CONF-009 | CAP-V-034 | Human-readable vector |
+| CAP-REQ-030 | CAP-CONF-009, CAP-CONF-002 | CAP-V-034 | Human-readable vector |
 | CAP-REQ-031 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-016, CAP-V-017 | Human-readable vector |
 | CAP-REQ-032 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-018 | Human-readable vector |
 | CAP-REQ-033 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-038 | Human-readable vector |
 | CAP-REQ-034 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-038 | Human-readable vector |
-| CAP-REQ-035 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014 | CAP-V-038 | Human-readable vector |
+| CAP-REQ-035 | CAP-CONF-011, CAP-CONF-012, CAP-CONF-013, CAP-CONF-014, CAP-CONF-026 | CAP-V-038 | Human-readable vector |
 | CAP-REQ-036 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-039 | Human-readable vector |
 | CAP-REQ-037 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-039 | Human-readable vector |
 | CAP-REQ-038 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-039 | Human-readable vector |
 | CAP-REQ-039 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-039 | Human-readable vector |
 | CAP-REQ-040 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-020, XSP-V-003 | Human-readable vector |
-| CAP-REQ-041 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-019 | Human-readable vector |
-| CAP-REQ-042 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-040, XSP-V-003 | Human-readable vector |
-| CAP-REQ-043 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-040, XSP-V-001, XSP-V-005 | Human-readable vector |
+| CAP-REQ-041 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009, CAP-CONF-016 | CAP-V-019 | Human-readable vector |
+| CAP-REQ-042 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009, CAP-CONF-016 | CAP-V-040, XSP-V-003 | Human-readable vector |
+| CAP-REQ-043 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009, CAP-CONF-021 | CAP-V-040, XSP-V-001, XSP-V-005 | Human-readable vector |
 | CAP-REQ-044 | CAP-CONF-007, CAP-CONF-008, CAP-CONF-009 | CAP-V-040 | Human-readable vector |
-| CAP-REQ-045 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
-| CAP-REQ-046 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
-| CAP-REQ-047 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
-| CAP-REQ-048 | CAP-CONF-010 | CAP-V-022, CAP-V-023, CAP-V-024 | Human-readable vector |
-| CAP-REQ-049 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
-| CAP-REQ-050 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-045 | CAP-CONF-010, CAP-CONF-022 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-046 | CAP-CONF-010, CAP-CONF-023 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-047 | CAP-CONF-010, CAP-CONF-022 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-048 | CAP-CONF-010, CAP-CONF-022 | CAP-V-022, CAP-V-023, CAP-V-024 | Human-readable vector |
+| CAP-REQ-049 | CAP-CONF-010, CAP-CONF-023 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-050 | CAP-CONF-010, CAP-CONF-017, CAP-CONF-026 | CAP-V-041 | Human-readable vector |
 | CAP-REQ-051 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
-| CAP-REQ-052 | CAP-CONF-010 | CAP-V-041 | Human-readable vector |
+| CAP-REQ-052 | CAP-CONF-010, CAP-CONF-023 | CAP-V-041 | Human-readable vector |
 | CAP-REQ-053 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
 | CAP-REQ-054 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
 | CAP-REQ-055 | CAP-CONF-018, CAP-CONF-019, CAP-CONF-020 | CAP-V-042 | Human-readable vector |
@@ -96,7 +96,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | CAP-REQ-063 | CAP-CONF-014 | CAP-V-038 | Human-readable vector |
 | CAP-REQ-064 | CAP-CONF-014 | CAP-V-038 | Human-readable vector |
 | CAP-REQ-065 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
-| CAP-REQ-066 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
+| CAP-REQ-066 | CAP-CONF-004, CAP-CONF-024 | CAP-V-044 | Human-readable vector |
 | CAP-REQ-067 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
 | CAP-REQ-068 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
 | CAP-REQ-069 | CAP-CONF-004 | CAP-V-044 | Human-readable vector |
@@ -137,10 +137,10 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | ERR-REQ-006 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-004, ERR-V-005 | Human-readable vector |
 | ERR-REQ-007 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-006 | Human-readable vector |
 | ERR-REQ-008 | ERR-CONF-005, ERR-CONF-006, ERR-CONF-007, ERR-CONF-008, ERR-CONF-009 | ERR-V-007, XSP-V-002 | Human-readable vector |
-| ERR-REQ-009 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-009, XSP-V-004 | Human-readable vector |
-| ERR-REQ-010 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-014, XSP-V-004 | Human-readable vector |
-| ERR-REQ-011 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006, ERR-CONF-011 | ERR-V-010, ERR-V-016, XSP-V-004 | Human-readable vector |
-| ERR-REQ-012 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006 | ERR-V-014, XSP-V-004 | Human-readable vector |
+| ERR-REQ-009 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006, ERR-CONF-010 | ERR-V-009, XSP-V-004 | Human-readable vector |
+| ERR-REQ-010 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006, ERR-CONF-010 | ERR-V-014, XSP-V-004 | Human-readable vector |
+| ERR-REQ-011 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006, ERR-CONF-011, ERR-CONF-010 | ERR-V-010, ERR-V-016, XSP-V-004 | Human-readable vector |
+| ERR-REQ-012 | ERR-CONF-003, ERR-CONF-004, ERR-CONF-005, ERR-CONF-006, ERR-CONF-010 | ERR-V-014, XSP-V-004 | Human-readable vector |
 | ERR-REQ-013 | ERR-CONF-007 | ERR-V-014 | Human-readable vector |
 | ERR-REQ-014 | ERR-CONF-007 | ERR-V-014 | Human-readable vector |
 | ERR-REQ-015 | ERR-CONF-002, ERR-CONF-007 | ERR-V-014, ERR-V-017 | Human-readable vector |
@@ -155,27 +155,27 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | NODE-REQ-002 | NODE-CONF-001 | NODE-V-017 | Human-readable vector |
 | NODE-REQ-003 | NODE-CONF-001 | NODE-V-007 | Human-readable vector |
 | NODE-REQ-004 | NODE-CONF-001 | NODE-V-018 | Human-readable vector |
-| NODE-REQ-005 | NODE-CONF-001 | NODE-V-019 | Human-readable vector |
+| NODE-REQ-005 | NODE-CONF-001, NODE-CONF-017 | NODE-V-019 | Human-readable vector |
 | NODE-REQ-006 | NODE-CONF-001 | NODE-V-020 | Human-readable vector |
 | NODE-REQ-007 | NODE-CONF-005 | NODE-V-021 | Human-readable vector |
 | NODE-REQ-008 | NODE-CONF-005 | NODE-V-002 | Human-readable vector |
 | NODE-REQ-009 | NODE-CONF-005 | NODE-V-022 | Human-readable vector |
-| NODE-REQ-010 | NODE-CONF-001 | NODE-V-003 | Human-readable vector |
-| NODE-REQ-011 | NODE-CONF-001 | NODE-V-023 | Human-readable vector |
-| NODE-REQ-012 | NODE-CONF-001 | NODE-V-024 | Human-readable vector |
+| NODE-REQ-010 | NODE-CONF-001, NODE-CONF-003, NODE-CONF-033 | NODE-V-003 | Human-readable vector |
+| NODE-REQ-011 | NODE-CONF-001, NODE-CONF-033 | NODE-V-023 | Human-readable vector |
+| NODE-REQ-012 | NODE-CONF-001, NODE-CONF-003, NODE-CONF-033 | NODE-V-024 | Human-readable vector |
 | NODE-REQ-013 | NODE-CONF-016 | NODE-V-025 | Human-readable vector |
-| NODE-REQ-014 | NODE-CONF-016 | NODE-V-025 | Human-readable vector |
-| NODE-REQ-015 | NODE-CONF-016 | NODE-V-026 | Human-readable vector |
-| NODE-REQ-016 | NODE-CONF-016 | NODE-V-026 | Human-readable vector |
+| NODE-REQ-014 | NODE-CONF-016, NODE-CONF-017 | NODE-V-025 | Human-readable vector |
+| NODE-REQ-015 | NODE-CONF-016, NODE-CONF-029 | NODE-V-026 | Human-readable vector |
+| NODE-REQ-016 | NODE-CONF-016, NODE-CONF-029 | NODE-V-026 | Human-readable vector |
 | NODE-REQ-017 | NODE-CONF-002 | NODE-V-027 | Human-readable vector |
 | NODE-REQ-018 | NODE-CONF-002 | NODE-V-027 | Human-readable vector |
 | NODE-REQ-019 | NODE-CONF-002 | NODE-V-027 | Human-readable vector |
 | NODE-REQ-020 | NODE-CONF-002 | NODE-V-027 | Human-readable vector |
 | NODE-REQ-021 | NODE-CONF-002 | NODE-V-028 | Human-readable vector |
 | NODE-REQ-022 | NODE-CONF-002 | NODE-V-029 | Human-readable vector |
-| NODE-REQ-023 | NODE-CONF-002 | NODE-V-029 | Human-readable vector |
-| NODE-REQ-024 | NODE-CONF-002 | NODE-V-029 | Human-readable vector |
-| NODE-REQ-025 | NODE-CONF-002 | NODE-V-029 | Human-readable vector |
+| NODE-REQ-023 | NODE-CONF-002, NODE-CONF-023 | NODE-V-029 | Human-readable vector |
+| NODE-REQ-024 | NODE-CONF-002, NODE-CONF-007 | NODE-V-029 | Human-readable vector |
+| NODE-REQ-025 | NODE-CONF-002, NODE-CONF-007 | NODE-V-029 | Human-readable vector |
 | NODE-REQ-026 | NODE-CONF-008, NODE-CONF-014 | NODE-V-030, NODE-V-061 | Human-readable vector |
 | NODE-REQ-027 | NODE-CONF-008, NODE-CONF-027 | NODE-V-030, NODE-V-062 | Human-readable vector |
 | NODE-REQ-028 | NODE-CONF-008 | NODE-V-006, NODE-V-031, XSP-V-001, XSP-V-005 | Human-readable vector |
@@ -185,19 +185,19 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | NODE-REQ-032 | NODE-CONF-008, NODE-CONF-014 | NODE-V-032, NODE-V-061 | Human-readable vector |
 | NODE-REQ-033 | NODE-CONF-006 | NODE-V-033 | Human-readable vector |
 | NODE-REQ-034 | NODE-CONF-006 | NODE-V-033 | Human-readable vector |
-| NODE-REQ-035 | NODE-CONF-006 | NODE-V-033 | Human-readable vector |
-| NODE-REQ-036 | NODE-CONF-009 | NODE-V-034 | Human-readable vector |
+| NODE-REQ-035 | NODE-CONF-006, NODE-CONF-017 | NODE-V-033 | Human-readable vector |
+| NODE-REQ-036 | NODE-CONF-009, NODE-CONF-021 | NODE-V-034 | Human-readable vector |
 | NODE-REQ-037 | NODE-CONF-009 | NODE-V-034 | Human-readable vector |
 | NODE-REQ-038 | NODE-CONF-009 | NODE-V-035 | Human-readable vector |
 | NODE-REQ-039 | NODE-CONF-009 | NODE-V-035 | Human-readable vector |
-| NODE-REQ-040 | NODE-CONF-009 | NODE-V-004 | Human-readable vector |
-| NODE-REQ-041 | NODE-CONF-009 | NODE-V-005 | Human-readable vector |
+| NODE-REQ-040 | NODE-CONF-009, NODE-CONF-021 | NODE-V-004 | Human-readable vector |
+| NODE-REQ-041 | NODE-CONF-009, NODE-CONF-039 | NODE-V-005 | Human-readable vector |
 | NODE-REQ-042 | NODE-CONF-009 | NODE-V-036 | Human-readable vector |
 | NODE-REQ-043 | NODE-CONF-009 | NODE-V-037 | Human-readable vector |
 | NODE-REQ-044 | NODE-CONF-009 | NODE-V-037 | Human-readable vector |
 | NODE-REQ-045 | NODE-CONF-004, NODE-CONF-012 | NODE-V-009, NODE-V-060 | Human-readable vector |
 | NODE-REQ-046 | NODE-CONF-004, NODE-CONF-010, NODE-CONF-027 | NODE-V-038, NODE-V-062 | Human-readable vector |
-| NODE-REQ-047 | NODE-CONF-004 | NODE-V-038 | Human-readable vector |
+| NODE-REQ-047 | NODE-CONF-004, NODE-CONF-030 | NODE-V-038 | Human-readable vector |
 | NODE-REQ-048 | NODE-CONF-004 | NODE-V-039 | Human-readable vector |
 | NODE-REQ-049 | NODE-CONF-004 | NODE-V-039 | Human-readable vector |
 | NODE-REQ-050 | NODE-CONF-004 | NODE-V-040 | Human-readable vector |
@@ -205,52 +205,52 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | NODE-REQ-052 | NODE-CONF-004, NODE-CONF-012, NODE-CONF-013 | NODE-V-040, NODE-V-060 | Human-readable vector |
 | NODE-REQ-053 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
 | NODE-REQ-054 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
-| NODE-REQ-055 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
-| NODE-REQ-056 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
-| NODE-REQ-057 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
-| NODE-REQ-058 | NODE-CONF-015 | NODE-V-042 | Human-readable vector |
+| NODE-REQ-055 | NODE-CONF-019, NODE-CONF-020, NODE-CONF-025 | NODE-V-041 | Human-readable vector |
+| NODE-REQ-056 | NODE-CONF-019, NODE-CONF-003 | NODE-V-041 | Human-readable vector |
+| NODE-REQ-057 | NODE-CONF-019, NODE-CONF-032 | NODE-V-041 | Human-readable vector |
+| NODE-REQ-058 | NODE-CONF-015, NODE-CONF-034 | NODE-V-042 | Human-readable vector |
 | NODE-REQ-059 | NODE-CONF-015 | NODE-V-042 | Human-readable vector |
-| NODE-REQ-060 | NODE-CONF-015 | NODE-V-042 | Human-readable vector |
+| NODE-REQ-060 | NODE-CONF-015, NODE-CONF-034 | NODE-V-042 | Human-readable vector |
 | NODE-REQ-061 | NODE-CONF-015 | NODE-V-042 | Human-readable vector |
-| NODE-REQ-062 | NODE-CONF-015 | NODE-V-042 | Human-readable vector |
-| NODE-REQ-063 | NODE-CONF-015 | NODE-V-042 | Human-readable vector |
-| NODE-REQ-064 | NODE-CONF-016 | NODE-V-043 | Human-readable vector |
+| NODE-REQ-062 | NODE-CONF-015, NODE-CONF-026, NODE-CONF-034 | NODE-V-042 | Human-readable vector |
+| NODE-REQ-063 | NODE-CONF-015, NODE-CONF-026, NODE-CONF-034 | NODE-V-042 | Human-readable vector |
+| NODE-REQ-064 | NODE-CONF-016, NODE-CONF-029 | NODE-V-043 | Human-readable vector |
 | NODE-REQ-065 | NODE-CONF-016 | NODE-V-043 | Human-readable vector |
-| NODE-REQ-066 | NODE-CONF-016 | NODE-V-043 | Human-readable vector |
-| NODE-REQ-067 | NODE-CONF-016 | NODE-V-043 | Human-readable vector |
+| NODE-REQ-066 | NODE-CONF-016, NODE-CONF-028 | NODE-V-043 | Human-readable vector |
+| NODE-REQ-067 | NODE-CONF-016, NODE-CONF-021, NODE-CONF-028 | NODE-V-043 | Human-readable vector |
 | NODE-REQ-068 | NODE-CONF-024 | NODE-V-044 | Human-readable vector |
 | NODE-REQ-069 | NODE-CONF-024 | NODE-V-044 | Human-readable vector |
-| NODE-REQ-070 | NODE-CONF-024 | NODE-V-045 | Human-readable vector |
+| NODE-REQ-070 | NODE-CONF-024, NODE-CONF-029 | NODE-V-045 | Human-readable vector |
 | NODE-REQ-071 | NODE-CONF-024 | NODE-V-045 | Human-readable vector |
 | NODE-REQ-072 | NODE-CONF-024 | NODE-V-045 | Human-readable vector |
-| NODE-REQ-073 | NODE-CONF-024 | NODE-V-046 | Human-readable vector |
-| NODE-REQ-074 | NODE-CONF-024 | NODE-V-046 | Human-readable vector |
-| NODE-REQ-075 | NODE-CONF-024 | NODE-V-047 | Human-readable vector |
+| NODE-REQ-073 | NODE-CONF-024, NODE-CONF-029 | NODE-V-046 | Human-readable vector |
+| NODE-REQ-074 | NODE-CONF-024, NODE-CONF-029 | NODE-V-046 | Human-readable vector |
+| NODE-REQ-075 | NODE-CONF-024, NODE-CONF-030 | NODE-V-047 | Human-readable vector |
 | NODE-REQ-076 | NODE-CONF-019 | NODE-V-008 | Human-readable vector |
 | NODE-REQ-077 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
-| NODE-REQ-078 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
+| NODE-REQ-078 | NODE-CONF-019, NODE-CONF-020, NODE-CONF-025 | NODE-V-041 | Human-readable vector |
 | NODE-REQ-079 | NODE-CONF-019 | NODE-V-041 | Human-readable vector |
-| NODE-REQ-080 | NODE-CONF-009 | NODE-V-048 | Human-readable vector |
-| NODE-REQ-081 | NODE-CONF-009 | NODE-V-048 | Human-readable vector |
-| NODE-REQ-082 | NODE-CONF-009 | NODE-V-048 | Human-readable vector |
-| NODE-REQ-083 | NODE-CONF-022 | NODE-V-049 | Human-readable vector |
-| NODE-REQ-084 | NODE-CONF-022 | NODE-V-049 | Human-readable vector |
-| NODE-REQ-085 | NODE-CONF-018 | NODE-V-050 | Human-readable vector |
-| NODE-REQ-086 | NODE-CONF-011 | NODE-V-050 | Human-readable vector |
-| NODE-REQ-087 | NODE-CONF-011 | NODE-V-050 | Human-readable vector |
-| NODE-REQ-088 | NODE-CONF-041 | NODE-V-051 | Human-readable vector |
+| NODE-REQ-080 | NODE-CONF-009, NODE-CONF-039 | NODE-V-048 | Human-readable vector |
+| NODE-REQ-081 | NODE-CONF-009, NODE-CONF-039 | NODE-V-048 | Human-readable vector |
+| NODE-REQ-082 | NODE-CONF-009, NODE-CONF-039 | NODE-V-048 | Human-readable vector |
+| NODE-REQ-083 | NODE-CONF-022, NODE-CONF-023 | NODE-V-049 | Human-readable vector |
+| NODE-REQ-084 | NODE-CONF-022, NODE-CONF-023 | NODE-V-049 | Human-readable vector |
+| NODE-REQ-085 | NODE-CONF-018, NODE-CONF-035 | NODE-V-050 | Human-readable vector |
+| NODE-REQ-086 | NODE-CONF-011, NODE-CONF-036 | NODE-V-050 | Human-readable vector |
+| NODE-REQ-087 | NODE-CONF-011, NODE-CONF-037 | NODE-V-050 | Human-readable vector |
+| NODE-REQ-088 | NODE-CONF-041, NODE-CONF-031 | NODE-V-051 | Human-readable vector |
 | NODE-REQ-089 | NODE-CONF-042 | NODE-V-051 | Human-readable vector |
 | NODE-REQ-090 | NODE-CONF-043 | NODE-V-051 | Human-readable vector |
 | NODE-REQ-091 | NODE-CONF-044 | NODE-V-051 | Human-readable vector |
 | NODE-REQ-092 | NODE-CONF-045 | NODE-V-051 | Human-readable vector |
-| NODE-REQ-093 | NODE-CONF-040 | NODE-V-051 | Human-readable vector |
+| NODE-REQ-093 | NODE-CONF-040, NODE-CONF-021 | NODE-V-051 | Human-readable vector |
 | NODE-REQ-094 | NODE-CONF-046 | NODE-V-051 | Human-readable vector |
-| NODE-REQ-095 | NODE-CONF-038 | ID-001, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
+| NODE-REQ-095 | NODE-CONF-038, NODE-CONF-036 | ID-001, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
 | NODE-REQ-096 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | NODE-V-010 | Human-readable vector |
-| NODE-REQ-097 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | NODE-V-052 | Human-readable vector |
-| NODE-REQ-098 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | NODE-V-052 | Human-readable vector |
-| NODE-REQ-099 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051 | NODE-V-052 | Human-readable vector |
-| NODE-REQ-100 | NODE-CONF-052 | NODE-V-043 | Human-readable vector |
+| NODE-REQ-097 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051, NODE-CONF-031 | NODE-V-052 | Human-readable vector |
+| NODE-REQ-098 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051, NODE-CONF-031 | NODE-V-052 | Human-readable vector |
+| NODE-REQ-099 | NODE-CONF-048, NODE-CONF-049, NODE-CONF-050, NODE-CONF-051, NODE-CONF-031 | NODE-V-052 | Human-readable vector |
+| NODE-REQ-100 | NODE-CONF-052, NODE-CONF-028 | NODE-V-043 | Human-readable vector |
 | NODE-REQ-101 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | NODE-V-011, NODE-V-054, XSP-V-001, XSP-V-003 | Human-readable vector |
 | NODE-REQ-102 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | NODE-V-012, NODE-V-013, NODE-V-055, NODE-V-056, XSP-V-001, XSP-V-003 | Human-readable vector |
 | NODE-REQ-103 | NODE-CONF-053, NODE-CONF-054, NODE-CONF-055, NODE-CONF-056, NODE-CONF-057, NODE-CONF-058 | NODE-V-014, NODE-V-057, XSP-V-003 | Human-readable vector |
@@ -274,28 +274,28 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-015 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-035 | Human-readable vector |
 | TASK-REQ-016 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-035 | Human-readable vector |
 | TASK-REQ-017 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-035 | Human-readable vector |
-| TASK-REQ-018 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-035 | Human-readable vector |
+| TASK-REQ-018 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-039 | TASK-V-035 | Human-readable vector |
 | TASK-REQ-019 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-036 | Human-readable vector |
-| TASK-REQ-020 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007 | TASK-V-036 | Human-readable vector |
+| TASK-REQ-020 | TASK-CONF-004, TASK-CONF-005, TASK-CONF-006, TASK-CONF-007, TASK-CONF-035 | TASK-V-036 | Human-readable vector |
 | TASK-REQ-021 | TASK-CONF-002 | TASK-V-036 | Human-readable vector |
-| TASK-REQ-022 | TASK-CONF-002 | TASK-V-036 | Human-readable vector |
+| TASK-REQ-022 | TASK-CONF-002, TASK-CONF-042 | TASK-V-036 | Human-readable vector |
 | TASK-REQ-023 | TASK-CONF-002 | TASK-V-036 | Human-readable vector |
 | TASK-REQ-024 | TASK-CONF-002 | TASK-V-036 | Human-readable vector |
 | TASK-REQ-025 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-036 | Human-readable vector |
 | TASK-REQ-026 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Human-readable vector |
 | TASK-REQ-027 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Human-readable vector |
-| TASK-REQ-028 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Human-readable vector |
+| TASK-REQ-028 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013, TASK-CONF-033 | TASK-V-037 | Human-readable vector |
 | TASK-REQ-029 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Human-readable vector |
 | TASK-REQ-030 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Human-readable vector |
 | TASK-REQ-031 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Human-readable vector |
 | TASK-REQ-032 | TASK-CONF-008, TASK-CONF-009, TASK-CONF-010, TASK-CONF-011, TASK-CONF-012, TASK-CONF-013 | TASK-V-037 | Human-readable vector |
 | TASK-REQ-033 | TASK-CONF-009, TASK-CONF-095 | TASK-V-038, TASK-V-063 | Human-readable vector |
 | TASK-REQ-034 | TASK-CONF-009 | TASK-V-038 | Human-readable vector |
-| TASK-REQ-035 | TASK-CONF-009 | TASK-V-038 | Human-readable vector |
+| TASK-REQ-035 | TASK-CONF-009, TASK-CONF-036 | TASK-V-038 | Human-readable vector |
 | TASK-REQ-036 | TASK-CONF-009 | TASK-V-038 | Human-readable vector |
 | TASK-REQ-037 | TASK-CONF-009 | TASK-V-038 | Human-readable vector |
 | TASK-REQ-038 | TASK-CONF-009 | TASK-V-038 | Human-readable vector |
-| TASK-REQ-039 | TASK-CONF-009 | TASK-V-038 | Human-readable vector |
+| TASK-REQ-039 | TASK-CONF-009, TASK-CONF-037 | TASK-V-038 | Human-readable vector |
 | TASK-REQ-040 | TASK-CONF-009 | TASK-V-038 | Human-readable vector |
 | TASK-REQ-041 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022 | TASK-V-039 | Human-readable vector |
 | TASK-REQ-042 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022 | TASK-V-039 | Human-readable vector |
@@ -303,7 +303,7 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-044 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-020, TASK-CONF-021, TASK-CONF-022 | TASK-V-039 | Human-readable vector |
 | TASK-REQ-045 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Human-readable vector |
 | TASK-REQ-046 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Human-readable vector |
-| TASK-REQ-047 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040, XSP-V-002 | Human-readable vector |
+| TASK-REQ-047 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019, TASK-CONF-040 | TASK-V-040, XSP-V-002 | Human-readable vector |
 | TASK-REQ-048 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Human-readable vector |
 | TASK-REQ-049 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Human-readable vector |
 | TASK-REQ-050 | TASK-CONF-014, TASK-CONF-015, TASK-CONF-016, TASK-CONF-017, TASK-CONF-018, TASK-CONF-019 | TASK-V-040 | Human-readable vector |
@@ -315,11 +315,11 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-056 | TASK-CONF-016 | TASK-V-041 | Human-readable vector |
 | TASK-REQ-057 | TASK-CONF-016 | TASK-V-041 | Human-readable vector |
 | TASK-REQ-058 | TASK-CONF-016 | TASK-V-041 | Human-readable vector |
-| TASK-REQ-059 | TASK-CONF-016 | TASK-V-008 | Human-readable vector |
-| TASK-REQ-060 | TASK-CONF-016 | TASK-V-042 | Human-readable vector |
+| TASK-REQ-059 | TASK-CONF-016, TASK-CONF-062 | TASK-V-008 | Human-readable vector |
+| TASK-REQ-060 | TASK-CONF-016, TASK-CONF-062 | TASK-V-042 | Human-readable vector |
 | TASK-REQ-061 | TASK-CONF-016 | TASK-V-042 | Human-readable vector |
-| TASK-REQ-062 | TASK-CONF-016 | TASK-V-042 | Human-readable vector |
-| TASK-REQ-063 | TASK-CONF-016 | TASK-V-042 | Human-readable vector |
+| TASK-REQ-062 | TASK-CONF-016, TASK-CONF-034 | TASK-V-042 | Human-readable vector |
+| TASK-REQ-063 | TASK-CONF-016, TASK-CONF-062 | TASK-V-042 | Human-readable vector |
 | TASK-REQ-064 | TASK-CONF-016 | TASK-V-042 | Human-readable vector |
 | TASK-REQ-065 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-043 | Human-readable vector |
 | TASK-REQ-066 | TASK-CONF-023, TASK-CONF-024, TASK-CONF-025, TASK-CONF-026, TASK-CONF-027, TASK-CONF-028 | TASK-V-043 | Human-readable vector |
@@ -336,22 +336,22 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-077 | TASK-CONF-030, TASK-CONF-110 | TASK-V-039, TASK-V-078 | Human-readable vector |
 | TASK-REQ-078 | TASK-CONF-022 | TASK-V-039 | Human-readable vector |
 | TASK-REQ-079 | TASK-CONF-019, TASK-CONF-021, TASK-CONF-109 | TASK-V-039, TASK-V-077 | Human-readable vector |
-| TASK-REQ-080 | TASK-CONF-006 | TASK-V-045 | Human-readable vector |
-| TASK-REQ-081 | TASK-CONF-006 | TASK-V-045 | Human-readable vector |
+| TASK-REQ-080 | TASK-CONF-006, TASK-CONF-038 | TASK-V-045 | Human-readable vector |
+| TASK-REQ-081 | TASK-CONF-006, TASK-CONF-038 | TASK-V-045 | Human-readable vector |
 | TASK-REQ-082 | TASK-CONF-006 | TASK-V-045 | Human-readable vector |
 | TASK-REQ-083 | TASK-CONF-006 | TASK-V-045 | Human-readable vector |
 | TASK-REQ-084 | TASK-CONF-005 | TASK-V-046 | Human-readable vector |
 | TASK-REQ-085 | TASK-CONF-005 | TASK-V-046 | Human-readable vector |
-| TASK-REQ-086 | TASK-CONF-005 | TASK-V-046 | Human-readable vector |
-| TASK-REQ-087 | TASK-CONF-005 | TASK-V-046 | Human-readable vector |
-| TASK-REQ-088 | TASK-CONF-005 | TASK-V-046 | Human-readable vector |
+| TASK-REQ-086 | TASK-CONF-005, TASK-CONF-040 | TASK-V-046 | Human-readable vector |
+| TASK-REQ-087 | TASK-CONF-005, TASK-CONF-032 | TASK-V-046 | Human-readable vector |
+| TASK-REQ-088 | TASK-CONF-005, TASK-CONF-032 | TASK-V-046 | Human-readable vector |
 | TASK-REQ-089 | TASK-CONF-005 | TASK-V-046 | Human-readable vector |
-| TASK-REQ-090 | TASK-CONF-005 | TASK-V-046 | Human-readable vector |
-| TASK-REQ-091 | TASK-CONF-005 | TASK-V-046 | Human-readable vector |
+| TASK-REQ-090 | TASK-CONF-005, TASK-CONF-032 | TASK-V-046 | Human-readable vector |
+| TASK-REQ-091 | TASK-CONF-005, TASK-CONF-033 | TASK-V-046 | Human-readable vector |
 | TASK-REQ-092 | TASK-CONF-004 | TASK-V-047 | Human-readable vector |
 | TASK-REQ-093 | TASK-CONF-004 | TASK-V-047 | Human-readable vector |
-| TASK-REQ-094 | TASK-CONF-004 | TASK-V-047 | Human-readable vector |
-| TASK-REQ-095 | TASK-CONF-004 | TASK-V-047 | Human-readable vector |
+| TASK-REQ-094 | TASK-CONF-004, TASK-CONF-033 | TASK-V-047 | Human-readable vector |
+| TASK-REQ-095 | TASK-CONF-004, TASK-CONF-035 | TASK-V-047 | Human-readable vector |
 | TASK-REQ-096 | TASK-CONF-004 | TASK-V-047 | Human-readable vector |
 | TASK-REQ-097 | TASK-CONF-004 | TASK-V-047 | Human-readable vector |
 | TASK-REQ-098 | TASK-CONF-041 | ID-003, ID-004, ID-005, ID-006, ID-007, ID-008, ID-009, ID-010 | Human-readable vector |
@@ -359,22 +359,22 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-100 | TASK-CONF-041 | TASK-V-047 | Human-readable vector |
 | TASK-REQ-101 | TASK-CONF-043 | TASK-V-001, TASK-V-002, TASK-V-003, TASK-V-004 | Human-readable vector |
 | TASK-REQ-102 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-005, XSP-V-001 | Human-readable vector |
-| TASK-REQ-103 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-022, TASK-V-024, XSP-V-003 | Human-readable vector |
+| TASK-REQ-103 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-036, TASK-CONF-070 | TASK-V-022, TASK-V-024, XSP-V-003 | Human-readable vector |
 | TASK-REQ-104 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-039, XSP-V-001 | Human-readable vector |
-| TASK-REQ-105 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-036 | Human-readable vector |
-| TASK-REQ-106 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-037, XSP-V-001, XSP-V-005 | Human-readable vector |
+| TASK-REQ-105 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-042 | TASK-V-036 | Human-readable vector |
+| TASK-REQ-106 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047, TASK-CONF-034 | TASK-V-037, XSP-V-001, XSP-V-005 | Human-readable vector |
 | TASK-REQ-107 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-019 | Human-readable vector |
 | TASK-REQ-108 | TASK-CONF-044, TASK-CONF-045, TASK-CONF-046, TASK-CONF-047 | TASK-V-048, XSP-V-002 | Human-readable vector |
 | TASK-REQ-109 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-006, TASK-V-007 | Human-readable vector |
 | TASK-REQ-110 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-036 | Human-readable vector |
 | TASK-REQ-111 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-043, XSP-V-005 | Human-readable vector |
-| TASK-REQ-112 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-038, XSP-V-003 | Human-readable vector |
+| TASK-REQ-112 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054, TASK-CONF-036, TASK-CONF-070 | TASK-V-038, XSP-V-003 | Human-readable vector |
 | TASK-REQ-113 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-040 | Human-readable vector |
 | TASK-REQ-114 | TASK-CONF-048, TASK-CONF-049, TASK-CONF-050, TASK-CONF-051, TASK-CONF-052, TASK-CONF-053, TASK-CONF-054 | TASK-V-048 | Human-readable vector |
 | TASK-REQ-115 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-009, TASK-V-016 | Human-readable vector |
 | TASK-REQ-116 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-010 | Human-readable vector |
-| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-092, TASK-CONF-097 | TASK-V-011, TASK-V-017, TASK-V-060, TASK-V-065 | Human-readable vector |
-| TASK-REQ-118 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057 | TASK-V-018, TASK-V-020 | Human-readable vector |
+| TASK-REQ-117 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-092, TASK-CONF-097, TASK-CONF-062 | TASK-V-011, TASK-V-017, TASK-V-060, TASK-V-065 | Human-readable vector |
+| TASK-REQ-118 | TASK-CONF-055, TASK-CONF-056, TASK-CONF-057, TASK-CONF-062 | TASK-V-018, TASK-V-020 | Human-readable vector |
 | TASK-REQ-119 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061 | TASK-V-012, TASK-V-013 | Human-readable vector |
 | TASK-REQ-120 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-089, TASK-CONF-090, TASK-CONF-091, TASK-CONF-092 | TASK-V-014, TASK-V-015, TASK-V-057, TASK-V-058, TASK-V-059, TASK-V-060 | Human-readable vector |
 | TASK-REQ-121 | TASK-CONF-058, TASK-CONF-059, TASK-CONF-060, TASK-CONF-061, TASK-CONF-096 | TASK-V-049, TASK-V-064 | Human-readable vector |
@@ -406,10 +406,10 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-147 | TASK-CONF-058, TASK-CONF-089 | TASK-V-057 | Human-readable vector |
 | TASK-REQ-148 | TASK-CONF-060, TASK-CONF-061, TASK-CONF-090 | TASK-V-058 | Human-readable vector |
 | TASK-REQ-149 | TASK-CONF-060, TASK-CONF-091 | TASK-V-059 | Human-readable vector |
-| TASK-REQ-150 | TASK-CONF-059, TASK-CONF-067, TASK-CONF-092 | TASK-V-060 | Human-readable vector |
+| TASK-REQ-150 | TASK-CONF-059, TASK-CONF-067, TASK-CONF-092, TASK-CONF-037 | TASK-V-060 | Human-readable vector |
 | TASK-REQ-151 | TASK-CONF-055, TASK-CONF-093 | TASK-V-061 | Human-readable vector |
 | TASK-REQ-152 | TASK-CONF-002, TASK-CONF-098 | TASK-V-036, TASK-V-066 | Human-readable vector |
-| TASK-REQ-153 | TASK-CONF-002, TASK-CONF-003, TASK-CONF-099 | TASK-V-036, TASK-V-067 | Human-readable vector |
+| TASK-REQ-153 | TASK-CONF-002, TASK-CONF-003, TASK-CONF-099, TASK-CONF-042 | TASK-V-036, TASK-V-067 | Human-readable vector |
 | TASK-REQ-154 | TASK-CONF-100 | TASK-V-068 | Human-readable vector |
 | TASK-REQ-155 | TASK-CONF-101 | TASK-V-069 | Human-readable vector |
 | TASK-REQ-156 | TASK-CONF-102 | TASK-V-070 | Human-readable vector |
@@ -419,11 +419,11 @@ A requirement marked **Scenario only** has a normative conformance scenario in i
 | TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 | TASK-V-074 | Human-readable vector |
 | TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 | TASK-V-075 | Human-readable vector |
 | TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 | TASK-V-076 | Human-readable vector |
-| TASK-REQ-163 | TASK-CONF-111 | TASK-V-079 | Human-readable vector |
+| TASK-REQ-163 | TASK-CONF-111, TASK-CONF-040 | TASK-V-079 | Human-readable vector |
 | TASK-REQ-164 | TASK-CONF-112, TASK-CONF-114 | TASK-V-080 | Human-readable vector |
-| TASK-REQ-165 | TASK-CONF-112–114 | TASK-V-081 | Human-readable vector |
+| TASK-REQ-165 | TASK-CONF-112–114, TASK-CONF-113 | TASK-V-081 | Human-readable vector |
 | TASK-REQ-166 | TASK-CONF-116 | TASK-V-082 | Human-readable vector |
-| TASK-REQ-167 | TASK-CONF-115 | TASK-V-083 | Human-readable vector |
+| TASK-REQ-167 | TASK-CONF-115, TASK-CONF-040 | TASK-V-083 | Human-readable vector |
 | TASK-REQ-168 | TASK-CONF-117 | TASK-V-084 | Human-readable vector |
 | SEC-REQ-001 | SEC-CONF-001, SEC-CONF-002 | SEC-V-001 | Human-readable vector |
 | SEC-REQ-002 | SEC-CONF-001, SEC-CONF-003 | SEC-V-002 | Human-readable vector |
