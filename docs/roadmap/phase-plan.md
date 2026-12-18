@@ -4,7 +4,7 @@
 - Design Foundation: v1.0 Accepted
 - MVP target: v1; scope baseline proposed, owner acceptance pending
 - Runtime implementation: **not authorized**
-- Current design stage: all nine protocol contracts have initial Drafts; MVP Protocol Profile v0.1.0 and cross-spec review v0.1.0 are Drafts; protocol design acceptance is not yet requested.
+- Current design stage: all nine contracts have initial Drafts; MVP Protocol Profile v0.1.0, wire schema, cross-spec review and machine-readable fixture plan are complete Draft artifacts. The package is ready for owner MVP Protocol Design Acceptance review; no acceptance or L2/L3 claim has been made.
 
 ## Delivery principles
 
@@ -52,7 +52,7 @@ Exit gate:
 - Common Error Model mappings preserve shared categories and domain-specific detail.
 - Owner accepts the exact versions.
 
-## Phase 3 — MVP Protocol Profile and cross-specification review (in progress)
+## Phase 3 — MVP Protocol Profile and cross-specification review (ready for owner acceptance)
 
 Current artifacts:
 - [MVP Protocol Profile v0.1.0](../specifications/mvp-protocol-profile.md) — candidate HTTPS/mTLS + JSON control-message binding, streamed Artifact content, finite limits, FIFO scheduling and two minimal Executors.
@@ -60,7 +60,7 @@ Current artifacts:
 - [MVP Cross-Specification Review](../reviews/mvp-cross-specification-review.md) — authority review and acceptance entry criteria.
 - [Artifact Specification v0.1.0](../specifications/artifact-specification.md) and [Communication Specification v0.1.0](../specifications/communication-specification.md).
 
-Exit gate — **MVP Protocol Design Acceptance**:
+Exit gate — **MVP Protocol Design Acceptance** (all design-package criteria below are met; owner decision is pending):
 - All nine contracts and the Common Error Model are pinned to exact versions.
 - Every profile-level transport, authentication, identifier, operation, error, deadline, retry, Artifact, Scheduling and Execution value is deterministic.
 - Cross-spec review has no unresolved blocking authority conflict.
@@ -128,7 +128,7 @@ As of 2026-12-18:
 - 379 human-readable semantic vectors.
 - All 544 requirements have at least one scenario and vector reference in the current matrix.
 
-These are document-reference counts only. The vectors are not machine-executable fixtures; no implementation conformance or interoperability result is claimed.
+These are document-reference counts only. All 303 specification scenarios now map to requirements; the fixture plan contains 316 planned fixtures and zero executable fixtures. The vectors are not machine-executable tests; no implementation conformance or interoperability result is claimed.
 
 ## Authorization rule
 
