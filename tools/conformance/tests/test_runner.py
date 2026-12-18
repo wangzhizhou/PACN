@@ -53,6 +53,17 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(report["overall_result"],"non_conformant")
             self.assertEqual(report["counts"]["unsupported"],1)
 
+    def test_first_mvp_profile_fixture_batch_loads_with_exact_profile(self):
+        package_root=Path(__file__).resolve().parents[3]/"fixtures"/"mvp-v1"
+        root, manifest, fixtures=load_package(package_root)
+        self.assertEqual(manifest["profile"],{"id":"pacn:mvp-protocol-v1","version":"0.1.0"})
+        self.assertEqual(len(fixtures),4)
+        self.assertEqual(len(manifest["required_requirement_ids"]),536)
+        self.assertEqual({entry["fixture_id"] for entry,_ in fixtures},{
+            "PACN-MVP-MVP-CONF-004","PACN-MVP-MVP-CONF-005",
+            "PACN-MVP-MVP-CONF-011","PACN-MVP-MVP-CONF-015"
+        })
+
     def test_partial_mvp_requirement_set_is_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); self.make_package(root); p=root/"package.json"; m=json.loads(p.read_text())
