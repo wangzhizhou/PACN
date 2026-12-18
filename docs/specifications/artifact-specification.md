@@ -250,6 +250,7 @@ Trigger denied, missing, expired, corrupt, oversized, unavailable and internal-f
 - **ART-V-037**: Store outage cannot be reported as successful read or durable publication.
 - **ART-V-038**: One-sided metadata/byte persistence remains non-readable until reconciled.
 - **ART-V-039**: Errors preserve the distinction among authorization, integrity, limits, expiry, availability and internal failure.
+- **ART-V-040**: Every required input is resolved, authorized and integrity-verified before launch; invalid or unavailable input prevents Executor initiation.
 
 ## 11. Implementation freedom and MVP boundary
 
