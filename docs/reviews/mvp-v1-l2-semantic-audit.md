@@ -182,3 +182,22 @@ The eight requirement IDs absent from the Mandatory acceptance-criteria inventor
 A confirmed acceptance-readiness gap remains: all 364 Mandatory Requirement records across these three specifications have empty `required_observables` arrays. Candidate vector-derived predicates therefore cannot yet be treated as executable acceptance criteria. This is tracked as a Major acceptance-readiness gap, with no claim that the normative requirements themselves are all defective.
 
 The inventory/cross-reference pass is complete; the individual semantic L2 dispositions for all 230 scenarios and 197 vectors remain in progress. No L2 award is made.
+
+
+## 8. Task focused semantic review batch 1 (2026-12-19)
+
+See [Task L2 focused semantic review 01](task-l2-focused-semantic-review-01.md).
+
+The Task Specification inventory contains 117 scenarios and 84 Task semantic vectors. The first focused fixture batch represents 62 scenarios and 37 vectors across Attempt aggregation, retry/reconciliation/idempotency, deadline/lease, launch authorization and Artifact/Task authority boundaries. Five machine-readable fixture files contain 52 cases and reference 77 Mandatory Task Requirements.
+
+The Requirement Execution Traceability artifact now records the five new fixture files as authored but not executed. Current totals across review packages:
+- 9 authored machine-readable fixture files;
+- 99 Mandatory Requirements linked to authored fixtures;
+- 94 authored but not executed;
+- 5 local harness semantic passes (not protocol-surface evidence);
+- 437 Mandatory Requirements still planned only;
+- 0 Mandatory Requirements with normative protocol-surface implementation evidence.
+
+The acceptance-criteria inventory now has candidate observable definitions for 77 Task Mandatory Requirements; none is owner-approved. A Major cross-authority ordering issue remains open for Node lifecycle changes racing the Execution LaunchGate. F-005 remains open pending Profile 0.1.1 acceptance and execution of the Artifact/Task authority fixture.
+
+This is focused progress only. The remaining 55 Task scenarios and 47 Task vectors are not yet covered by this batch. No Task L2 award, full-conformance claim, or L3 interoperability claim is made.
