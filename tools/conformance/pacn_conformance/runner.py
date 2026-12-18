@@ -159,9 +159,10 @@ def run_package(package_dir, adapter_command, timeout=10.0):
         if adapter is not None: adapter.close()
     missing = sorted(set(manifest["required_requirement_ids"]) - covered)
     statuses = [r["status"] for r in results]
-    if missing or any(s == "error" for s in statuses) or sum(bool(r.get("fixture_id")) for r in results) != len(fixtures):
+    if any(s in {"fail", "unsupported"} for s in statuses):
+        overall = "non_conformant"
+    elif missing or any(s == "error" for s in statuses) or sum(bool(r.get("fixture_id")) for r in results) != len(fixtures):
         overall = "incomplete"
-    elif any(s in {"fail", "unsupported"} for s in statuses): overall = "non_conformant"
     else: overall = "conformant"
     return {
         "report_format_version": "1.0", "package_id": manifest["package_id"], "package_revision": manifest["revision"],
