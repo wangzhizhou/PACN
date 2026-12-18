@@ -1,0 +1,22 @@
+{
+  "fixture_id": "PACN-TEST-001",
+  "requirement_refs": [
+    "CONF-REQ-001"
+  ],
+  "scenario_refs": [
+    "CONF-CONF-001"
+  ],
+  "deterministic_context": {
+    "decision_time": "2026-12-18T00:00:00Z"
+  },
+  "preconditions": {},
+  "input": {
+    "sample": "value"
+  },
+  "expected": {
+    "actual": {
+      "accepted": true
+    },
+    "state_changes": []
+  }
+}
