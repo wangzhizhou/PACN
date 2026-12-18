@@ -66,33 +66,33 @@ No authority inversion was found in the reviewed MVP vertical slice. The separat
 - Evidence: Conformance Harness v0.1.0 lists only Node, Capability, Task and Common Error Model profiles; it does not yet define a full MVP profile containing Security, Scheduling, Execution, Communication and Artifact.
 - Required action: Add a pinned full-contract MVP profile and make its exact specification versions explicit.
 
-### CS-004 — Wire binding and authentication representation are intentionally unresolved
+### CS-004 — Wire binding and authentication representation were intentionally unresolved
 
-- Severity: Blocking for independent wire interoperability; not a semantic authority conflict
-- Status: **Open — MVP Protocol Profile work**
-- Evidence: Communication v0.1.0 intentionally leaves serialization, transport, cryptographic algorithms and endpoint binding to a profile. Security v0.1.0 leaves credential encoding and cryptographic details to a profile.
-- Required action: Select one interoperable message encoding, transport/security binding, principal/Node identity binding, error envelope, endpoint convention and compatibility negotiation behavior. These choices must preserve Security and Communication semantics.
+- Severity: Blocking for independent wire interoperability
+- Status: **Closed by MVP Protocol Profile v0.1.0**
+- Evidence: The profile pins HTTPS/TLS 1.3 mTLS, HTTP/1.1 baseline, UTF-8 JSON, the common message endpoint, envelope/reference schemas, X.509 SAN identity binding, per-request credential status checks, no 0-RTT, direct-message-only behavior, error envelope and exact profile negotiation.
+- Resolution: The generic Security and Communication Specifications remain transport-independent; the named profile supplies one concrete binding without changing their authority semantics.
 
-### CS-005 — Artifact interoperability bounds are profile-level decisions
+### CS-005 — Artifact interoperability bounds were profile-level decisions
 
 - Severity: Blocking for independent Artifact interoperability
-- Status: **Open — MVP Protocol Profile work**
-- Evidence: Artifact v0.1.0 requires finite size, concurrency, duration and retention bounds, but the exact values, digest suite, transfer identity and interrupted-transfer policy are profile-selected.
-- Required action: Pin digest algorithm, byte limits, concurrent transfer limits, duration, retention classes, upload completion/idempotency and recovery behavior.
+- Status: **Closed by MVP Protocol Profile v0.1.0**
+- Evidence: The profile pins SHA-256, UUIDv7 Artifact/Transfer IDs, 1 GiB maximum size, two concurrent transfers per Worker, 30-minute duration, no byte-range resume, status-based recovery, durable completion semantics and explicit input/output retention floors.
+- Resolution: Completion, duplicate transfer, interrupted upload, unknown outcome, integrity verification and expiry behavior have deterministic profile-level outcomes.
 
-### CS-006 — Scheduling and Execution profile values are not yet pinned
+### CS-006 — Scheduling and Execution profile values were not pinned
 
 - Severity: Blocking for reproducible MVP interoperability
-- Status: **Open — MVP Protocol Profile work**
-- Evidence: Scheduling v0.1.0 defines deterministic selection and bounded admission but leaves configured limits and selected optional behavior to the profile. Execution v0.1.0 defines enforceable launch semantics but does not prescribe a portable Executor catalogue or concrete host isolation level.
-- Required action: Pin the MVP scheduling policy/limits, minimum Executor set, parameter contracts, resource units and required isolation declaration. Platform-specific enforcement remains implementation-specific but cannot be silently downgraded.
+- Status: **Closed by MVP Protocol Profile v0.1.0**
+- Evidence: The profile pins strict FIFO/no head skipping, zero preference rank, canonical NodeRef tie-break, queue/active limits, one Attempt per Worker, maximum three Attempts, 60-second Claim validity, 20-second renewal target and zero grace. It also pins two immutable Executor/task-class pairs, parameter/input/output contracts, resource bounds and required isolation controls.
+- Resolution: Platform-specific enforcement remains implementation-specific, but a Worker unable to enforce a required control must reject before launch.
 
 ### CS-007 — Human-readable semantic vectors are not executable fixtures
 
-- Severity: Blocking for a conformance claim; not a blocker to completing protocol design
-- Status: **Open — Conformance baseline work**
-- Evidence: The matrix currently provides requirement-to-scenario/vector references only. The Conformance Harness explicitly rejects treating human-readable vectors as executed tests.
-- Required action: Define a versioned MVP fixture manifest and convert all profile MUST requirements, including safety-critical failure/recovery cases, into machine-executable fixtures. Missing fixtures must remain incomplete, not pass.
+- Severity: Conformance-phase prerequisite; not a design-acceptance blocker
+- Status: **Closed for design acceptance; execution deferred to Phase 4**
+- Evidence: The machine-readable MVP fixture plan v0.1.0 maps all 544 requirements (536 MUST/MUST NOT, 8 optional) to 303 specification scenarios, 379 semantic vectors and 316 planned fixture files, including 13 profile-level scenarios. It records zero executable fixtures.
+- Resolution: The design now has a complete fixture plan. Phase 4 must materialize and execute the fixtures; no conformance claim is made before that work.
 
 ## 5. Cross-specification invariants confirmed
 
@@ -145,7 +145,9 @@ Actual execution of the fixtures, two independent implementations, pairwise inte
 
 ## 8. Current conclusion
 
-**MVP Protocol Profile v0.1.0 now exists as a candidate Draft. Not yet ready for MVP Protocol Design Acceptance.**\n\nThe remaining work is to remove wire-schema and operational-profile ambiguity, build the machine-readable fixture manifest design, and complete a final independent-implementer walkthrough.
+**Ready to enter MVP Protocol Design Acceptance review. Not yet owner-accepted; L2 and L3 are not awarded.**
+
+The profile, wire schema and fixture plan now form one pinned review package. The remaining action is owner review of the exact version set and explicit acceptance or requested revisions.
 
 The semantic authority model is coherent enough to stop adding new general-purpose specifications. Remaining work is profile selection, conformance packaging and one final consistency pass. No separate registry, monitoring, message-broker, distributed-database or general filesystem specification is justified by the reviewed MVP workflow.
 
