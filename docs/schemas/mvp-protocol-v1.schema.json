@@ -2427,7 +2427,8 @@
           "maximum": 1073741824
         },
         "pacn_digest": {
-          "$ref": "#/$defs/ArtifactDigest"
+          "type": "string",
+          "pattern": "^sha-256:[0-9a-f]{64}$"
         }
       },
       "allOf": [
@@ -2482,7 +2483,8 @@
           "maximum": 1073741824
         },
         "pacn_digest": {
-          "$ref": "#/$defs/ArtifactDigest"
+          "type": "string",
+          "pattern": "^sha-256:[0-9a-f]{64}$"
         }
       },
       "additionalProperties": false
