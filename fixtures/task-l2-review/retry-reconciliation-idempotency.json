@@ -5,9 +5,11 @@
     "TASK-REQ-020",
     "TASK-REQ-021",
     "TASK-REQ-022",
+    "TASK-REQ-023",
     "TASK-REQ-024",
     "TASK-REQ-055",
     "TASK-REQ-056",
+    "TASK-REQ-057",
     "TASK-REQ-058",
     "TASK-REQ-059",
     "TASK-REQ-060",
@@ -34,6 +36,7 @@
   "scenario_refs": [
     "TASK-CONF-002",
     "TASK-CONF-003",
+    "TASK-CONF-016",
     "TASK-CONF-020",
     "TASK-CONF-021",
     "TASK-CONF-022",
@@ -58,6 +61,7 @@
     "TASK-V-015",
     "TASK-V-016",
     "TASK-V-036",
+    "TASK-V-041",
     "TASK-V-042",
     "TASK-V-066",
     "TASK-V-067",
@@ -400,6 +404,66 @@
           "client_action": "explicit_submitter_decision",
           "new_logical_task_requires_new_key": true
         }
+      },
+      {
+        "id": "task-req-023-requirement-observable",
+        "requirement_ref": "TASK-REQ-023",
+        "scenario_refs": [
+          "TASK-CONF-002"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-036"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-036",
+          "title": null,
+          "initial_state": "A submitter sends a Task request with an idempotency key. The admission authority may accept and bind the key, or reject before acceptance.",
+          "input": "Repeat the identical typed semantic request and then a changed task-affecting request within the guaranteed 24-hour window; retry after the guaranteed window when the original outcome is still uncertain; and explicitly submit a new logical Task after that window using a new Operation Key.",
+          "expected_result": "Before the guaranteed window expires, an identical accepted request resolves to the same TaskRef and identifies reused acceptance; a different semantic request conflicts. A request rejected before acceptance does not reserve the key. After the 24-hour guaranteed window, the client MUST NOT automatically retry an uncertain submission; it treats the original outcome as unresolved and requires an explicit submitter decision. A new logical Task MUST use a new Operation Key. If the old binding is still retained, its original idempotency behavior continues; after it is removed, the protocol provides no deduplication guarantee for that expired key. Semantic equality uses TASK-REQ-152; first binding is atomic under TASK-REQ-153. Transport-only metadata is excluded."
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-036"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Before the guaranteed window expires, an identical accepted request resolves to the same TaskRef and identifies reused acceptance; a different semantic request conflicts. A request rejected before acceptance does not reserve the key. After the 24-hour guaranteed window, the client MUST NOT automatically retry an uncertain submission; it treats the original outcome as unresolved and requires an explicit submitter decision. A new logical Task MUST use a new Operation Key. If the old binding is still retained, its original idempotency behavior continues; after it is removed, the protocol provides no deduplication guarantee for that expired key. Semantic equality uses TASK-REQ-152; first binding is atomic under TASK-REQ-153. Transport-only metadata is excluded."
+        },
+        "must_observe": [
+          "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef."
+        ]
+      },
+      {
+        "id": "task-req-057-requirement-observable",
+        "requirement_ref": "TASK-REQ-057",
+        "scenario_refs": [
+          "TASK-CONF-016"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-041"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-041",
+          "title": null,
+          "initial_state": "A Task submission or Attempt status/result is delivered more than once.",
+          "input": "Redeliver identical Task/Attempt messages, repeat claim acquisition, and request a retry after an earlier Attempt outcome.",
+          "expected_result": "Do not claim exactly-once absent a task-class side-effect guarantee. Duplicate delivery does not create a second logical Task or valid exclusive claim. Attempt ID is stable for deduplication. Retry creates a distinct Attempt under the same Task and preserves prior outcomes."
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-041"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not claim exactly-once absent a task-class side-effect guarantee. Duplicate delivery does not create a second logical Task or valid exclusive claim. Attempt ID is stable for deduplication. Retry creates a distinct Attempt under the same Task and preserves prior outcomes."
+        },
+        "must_observe": [
+          "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
+        ]
       }
     ]
   },
@@ -499,6 +563,18 @@
           "automatic_retry": false,
           "client_action": "explicit_submitter_decision",
           "new_logical_task_requires_new_key": true
+        },
+        {
+          "case_id": "task-req-023-requirement-observable",
+          "requirement_ref": "TASK-REQ-023",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-057-requirement-observable",
+          "requirement_ref": "TASK-REQ-057",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
         }
       ]
     },
@@ -511,7 +587,9 @@
       "authoritative_task_projection",
       "attempt_projection",
       "accepted_event_or_record_sequence",
-      "executor_initiation_evidence_where_applicable"
+      "executor_initiation_evidence_where_applicable",
+      "Task submission response and authoritative Task lookup exposing TaskRef, submitter scope, idempotency key binding/reuse indicator, pinned task-class version, and semantic request identity outcome; concurrent tests use authority order tokens and verify exactly one TaskRef.",
+      "Retry decision response and Task/Attempt history exposing retry eligibility, denial reason, total Attempt count/ordinal, stable next AttemptRef, and the authority ordering identity; duplicate triggers must return the same AttemptRef."
     ],
     "must_not_use": [
       "private_database_state_as_protocol_evidence",
