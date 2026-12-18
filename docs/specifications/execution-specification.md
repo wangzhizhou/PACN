@@ -140,4 +140,4 @@ The terms MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are normative.
 
 Platform-specific enforcement mechanisms, exact resource accounting methods, process-tree APIs, sandbox technologies, secret transport, and the initial Executor catalogue are deployment-profile or implementation decisions. The profile MUST publish supported platforms, enforceable controls and residual limitations; it MUST NOT claim platform parity without evidence.
 
-This specification MUST remain Draft until explicitly accepted. Runtime implementation, host configuration changes and technical spikes require separate authorization.
+The project owner accepted Execution v0.1.0 as part of the PACN MVP v1 design baseline. Acceptance does not establish runtime conformance or authorize runtime implementation, host configuration changes, or technical spikes; those remain separately gated.
