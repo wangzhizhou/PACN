@@ -58,7 +58,7 @@ A profile implementation MUST NOT silently substitute another version. A future 
 - The mandatory certificate public-key type is ECDSA P-256. Certificate signatures MUST use SHA-256 or stronger.
 - TLS server identity MUST be verified against the configured PACN service endpoint. Insecure certificate validation bypasses are prohibited.
 - HTTP/1.1 is the mandatory baseline. HTTP/2 MAY be supported when it preserves the same request, response, authentication and streaming semantics.
-- The profile does not require a message broker, WebSocket, gRPC, QUIC, or an application-level message signature. Direct mTLS protects the complete request/response exchange. Protected messages are not relayed in this profile.
+- The profile uses synchronous request/response control messages only; it does not use server-push events, a message broker, WebSocket, gRPC, QUIC or an application-level message signature. Task progress/completion is retrieved through task.read polling. Direct mTLS protects the complete request/response exchange. Protected messages are not relayed in this profile.
 
 ### 4.2 JSON control messages
 
