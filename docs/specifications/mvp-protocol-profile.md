@@ -214,7 +214,7 @@ The Task Authority is the Claim Authority in this profile and coordinates the Sc
 - Assignment validity is 30 seconds from assignment creation. A Worker MUST accept it before assignment_expires_at; otherwise it is stale and MUST be rejected.
 - The response always sets next_poll_after_ms=1,000; the field is used when assignment=null and control=null. The Worker MAY use a long poll up to 20 seconds. A poll_id is single-use for one semantic request; an identical retry returns the recorded assignment/control/empty result, while a different request with the same poll_id is a conflict. Poll results are retained for at least 24 hours.
 - A control instruction in this profile is cancellation only. The Worker MUST report cancellation as complete only after positive process-stop evidence; otherwise it reports lost/unknown with side-effect certainty.
-- For every Worker-originated operation, envelope.sender MUST equal the certificate PrincipalRef SAN and every payload worker_node_ref MUST equal the certificate NodeRef SAN. For task.worker.poll, the assigned Worker NodeRef MUST also match exactly.
+- For every Worker-originated operation, envelope.sender MUST equal the certificate PrincipalRef SAN and every payload worker_node_ref MUST equal the certificate NodeRef SAN. For capability.publish and node.status.publish, the payload node_ref MUST equal the certificate NodeRef SAN. For task.worker.poll, the assigned Worker NodeRef MUST also match exactly.
 
 ### 9.2 Claim acceptance and renewal
 
