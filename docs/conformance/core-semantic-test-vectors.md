@@ -1,10 +1,10 @@
 # PACN Core Semantic Conformance Vectors
 
 - Document ID: PACN-CORE-VECTORS
-- Version: 1.28.0
+- Version: 1.29.0
 - Status: **Draft — review fixtures, not an accepted conformance suite**
-- Date: 2026-12-17
-- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Common Error Model v0.1.3
+- Date: 2026-12-18
+- Applies to: Node v0.1.13, Capability v0.1.8, Task v0.1.22, Security v0.1.0, Scheduling v0.1.0, Execution v0.1.0, Communication v0.1.0, Common Error Model v0.1.3
 
 ## 1. Purpose and execution model
 
@@ -2069,3 +2069,216 @@ These vectors combine independently authoritative Node, Capability, Task, and Co
 - Initial state: Duplicate requests and redeliveries arrive concurrently.
 - Input: Inspect decision identity, slot counters, assignment, and claim references.
 - Expected result: Repeated requests resolve to the same effective decision and do not allocate duplicate slots or claims; changed authoritative state produces a new attributable decision.
+
+
+## 9. Communication semantic vectors
+
+These vectors describe semantic outcomes only; they do not prescribe a wire encoding or transport.
+
+### COMM-V-001 — Envelope completeness
+
+- Requirements: COMM-REQ-001
+- Conformance scenarios: COMM-CONF-001
+- Initial state: A message omits its audience or contract version.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Reject before application processing; a valid envelope exposes all required semantic fields.
+
+### COMM-V-002 — Stable Message ID
+
+- Requirements: COMM-REQ-002
+- Conformance scenarios: COMM-CONF-001
+- Initial state: One logical message is delivered repeatedly, then a new logical message is sent.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Redelivery retains Message ID; the new logical message has a distinct ID.
+
+### COMM-V-003 — Authenticated sender binding
+
+- Requirements: COMM-REQ-003
+- Conformance scenarios: COMM-CONF-002
+- Initial state: Authenticated principal A sends a message asserting sender B.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Reject the mismatch; message fields cannot override authenticated identity.
+
+### COMM-V-004 — Recipient and operation authorization
+
+- Requirements: COMM-REQ-004
+- Conformance scenarios: COMM-CONF-002
+- Initial state: An authenticated sender addresses an operation outside its authorized scope.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Reject; authentication alone does not grant operation permission.
+
+### COMM-V-005 — Audience mismatch
+
+- Requirements: COMM-REQ-005
+- Conformance scenarios: COMM-CONF-002
+- Initial state: A message intended for service S is delivered to service T.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Reject; do not silently forward or reinterpret the recipient.
+
+### COMM-V-006 — Request correlation
+
+- Requirements: COMM-REQ-006
+- Conformance scenarios: COMM-CONF-003
+- Initial state: A request is retried and receives a response.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Correlation ID and Operation Key remain stable; response maps to the original logical operation.
+
+### COMM-V-007 — Event correlation
+
+- Requirements: COMM-REQ-007
+- Conformance scenarios: COMM-CONF-003
+- Initial state: An asynchronous event reports the outcome of request R.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Event carries R's Correlation ID and its own Message ID.
+
+### COMM-V-008 — Application outcome versus delivery ack
+
+- Requirements: COMM-REQ-008
+- Conformance scenarios: COMM-CONF-003
+- Initial state: Transport acknowledges receipt while the application rejects the request.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Expose application rejection; transport acknowledgement is not success.
+
+### COMM-V-009 — Operation idempotency key
+
+- Requirements: COMM-REQ-009
+- Conformance scenarios: COMM-CONF-005
+- Initial state: Two distinct messages carry the same operation key.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Behavior follows the owning operation's declared idempotency scope.
+
+### COMM-V-010 — Duplicate Message ID
+
+- Requirements: COMM-REQ-010
+- Conformance scenarios: COMM-CONF-004
+- Initial state: The same state-changing request is delivered concurrently more than once.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: At most one logical application occurs; duplicate delivery does not repeat the side effect.
+
+### COMM-V-011 — Retry identity
+
+- Requirements: COMM-REQ-011
+- Conformance scenarios: COMM-CONF-007
+- Initial state: A timed-out request is retried.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Retry preserves Correlation ID and Operation Key and does not imply non-execution.
+
+### COMM-V-012 — No global ordering promise
+
+- Requirements: COMM-REQ-012
+- Conformance scenarios: COMM-CONF-006
+- Initial state: Messages from independent streams arrive in different orders.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: No cross-stream total order is inferred.
+
+### COMM-V-013 — Authority-defined sequence
+
+- Requirements: COMM-REQ-013
+- Conformance scenarios: COMM-CONF-006
+- Initial state: Ordered messages arrive out of sequence or without sequence evidence.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Owning authority sequence controls; missing/conflicting evidence fails closed.
+
+### COMM-V-014 — Finite timeout and retry bounds
+
+- Requirements: COMM-REQ-014
+- Conformance scenarios: COMM-CONF-010
+- Initial state: Profile omits or exceeds a deadline/retry bound.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Missing bound is invalid; configured finite limits are enforced.
+
+### COMM-V-015 — Timeout uncertainty
+
+- Requirements: COMM-REQ-015
+- Conformance scenarios: COMM-CONF-007
+- Initial state: Receiver processes a request but response is lost.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Sender records uncertain outcome, not non-execution.
+
+### COMM-V-016 — Owning-spec retry authority
+
+- Requirements: COMM-REQ-016
+- Conformance scenarios: COMM-CONF-007
+- Initial state: A timed-out Task launch request is retried while launch outcome is unknown.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Communication does not authorize another launch; Task/Execution reconciliation rules govern.
+
+### COMM-V-017 — Contract version identity
+
+- Requirements: COMM-REQ-017
+- Conformance scenarios: COMM-CONF-008
+- Initial state: A message omits the major contract version or profile context.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Reject; serialization version alone is insufficient.
+
+### COMM-V-018 — Version negotiation failure
+
+- Requirements: COMM-REQ-018
+- Conformance scenarios: COMM-CONF-008
+- Initial state: Peers have no mutually supported required version.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Fail closed with explicit compatibility error.
+
+### COMM-V-019 — Unsupported semantic feature
+
+- Requirements: COMM-REQ-019
+- Conformance scenarios: COMM-CONF-008
+- Initial state: Receiver encounters unsupported required feature and unknown optional field.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Reject unsupported required feature; ignore optional field only when profile permits.
+
+### COMM-V-020 — Integrity coverage
+
+- Requirements: COMM-REQ-020
+- Conformance scenarios: COMM-CONF-009
+- Initial state: Protected audience, operation, correlation, or payload field is modified.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Integrity verification fails before application processing.
+
+### COMM-V-021 — Replay protection
+
+- Requirements: COMM-REQ-021
+- Conformance scenarios: COMM-CONF-009
+- Initial state: A valid message is replayed within and beyond the freshness window.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Within window handle as duplicate/replay; expired freshness is rejected.
+
+### COMM-V-022 — Finite replay retention
+
+- Requirements: COMM-REQ-022
+- Conformance scenarios: COMM-CONF-009
+- Initial state: Receiver cannot distinguish stale replay from valid redelivery after retention expires.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Fail closed; do not reapply a potentially non-idempotent operation.
+
+### COMM-V-023 — Message size and parser bounds
+
+- Requirements: COMM-REQ-023
+- Conformance scenarios: COMM-CONF-010
+- Initial state: Malformed or over-limit envelope/payload is received.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Reject before application processing within finite resource bounds.
+
+### COMM-V-024 — Secret redaction
+
+- Requirements: COMM-REQ-024
+- Conformance scenarios: COMM-CONF-010
+- Initial state: A message contains protected secret material and produces a diagnostic event.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Diagnostic output contains no credential or secret value.
+
+### COMM-V-025 — Error classification
+
+- Requirements: COMM-REQ-025
+- Conformance scenarios: COMM-CONF-010
+- Initial state: Authentication, authorization, replay, timeout, compatibility, and size failures occur separately.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Each maps to the correct Common Error Model category without collapsing uncertainty.
+
+### COMM-V-026 — Authorized diagnostics
+
+- Requirements: COMM-REQ-026
+- Conformance scenarios: COMM-CONF-010
+- Initial state: Authorized and unauthorized principals request exchange diagnostics.
+- Input: Deliver/evaluate the described message exchange.
+- Expected result: Authorized context can correlate the exchange; unauthorized views disclose no protected data.
