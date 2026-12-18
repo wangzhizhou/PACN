@@ -241,7 +241,10 @@
         "initial": {
           "task": "cancel_requested",
           "attempt": "A1",
-          "attempt_state": "running"
+          "attempt_state": "running",
+          "attempts": {
+            "A1": "running"
+          }
         },
         "actions": [
           {
@@ -251,7 +254,7 @@
         ],
         "expect": {
           "attempt": "succeeded",
-          "task": "succeeded_or_aggregate_by_remaining_attempts",
+          "task": "succeeded",
           "cancelled": false
         }
       },
@@ -425,7 +428,7 @@
         {
           "case_id": "cancellation-request-does-not-override-worker-success",
           "attempt": "succeeded",
-          "task": "succeeded_or_aggregate_by_remaining_attempts",
+          "task": "succeeded",
           "cancelled": false
         },
         {
