@@ -183,3 +183,14 @@ F-005 仍然 Open。当前 Artifact Authority 负责对象/传输/完整性/发�
 - Task L2：未完成。
 - Full PACN conformance / L3：未声明。
 - Runtime：未修改；未启动 CONF-005/011/015 的实现。
+
+## 7. Requirement-level acceptance criteria and fixture materialization
+
+The follow-on materialization is recorded in [Task Requirement Fixture Batch 01](task-requirement-fixture-batch-01.md).
+
+- Remaining 88 Task Mandatory Requirements now have candidate externally observable acceptance criteria and requirement-linked cases.
+- Seven already-reviewed Task requirements not yet referenced by the Task fixture package were also added: TASK-REQ-023, TASK-REQ-057, TASK-REQ-112, TASK-REQ-125, TASK-REQ-126, TASK-REQ-129, TASK-REQ-130.
+- The Task fixture package now references all 165/165 Task Mandatory Requirements.
+- The package contains 12 fixture files and 164 cases.
+- Fixture structure validation passed; no fixture execution or protocol-surface conformance is claimed.
+- TASK-L2-MAJOR-001 and F-005 remain Open; the dedicated authority-order and output-acceptance fixtures encode candidate assertions only.
