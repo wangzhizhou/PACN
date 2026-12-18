@@ -24,6 +24,11 @@ jobs:
       - name: Run runner unit tests
         working-directory: tools/conformance
         run: python -m unittest discover -s tests -v
+      - name: Validate first PACN MVP profile fixture batch
+        working-directory: tools/conformance
+        run: |
+          python -m pacn_conformance.runner validate ../../fixtures/mvp-v1
+          python -c "import json; p=json.load(open('../../fixtures/mvp-v1/package.json')); assert len(p['fixtures']) == 4; assert p['profile'] == {'id':'pacn:mvp-protocol-v1','version':'0.1.0'}"
       - name: Validate and execute self-test package
         working-directory: tools/conformance
         run: |
