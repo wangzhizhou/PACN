@@ -3646,6 +3646,9 @@
     "TaskClaim": {
       "type": "object",
       "required": [
+        "task_ref",
+        "attempt_id",
+        "assignment_id",
         "claim_ref",
         "claim_generation",
         "worker_node_ref",
@@ -3669,6 +3672,15 @@
         },
         "claim_expires_at": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "assignment_id": {
+          "$ref": "#/$defs/UUIDv7"
         }
       },
       "additionalProperties": false
@@ -3732,6 +3744,8 @@
     "TaskClaimReadResponse": {
       "type": "object",
       "required": [
+        "task_ref",
+        "attempt_id",
         "claim_ref",
         "claim_state",
         "claim_generation",
@@ -3765,6 +3779,12 @@
         },
         "claim_expires_at": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
         }
       },
       "additionalProperties": false
@@ -4048,7 +4068,11 @@
         "event_sequence",
         "task_authority_sequence",
         "attempt_state",
-        "task_state"
+        "task_state",
+        "task_ref",
+        "attempt_id",
+        "worker_node_ref",
+        "claim_generation"
       ],
       "properties": {
         "accepted": {
@@ -4072,6 +4096,20 @@
         },
         "task_state": {
           "type": "string"
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
+        },
+        "worker_node_ref": {
+          "$ref": "#/$defs/NodeRef"
+        },
+        "claim_generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
         }
       },
       "additionalProperties": false
@@ -4163,7 +4201,9 @@
         "effective_head_record_id",
         "task_state",
         "reconciliation_authority",
-        "decision_time"
+        "decision_time",
+        "task_ref",
+        "attempt_id"
       ],
       "properties": {
         "record_id": {
@@ -4185,6 +4225,12 @@
         },
         "decision_time": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "task_ref": {
+          "$ref": "#/$defs/TaskRef"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/UUIDv7"
         }
       },
       "additionalProperties": false
