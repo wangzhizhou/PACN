@@ -2278,7 +2278,8 @@
               "task.attempt.report",
               "task.reconcile",
               "artifact.content.upload",
-              "artifact.content.download"
+              "artifact.content.download",
+              "artifact.create"
             ]
           }
         },
