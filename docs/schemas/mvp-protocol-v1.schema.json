@@ -3781,6 +3781,22 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "running"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
         }
       ],
       "additionalProperties": false
@@ -3876,7 +3892,8 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/ArtifactRef"
-          }
+          },
+          "minItems": 1
         },
         "expected_head_record_id": {
           "oneOf": [
@@ -3907,8 +3924,7 @@
         "effective_head_record_id",
         "task_state",
         "reconciliation_authority",
-        "decision_time",
-        "accepted_at"
+        "decision_time"
       ],
       "properties": {
         "record_id": {
@@ -3920,20 +3936,10 @@
           "maximum": 9007199254740991
         },
         "effective_head_record_id": {
-          "oneOf": [
-            {
-              "$ref": "#/$defs/UUIDv7"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "$ref": "#/$defs/UUIDv7"
         },
         "task_state": {
           "type": "string"
-        },
-        "accepted_at": {
-          "$ref": "#/$defs/Timestamp"
         },
         "reconciliation_authority": {
           "$ref": "#/$defs/PrincipalRef"
