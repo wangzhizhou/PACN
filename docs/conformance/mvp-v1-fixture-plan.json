@@ -24,8 +24,8 @@
     "optional_requirements": 8,
     "unclassified_requirements": 0,
     "specification_scenarios": 303,
-    "profile_scenarios": 14,
-    "planned_fixtures": 317,
+    "profile_scenarios": 17,
+    "planned_fixtures": 320,
     "executable_fixtures": 0,
     "unique_semantic_vectors": 379,
     "human_readable_vectors": 379,
@@ -9273,7 +9273,8 @@
         "PACN-MVP-TASK-CONF-045",
         "PACN-MVP-TASK-CONF-046",
         "PACN-MVP-TASK-CONF-047",
-        "PACN-MVP-TASK-CONF-034"
+        "PACN-MVP-TASK-CONF-034",
+        "PACN-MVP-MVP-CONF-015"
       ]
     },
     {
@@ -9404,7 +9405,8 @@
         "PACN-MVP-TASK-CONF-051",
         "PACN-MVP-TASK-CONF-052",
         "PACN-MVP-TASK-CONF-053",
-        "PACN-MVP-TASK-CONF-054"
+        "PACN-MVP-TASK-CONF-054",
+        "PACN-MVP-MVP-CONF-017"
       ]
     },
     {
@@ -9437,7 +9439,8 @@
         "PACN-MVP-TASK-CONF-053",
         "PACN-MVP-TASK-CONF-054",
         "PACN-MVP-TASK-CONF-036",
-        "PACN-MVP-TASK-CONF-070"
+        "PACN-MVP-TASK-CONF-070",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9465,7 +9468,8 @@
         "PACN-MVP-TASK-CONF-051",
         "PACN-MVP-TASK-CONF-052",
         "PACN-MVP-TASK-CONF-053",
-        "PACN-MVP-TASK-CONF-054"
+        "PACN-MVP-TASK-CONF-054",
+        "PACN-MVP-MVP-CONF-015"
       ]
     },
     {
@@ -9514,7 +9518,9 @@
       "fixture_refs": [
         "PACN-MVP-TASK-CONF-055",
         "PACN-MVP-TASK-CONF-056",
-        "PACN-MVP-TASK-CONF-057"
+        "PACN-MVP-TASK-CONF-057",
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-MVP-MVP-CONF-017"
       ]
     },
     {
@@ -9586,7 +9592,8 @@
         "PACN-MVP-TASK-CONF-055",
         "PACN-MVP-TASK-CONF-056",
         "PACN-MVP-TASK-CONF-057",
-        "PACN-MVP-TASK-CONF-062"
+        "PACN-MVP-TASK-CONF-062",
+        "PACN-MVP-MVP-CONF-017"
       ]
     },
     {
@@ -9609,7 +9616,8 @@
         "PACN-MVP-TASK-CONF-058",
         "PACN-MVP-TASK-CONF-059",
         "PACN-MVP-TASK-CONF-060",
-        "PACN-MVP-TASK-CONF-061"
+        "PACN-MVP-TASK-CONF-061",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9644,7 +9652,8 @@
         "PACN-MVP-TASK-CONF-089",
         "PACN-MVP-TASK-CONF-090",
         "PACN-MVP-TASK-CONF-091",
-        "PACN-MVP-TASK-CONF-092"
+        "PACN-MVP-TASK-CONF-092",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9669,7 +9678,8 @@
         "PACN-MVP-TASK-CONF-059",
         "PACN-MVP-TASK-CONF-060",
         "PACN-MVP-TASK-CONF-061",
-        "PACN-MVP-TASK-CONF-096"
+        "PACN-MVP-TASK-CONF-096",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9703,7 +9713,8 @@
         "PACN-MVP-TASK-CONF-089",
         "PACN-MVP-TASK-CONF-090",
         "PACN-MVP-TASK-CONF-091",
-        "PACN-MVP-TASK-CONF-092"
+        "PACN-MVP-TASK-CONF-092",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9725,7 +9736,8 @@
         "PACN-MVP-TASK-CONF-058",
         "PACN-MVP-TASK-CONF-059",
         "PACN-MVP-TASK-CONF-060",
-        "PACN-MVP-TASK-CONF-061"
+        "PACN-MVP-TASK-CONF-061",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9754,7 +9766,8 @@
         "PACN-MVP-TASK-CONF-094",
         "PACN-MVP-TASK-CONF-095",
         "PACN-MVP-TASK-CONF-096",
-        "PACN-MVP-TASK-CONF-097"
+        "PACN-MVP-TASK-CONF-097",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9778,7 +9791,8 @@
         "PACN-MVP-TASK-CONF-065",
         "PACN-MVP-TASK-CONF-066",
         "PACN-MVP-TASK-CONF-067",
-        "PACN-MVP-TASK-CONF-068"
+        "PACN-MVP-TASK-CONF-068",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9800,7 +9814,8 @@
         "PACN-MVP-TASK-CONF-065",
         "PACN-MVP-TASK-CONF-066",
         "PACN-MVP-TASK-CONF-067",
-        "PACN-MVP-TASK-CONF-068"
+        "PACN-MVP-TASK-CONF-068",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9824,7 +9839,9 @@
         "PACN-MVP-TASK-CONF-065",
         "PACN-MVP-TASK-CONF-066",
         "PACN-MVP-TASK-CONF-067",
-        "PACN-MVP-TASK-CONF-068"
+        "PACN-MVP-TASK-CONF-068",
+        "PACN-MVP-MVP-CONF-016",
+        "PACN-MVP-MVP-CONF-017"
       ]
     },
     {
@@ -9847,7 +9864,9 @@
         "PACN-MVP-TASK-CONF-065",
         "PACN-MVP-TASK-CONF-066",
         "PACN-MVP-TASK-CONF-067",
-        "PACN-MVP-TASK-CONF-068"
+        "PACN-MVP-TASK-CONF-068",
+        "PACN-MVP-MVP-CONF-015",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -9864,7 +9883,9 @@
         "XSP-V-003"
       ],
       "fixture_refs": [
-        "PACN-MVP-TASK-CONF-069"
+        "PACN-MVP-TASK-CONF-069",
+        "PACN-MVP-MVP-CONF-016",
+        "PACN-MVP-MVP-CONF-017"
       ]
     },
     {
@@ -10313,7 +10334,8 @@
         "PACN-MVP-TASK-CONF-059",
         "PACN-MVP-TASK-CONF-067",
         "PACN-MVP-TASK-CONF-092",
-        "PACN-MVP-TASK-CONF-037"
+        "PACN-MVP-TASK-CONF-037",
+        "PACN-MVP-MVP-CONF-016"
       ]
     },
     {
@@ -10389,7 +10411,8 @@
         "TASK-V-068"
       ],
       "fixture_refs": [
-        "PACN-MVP-TASK-CONF-100"
+        "PACN-MVP-TASK-CONF-100",
+        "PACN-MVP-MVP-CONF-015"
       ]
     },
     {
@@ -10405,7 +10428,8 @@
         "TASK-V-069"
       ],
       "fixture_refs": [
-        "PACN-MVP-TASK-CONF-101"
+        "PACN-MVP-TASK-CONF-101",
+        "PACN-MVP-MVP-CONF-015"
       ]
     },
     {
@@ -10421,7 +10445,8 @@
         "TASK-V-070"
       ],
       "fixture_refs": [
-        "PACN-MVP-TASK-CONF-102"
+        "PACN-MVP-TASK-CONF-102",
+        "PACN-MVP-MVP-CONF-015"
       ]
     },
     {
@@ -10441,7 +10466,8 @@
       "fixture_refs": [
         "PACN-MVP-TASK-CONF-020",
         "PACN-MVP-TASK-CONF-058",
-        "PACN-MVP-TASK-CONF-103"
+        "PACN-MVP-TASK-CONF-103",
+        "PACN-MVP-MVP-CONF-015"
       ]
     },
     {
@@ -18023,6 +18049,114 @@
         "SEC-V-006"
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-014.json",
+      "classification": "required",
+      "status": "planned",
+      "executable": false
+    },
+    {
+      "fixture_id": "PACN-MVP-MVP-CONF-015",
+      "scenario_id": "MVP-CONF-015",
+      "specification": "docs/specifications/mvp-protocol-profile.md",
+      "title": "Worker assignment and Claim lifecycle",
+      "requirement_refs": [
+        "TASK-REQ-113",
+        "TASK-REQ-115",
+        "TASK-REQ-154",
+        "TASK-REQ-155",
+        "TASK-REQ-156",
+        "TASK-REQ-157",
+        "TASK-REQ-128",
+        "TASK-REQ-106"
+      ],
+      "semantic_vector_refs": [
+        "TASK-V-009",
+        "TASK-V-016",
+        "TASK-V-037",
+        "TASK-V-040",
+        "TASK-V-050",
+        "TASK-V-068",
+        "TASK-V-069",
+        "TASK-V-070",
+        "TASK-V-071",
+        "XSP-V-001",
+        "XSP-V-005"
+      ],
+      "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-015.json",
+      "classification": "required",
+      "status": "planned",
+      "executable": false
+    },
+    {
+      "fixture_id": "PACN-MVP-MVP-CONF-016",
+      "scenario_id": "MVP-CONF-016",
+      "specification": "docs/specifications/mvp-protocol-profile.md",
+      "title": "Attempt event ordering and reconciliation chain",
+      "requirement_refs": [
+        "TASK-REQ-112",
+        "TASK-REQ-119",
+        "TASK-REQ-120",
+        "TASK-REQ-121",
+        "TASK-REQ-122",
+        "TASK-REQ-123",
+        "TASK-REQ-124",
+        "TASK-REQ-125",
+        "TASK-REQ-126",
+        "TASK-REQ-127",
+        "TASK-REQ-128",
+        "TASK-REQ-129",
+        "TASK-REQ-150"
+      ],
+      "semantic_vector_refs": [
+        "TASK-V-012",
+        "TASK-V-013",
+        "TASK-V-014",
+        "TASK-V-015",
+        "TASK-V-021",
+        "TASK-V-023",
+        "TASK-V-038",
+        "TASK-V-043",
+        "TASK-V-049",
+        "TASK-V-050",
+        "TASK-V-057",
+        "TASK-V-058",
+        "TASK-V-059",
+        "TASK-V-060",
+        "TASK-V-062",
+        "TASK-V-063",
+        "TASK-V-064",
+        "TASK-V-065",
+        "XSP-V-001",
+        "XSP-V-003",
+        "XSP-V-005"
+      ],
+      "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-016.json",
+      "classification": "required",
+      "status": "planned",
+      "executable": false
+    },
+    {
+      "fixture_id": "PACN-MVP-MVP-CONF-017",
+      "scenario_id": "MVP-CONF-017",
+      "specification": "docs/specifications/mvp-protocol-profile.md",
+      "title": "Worker polling and cancellation control",
+      "requirement_refs": [
+        "TASK-REQ-111",
+        "TASK-REQ-115",
+        "TASK-REQ-118",
+        "TASK-REQ-127",
+        "TASK-REQ-129"
+      ],
+      "semantic_vector_refs": [
+        "TASK-V-009",
+        "TASK-V-016",
+        "TASK-V-018",
+        "TASK-V-020",
+        "TASK-V-043",
+        "TASK-V-050",
+        "XSP-V-003",
+        "XSP-V-005"
+      ],
+      "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-017.json",
       "classification": "required",
       "status": "planned",
       "executable": false
