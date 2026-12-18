@@ -17101,7 +17101,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-002",
@@ -17152,7 +17155,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-003",
@@ -17203,7 +17209,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-004",
@@ -17249,7 +17258,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-005",
@@ -17300,7 +17312,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-006",
@@ -17346,7 +17361,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-007",
@@ -17392,7 +17410,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-008",
@@ -17444,7 +17465,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-009",
@@ -17496,7 +17520,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-010",
@@ -17548,7 +17575,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-011",
@@ -17600,7 +17630,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-012",
@@ -17652,7 +17685,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-013",
@@ -17704,7 +17740,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-014",
@@ -17756,7 +17795,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-015",
@@ -17808,7 +17850,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-016",
@@ -17860,7 +17905,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-017",
@@ -17912,7 +17960,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-018",
@@ -17966,7 +18017,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-019",
@@ -18014,7 +18068,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-020",
@@ -18064,7 +18121,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-021",
@@ -18106,7 +18166,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-022",
@@ -18150,7 +18213,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-023",
@@ -18192,7 +18258,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-024",
@@ -18234,7 +18303,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-025",
@@ -18290,7 +18362,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-026",
@@ -18346,7 +18421,12 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/resource-constraints.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-027",
@@ -18402,7 +18482,12 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/resource-constraints.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-028",
@@ -18460,7 +18545,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/resource-constraints.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-029",
@@ -18516,7 +18604,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/resource-constraints.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-030",
@@ -18572,7 +18663,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/resource-constraints.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-031",
@@ -18628,7 +18722,13 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/resource-constraints.json",
+        "fixtures/task-l2-review/error-semantics.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-032",
@@ -18684,7 +18784,13 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/resource-constraints.json",
+        "fixtures/task-l2-review/error-semantics.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-033",
@@ -18742,7 +18848,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-034",
@@ -18788,7 +18897,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-035",
@@ -18836,7 +18948,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-036",
@@ -18882,7 +18997,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-037",
@@ -18928,7 +19046,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-038",
@@ -18974,7 +19095,11 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json",
+        "fixtures/task-l2-review/error-semantics.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-039",
@@ -19022,7 +19147,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-040",
@@ -19068,7 +19196,11 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json",
+        "fixtures/task-l2-review/error-semantics.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-041",
@@ -19130,7 +19262,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-042",
@@ -19192,7 +19327,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-043",
@@ -19254,7 +19392,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-044",
@@ -19316,7 +19457,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-045",
@@ -19372,7 +19516,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-046",
@@ -19428,7 +19575,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-047",
@@ -19496,7 +19646,12 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/cancellation-terminal-races.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-048",
@@ -19552,7 +19707,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-049",
@@ -19608,7 +19766,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-050",
@@ -19664,7 +19825,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-051",
@@ -19730,7 +19894,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-052",
@@ -19812,7 +19979,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-054",
@@ -19864,7 +20034,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-055",
@@ -19906,7 +20079,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-056",
@@ -19949,7 +20125,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-057",
@@ -19991,7 +20170,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-058",
@@ -20033,7 +20215,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-059",
@@ -20082,7 +20267,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-060",
@@ -20126,7 +20314,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-061",
@@ -20168,7 +20359,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-062",
@@ -20212,7 +20406,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json",
+        "fixtures/task-l2-review/launch-authorization-gates.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-063",
@@ -20256,7 +20454,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-064",
@@ -20298,7 +20499,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-065",
@@ -20354,7 +20558,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-066",
@@ -20410,7 +20617,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-067",
@@ -20466,7 +20676,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-068",
@@ -20522,7 +20735,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-069",
@@ -20578,7 +20794,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-070",
@@ -20630,7 +20849,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-071",
@@ -20682,7 +20904,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-072",
@@ -20734,7 +20959,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-073",
@@ -20782,7 +21010,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-074",
@@ -20843,7 +21074,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-075",
@@ -20889,7 +21124,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-076",
@@ -20943,7 +21181,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-077",
@@ -20997,7 +21239,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-078",
@@ -21047,7 +21293,11 @@
           "closure_condition": "Define the exact authority ordering and observable protocol result in the versioned Profile/contract, then execute a negative and boundary fixture against the formal protocol surface."
         }
       ],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-079",
@@ -21103,7 +21353,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-080",
@@ -21151,7 +21405,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-081",
@@ -21199,7 +21456,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-082",
@@ -21245,7 +21505,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-083",
@@ -21291,7 +21554,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-084",
@@ -21337,7 +21603,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-085",
@@ -21383,7 +21652,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-086",
@@ -21431,7 +21703,12 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/cancellation-terminal-races.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-087",
@@ -21480,7 +21757,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-088",
@@ -21529,7 +21809,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-089",
@@ -21575,7 +21858,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-090",
@@ -21624,7 +21910,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-091",
@@ -21672,7 +21961,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-092",
@@ -21718,7 +22010,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-094",
@@ -21766,7 +22061,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-095",
@@ -21814,7 +22112,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-096",
@@ -21860,7 +22161,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-097",
@@ -21906,7 +22210,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-098",
@@ -22062,7 +22369,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-099",
@@ -22108,7 +22418,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-100",
@@ -22154,7 +22467,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-101",
@@ -22246,7 +22562,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-102",
@@ -22313,7 +22632,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-103",
@@ -22395,7 +22717,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-104",
@@ -22454,7 +22779,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-105",
@@ -22505,7 +22834,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-106",
@@ -22580,7 +22912,12 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/cancellation-terminal-races.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-107",
@@ -22633,7 +22970,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-108",
@@ -22691,7 +23031,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-109",
@@ -22769,7 +23113,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-110",
@@ -22823,7 +23170,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-112",
@@ -22892,7 +23242,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-113",
@@ -22951,7 +23304,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-114",
@@ -23010,7 +23366,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/resource-constraints.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-115",
@@ -23078,7 +23437,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-116",
@@ -23129,7 +23491,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-117",
@@ -23221,7 +23586,12 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json",
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-118",
@@ -23290,7 +23660,12 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json",
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-119",
@@ -23359,7 +23734,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json",
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-120",
@@ -23476,7 +23855,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-121",
@@ -23537,7 +23919,12 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json",
+        "fixtures/task-l2-review/artifact-authority-boundary.json",
+        "fixtures/task-l2-review/artifact-acceptance-protocol.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-122",
@@ -23634,7 +24021,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-123",
@@ -23683,7 +24073,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-124",
@@ -23784,7 +24177,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-125",
@@ -23863,7 +24259,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-126",
@@ -23912,7 +24311,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-127",
@@ -23982,7 +24384,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-128",
@@ -24046,7 +24451,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/cancellation-terminal-races.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-129",
@@ -24100,7 +24508,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-130",
@@ -24142,7 +24553,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-131",
@@ -24194,7 +24608,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-132",
@@ -24246,7 +24663,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-133",
@@ -24298,7 +24718,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-134",
@@ -24350,7 +24773,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-135",
@@ -24441,7 +24867,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-136",
@@ -24502,7 +24931,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-137",
@@ -24563,7 +24995,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/identity-version-contracts.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-138",
@@ -24619,7 +25054,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-139",
@@ -24680,7 +25118,10 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-140",
@@ -24726,7 +25167,11 @@
       "n_a_justifications": {},
       "blocker_major_findings": [],
       "approved_by_owner": false,
-      "review_batch": "PACN-TASK-L2-FOCUSED-02"
+      "review_batch": "PACN-TASK-L2-FOCUSED-02",
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/event-sequence-continuity.json",
+        "fixtures/task-l2-review/error-semantics.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-141",
@@ -24794,7 +25239,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-142",
@@ -24870,7 +25318,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-143",
@@ -24936,7 +25387,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-144",
@@ -24980,7 +25434,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-145",
@@ -25022,7 +25479,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-146",
@@ -25064,7 +25524,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-147",
@@ -25108,7 +25571,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-148",
@@ -25154,7 +25620,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-149",
@@ -25198,7 +25667,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-150",
@@ -25247,7 +25719,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-151",
@@ -25291,7 +25766,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/task-aggregation.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-152",
@@ -25345,7 +25823,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-153",
@@ -25403,7 +25884,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-154",
@@ -25446,7 +25930,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-155",
@@ -25489,7 +25976,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-156",
@@ -25532,7 +26022,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-157",
@@ -25579,7 +26072,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/retry-reconciliation-idempotency.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-158",
@@ -25621,7 +26117,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-159",
@@ -25663,7 +26162,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-160",
@@ -25707,7 +26209,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-161",
@@ -25753,7 +26258,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-162",
@@ -25797,7 +26305,10 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/deadline-lease-boundaries.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-163",
@@ -25841,7 +26352,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-164",
@@ -25885,7 +26400,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-165",
@@ -25929,7 +26448,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-166",
@@ -25971,7 +26494,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-167",
@@ -26023,7 +26550,11 @@
           "closure_condition": "Define the exact authority ordering and observable protocol result in the versioned Profile/contract, then execute a negative and boundary fixture against the formal protocol surface."
         }
       ],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     },
     {
       "requirement_id": "TASK-REQ-168",
@@ -26065,7 +26596,11 @@
       ],
       "n_a_justifications": {},
       "blocker_major_findings": [],
-      "approved_by_owner": false
+      "approved_by_owner": false,
+      "authored_fixture_refs": [
+        "fixtures/task-l2-review/launch-authorization-gates.json",
+        "fixtures/task-l2-review/launch-lifecycle-ordering.json"
+      ]
     }
   ]
 }
