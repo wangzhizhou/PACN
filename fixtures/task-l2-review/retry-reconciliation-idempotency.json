@@ -1,0 +1,431 @@
+{
+  "fixture_id": "PACN-TASK-L2-RETRY-RECONCILIATION-002",
+  "requirement_refs": [
+    "TASK-REQ-019",
+    "TASK-REQ-020",
+    "TASK-REQ-021",
+    "TASK-REQ-022",
+    "TASK-REQ-024",
+    "TASK-REQ-055",
+    "TASK-REQ-056",
+    "TASK-REQ-058",
+    "TASK-REQ-059",
+    "TASK-REQ-060",
+    "TASK-REQ-061",
+    "TASK-REQ-062",
+    "TASK-REQ-063",
+    "TASK-REQ-064",
+    "TASK-REQ-105",
+    "TASK-REQ-110",
+    "TASK-REQ-119",
+    "TASK-REQ-120",
+    "TASK-REQ-121",
+    "TASK-REQ-122",
+    "TASK-REQ-123",
+    "TASK-REQ-147",
+    "TASK-REQ-148",
+    "TASK-REQ-149",
+    "TASK-REQ-150",
+    "TASK-REQ-152",
+    "TASK-REQ-153",
+    "TASK-REQ-156",
+    "TASK-REQ-157"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-002",
+    "TASK-CONF-003",
+    "TASK-CONF-020",
+    "TASK-CONF-021",
+    "TASK-CONF-022",
+    "TASK-CONF-058",
+    "TASK-CONF-059",
+    "TASK-CONF-060",
+    "TASK-CONF-061",
+    "TASK-CONF-062",
+    "TASK-CONF-089",
+    "TASK-CONF-090",
+    "TASK-CONF-091",
+    "TASK-CONF-092",
+    "TASK-CONF-098",
+    "TASK-CONF-099",
+    "TASK-CONF-102",
+    "TASK-CONF-103"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-012",
+    "TASK-V-013",
+    "TASK-V-014",
+    "TASK-V-015",
+    "TASK-V-016",
+    "TASK-V-036",
+    "TASK-V-042",
+    "TASK-V-066",
+    "TASK-V-067",
+    "TASK-V-070",
+    "TASK-V-071"
+  ],
+  "title": "Retry, reconciliation and submission idempotency linearization",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false
+  },
+  "input": {
+    "test_type": "ordered_state_machine_sequence",
+    "cases": [
+      {
+        "id": "same-key-identical-concurrent-submit",
+        "initial": {
+          "key_binding": null
+        },
+        "actions": [
+          {
+            "op": "concurrent_submit",
+            "linearization": [
+              "R1",
+              "R2"
+            ],
+            "requests": {
+              "R1": "semantic-X",
+              "R2": "semantic-X"
+            }
+          }
+        ],
+        "expect": {
+          "task_count": 1,
+          "same_task_ref": true,
+          "one_reused_acceptance": true
+        }
+      },
+      {
+        "id": "same-key-conflicting-concurrent-submit",
+        "initial": {
+          "key_binding": null
+        },
+        "actions": [
+          {
+            "op": "concurrent_submit",
+            "linearization": [
+              "R1",
+              "R2"
+            ],
+            "requests": {
+              "R1": "semantic-X",
+              "R2": "semantic-Y"
+            }
+          }
+        ],
+        "expect": {
+          "task_count": 1,
+          "first": "accepted",
+          "second": "idempotency_conflict",
+          "winner_source": "authority_order_not_arrival"
+        }
+      },
+      {
+        "id": "typed-semantic-equality",
+        "initial": {
+          "accepted_request": "typed-X"
+        },
+        "actions": [
+          {
+            "op": "resubmit_variants",
+            "variants": [
+              "object_key_reorder",
+              "declared_default_omitted",
+              "transport_metadata_only",
+              "array_order_change",
+              "integer_to_decimal",
+              "artifact_ref_change",
+              "duration_to_absolute_deadline",
+              "priority_change"
+            ]
+          }
+        ],
+        "expect": {
+          "same_task": [
+            "object_key_reorder",
+            "declared_default_omitted",
+            "transport_metadata_only"
+          ],
+          "conflict": [
+            "array_order_change",
+            "integer_to_decimal",
+            "artifact_ref_change",
+            "duration_to_absolute_deadline",
+            "priority_change"
+          ]
+        }
+      },
+      {
+        "id": "concurrent-retry-one-next-ordinal",
+        "initial": {
+          "attempts": [
+            "A1"
+          ],
+          "retry_eligible": true,
+          "next_ordinal": 2
+        },
+        "actions": [
+          {
+            "op": "concurrent_retry",
+            "trigger_ids": [
+              "T1",
+              "T2",
+              "T1-redelivery"
+            ],
+            "authority_order": [
+              "T1",
+              "T2",
+              "T1-redelivery"
+            ]
+          }
+        ],
+        "expect": {
+          "created_attempts": [
+            "A2"
+          ],
+          "all_resolve_to": "A2",
+          "next_ordinal": 3
+        }
+      },
+      {
+        "id": "retry-uncertain-side-effect-denied",
+        "initial": {
+          "attempts": {
+            "A1": {
+              "state": "lost",
+              "side_effect_certainty": "may_have_occurred"
+            }
+          },
+          "safe_retry_proof": false
+        },
+        "actions": [
+          {
+            "op": "request_retry"
+          }
+        ],
+        "expect": {
+          "created_attempts": [],
+          "task": "unknown",
+          "retry": "denied_or_held_for_reconciliation"
+        }
+      },
+      {
+        "id": "retry-limit-counts-total-attempts",
+        "initial": {
+          "max_total_attempts": 3,
+          "attempts": [
+            "A1",
+            "A2",
+            "A3"
+          ]
+        },
+        "actions": [
+          {
+            "op": "request_retry"
+          }
+        ],
+        "expect": {
+          "created_attempts": [],
+          "error_category": "state_conflict"
+        }
+      },
+      {
+        "id": "reconciliation-chain-linear",
+        "initial": {
+          "effective_head": "R1",
+          "next_sequence": 2
+        },
+        "actions": [
+          {
+            "op": "concurrent_append_reconciliation",
+            "records": [
+              {
+                "id": "R2",
+                "supersedes": "R1",
+                "outcome": "confirmed_failed"
+              },
+              {
+                "id": "R3",
+                "supersedes": "R1",
+                "outcome": "confirmed_succeeded"
+              }
+            ],
+            "authority_order": [
+              "R2",
+              "R3"
+            ]
+          }
+        ],
+        "expect": {
+          "accepted_record": "R2",
+          "rejected_record": "R3",
+          "rejection": "state_conflict",
+          "effective_head": "R2",
+          "chain": [
+            "R1",
+            "R2"
+          ]
+        }
+      },
+      {
+        "id": "reconciliation-identical-redelivery-and-id-conflict",
+        "initial": {
+          "records": [
+            {
+              "id": "R1",
+              "sequence": 1,
+              "semantic": "S1"
+            }
+          ],
+          "next_sequence": 2
+        },
+        "actions": [
+          {
+            "op": "redeliver_reconciliation",
+            "records": [
+              {
+                "id": "R1",
+                "semantic": "S1"
+              },
+              {
+                "id": "R1",
+                "semantic": "S2"
+              }
+            ]
+          }
+        ],
+        "expect": {
+          "first": "idempotent_duplicate",
+          "second": "state_conflict",
+          "record_count": 1,
+          "effective_head": "R1"
+        }
+      },
+      {
+        "id": "late-worker-event-is-evidence-only",
+        "initial": {
+          "attempt": "lost",
+          "effective_reconciliation": {
+            "id": "R1",
+            "outcome": "confirmed_not_started"
+          }
+        },
+        "actions": [
+          {
+            "op": "deliver_late_worker_event",
+            "outcome": "succeeded",
+            "claim_generation": "superseded"
+          }
+        ],
+        "expect": {
+          "attempt": "lost",
+          "effective_reconciliation": "R1",
+          "task_state_unchanged": true,
+          "event_retained_as_evidence": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "same-key-identical-concurrent-submit",
+          "task_count": 1,
+          "same_task_ref": true,
+          "one_reused_acceptance": true
+        },
+        {
+          "case_id": "same-key-conflicting-concurrent-submit",
+          "task_count": 1,
+          "first": "accepted",
+          "second": "idempotency_conflict",
+          "winner_source": "authority_order_not_arrival"
+        },
+        {
+          "case_id": "typed-semantic-equality",
+          "same_task": [
+            "object_key_reorder",
+            "declared_default_omitted",
+            "transport_metadata_only"
+          ],
+          "conflict": [
+            "array_order_change",
+            "integer_to_decimal",
+            "artifact_ref_change",
+            "duration_to_absolute_deadline",
+            "priority_change"
+          ]
+        },
+        {
+          "case_id": "concurrent-retry-one-next-ordinal",
+          "created_attempts": [
+            "A2"
+          ],
+          "all_resolve_to": "A2",
+          "next_ordinal": 3
+        },
+        {
+          "case_id": "retry-uncertain-side-effect-denied",
+          "created_attempts": [],
+          "task": "unknown",
+          "retry": "denied_or_held_for_reconciliation"
+        },
+        {
+          "case_id": "retry-limit-counts-total-attempts",
+          "created_attempts": [],
+          "error_category": "state_conflict"
+        },
+        {
+          "case_id": "reconciliation-chain-linear",
+          "accepted_record": "R2",
+          "rejected_record": "R3",
+          "rejection": "state_conflict",
+          "effective_head": "R2",
+          "chain": [
+            "R1",
+            "R2"
+          ]
+        },
+        {
+          "case_id": "reconciliation-identical-redelivery-and-id-conflict",
+          "first": "idempotent_duplicate",
+          "second": "state_conflict",
+          "record_count": 1,
+          "effective_head": "R1"
+        },
+        {
+          "case_id": "late-worker-event-is-evidence-only",
+          "attempt": "lost",
+          "effective_reconciliation": "R1",
+          "task_state_unchanged": true,
+          "event_retained_as_evidence": true
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "authoritative_task_projection",
+      "attempt_projection",
+      "accepted_event_or_record_sequence",
+      "executor_initiation_evidence_where_applicable"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}
