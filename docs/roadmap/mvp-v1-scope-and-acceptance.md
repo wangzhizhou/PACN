@@ -169,7 +169,8 @@ The next work is documentation and contract design only:
 
 1. Reconcile core contract versions, counts and stale references.
 2. Close core cross-specification review and obtain explicit acceptance.
-3. Review Security, Scheduling, Execution, Communication and Artifact together, then close cross-specification authority, lifecycle, error and recovery inconsistencies.\n4. Freeze the MVP Protocol Profile and machine-readable operation schemas before executable conformance work.
+3. Review Security, Scheduling, Execution, Communication and Artifact together, then close cross-specification authority, lifecycle, error and recovery inconsistencies.
+4. Freeze the MVP Protocol Profile and machine-readable operation schemas before executable conformance work.
 4. Define the MVP Protocol Profile and turn safety-critical requirements into executable fixtures with the smallest runner/adaptation contract.
 5. Complete independent-implementation readiness review and seek explicit acceptance of the MVP protocol design; implementation/profile validation remains a later, separately authorized phase.
 
