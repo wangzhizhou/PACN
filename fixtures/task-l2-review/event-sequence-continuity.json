@@ -15,6 +15,11 @@
     "TASK-REQ-097",
     "TASK-REQ-099",
     "TASK-REQ-100",
+    "TASK-REQ-112",
+    "TASK-REQ-125",
+    "TASK-REQ-126",
+    "TASK-REQ-129",
+    "TASK-REQ-130",
     "TASK-REQ-132",
     "TASK-REQ-136",
     "TASK-REQ-138",
@@ -23,18 +28,32 @@
   ],
   "scenario_refs": [
     "TASK-CONF-001",
+    "TASK-CONF-004",
+    "TASK-CONF-006",
     "TASK-CONF-008",
     "TASK-CONF-009",
     "TASK-CONF-010",
     "TASK-CONF-011",
     "TASK-CONF-012",
     "TASK-CONF-013",
-    "TASK-CONF-006",
-    "TASK-CONF-038",
-    "TASK-CONF-004",
     "TASK-CONF-033",
     "TASK-CONF-035",
+    "TASK-CONF-036",
+    "TASK-CONF-038",
     "TASK-CONF-041",
+    "TASK-CONF-048",
+    "TASK-CONF-049",
+    "TASK-CONF-050",
+    "TASK-CONF-051",
+    "TASK-CONF-052",
+    "TASK-CONF-053",
+    "TASK-CONF-054",
+    "TASK-CONF-065",
+    "TASK-CONF-066",
+    "TASK-CONF-067",
+    "TASK-CONF-068",
+    "TASK-CONF-069",
+    "TASK-CONF-070",
     "TASK-CONF-071",
     "TASK-CONF-072",
     "TASK-CONF-073",
@@ -48,13 +67,18 @@
     "TASK-CONF-081"
   ],
   "semantic_vector_refs": [
+    "TASK-V-021",
+    "TASK-V-023",
     "TASK-V-027",
+    "TASK-V-032",
+    "TASK-V-033",
     "TASK-V-034",
     "TASK-V-036",
+    "TASK-V-038",
     "TASK-V-045",
     "TASK-V-047",
-    "TASK-V-033",
-    "TASK-V-032"
+    "TASK-V-050",
+    "XSP-V-003"
   ],
   "title": "Task authority event sequence, replay and reconciliation continuity",
   "fixture_format": "pacn-task-semantic-fixture/1.0",
@@ -800,6 +824,174 @@
           "buffered_or_applied_event_ids",
           "reconciliation_record_chain"
         ]
+      },
+      {
+        "id": "task-req-112-requirement-observable",
+        "requirement_ref": "TASK-REQ-112",
+        "scenario_refs": [
+          "TASK-CONF-048",
+          "TASK-CONF-049",
+          "TASK-CONF-050",
+          "TASK-CONF-051",
+          "TASK-CONF-052",
+          "TASK-CONF-053",
+          "TASK-CONF-054",
+          "TASK-CONF-036",
+          "TASK-CONF-070"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-038",
+          "XSP-V-003"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-038",
+          "title": null,
+          "initial_state": "A Task moves through admission, queue, assignment, execution, and terminal/uncertain states under an authoritative event stream.",
+          "input": "Deliver delayed state events; attempt lost → running; attempt to change a terminal Task with a contradictory late result; submit insufficient success evidence; disconnect a Worker after possible side effects; interleave Task-level and Attempt-level sequences; and compare one running Attempt plus one unresolved Attempt against a lost-only unresolved Task.",
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-038"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce permitted transitions and attributable/timed events; lost → running is rejected as state_conflict. State history is monotonic; delayed messages cannot roll back newer state. Success requires class-defined conditions/evidence. Worker disconnect with uncertain outcome is not failure. unknown/manual_review are not successful, failed, cancelled, or safe-to-retry terminal states. Terminal Task states are immutable; corrections use auditable records. Expose enough state/events to distinguish lifecycle stages. Task-level and Attempt-local sequence domains remain distinct. Apply aggregate precedence: a separate Attempt in running keeps the Task running but blocks terminalization while another Attempt is unresolved; lost-only unresolved evidence yields unknown unless higher-priority manual_review/cancel_requested applies."
+        },
+        "must_observe": [
+          "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+        ]
+      },
+      {
+        "id": "task-req-125-requirement-observable",
+        "requirement_ref": "TASK-REQ-125",
+        "scenario_refs": [
+          "TASK-CONF-065",
+          "TASK-CONF-066",
+          "TASK-CONF-067",
+          "TASK-CONF-068"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-021",
+          "TASK-V-023",
+          "XSP-V-003"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-021",
+          "title": null,
+          "initial_state": null,
+          "input": "Same terminal event is delivered twice with identical ID/content, then a conflicting terminal event arrives | Duplicate is idempotent; conflicting terminal evidence is preserved and requires reconciliation",
+          "expected_result": "Duplicate is idempotent; conflicting terminal evidence is preserved and requires reconciliation"
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-021"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Duplicate is idempotent; conflicting terminal evidence is preserved and requires reconciliation"
+        },
+        "must_observe": [
+          "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+        ]
+      },
+      {
+        "id": "task-req-126-requirement-observable",
+        "requirement_ref": "TASK-REQ-126",
+        "scenario_refs": [
+          "TASK-CONF-065",
+          "TASK-CONF-066",
+          "TASK-CONF-067",
+          "TASK-CONF-068"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-050"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-050",
+          "title": null,
+          "initial_state": "A Worker emits terminal events for an Attempt while claims may be renewed/superseded and the Worker may restart.",
+          "input": "Deliver identical duplicate terminal events, conflicting terminal events/event-ID reuse, an event from an expired claim, interleaved Task-authority and Worker event sequences, and a restart with unprovable sequence continuity.",
+          "expected_result": "At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-050"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation."
+        },
+        "must_observe": [
+          "Worker-originated Attempt event stream and Task-authority consumer projection exposing stable event_id, Attempt-local sequence, terminal outcome, duplicate acknowledgement, and explicit conflict response for a second distinct terminal event or event-ID semantic reuse."
+        ]
+      },
+      {
+        "id": "task-req-129-requirement-observable",
+        "requirement_ref": "TASK-REQ-129",
+        "scenario_refs": [
+          "TASK-CONF-069"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-050",
+          "XSP-V-003"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-050",
+          "title": null,
+          "initial_state": "A Worker emits terminal events for an Attempt while claims may be renewed/superseded and the Worker may restart.",
+          "input": "Deliver identical duplicate terminal events, conflicting terminal events/event-ID reuse, an event from an expired claim, interleaved Task-authority and Worker event sequences, and a restart with unprovable sequence continuity.",
+          "expected_result": "At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-050"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation."
+        },
+        "must_observe": [
+          "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+        ]
+      },
+      {
+        "id": "task-req-130-requirement-observable",
+        "requirement_ref": "TASK-REQ-130",
+        "scenario_refs": [
+          "TASK-CONF-069"
+        ],
+        "semantic_vector_refs": [
+          "TASK-V-050"
+        ],
+        "vector_predicate": {
+          "vector_id": "TASK-V-050",
+          "title": null,
+          "initial_state": "A Worker emits terminal events for an Attempt while claims may be renewed/superseded and the Worker may restart.",
+          "input": "Deliver identical duplicate terminal events, conflicting terminal events/event-ID reuse, an event from an expired claim, interleaved Task-authority and Worker event sequences, and a restart with unprovable sequence continuity.",
+          "expected_result": "At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_vector",
+            "vector_id": "TASK-V-050"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "At most one authoritative terminal event per Attempt. Identical duplicates are idempotent; conflicting terminal evidence/event-ID reuse is state conflict. Cancellation request cannot determine terminal outcome. Superseded/expired claim events cannot directly mutate authoritative state but may be retained for reconciliation. Worker controls Attempt event sequence; Task authority controls Task-level sequence; domains remain distinct. Worker preserves sequence continuity across restart; if unprovable, it cannot reset or emit new authoritative terminal event and Attempt becomes lost/uncertain pending reconciliation."
+        },
+        "must_observe": [
+          "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream."
+        ]
       }
     ]
   },
@@ -939,6 +1131,36 @@
           "vector_id": "TASK-V-045",
           "requirement_satisfied": true,
           "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-112-requirement-observable",
+          "requirement_ref": "TASK-REQ-112",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-125-requirement-observable",
+          "requirement_ref": "TASK-REQ-125",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-126-requirement-observable",
+          "requirement_ref": "TASK-REQ-126",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-129-requirement-observable",
+          "requirement_ref": "TASK-REQ-129",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
+        },
+        {
+          "case_id": "task-req-130-requirement-observable",
+          "requirement_ref": "TASK-REQ-130",
+          "requirement_satisfied": true,
+          "assertion_source": "normative_requirement_and_linked_semantic_vector"
         }
       ]
     },
@@ -954,7 +1176,9 @@
       "authority_scope",
       "expected_and_observed_sequence",
       "buffered_or_applied_event_ids",
-      "reconciliation_record_chain"
+      "reconciliation_record_chain",
+      "Externally retrievable Task/Attempt event stream exposing event_id, scope identity, sequence/ordering identity, and buffered-versus-applied status; duplicate and gap behavior asserted by replaying the same stream.",
+      "Worker-originated Attempt event stream and Task-authority consumer projection exposing stable event_id, Attempt-local sequence, terminal outcome, duplicate acknowledgement, and explicit conflict response for a second distinct terminal event or event-ID semantic reuse."
     ],
     "must_not_use": [
       "private_database_state_as_protocol_evidence",
