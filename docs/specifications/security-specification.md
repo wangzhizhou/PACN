@@ -2,8 +2,8 @@
 
 - Specification ID: PACN-SECURITY
 - Version: 0.1.0
-- Status: **Draft — not accepted**
-- Document class: Normative draft
+- Status: **Accepted — PACN MVP v1 baseline**
+- Document class: Accepted normative specification
 - Date: 2026-12-17
 - Depends on: Design Foundation v1.0; Node Specification v0.1.13; Task Specification v0.1.22; Common Error Model v0.1.4
 - Related specifications: Scheduling, Execution, Communication, Artifact
