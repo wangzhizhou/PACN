@@ -10134,7 +10134,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-001",
@@ -10151,7 +10151,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10179,7 +10184,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-017",
@@ -10191,7 +10196,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10219,7 +10229,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-007",
@@ -10236,7 +10246,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10264,7 +10279,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-018",
@@ -10276,7 +10291,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10306,7 +10326,7 @@
         "PACN-MVP-NODE-CONF-001",
         "PACN-MVP-NODE-CONF-017"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-019",
@@ -10318,7 +10338,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10346,7 +10371,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-020",
@@ -10358,7 +10383,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10386,7 +10416,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-005"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-021",
@@ -10398,7 +10428,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10426,7 +10461,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-005"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-002",
@@ -10443,7 +10478,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10471,7 +10511,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-005"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-022",
@@ -10483,7 +10523,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10516,7 +10561,7 @@
         "PACN-MVP-NODE-CONF-033",
         "PACN-MVP-MVP-CONF-002"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-003",
@@ -10533,7 +10578,13 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authenticated control-plane admission result/event",
+        "exact NodeRef subject binding",
+        "enrollment method or administrative action category",
+        "authority-assigned event time",
+        "discovery/inventory/self-assertion negative outcome"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10563,7 +10614,7 @@
         "PACN-MVP-NODE-CONF-001",
         "PACN-MVP-NODE-CONF-033"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-023",
@@ -10575,7 +10626,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authenticated control-plane admission result/event",
+        "exact NodeRef subject binding",
+        "enrollment method or administrative action category",
+        "authority-assigned event time",
+        "discovery/inventory/self-assertion negative outcome"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10607,7 +10664,7 @@
         "PACN-MVP-NODE-CONF-003",
         "PACN-MVP-NODE-CONF-033"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-024",
@@ -10619,7 +10676,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authenticated control-plane admission result/event",
+        "exact NodeRef subject binding",
+        "enrollment method or administrative action category",
+        "authority-assigned event time",
+        "discovery/inventory/self-assertion negative outcome"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10647,7 +10710,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-025",
@@ -10659,7 +10722,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative versus self-reported field provenance",
+        "portable Node record schema/response",
+        "ordinary-client disclosure projection",
+        "redaction/omission of protected asset metadata"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10689,7 +10757,7 @@
         "PACN-MVP-NODE-CONF-016",
         "PACN-MVP-NODE-CONF-017"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-025",
@@ -10701,7 +10769,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative versus self-reported field provenance",
+        "portable Node record schema/response",
+        "ordinary-client disclosure projection",
+        "redaction/omission of protected asset metadata"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10731,7 +10804,7 @@
         "PACN-MVP-NODE-CONF-016",
         "PACN-MVP-NODE-CONF-029"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-026",
@@ -10743,7 +10816,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative versus self-reported field provenance",
+        "portable Node record schema/response",
+        "ordinary-client disclosure projection",
+        "redaction/omission of protected asset metadata"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10773,7 +10851,7 @@
         "PACN-MVP-NODE-CONF-016",
         "PACN-MVP-NODE-CONF-029"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-026",
@@ -10785,7 +10863,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative versus self-reported field provenance",
+        "portable Node record schema/response",
+        "ordinary-client disclosure projection",
+        "redaction/omission of protected asset metadata"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10813,7 +10896,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-002"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-027",
@@ -10825,7 +10908,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10853,7 +10942,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-002"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-027",
@@ -10865,7 +10954,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10893,7 +10988,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-002"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-027",
@@ -10905,7 +11000,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10933,7 +11034,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-002"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-027",
@@ -10945,7 +11046,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -10973,7 +11080,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-002"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-028",
@@ -10985,7 +11092,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11013,7 +11126,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-002"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-029",
@@ -11025,7 +11138,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11056,7 +11175,7 @@
         "PACN-MVP-NODE-CONF-023",
         "PACN-MVP-MVP-CONF-002"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-029",
@@ -11068,7 +11187,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11099,7 +11224,7 @@
         "PACN-MVP-NODE-CONF-007",
         "PACN-MVP-MVP-CONF-006"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-029",
@@ -11111,7 +11236,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11142,7 +11273,7 @@
         "PACN-MVP-NODE-CONF-007",
         "PACN-MVP-MVP-CONF-006"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-029",
@@ -11154,7 +11285,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "enrollment/registration result",
+        "Security authentication and authorization decision",
+        "principal-action-resource-scope binding",
+        "authoritative Node state read-back",
+        "denied operation non-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11185,7 +11322,7 @@
         "PACN-MVP-NODE-CONF-008",
         "PACN-MVP-NODE-CONF-014"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-030",
@@ -11206,7 +11343,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11237,7 +11380,7 @@
         "PACN-MVP-NODE-CONF-008",
         "PACN-MVP-NODE-CONF-027"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-030",
@@ -11258,7 +11401,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11289,7 +11438,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-008"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-006",
@@ -11333,7 +11482,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11363,7 +11518,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-008"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-031",
@@ -11393,7 +11548,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11421,7 +11582,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-008"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-032",
@@ -11433,7 +11594,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11461,7 +11628,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-008"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-032",
@@ -11473,7 +11640,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11504,7 +11677,7 @@
         "PACN-MVP-NODE-CONF-008",
         "PACN-MVP-NODE-CONF-014"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-032",
@@ -11525,7 +11698,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11553,7 +11732,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-006"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-033",
@@ -11565,7 +11744,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11595,7 +11780,7 @@
         "PACN-MVP-NODE-CONF-006",
         "PACN-MVP-NODE-CONF-017"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-033",
@@ -11607,7 +11792,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11637,7 +11828,7 @@
         "PACN-MVP-NODE-CONF-009",
         "PACN-MVP-NODE-CONF-021"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-034",
@@ -11649,7 +11840,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11677,7 +11874,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-034",
@@ -11689,7 +11886,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11717,7 +11920,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-035",
@@ -11729,7 +11932,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11757,7 +11966,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-035",
@@ -11769,7 +11978,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11799,7 +12014,7 @@
         "PACN-MVP-NODE-CONF-009",
         "PACN-MVP-NODE-CONF-021"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-004",
@@ -11816,7 +12031,13 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11846,7 +12067,7 @@
         "PACN-MVP-NODE-CONF-009",
         "PACN-MVP-NODE-CONF-039"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-005",
@@ -11863,7 +12084,13 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11892,7 +12119,7 @@
         "PACN-MVP-NODE-CONF-009",
         "PACN-MVP-MVP-CONF-011"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-036",
@@ -11904,7 +12131,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11932,7 +12165,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-037",
@@ -11944,7 +12177,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -11972,7 +12211,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-009"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-037",
@@ -11984,7 +12223,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12017,7 +12262,7 @@
         "PACN-MVP-NODE-CONF-010",
         "PACN-MVP-NODE-CONF-027"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-038",
@@ -12038,7 +12283,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12068,7 +12319,7 @@
         "PACN-MVP-NODE-CONF-004",
         "PACN-MVP-NODE-CONF-030"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-038",
@@ -12080,7 +12331,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12108,7 +12365,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-004"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-039",
@@ -12120,7 +12377,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12148,7 +12411,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-004"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-039",
@@ -12160,7 +12423,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12188,7 +12457,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-004"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-040",
@@ -12200,7 +12469,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12231,7 +12506,7 @@
         "PACN-MVP-NODE-CONF-004",
         "PACN-MVP-NODE-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-040",
@@ -12252,7 +12527,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12285,7 +12566,7 @@
         "PACN-MVP-NODE-CONF-012",
         "PACN-MVP-NODE-CONF-013"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-040",
@@ -12306,7 +12587,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12334,7 +12621,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-041",
@@ -12346,7 +12633,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "NodeRef registry and process/service/asset association projection",
+        "independent Node and Security principal references",
+        "inventory source/provenance classification",
+        "core Node operation result with inventory absent",
+        "independent identity/policy boundary evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12374,7 +12667,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-041",
@@ -12386,7 +12679,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "NodeRef registry and process/service/asset association projection",
+        "independent Node and Security principal references",
+        "inventory source/provenance classification",
+        "core Node operation result with inventory absent",
+        "independent identity/policy boundary evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12418,7 +12717,7 @@
         "PACN-MVP-NODE-CONF-020",
         "PACN-MVP-NODE-CONF-025"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-041",
@@ -12430,7 +12729,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "NodeRef registry and process/service/asset association projection",
+        "independent Node and Security principal references",
+        "inventory source/provenance classification",
+        "core Node operation result with inventory absent",
+        "independent identity/policy boundary evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12460,7 +12765,7 @@
         "PACN-MVP-NODE-CONF-019",
         "PACN-MVP-NODE-CONF-003"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-041",
@@ -12472,7 +12777,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "NodeRef registry and process/service/asset association projection",
+        "independent Node and Security principal references",
+        "inventory source/provenance classification",
+        "core Node operation result with inventory absent",
+        "independent identity/policy boundary evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12502,7 +12813,7 @@
         "PACN-MVP-NODE-CONF-019",
         "PACN-MVP-NODE-CONF-032"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-041",
@@ -12514,7 +12825,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "NodeRef registry and process/service/asset association projection",
+        "independent Node and Security principal references",
+        "inventory source/provenance classification",
+        "core Node operation result with inventory absent",
+        "independent identity/policy boundary evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12545,7 +12862,7 @@
         "PACN-MVP-NODE-CONF-034",
         "PACN-MVP-MVP-CONF-004"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-042",
@@ -12557,7 +12874,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "declared Node contract version/range",
+        "negotiated contract/profile compatibility result",
+        "unsupported required semantic response",
+        "Common Error Model compatibility category/phase",
+        "no silent downgrade evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12585,7 +12908,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-015"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-042",
@@ -12597,7 +12920,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "declared Node contract version/range",
+        "negotiated contract/profile compatibility result",
+        "unsupported required semantic response",
+        "Common Error Model compatibility category/phase",
+        "no silent downgrade evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12628,7 +12957,7 @@
         "PACN-MVP-NODE-CONF-034",
         "PACN-MVP-MVP-CONF-004"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-042",
@@ -12640,7 +12969,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "declared Node contract version/range",
+        "negotiated contract/profile compatibility result",
+        "unsupported required semantic response",
+        "Common Error Model compatibility category/phase",
+        "no silent downgrade evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12672,7 +13007,7 @@
         "PACN-MVP-NODE-CONF-026",
         "PACN-MVP-NODE-CONF-034"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-042",
@@ -12684,7 +13019,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "declared Node contract version/range",
+        "negotiated contract/profile compatibility result",
+        "unsupported required semantic response",
+        "Common Error Model compatibility category/phase",
+        "no silent downgrade evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12716,7 +13057,7 @@
         "PACN-MVP-NODE-CONF-026",
         "PACN-MVP-NODE-CONF-034"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-042",
@@ -12728,7 +13069,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "declared Node contract version/range",
+        "negotiated contract/profile compatibility result",
+        "unsupported required semantic response",
+        "Common Error Model compatibility category/phase",
+        "no silent downgrade evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12758,7 +13105,7 @@
         "PACN-MVP-NODE-CONF-016",
         "PACN-MVP-NODE-CONF-029"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-043",
@@ -12770,7 +13117,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol-visible Common Error Model category and phase",
+        "failure cause injection and distinct response",
+        "redacted error body/diagnostics",
+        "authentication/trust/lifecycle/role/authorization/status evidence",
+        "no implicit allow or unintended state mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12798,7 +13151,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-016"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-043",
@@ -12810,7 +13163,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol-visible Common Error Model category and phase",
+        "failure cause injection and distinct response",
+        "redacted error body/diagnostics",
+        "authentication/trust/lifecycle/role/authorization/status evidence",
+        "no implicit allow or unintended state mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12840,7 +13199,7 @@
         "PACN-MVP-NODE-CONF-016",
         "PACN-MVP-NODE-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-043",
@@ -12852,7 +13211,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol-visible Common Error Model category and phase",
+        "failure cause injection and distinct response",
+        "redacted error body/diagnostics",
+        "authentication/trust/lifecycle/role/authorization/status evidence",
+        "no implicit allow or unintended state mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12884,7 +13249,7 @@
         "PACN-MVP-NODE-CONF-021",
         "PACN-MVP-NODE-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-043",
@@ -12896,7 +13261,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol-visible Common Error Model category and phase",
+        "failure cause injection and distinct response",
+        "redacted error body/diagnostics",
+        "authentication/trust/lifecycle/role/authorization/status evidence",
+        "no implicit allow or unintended state mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12924,7 +13295,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-024"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-044",
@@ -12936,7 +13307,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Security credential validity/invalidation result",
+        "principal-authorized Node metadata response",
+        "portable Node schema and minimized metadata",
+        "Security/Audit event with actor, target, outcome and authority time",
+        "secret-free audit payload and profile-declared retention behavior"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -12964,7 +13341,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-024"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-044",
@@ -12976,7 +13353,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Security credential validity/invalidation result",
+        "principal-authorized Node metadata response",
+        "portable Node schema and minimized metadata",
+        "Security/Audit event with actor, target, outcome and authority time",
+        "secret-free audit payload and profile-declared retention behavior"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13006,7 +13389,7 @@
         "PACN-MVP-NODE-CONF-024",
         "PACN-MVP-NODE-CONF-029"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-045",
@@ -13018,7 +13401,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Security credential validity/invalidation result",
+        "principal-authorized Node metadata response",
+        "portable Node schema and minimized metadata",
+        "Security/Audit event with actor, target, outcome and authority time",
+        "secret-free audit payload and profile-declared retention behavior"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13046,7 +13435,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-024"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-045",
@@ -13058,7 +13447,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Security credential validity/invalidation result",
+        "principal-authorized Node metadata response",
+        "portable Node schema and minimized metadata",
+        "Security/Audit event with actor, target, outcome and authority time",
+        "secret-free audit payload and profile-declared retention behavior"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13086,7 +13481,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-024"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-045",
@@ -13098,7 +13493,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Security credential validity/invalidation result",
+        "principal-authorized Node metadata response",
+        "portable Node schema and minimized metadata",
+        "Security/Audit event with actor, target, outcome and authority time",
+        "secret-free audit payload and profile-declared retention behavior"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13128,7 +13529,7 @@
         "PACN-MVP-NODE-CONF-024",
         "PACN-MVP-NODE-CONF-029"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-046",
@@ -13140,7 +13541,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Security credential validity/invalidation result",
+        "principal-authorized Node metadata response",
+        "portable Node schema and minimized metadata",
+        "Security/Audit event with actor, target, outcome and authority time",
+        "secret-free audit payload and profile-declared retention behavior"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13170,7 +13577,7 @@
         "PACN-MVP-NODE-CONF-024",
         "PACN-MVP-NODE-CONF-029"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-046",
@@ -13182,7 +13589,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Security credential validity/invalidation result",
+        "principal-authorized Node metadata response",
+        "portable Node schema and minimized metadata",
+        "Security/Audit event with actor, target, outcome and authority time",
+        "secret-free audit payload and profile-declared retention behavior"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13212,7 +13625,7 @@
         "PACN-MVP-NODE-CONF-024",
         "PACN-MVP-NODE-CONF-030"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-047",
@@ -13224,7 +13637,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "Security credential validity/invalidation result",
+        "principal-authorized Node metadata response",
+        "portable Node schema and minimized metadata",
+        "Security/Audit event with actor, target, outcome and authority time",
+        "secret-free audit payload and profile-declared retention behavior"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13252,7 +13671,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-008",
@@ -13269,7 +13688,13 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "NodeRef registry and process/service/asset association projection",
+        "independent Node and Security principal references",
+        "inventory source/provenance classification",
+        "core Node operation result with inventory absent",
+        "independent identity/policy boundary evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13297,7 +13722,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-041",
@@ -13309,7 +13734,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "NodeRef registry and process/service/asset association projection",
+        "independent Node and Security principal references",
+        "inventory source/provenance classification",
+        "core Node operation result with inventory absent",
+        "independent identity/policy boundary evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13337,7 +13768,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-019"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-041",
@@ -13349,7 +13780,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "NodeRef registry and process/service/asset association projection",
+        "independent Node and Security principal references",
+        "inventory source/provenance classification",
+        "core Node operation result with inventory absent",
+        "independent identity/policy boundary evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13379,7 +13816,7 @@
         "PACN-MVP-NODE-CONF-009",
         "PACN-MVP-NODE-CONF-039"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-048",
@@ -13391,7 +13828,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13421,7 +13864,7 @@
         "PACN-MVP-NODE-CONF-009",
         "PACN-MVP-NODE-CONF-039"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-048",
@@ -13433,7 +13876,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13463,7 +13912,7 @@
         "PACN-MVP-NODE-CONF-009",
         "PACN-MVP-NODE-CONF-039"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-048",
@@ -13475,7 +13924,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13506,7 +13961,7 @@
         "PACN-MVP-NODE-CONF-023",
         "PACN-MVP-MVP-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-049",
@@ -13518,7 +13973,11 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "externally observable authoritative response or state projection",
+        "source authority and scope",
+        "expected outcome and no-unintended-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13549,7 +14008,7 @@
         "PACN-MVP-NODE-CONF-023",
         "PACN-MVP-MVP-CONF-001"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-049",
@@ -13561,7 +14020,11 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "externally observable authoritative response or state projection",
+        "source authority and scope",
+        "expected outcome and no-unintended-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13591,7 +14054,7 @@
         "PACN-MVP-NODE-CONF-018",
         "PACN-MVP-NODE-CONF-035"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-050",
@@ -13603,7 +14066,11 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "externally observable authoritative response or state projection",
+        "source authority and scope",
+        "expected outcome and no-unintended-mutation evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13633,7 +14100,7 @@
         "PACN-MVP-NODE-CONF-011",
         "PACN-MVP-NODE-CONF-036"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-050",
@@ -13645,7 +14112,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13675,7 +14148,7 @@
         "PACN-MVP-NODE-CONF-011",
         "PACN-MVP-NODE-CONF-037"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-050",
@@ -13687,7 +14160,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13717,7 +14196,7 @@
         "PACN-MVP-NODE-CONF-041",
         "PACN-MVP-NODE-CONF-031"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-051",
@@ -13729,7 +14208,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+        "independent Node, Capability, Task and Security authority projections",
+        "separate lifecycle/role/status/capability/authorization outcomes",
+        "Task assignment/launch result",
+        "independent Attempt/execution evidence where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13757,7 +14242,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-042"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-051",
@@ -13769,7 +14254,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+        "independent Node, Capability, Task and Security authority projections",
+        "separate lifecycle/role/status/capability/authorization outcomes",
+        "Task assignment/launch result",
+        "independent Attempt/execution evidence where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13797,7 +14288,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-043"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-051",
@@ -13809,7 +14300,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+        "independent Node, Capability, Task and Security authority projections",
+        "separate lifecycle/role/status/capability/authorization outcomes",
+        "Task assignment/launch result",
+        "independent Attempt/execution evidence where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13837,7 +14334,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-044"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-051",
@@ -13849,7 +14346,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+        "independent Node, Capability, Task and Security authority projections",
+        "separate lifecycle/role/status/capability/authorization outcomes",
+        "Task assignment/launch result",
+        "independent Attempt/execution evidence where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13877,7 +14380,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-045"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-051",
@@ -13889,7 +14392,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+        "independent Node, Capability, Task and Security authority projections",
+        "separate lifecycle/role/status/capability/authorization outcomes",
+        "Task assignment/launch result",
+        "independent Attempt/execution evidence where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13919,7 +14428,7 @@
         "PACN-MVP-NODE-CONF-040",
         "PACN-MVP-NODE-CONF-021"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-051",
@@ -13931,7 +14440,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+        "independent Node, Capability, Task and Security authority projections",
+        "separate lifecycle/role/status/capability/authorization outcomes",
+        "Task assignment/launch result",
+        "independent Attempt/execution evidence where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -13959,7 +14474,7 @@
       "planned_fixture_refs": [
         "PACN-MVP-NODE-CONF-046"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-051",
@@ -13971,7 +14486,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+        "independent Node, Capability, Task and Security authority projections",
+        "separate lifecycle/role/status/capability/authorization outcomes",
+        "Task assignment/launch result",
+        "independent Attempt/execution evidence where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14010,7 +14531,7 @@
         "PACN-MVP-NODE-CONF-036",
         "PACN-MVP-NODE-CONF-047"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "ID-001",
@@ -14125,7 +14646,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "role identifier parser/validator result",
+        "exact case-sensitive core role identifiers",
+        "extension namespace authority/delegation record",
+        "rejection of malformed/normalized/aliased identifiers"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14159,7 +14685,7 @@
         "PACN-MVP-NODE-CONF-050",
         "PACN-MVP-NODE-CONF-051"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-010",
@@ -14176,7 +14702,12 @@
           ]
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14212,7 +14743,7 @@
         "PACN-MVP-NODE-CONF-051",
         "PACN-MVP-NODE-CONF-031"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-052",
@@ -14224,7 +14755,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14260,7 +14796,7 @@
         "PACN-MVP-NODE-CONF-051",
         "PACN-MVP-NODE-CONF-031"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-052",
@@ -14272,7 +14808,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14308,7 +14849,7 @@
         "PACN-MVP-NODE-CONF-051",
         "PACN-MVP-NODE-CONF-031"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-052",
@@ -14320,7 +14861,12 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative NodeRef/Node ID lookup projection",
+        "domain-scoped enrollment or resolution result",
+        "before/after identity continuity or uniqueness evidence",
+        "portable reference fields where applicable"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14350,7 +14896,7 @@
         "PACN-MVP-NODE-CONF-052",
         "PACN-MVP-NODE-CONF-028"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-043",
@@ -14362,7 +14908,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "protocol-visible Common Error Model category and phase",
+        "failure cause injection and distinct response",
+        "redacted error body/diagnostics",
+        "authentication/trust/lifecycle/role/authorization/status evidence",
+        "no implicit allow or unintended state mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14403,7 +14955,7 @@
         "PACN-MVP-NODE-CONF-057",
         "PACN-MVP-NODE-CONF-058"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-011",
@@ -14447,7 +14999,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative lifecycle event and state projection",
+        "NodeRef-scoped lifecycle revision and predecessor",
+        "actor or automated-policy authority evidence",
+        "accepted/rejected transition result",
+        "Task assignment/launch decision when lifecycle gates apply"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14490,7 +15048,7 @@
         "PACN-MVP-NODE-CONF-057",
         "PACN-MVP-NODE-CONF-058"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-012",
@@ -14557,7 +15115,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authoritative role assignment/removal event",
+        "NodeRef plus exact role identifier",
+        "role state read-back and independent lifecycle read-back",
+        "role-specific revision/event identity",
+        "Security authorization result for administrative mutation"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14598,7 +15162,7 @@
         "PACN-MVP-NODE-CONF-058",
         "PACN-MVP-MVP-CONF-011"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-014",
@@ -14633,7 +15197,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14673,7 +15243,7 @@
         "PACN-MVP-NODE-CONF-057",
         "PACN-MVP-NODE-CONF-058"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-015",
@@ -14708,7 +15278,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14749,7 +15325,7 @@
         "PACN-MVP-NODE-CONF-057",
         "PACN-MVP-NODE-CONF-058"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-016",
@@ -14793,7 +15369,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "scoped operational observation projection",
+        "NodeRef, source, scope, observation time and lifecycle revision",
+        "effective status and retained source observations",
+        "fixed-clock freshness result where applicable",
+        "independent lifecycle and role read-back"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
@@ -14834,7 +15416,7 @@
         "PACN-MVP-NODE-CONF-057",
         "PACN-MVP-NODE-CONF-058"
       ],
-      "acceptance_criteria_status": "draft_from_vector_not_reviewed",
+      "acceptance_criteria_status": "reviewed_candidate_not_approved",
       "acceptance_predicates": [
         {
           "vector_id": "NODE-V-053",
@@ -14873,7 +15455,13 @@
           "table_cells": null
         }
       ],
-      "required_observables": [],
+      "required_observables": [
+        "authority-scoped event ID and revision/sequence",
+        "accepted state before and after replay",
+        "idempotent identical replay outcome",
+        "state_conflict response for changed semantic content",
+        "arrival-order permutation/convergence evidence"
+      ],
       "applicable_dimensions": [
         "actor_authority",
         "preconditions",
