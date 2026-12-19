@@ -11,10 +11,7 @@
     "NODE-REQ-046",
     "NODE-REQ-073",
     "NODE-REQ-074",
-    "NODE-REQ-100",
-    "SEC-REQ-022",
-    "SEC-REQ-023",
-    "SEC-REQ-024"
+    "NODE-REQ-100"
   ],
   "scenario_refs": [
     "NODE-CONF-001",
@@ -362,5 +359,26 @@
         ]
       }
     ]
+  },
+  "external_requirement_refs": [
+    "SEC-REQ-022",
+    "SEC-REQ-023",
+    "SEC-REQ-024"
+  ],
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "candidate_fixture": true,
+      "case_count": 6,
+      "case_ids": [
+        "node-major-001-freshness-29999ms",
+        "node-major-001-freshness-30000ms",
+        "node-major-001-freshness-30001ms",
+        "node-major-002-authoritative-enrollment-provenance",
+        "node-major-002-reject-inventory-self-asserted-provenance",
+        "node-minor-001-denial-state-and-audit-separated"
+      ]
+    },
+    "state_changes": []
   }
 }
