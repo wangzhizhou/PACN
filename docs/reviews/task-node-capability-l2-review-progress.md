@@ -124,3 +124,20 @@ Formal Task protocol execution was assessed separately in `docs/reviews/task-pro
 The next standards-only workstream is Node, followed by Capability: complete individual Scenario/Vector semantic dispositions; populate externally observable, authority-owned acceptance predicates for their 199 Mandatory Requirements; add positive/negative boundary fixtures; and run cross-spec consistency checks. Preserve accepted normative baselines unless a demonstrated Blocker/Major requires a separately reviewed candidate amendment.
 
 `TASK-L2-MAJOR-001` and F-005 remain Open pending owner acceptance, profile/schema binding, and execution against a conforming implementation. PR #20 remains Draft and unmerged. No Runtime implementation, production service, privileged execution, deployment, or infrastructure change is authorized by this update.
+
+
+## 7. Node L2 review — Batch 01 (2026-12-19)
+
+Review artifact: `docs/reviews/node-l2-scenario-vector-audit-01.md`.
+
+- Individually reviewed `NODE-CONF-001` through `NODE-CONF-010`: **10/58**.
+- Individually reviewed `NODE-V-001` through `NODE-V-040`: **40/62**.
+- The batch preserves Node Specification v0.1.13 as the accepted normative baseline and does not modify it.
+- Findings: two open Major acceptance/fixture-readiness findings and one Minor fixture-clarity finding. No normative defect has yet been proven that justifies amending the accepted Node Specification.
+  - `NODE-L2-MAJOR-001`: heartbeat freshness equality is not represented; add 29,999 / 30,000 / 30,001 ms fixed-clock boundary cases, then verify against the normative rule.
+  - `NODE-L2-MAJOR-002`: enrollment provenance needs an authority-owned externally observable acceptance predicate, not self-reported metadata or private test bookkeeping.
+  - `NODE-L2-MINOR-001`: separate unchanged Node state from secret-free denied-operation audit evidence; denial must not be confused with absence of a security audit event.
+- Cross-spec boundaries were checked: Security owns principals/credentials/authorization; Task and Execution own in-flight Attempt reconciliation; Capability owns capability evidence; Profile/Communication own wire-visible bindings and error mapping.
+- Runtime protocol tests executed: **0**. No conformance claim or L2 award.
+
+This batch is the first portion of the Node review only. Remaining: 48 scenarios and 22 vectors, followed by requirement-level observable predicates for 102 Mandatory Requirements and a cross-specification consistency pass.
