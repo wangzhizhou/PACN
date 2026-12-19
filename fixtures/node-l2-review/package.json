@@ -123,6 +123,7 @@
   "fixtures": [
     {
       "fixture_id": "PACN-NODE-L2-IDENTITY-001",
+      "file": "identity-admission-record.json",
       "requirement_refs": [
         "NODE-REQ-001",
         "NODE-REQ-002",
@@ -162,29 +163,11 @@
         "NODE-CONF-029",
         "NODE-CONF-033"
       ],
-      "semantic_vector_refs": [
-        "NODE-V-001",
-        "NODE-V-002",
-        "NODE-V-003",
-        "NODE-V-007",
-        "NODE-V-017",
-        "NODE-V-018",
-        "NODE-V-019",
-        "NODE-V-020",
-        "NODE-V-021",
-        "NODE-V-022",
-        "NODE-V-023",
-        "NODE-V-024",
-        "NODE-V-025",
-        "NODE-V-026",
-        "NODE-V-027",
-        "NODE-V-028",
-        "NODE-V-029"
-      ],
-      "classification": "required_candidate_not_executed"
+      "classification": "required"
     },
     {
       "fixture_id": "PACN-NODE-L2-LIFECYCLE-002",
+      "file": "lifecycle-status-roles.json",
       "requirement_refs": [
         "NODE-REQ-026",
         "NODE-REQ-027",
@@ -227,31 +210,11 @@
         "NODE-CONF-030",
         "NODE-CONF-039"
       ],
-      "semantic_vector_refs": [
-        "NODE-V-004",
-        "NODE-V-005",
-        "NODE-V-006",
-        "NODE-V-030",
-        "NODE-V-031",
-        "NODE-V-032",
-        "NODE-V-033",
-        "NODE-V-034",
-        "NODE-V-035",
-        "NODE-V-036",
-        "NODE-V-037",
-        "NODE-V-038",
-        "NODE-V-039",
-        "NODE-V-040",
-        "NODE-V-060",
-        "NODE-V-061",
-        "NODE-V-062",
-        "XSP-V-001",
-        "XSP-V-005"
-      ],
-      "classification": "required_candidate_not_executed"
+      "classification": "required"
     },
     {
       "fixture_id": "PACN-NODE-L2-ASSET-COMPAT-003",
+      "file": "asset-compatibility-security.json",
       "requirement_refs": [
         "NODE-REQ-053",
         "NODE-REQ-054",
@@ -292,19 +255,11 @@
         "NODE-CONF-032",
         "NODE-CONF-034"
       ],
-      "semantic_vector_refs": [
-        "NODE-V-041",
-        "NODE-V-042",
-        "NODE-V-043",
-        "NODE-V-044",
-        "NODE-V-045",
-        "NODE-V-046",
-        "NODE-V-047"
-      ],
-      "classification": "required_candidate_not_executed"
+      "classification": "required"
     },
     {
       "fixture_id": "PACN-NODE-L2-XSP-ORDER-004",
+      "file": "cross-spec-identity-ordering.json",
       "requirement_refs": [
         "NODE-REQ-076",
         "NODE-REQ-077",
@@ -372,44 +327,11 @@
         "NODE-CONF-057",
         "NODE-CONF-058"
       ],
-      "semantic_vector_refs": [
-        "ID-001",
-        "ID-004",
-        "ID-005",
-        "ID-006",
-        "ID-007",
-        "ID-008",
-        "ID-009",
-        "ID-010",
-        "NODE-V-008",
-        "NODE-V-010",
-        "NODE-V-011",
-        "NODE-V-012",
-        "NODE-V-013",
-        "NODE-V-014",
-        "NODE-V-015",
-        "NODE-V-016",
-        "NODE-V-041",
-        "NODE-V-043",
-        "NODE-V-048",
-        "NODE-V-049",
-        "NODE-V-050",
-        "NODE-V-051",
-        "NODE-V-052",
-        "NODE-V-053",
-        "NODE-V-054",
-        "NODE-V-055",
-        "NODE-V-056",
-        "NODE-V-057",
-        "NODE-V-058",
-        "NODE-V-059",
-        "XSP-V-001",
-        "XSP-V-003"
-      ],
-      "classification": "required_candidate_not_executed"
+      "classification": "required"
     },
     {
       "fixture_id": "PACN-NODE-L2-FINDINGS-005",
+      "file": "finding-closure-candidates.json",
       "requirement_refs": [
         "NODE-REQ-010",
         "NODE-REQ-011",
@@ -421,10 +343,7 @@
         "NODE-REQ-046",
         "NODE-REQ-073",
         "NODE-REQ-074",
-        "NODE-REQ-100",
-        "SEC-REQ-022",
-        "SEC-REQ-023",
-        "SEC-REQ-024"
+        "NODE-REQ-100"
       ],
       "scenario_refs": [
         "NODE-CONF-001",
@@ -434,15 +353,7 @@
         "NODE-CONF-027",
         "NODE-CONF-029"
       ],
-      "semantic_vector_refs": [
-        "NODE-V-003",
-        "NODE-V-023",
-        "NODE-V-035",
-        "NODE-V-043",
-        "NODE-V-046",
-        "NODE-V-062"
-      ],
-      "classification": "required_candidate_not_executed"
+      "classification": "required"
     }
   ],
   "status": {
