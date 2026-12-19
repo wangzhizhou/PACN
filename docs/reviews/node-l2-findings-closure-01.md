@@ -89,6 +89,6 @@ The three original findings are closed as **acceptance-criteria and fixture-read
 - Owner approval of the 102 candidate acceptance criteria remains 0/102 in the generated acceptance inventory.
 - Node protocol fixtures executed against a PACN implementation remain 0.
 - No Node L2 award or interoperability claim is made.
-- Cross-specification consistency review remains the next standards-review gate.
+- Cross-specification consistency review is complete; see `node-l2-cross-spec-consistency-audit-01.md`. No new normative Blocker/Major was found.
 
 The Accepted Node Specification v0.1.13 remains unchanged. The review package and fixture profile remain Draft.
