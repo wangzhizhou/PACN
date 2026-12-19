@@ -1,0 +1,2576 @@
+{
+  "fixture_id": "PACN-NODE-L2-XSP-ORDER-004",
+  "requirement_refs": [
+    "NODE-REQ-076",
+    "NODE-REQ-077",
+    "NODE-REQ-079",
+    "NODE-REQ-080",
+    "NODE-REQ-081",
+    "NODE-REQ-082",
+    "NODE-REQ-083",
+    "NODE-REQ-084",
+    "NODE-REQ-085",
+    "NODE-REQ-086",
+    "NODE-REQ-087",
+    "NODE-REQ-088",
+    "NODE-REQ-089",
+    "NODE-REQ-090",
+    "NODE-REQ-091",
+    "NODE-REQ-092",
+    "NODE-REQ-093",
+    "NODE-REQ-094",
+    "NODE-REQ-095",
+    "NODE-REQ-096",
+    "NODE-REQ-097",
+    "NODE-REQ-098",
+    "NODE-REQ-099",
+    "NODE-REQ-100",
+    "NODE-REQ-101",
+    "NODE-REQ-102",
+    "NODE-REQ-103",
+    "NODE-REQ-104",
+    "NODE-REQ-105",
+    "NODE-REQ-106"
+  ],
+  "scenario_refs": [
+    "NODE-CONF-009",
+    "NODE-CONF-011",
+    "NODE-CONF-018",
+    "NODE-CONF-019",
+    "NODE-CONF-021",
+    "NODE-CONF-022",
+    "NODE-CONF-023",
+    "NODE-CONF-028",
+    "NODE-CONF-031",
+    "NODE-CONF-035",
+    "NODE-CONF-036",
+    "NODE-CONF-037",
+    "NODE-CONF-038",
+    "NODE-CONF-039",
+    "NODE-CONF-040",
+    "NODE-CONF-041",
+    "NODE-CONF-042",
+    "NODE-CONF-043",
+    "NODE-CONF-044",
+    "NODE-CONF-045",
+    "NODE-CONF-046",
+    "NODE-CONF-047",
+    "NODE-CONF-048",
+    "NODE-CONF-049",
+    "NODE-CONF-050",
+    "NODE-CONF-051",
+    "NODE-CONF-052",
+    "NODE-CONF-053",
+    "NODE-CONF-054",
+    "NODE-CONF-055",
+    "NODE-CONF-056",
+    "NODE-CONF-057",
+    "NODE-CONF-058"
+  ],
+  "semantic_vector_refs": [
+    "ID-001",
+    "ID-004",
+    "ID-005",
+    "ID-006",
+    "ID-007",
+    "ID-008",
+    "ID-009",
+    "ID-010",
+    "NODE-V-008",
+    "NODE-V-010",
+    "NODE-V-011",
+    "NODE-V-012",
+    "NODE-V-013",
+    "NODE-V-014",
+    "NODE-V-015",
+    "NODE-V-016",
+    "NODE-V-041",
+    "NODE-V-043",
+    "NODE-V-048",
+    "NODE-V-049",
+    "NODE-V-050",
+    "NODE-V-051",
+    "NODE-V-052",
+    "NODE-V-053",
+    "NODE-V-054",
+    "NODE-V-055",
+    "NODE-V-056",
+    "NODE-V-057",
+    "NODE-V-058",
+    "NODE-V-059",
+    "XSP-V-001",
+    "XSP-V-003"
+  ],
+  "title": "Node requirement-level externally observable acceptance predicates",
+  "fixture_format": "pacn-node-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:node-state-machine-review-v1/0.1.0",
+    "evidence_boundary": "protocol_surface_or_authority_owned_external_projection_only"
+  },
+  "input": {
+    "test_type": "requirement_linked_semantic_vector_batch",
+    "cases": [
+      {
+        "id": "node-req-076-node-v-008-01",
+        "requirement_ref": "NODE-REQ-076",
+        "scenario_refs": [
+          "NODE-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-008"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-008",
+          "title": null,
+          "initial_state": null,
+          "input": "Two logical Nodes share one physical host but have independent enrollment and policy boundaries | They remain separate Node identities and authorization boundaries",
+          "expected_result": "They remain separate Node identities and authorization boundaries"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-008",
+            "requirement_id": "NODE-REQ-076"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "They remain separate Node identities and authorization boundaries"
+        },
+        "must_observe": [
+          "NodeRef registry and process/service/asset association projection",
+          "independent Node and Security principal references",
+          "inventory source/provenance classification",
+          "core Node operation result with inventory absent",
+          "independent identity/policy boundary evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-077-node-v-041-01",
+        "requirement_ref": "NODE-REQ-077",
+        "scenario_refs": [
+          "NODE-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-041"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-041",
+          "title": null,
+          "initial_state": "A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.",
+          "input": "Compare same-Node multi-service, independently enrolled co-resident Nodes, an attempt by one Node to use another Node's authority, a service needing its own principal, and operation without inventory.",
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-041",
+            "requirement_id": "NODE-REQ-077"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "must_observe": [
+          "NodeRef registry and process/service/asset association projection",
+          "independent Node and Security principal references",
+          "inventory source/provenance classification",
+          "core Node operation result with inventory absent",
+          "independent identity/policy boundary evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-079-node-v-041-01",
+        "requirement_ref": "NODE-REQ-079",
+        "scenario_refs": [
+          "NODE-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-041"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-041",
+          "title": null,
+          "initial_state": "A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.",
+          "input": "Compare same-Node multi-service, independently enrolled co-resident Nodes, an attempt by one Node to use another Node's authority, a service needing its own principal, and operation without inventory.",
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-041",
+            "requirement_id": "NODE-REQ-079"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "must_observe": [
+          "NodeRef registry and process/service/asset association projection",
+          "independent Node and Security principal references",
+          "inventory source/provenance classification",
+          "core Node operation result with inventory absent",
+          "independent identity/policy boundary evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-080-node-v-048-01",
+        "requirement_ref": "NODE-REQ-080",
+        "scenario_refs": [
+          "NODE-CONF-009",
+          "NODE-CONF-039"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-048"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-048",
+          "title": null,
+          "initial_state": "One Node has separate observations for Control Plane, Worker, and Storage Endpoint scopes.",
+          "input": "Control Plane responds; Worker status is Online but Worker role assignment is absent; Storage Endpoint is Unavailable. A consumer requests global/scoped status and attempts Worker assignment.",
+          "expected_result": "Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. An Online observation does not grant Worker eligibility when role or policy denies assignment. Any aggregate is explicitly derived and cannot replace underlying scoped observations."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-048",
+            "requirement_id": "NODE-REQ-080"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. An Online observation does not grant Worker eligibility when role or policy denies assignment. Any aggregate is explicitly derived and cannot replace underlying scoped observations."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-081-node-v-048-01",
+        "requirement_ref": "NODE-REQ-081",
+        "scenario_refs": [
+          "NODE-CONF-009",
+          "NODE-CONF-039"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-048"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-048",
+          "title": null,
+          "initial_state": "One Node has separate observations for Control Plane, Worker, and Storage Endpoint scopes.",
+          "input": "Control Plane responds; Worker status is Online but Worker role assignment is absent; Storage Endpoint is Unavailable. A consumer requests global/scoped status and attempts Worker assignment.",
+          "expected_result": "Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. An Online observation does not grant Worker eligibility when role or policy denies assignment. Any aggregate is explicitly derived and cannot replace underlying scoped observations."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-048",
+            "requirement_id": "NODE-REQ-081"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. An Online observation does not grant Worker eligibility when role or policy denies assignment. Any aggregate is explicitly derived and cannot replace underlying scoped observations."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-082-node-v-048-01",
+        "requirement_ref": "NODE-REQ-082",
+        "scenario_refs": [
+          "NODE-CONF-009",
+          "NODE-CONF-039"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-048"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-048",
+          "title": null,
+          "initial_state": "One Node has separate observations for Control Plane, Worker, and Storage Endpoint scopes.",
+          "input": "Control Plane responds; Worker status is Online but Worker role assignment is absent; Storage Endpoint is Unavailable. A consumer requests global/scoped status and attempts Worker assignment.",
+          "expected_result": "Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. An Online observation does not grant Worker eligibility when role or policy denies assignment. Any aggregate is explicitly derived and cannot replace underlying scoped observations."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-048",
+            "requirement_id": "NODE-REQ-082"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each observation identifies Node and role/service/interaction scope. One responsive function cannot make the whole Node globally Online. An Online observation does not grant Worker eligibility when role or policy denies assignment. Any aggregate is explicitly derived and cannot replace underlying scoped observations."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-083-node-v-049-01",
+        "requirement_ref": "NODE-REQ-083",
+        "scenario_refs": [
+          "NODE-CONF-022",
+          "NODE-CONF-023"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-049"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-049",
+          "title": null,
+          "initial_state": "A client/Agent principal submits a Task; a service principal and a Node identity have separate credentials.",
+          "input": "Present client or service credentials as proof of Node identity, then repeat with an explicit separately authorized identity binding.",
+          "expected_result": "Client and service principals remain distinct from Node identity. Their credentials do not prove Node identity without a separately authorized binding; task submission alone never makes a client a Node."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-049",
+            "requirement_id": "NODE-REQ-083"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Client and service principals remain distinct from Node identity. Their credentials do not prove Node identity without a separately authorized binding; task submission alone never makes a client a Node."
+        },
+        "must_observe": [
+          "externally observable authoritative response or state projection",
+          "source authority and scope",
+          "expected outcome and no-unintended-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-084-node-v-049-01",
+        "requirement_ref": "NODE-REQ-084",
+        "scenario_refs": [
+          "NODE-CONF-022",
+          "NODE-CONF-023"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-049"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-049",
+          "title": null,
+          "initial_state": "A client/Agent principal submits a Task; a service principal and a Node identity have separate credentials.",
+          "input": "Present client or service credentials as proof of Node identity, then repeat with an explicit separately authorized identity binding.",
+          "expected_result": "Client and service principals remain distinct from Node identity. Their credentials do not prove Node identity without a separately authorized binding; task submission alone never makes a client a Node."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-049",
+            "requirement_id": "NODE-REQ-084"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Client and service principals remain distinct from Node identity. Their credentials do not prove Node identity without a separately authorized binding; task submission alone never makes a client a Node."
+        },
+        "must_observe": [
+          "externally observable authoritative response or state projection",
+          "source authority and scope",
+          "expected outcome and no-unintended-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-085-node-v-050-01",
+        "requirement_ref": "NODE-REQ-085",
+        "scenario_refs": [
+          "NODE-CONF-018",
+          "NODE-CONF-035"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-050"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-050",
+          "title": null,
+          "initial_state": "A Node is retired/revoked and personal inventory may be deleted; the domain supports core and extension roles.",
+          "input": "Attempt Node ID reuse; present unknown role, extension inside reserved pacn namespace, valid namespaced extension, malformed role identifier syntax, and all five core identifiers with localized display labels.",
+          "expected_result": "Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority; malformed identifiers are rejected without normalization. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-050",
+            "requirement_id": "NODE-REQ-085"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority; malformed identifiers are rejected without normalization. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct."
+        },
+        "must_observe": [
+          "externally observable authoritative response or state projection",
+          "source authority and scope",
+          "expected outcome and no-unintended-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-086-node-v-050-01",
+        "requirement_ref": "NODE-REQ-086",
+        "scenario_refs": [
+          "NODE-CONF-011",
+          "NODE-CONF-036"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-050"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-050",
+          "title": null,
+          "initial_state": "A Node is retired/revoked and personal inventory may be deleted; the domain supports core and extension roles.",
+          "input": "Attempt Node ID reuse; present unknown role, extension inside reserved pacn namespace, valid namespaced extension, malformed role identifier syntax, and all five core identifiers with localized display labels.",
+          "expected_result": "Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority; malformed identifiers are rejected without normalization. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-050",
+            "requirement_id": "NODE-REQ-086"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority; malformed identifiers are rejected without normalization. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-087-node-v-050-01",
+        "requirement_ref": "NODE-REQ-087",
+        "scenario_refs": [
+          "NODE-CONF-011",
+          "NODE-CONF-037"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-050"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-050",
+          "title": null,
+          "initial_state": "A Node is retired/revoked and personal inventory may be deleted; the domain supports core and extension roles.",
+          "input": "Attempt Node ID reuse; present unknown role, extension inside reserved pacn namespace, valid namespaced extension, malformed role identifier syntax, and all five core identifiers with localized display labels.",
+          "expected_result": "Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority; malformed identifiers are rejected without normalization. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-050",
+            "requirement_id": "NODE-REQ-087"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Retain a minimal non-sensitive tombstone preventing ID reuse. Extensions use namespaces outside reserved pacn and a controlling/delegated profile; unknown roles confer no authority; malformed identifiers are rejected without normalization. Preserve exact core identifiers; display labels are not protocol identifiers; Gateway and Relay remain distinct."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-088-node-v-051-01",
+        "requirement_ref": "NODE-REQ-088",
+        "scenario_refs": [
+          "NODE-CONF-041",
+          "NODE-CONF-031"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-051"
+        ],
+        "authority_owner": "Owning cross-specification authority (Node/Security/Capability/Task/Execution)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-051",
+          "title": null,
+          "initial_state": "Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.",
+          "input": "Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.",
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-051",
+            "requirement_id": "NODE-REQ-088"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "must_observe": [
+          "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+          "independent Node, Capability, Task and Security authority projections",
+          "separate lifecycle/role/status/capability/authorization outcomes",
+          "Task assignment/launch result",
+          "independent Attempt/execution evidence where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-089-node-v-051-01",
+        "requirement_ref": "NODE-REQ-089",
+        "scenario_refs": [
+          "NODE-CONF-042"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-051"
+        ],
+        "authority_owner": "Owning cross-specification authority (Node/Security/Capability/Task/Execution)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-051",
+          "title": null,
+          "initial_state": "Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.",
+          "input": "Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.",
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-051",
+            "requirement_id": "NODE-REQ-089"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "must_observe": [
+          "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+          "independent Node, Capability, Task and Security authority projections",
+          "separate lifecycle/role/status/capability/authorization outcomes",
+          "Task assignment/launch result",
+          "independent Attempt/execution evidence where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-090-node-v-051-01",
+        "requirement_ref": "NODE-REQ-090",
+        "scenario_refs": [
+          "NODE-CONF-043"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-051"
+        ],
+        "authority_owner": "Owning cross-specification authority (Node/Security/Capability/Task/Execution)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-051",
+          "title": null,
+          "initial_state": "Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.",
+          "input": "Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.",
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-051",
+            "requirement_id": "NODE-REQ-090"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "must_observe": [
+          "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+          "independent Node, Capability, Task and Security authority projections",
+          "separate lifecycle/role/status/capability/authorization outcomes",
+          "Task assignment/launch result",
+          "independent Attempt/execution evidence where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-091-node-v-051-01",
+        "requirement_ref": "NODE-REQ-091",
+        "scenario_refs": [
+          "NODE-CONF-044"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-051"
+        ],
+        "authority_owner": "Owning cross-specification authority (Node/Security/Capability/Task/Execution)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-051",
+          "title": null,
+          "initial_state": "Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.",
+          "input": "Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.",
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-051",
+            "requirement_id": "NODE-REQ-091"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "must_observe": [
+          "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+          "independent Node, Capability, Task and Security authority projections",
+          "separate lifecycle/role/status/capability/authorization outcomes",
+          "Task assignment/launch result",
+          "independent Attempt/execution evidence where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-092-node-v-051-01",
+        "requirement_ref": "NODE-REQ-092",
+        "scenario_refs": [
+          "NODE-CONF-045"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-051"
+        ],
+        "authority_owner": "Owning cross-specification authority (Node/Security/Capability/Task/Execution)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-051",
+          "title": null,
+          "initial_state": "Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.",
+          "input": "Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.",
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-051",
+            "requirement_id": "NODE-REQ-092"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "must_observe": [
+          "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+          "independent Node, Capability, Task and Security authority projections",
+          "separate lifecycle/role/status/capability/authorization outcomes",
+          "Task assignment/launch result",
+          "independent Attempt/execution evidence where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-093-node-v-051-01",
+        "requirement_ref": "NODE-REQ-093",
+        "scenario_refs": [
+          "NODE-CONF-040",
+          "NODE-CONF-021"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-051"
+        ],
+        "authority_owner": "Owning cross-specification authority (Node/Security/Capability/Task/Execution)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-051",
+          "title": null,
+          "initial_state": "Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.",
+          "input": "Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.",
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-051",
+            "requirement_id": "NODE-REQ-093"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "must_observe": [
+          "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+          "independent Node, Capability, Task and Security authority projections",
+          "separate lifecycle/role/status/capability/authorization outcomes",
+          "Task assignment/launch result",
+          "independent Attempt/execution evidence where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-094-node-v-051-01",
+        "requirement_ref": "NODE-REQ-094",
+        "scenario_refs": [
+          "NODE-CONF-046"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-051"
+        ],
+        "authority_owner": "Owning cross-specification authority (Node/Security/Capability/Task/Execution)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-051",
+          "title": null,
+          "initial_state": "Capability assertions and Task records reference Nodes, submitters, Workers, and executors across domains; a Worker may change lifecycle during an Attempt.",
+          "input": "Submit a Task as a client principal; assign a Worker; publish capability assertions; suspend Worker while an Attempt may be running; evaluate readiness and cross-domain references.",
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-051",
+            "requirement_id": "NODE-REQ-094"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable Node references preserve domain ID and Node ID. Capability publication cannot mutate Node identity, roles, lifecycle, trust, or authorization; assertions from ineligible lifecycle states cannot establish current Worker eligibility. Submitter is a Security-defined principal; Worker uses NodeRef; executor remains distinct. Preserve separate lifecycle, role, scoped status, capability, and task-authorization decisions. Suspension/revocation/retirement blocks new Attempts but does not prove existing Attempt or side effects stopped."
+        },
+        "must_observe": [
+          "typed NodeRef/PrincipalRef/Executor references in Task or Capability records",
+          "independent Node, Capability, Task and Security authority projections",
+          "separate lifecycle/role/status/capability/authorization outcomes",
+          "Task assignment/launch result",
+          "independent Attempt/execution evidence where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-095-id-001-01",
+        "requirement_ref": "NODE-REQ-095",
+        "scenario_refs": [
+          "NODE-CONF-038",
+          "NODE-CONF-036",
+          "NODE-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "ID-001"
+        ],
+        "authority_owner": "Identifier contract and Node role registry",
+        "vector_predicate": {
+          "vector_id": "ID-001",
+          "title": null,
+          "initial_state": null,
+          "input": "`pacn:worker` | Valid",
+          "expected_result": "Valid"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-001",
+            "requirement_id": "NODE-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Valid"
+        },
+        "must_observe": [
+          "role identifier parser/validator result",
+          "exact case-sensitive core role identifiers",
+          "extension namespace authority/delegation record",
+          "rejection of malformed/normalized/aliased identifiers"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-095-id-004-02",
+        "requirement_ref": "NODE-REQ-095",
+        "scenario_refs": [
+          "NODE-CONF-038",
+          "NODE-CONF-036",
+          "NODE-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "ID-004"
+        ],
+        "authority_owner": "Identifier contract and Node role registry",
+        "vector_predicate": {
+          "vector_id": "ID-004",
+          "title": null,
+          "initial_state": null,
+          "input": "`Com.vendor:compute.cuda` | Invalid: uppercase",
+          "expected_result": "Invalid: uppercase"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-004",
+            "requirement_id": "NODE-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Invalid: uppercase"
+        },
+        "must_observe": [
+          "role identifier parser/validator result",
+          "exact case-sensitive core role identifiers",
+          "extension namespace authority/delegation record",
+          "rejection of malformed/normalized/aliased identifiers"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-095-id-005-03",
+        "requirement_ref": "NODE-REQ-095",
+        "scenario_refs": [
+          "NODE-CONF-038",
+          "NODE-CONF-036",
+          "NODE-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "ID-005"
+        ],
+        "authority_owner": "Identifier contract and Node role registry",
+        "vector_predicate": {
+          "vector_id": "ID-005",
+          "title": null,
+          "initial_state": null,
+          "input": "`com.vendor-:compute.cuda` | Invalid: reverse-domain label ends with hyphen",
+          "expected_result": "Invalid: reverse-domain label ends with hyphen"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-005",
+            "requirement_id": "NODE-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Invalid: reverse-domain label ends with hyphen"
+        },
+        "must_observe": [
+          "role identifier parser/validator result",
+          "exact case-sensitive core role identifiers",
+          "extension namespace authority/delegation record",
+          "rejection of malformed/normalized/aliased identifiers"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-095-id-006-04",
+        "requirement_ref": "NODE-REQ-095",
+        "scenario_refs": [
+          "NODE-CONF-038",
+          "NODE-CONF-036",
+          "NODE-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "ID-006"
+        ],
+        "authority_owner": "Identifier contract and Node role registry",
+        "vector_predicate": {
+          "vector_id": "ID-006",
+          "title": null,
+          "initial_state": null,
+          "input": "`com..vendor:compute.cuda` | Invalid: empty namespace label",
+          "expected_result": "Invalid: empty namespace label"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-006",
+            "requirement_id": "NODE-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Invalid: empty namespace label"
+        },
+        "must_observe": [
+          "role identifier parser/validator result",
+          "exact case-sensitive core role identifiers",
+          "extension namespace authority/delegation record",
+          "rejection of malformed/normalized/aliased identifiers"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-095-id-007-05",
+        "requirement_ref": "NODE-REQ-095",
+        "scenario_refs": [
+          "NODE-CONF-038",
+          "NODE-CONF-036",
+          "NODE-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "ID-007"
+        ],
+        "authority_owner": "Identifier contract and Node role registry",
+        "vector_predicate": {
+          "vector_id": "ID-007",
+          "title": null,
+          "initial_state": null,
+          "input": "`com.vendor:2cuda` | Invalid: local segment does not begin with a lowercase letter",
+          "expected_result": "Invalid: local segment does not begin with a lowercase letter"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-007",
+            "requirement_id": "NODE-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Invalid: local segment does not begin with a lowercase letter"
+        },
+        "must_observe": [
+          "role identifier parser/validator result",
+          "exact case-sensitive core role identifiers",
+          "extension namespace authority/delegation record",
+          "rejection of malformed/normalized/aliased identifiers"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-095-id-008-06",
+        "requirement_ref": "NODE-REQ-095",
+        "scenario_refs": [
+          "NODE-CONF-038",
+          "NODE-CONF-036",
+          "NODE-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "ID-008"
+        ],
+        "authority_owner": "Identifier contract and Node role registry",
+        "vector_predicate": {
+          "vector_id": "ID-008",
+          "title": null,
+          "initial_state": null,
+          "input": "`com.vendor:compute.cuda_` | Invalid: local segment ends with underscore",
+          "expected_result": "Invalid: local segment ends with underscore"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-008",
+            "requirement_id": "NODE-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Invalid: local segment ends with underscore"
+        },
+        "must_observe": [
+          "role identifier parser/validator result",
+          "exact case-sensitive core role identifiers",
+          "extension namespace authority/delegation record",
+          "rejection of malformed/normalized/aliased identifiers"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-095-id-009-07",
+        "requirement_ref": "NODE-REQ-095",
+        "scenario_refs": [
+          "NODE-CONF-038",
+          "NODE-CONF-036",
+          "NODE-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "ID-009"
+        ],
+        "authority_owner": "Identifier contract and Node role registry",
+        "vector_predicate": {
+          "vector_id": "ID-009",
+          "title": null,
+          "initial_state": null,
+          "input": "`com.vendor:compute.cuda` followed by whitespace | Invalid: whitespace",
+          "expected_result": "Invalid: whitespace"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-009",
+            "requirement_id": "NODE-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Invalid: whitespace"
+        },
+        "must_observe": [
+          "role identifier parser/validator result",
+          "exact case-sensitive core role identifiers",
+          "extension namespace authority/delegation record",
+          "rejection of malformed/normalized/aliased identifiers"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-095-id-010-08",
+        "requirement_ref": "NODE-REQ-095",
+        "scenario_refs": [
+          "NODE-CONF-038",
+          "NODE-CONF-036",
+          "NODE-CONF-047"
+        ],
+        "semantic_vector_refs": [
+          "ID-010"
+        ],
+        "authority_owner": "Identifier contract and Node role registry",
+        "vector_predicate": {
+          "vector_id": "ID-010",
+          "title": null,
+          "initial_state": null,
+          "input": "Any otherwise-valid identifier longer than 255 ASCII bytes | Invalid: length limit",
+          "expected_result": "Invalid: length limit"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "ID-010",
+            "requirement_id": "NODE-REQ-095"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Invalid: length limit"
+        },
+        "must_observe": [
+          "role identifier parser/validator result",
+          "exact case-sensitive core role identifiers",
+          "extension namespace authority/delegation record",
+          "rejection of malformed/normalized/aliased identifiers"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-096-node-v-010-01",
+        "requirement_ref": "NODE-REQ-096",
+        "scenario_refs": [
+          "NODE-CONF-048",
+          "NODE-CONF-049",
+          "NODE-CONF-050",
+          "NODE-CONF-051"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-010"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-010",
+          "title": null,
+          "initial_state": null,
+          "input": "Two domains use the same bare Node ID in a portable reference | NodeRefs remain distinct because the Administrative Domain IDs differ",
+          "expected_result": "NodeRefs remain distinct because the Administrative Domain IDs differ"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-010",
+            "requirement_id": "NODE-REQ-096"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "NodeRefs remain distinct because the Administrative Domain IDs differ"
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-097-node-v-052-01",
+        "requirement_ref": "NODE-REQ-097",
+        "scenario_refs": [
+          "NODE-CONF-048",
+          "NODE-CONF-049",
+          "NODE-CONF-050",
+          "NODE-CONF-051",
+          "NODE-CONF-031"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-052"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-052",
+          "title": null,
+          "initial_state": "Two domains each contain the same bare Node ID and portable references are exchanged among components.",
+          "input": "Submit complete NodeRef, incomplete reference without Administrative Domain ID, and bare Node ID inside explicit local context and as exported reference.",
+          "expected_result": "Portable NodeRef requires both Administrative Domain ID and Node ID; compare both. Same bare IDs in different domains are distinct. Bare Node ID is usable only in unambiguous local domain context and cannot be persisted, forwarded, or exchanged as a portable reference."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-052",
+            "requirement_id": "NODE-REQ-097"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable NodeRef requires both Administrative Domain ID and Node ID; compare both. Same bare IDs in different domains are distinct. Bare Node ID is usable only in unambiguous local domain context and cannot be persisted, forwarded, or exchanged as a portable reference."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-098-node-v-052-01",
+        "requirement_ref": "NODE-REQ-098",
+        "scenario_refs": [
+          "NODE-CONF-048",
+          "NODE-CONF-049",
+          "NODE-CONF-050",
+          "NODE-CONF-051",
+          "NODE-CONF-031"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-052"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-052",
+          "title": null,
+          "initial_state": "Two domains each contain the same bare Node ID and portable references are exchanged among components.",
+          "input": "Submit complete NodeRef, incomplete reference without Administrative Domain ID, and bare Node ID inside explicit local context and as exported reference.",
+          "expected_result": "Portable NodeRef requires both Administrative Domain ID and Node ID; compare both. Same bare IDs in different domains are distinct. Bare Node ID is usable only in unambiguous local domain context and cannot be persisted, forwarded, or exchanged as a portable reference."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-052",
+            "requirement_id": "NODE-REQ-098"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable NodeRef requires both Administrative Domain ID and Node ID; compare both. Same bare IDs in different domains are distinct. Bare Node ID is usable only in unambiguous local domain context and cannot be persisted, forwarded, or exchanged as a portable reference."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-099-node-v-052-01",
+        "requirement_ref": "NODE-REQ-099",
+        "scenario_refs": [
+          "NODE-CONF-048",
+          "NODE-CONF-049",
+          "NODE-CONF-050",
+          "NODE-CONF-051",
+          "NODE-CONF-031"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-052"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-052",
+          "title": null,
+          "initial_state": "Two domains each contain the same bare Node ID and portable references are exchanged among components.",
+          "input": "Submit complete NodeRef, incomplete reference without Administrative Domain ID, and bare Node ID inside explicit local context and as exported reference.",
+          "expected_result": "Portable NodeRef requires both Administrative Domain ID and Node ID; compare both. Same bare IDs in different domains are distinct. Bare Node ID is usable only in unambiguous local domain context and cannot be persisted, forwarded, or exchanged as a portable reference."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-052",
+            "requirement_id": "NODE-REQ-099"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Portable NodeRef requires both Administrative Domain ID and Node ID; compare both. Same bare IDs in different domains are distinct. Bare Node ID is usable only in unambiguous local domain context and cannot be persisted, forwarded, or exchanged as a portable reference."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-100-node-v-043-01",
+        "requirement_ref": "NODE-REQ-100",
+        "scenario_refs": [
+          "NODE-CONF-052",
+          "NODE-CONF-028"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-043"
+        ],
+        "authority_owner": "Communication/Profile and Common Error Model",
+        "vector_predicate": {
+          "vector_id": "NODE-V-043",
+          "title": null,
+          "initial_state": "Node requests can fail during authentication, lifecycle, role, trust, action authorization, or scoped availability checks.",
+          "input": "Inject each failure separately and inspect Common Error Model category, phase, and response details.",
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-043",
+            "requirement_id": "NODE-REQ-100"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "must_observe": [
+          "protocol-visible Common Error Model category and phase",
+          "failure cause injection and distinct response",
+          "redacted error body/diagnostics",
+          "authentication/trust/lifecycle/role/authorization/status evidence",
+          "no implicit allow or unintended state mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-101-node-v-011-01",
+        "requirement_ref": "NODE-REQ-101",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-011"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-011",
+          "title": null,
+          "initial_state": null,
+          "input": "Lifecycle revision 3 arrives before revision 2 | Revision 3 is buffered until the missing predecessor is resolved",
+          "expected_result": "Revision 3 is buffered until the missing predecessor is resolved"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-011",
+            "requirement_id": "NODE-REQ-101"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Revision 3 is buffered until the missing predecessor is resolved"
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-101-node-v-054-02",
+        "requirement_ref": "NODE-REQ-101",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-054"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-054",
+          "title": null,
+          "initial_state": "Node N-1 is Active at lifecycle revision 1.",
+          "input": "Deliver event L-3 (revision 3, predecessor 2, transition Suspended → Retired) before event L-2 (revision 2, predecessor 1, transition Active → Suspended).",
+          "expected_result": "L-3 is buffered and does not change Active revision 1. After L-2 is accepted, apply L-2 then L-3 in predecessor order; final state is Retired at revision 3. Arrival order does not select the state."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-054",
+            "requirement_id": "NODE-REQ-101"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "L-3 is buffered and does not change Active revision 1. After L-2 is accepted, apply L-2 then L-3 in predecessor order; final state is Retired at revision 3. Arrival order does not select the state."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-101-xsp-v-001-03",
+        "requirement_ref": "NODE-REQ-101",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-001"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "XSP-V-001",
+          "title": "Node revocation, stale role events, and Task retry",
+          "initial_state": "Worker NodeRef is Revoked at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.",
+          "input": "Deliver delayed lifecycle revision 11 (an earlier Active state) and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.",
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-001",
+            "requirement_id": "NODE-REQ-101"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-101-xsp-v-003-04",
+        "requirement_ref": "NODE-REQ-101",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-003"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "XSP-V-003",
+          "title": "Independent event domains delivered in interleaved order",
+          "initial_state": "A single Node has independent lifecycle, role, and status streams; its Capability assertions have their own revision scope; a Task and one Attempt have separate authoritative event sequences.",
+          "input": "Deliver later and earlier events interleaved across all streams. Include missing predecessors for streams whose owning contract requires buffering, and delayed older revisions for streams that require stale-update protection. Permute transport arrival order while preserving each stream's event identities and sequence values.",
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-003",
+            "requirement_id": "NODE-REQ-101"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-102-node-v-012-01",
+        "requirement_ref": "NODE-REQ-102",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-012"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-012",
+          "title": null,
+          "initial_state": null,
+          "input": "Role removal revision 8 is accepted, then delayed assignment revision 7 arrives | Role remains removed; stale assignment cannot restore it",
+          "expected_result": "Role remains removed; stale assignment cannot restore it"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-012",
+            "requirement_id": "NODE-REQ-102"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Role remains removed; stale assignment cannot restore it"
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-102-node-v-013-02",
+        "requirement_ref": "NODE-REQ-102",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-013"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-013",
+          "title": null,
+          "initial_state": null,
+          "input": "Same role revision/event ID is reused with different content | state_conflict is surfaced",
+          "expected_result": "state_conflict is surfaced"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-013",
+            "requirement_id": "NODE-REQ-102"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "state_conflict is surfaced"
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-102-node-v-055-03",
+        "requirement_ref": "NODE-REQ-102",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-055"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-055",
+          "title": null,
+          "initial_state": "The role is assigned at revision 7.",
+          "input": "Accept removal revision 8 for this NodeRef/role pair, then deliver delayed assignment revision 7.",
+          "expected_result": "The role remains removed at revision 8. The older assignment cannot restore it; revisions for another Node or role do not participate in this ordering domain."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-055",
+            "requirement_id": "NODE-REQ-102"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "The role remains removed at revision 8. The older assignment cannot restore it; revisions for another Node or role do not participate in this ordering domain."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-102-node-v-056-04",
+        "requirement_ref": "NODE-REQ-102",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-056"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-056",
+          "title": null,
+          "initial_state": "E-8/revision 8 removes the Worker role.",
+          "input": "Replay E-8/revision 8 with semantic content assigning the Worker role instead.",
+          "expected_result": "Surface `state_conflict`; preserve the accepted removal as authoritative. Neither the later arrival nor altered content silently wins."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-056",
+            "requirement_id": "NODE-REQ-102"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Surface `state_conflict`; preserve the accepted removal as authoritative. Neither the later arrival nor altered content silently wins."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-102-xsp-v-001-05",
+        "requirement_ref": "NODE-REQ-102",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-001"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "XSP-V-001",
+          "title": "Node revocation, stale role events, and Task retry",
+          "initial_state": "Worker NodeRef is Revoked at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.",
+          "input": "Deliver delayed lifecycle revision 11 (an earlier Active state) and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.",
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-001",
+            "requirement_id": "NODE-REQ-102"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-102-xsp-v-003-06",
+        "requirement_ref": "NODE-REQ-102",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-003"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "XSP-V-003",
+          "title": "Independent event domains delivered in interleaved order",
+          "initial_state": "A single Node has independent lifecycle, role, and status streams; its Capability assertions have their own revision scope; a Task and one Attempt have separate authoritative event sequences.",
+          "input": "Deliver later and earlier events interleaved across all streams. Include missing predecessors for streams whose owning contract requires buffering, and delayed older revisions for streams that require stale-update protection. Permute transport arrival order while preserving each stream's event identities and sequence values.",
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-003",
+            "requirement_id": "NODE-REQ-102"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-103-node-v-014-01",
+        "requirement_ref": "NODE-REQ-103",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-014"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-014",
+          "title": null,
+          "initial_state": null,
+          "input": "Status sequence 3 arrives before sequence 2 from the same source/scope | Sequence 3 is buffered; stale status cannot roll back current state",
+          "expected_result": "Sequence 3 is buffered; stale status cannot roll back current state"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-014",
+            "requirement_id": "NODE-REQ-103"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Sequence 3 is buffered; stale status cannot roll back current state"
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-103-node-v-057-02",
+        "requirement_ref": "NODE-REQ-103",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-057"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-057",
+          "title": null,
+          "initial_state": "Sequence 1 reports Online and is accepted.",
+          "input": "Deliver sequence 3 reporting Unavailable before sequence 2 reporting Degraded; both observations are from S-1, the same scope, and lifecycle revision 4.",
+          "expected_result": "Buffer sequence 3 and retain Online until sequence 2 arrives. Then apply sequence 2 followed by sequence 3; final scoped status is Unavailable. Receive order does not override sequence order."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-057",
+            "requirement_id": "NODE-REQ-103"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Buffer sequence 3 and retain Online until sequence 2 arrives. Then apply sequence 2 followed by sequence 3; final scoped status is Unavailable. Receive order does not override sequence order."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-103-xsp-v-003-03",
+        "requirement_ref": "NODE-REQ-103",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-003"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "XSP-V-003",
+          "title": "Independent event domains delivered in interleaved order",
+          "initial_state": "A single Node has independent lifecycle, role, and status streams; its Capability assertions have their own revision scope; a Task and one Attempt have separate authoritative event sequences.",
+          "input": "Deliver later and earlier events interleaved across all streams. Include missing predecessors for streams whose owning contract requires buffering, and delayed older revisions for streams that require stale-update protection. Permute transport arrival order while preserving each stream's event identities and sequence values.",
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-003",
+            "requirement_id": "NODE-REQ-103"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-104-node-v-015-01",
+        "requirement_ref": "NODE-REQ-104",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-015"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-015",
+          "title": null,
+          "initial_state": null,
+          "input": "Two status sources disagree with no precedence rule | Effective status is Unknown for that scope",
+          "expected_result": "Effective status is Unknown for that scope"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-015",
+            "requirement_id": "NODE-REQ-104"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Effective status is Unknown for that scope"
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-104-node-v-058-02",
+        "requirement_ref": "NODE-REQ-104",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-058"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-058",
+          "title": null,
+          "initial_state": "No source precedence is declared.",
+          "input": "Source S-1 reports Online at its sequence 12; source S-2 reports Unavailable at its sequence 3.",
+          "expected_result": "Do not compare sequence 12 with sequence 3. Because the sources conflict and no precedence is defined, effective status for the Worker scope is Unknown; retain both source observations."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-058",
+            "requirement_id": "NODE-REQ-104"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not compare sequence 12 with sequence 3. Because the sources conflict and no precedence is defined, effective status for the Worker scope is Unknown; retain both source observations."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-104-xsp-v-003-03",
+        "requirement_ref": "NODE-REQ-104",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-003"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "XSP-V-003",
+          "title": "Independent event domains delivered in interleaved order",
+          "initial_state": "A single Node has independent lifecycle, role, and status streams; its Capability assertions have their own revision scope; a Task and one Attempt have separate authoritative event sequences.",
+          "input": "Deliver later and earlier events interleaved across all streams. Include missing predecessors for streams whose owning contract requires buffering, and delayed older revisions for streams that require stale-update protection. Permute transport arrival order while preserving each stream's event identities and sequence values.",
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-003",
+            "requirement_id": "NODE-REQ-104"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-105-node-v-016-01",
+        "requirement_ref": "NODE-REQ-105",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-016"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-016",
+          "title": null,
+          "initial_state": null,
+          "input": "Node is suspended/reactivated but only pre-transition Online status exists | Old lifecycle-revision observation is insufficient; fresh status is required",
+          "expected_result": "Old lifecycle-revision observation is insufficient; fresh status is required"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-016",
+            "requirement_id": "NODE-REQ-105"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Old lifecycle-revision observation is insufficient; fresh status is required"
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-105-node-v-059-02",
+        "requirement_ref": "NODE-REQ-105",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-059"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-059",
+          "title": null,
+          "initial_state": "Node N-1 is Active at lifecycle revision 4; source S-1 reports Worker Online at 11:59:59.000Z and binds the observation to lifecycle revision 4.",
+          "input": "Suspend at lifecycle revision 5, then reactivate at revision 6. Evaluate the old Online observation at the decision instant; then provide a new Online observation bound to lifecycle revision 6.",
+          "expected_result": "The old observation is within the 30,000 ms age limit but cannot establish current availability because it belongs to lifecycle revision 4. Status remains Unknown until the fresh revision-6 observation is accepted; that observation may establish Online."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-059",
+            "requirement_id": "NODE-REQ-105"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "The old observation is within the 30,000 ms age limit but cannot establish current availability because it belongs to lifecycle revision 4. Status remains Unknown until the fresh revision-6 observation is accepted; that observation may establish Online."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-105-xsp-v-001-03",
+        "requirement_ref": "NODE-REQ-105",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-001"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "XSP-V-001",
+          "title": "Node revocation, stale role events, and Task retry",
+          "initial_state": "Worker NodeRef is Revoked at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.",
+          "input": "Deliver delayed lifecycle revision 11 (an earlier Active state) and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.",
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-001",
+            "requirement_id": "NODE-REQ-105"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-105-xsp-v-003-04",
+        "requirement_ref": "NODE-REQ-105",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-003"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "XSP-V-003",
+          "title": "Independent event domains delivered in interleaved order",
+          "initial_state": "A single Node has independent lifecycle, role, and status streams; its Capability assertions have their own revision scope; a Task and one Attempt have separate authoritative event sequences.",
+          "input": "Deliver later and earlier events interleaved across all streams. Include missing predecessors for streams whose owning contract requires buffering, and delayed older revisions for streams that require stale-update protection. Permute transport arrival order while preserving each stream's event identities and sequence values.",
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-003",
+            "requirement_id": "NODE-REQ-105"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-106-node-v-053-01",
+        "requirement_ref": "NODE-REQ-106",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-053"
+        ],
+        "authority_owner": "Owning event-stream authority (lifecycle/role/status)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-053",
+          "title": null,
+          "initial_state": "A lifecycle, role, or status event ID/revision has already been accepted.",
+          "input": "Replay the same event ID/revision with different semantic content, including a delayed conflicting event with later wall-clock receive time.",
+          "expected_result": "Surface state_conflict. Neither arrival order nor wall-clock time may silently select authoritative state."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-053",
+            "requirement_id": "NODE-REQ-106"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Surface state_conflict. Neither arrival order nor wall-clock time may silently select authoritative state."
+        },
+        "must_observe": [
+          "authority-scoped event ID and revision/sequence",
+          "accepted state before and after replay",
+          "idempotent identical replay outcome",
+          "state_conflict response for changed semantic content",
+          "arrival-order permutation/convergence evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-106-node-v-056-02",
+        "requirement_ref": "NODE-REQ-106",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-056"
+        ],
+        "authority_owner": "Owning event-stream authority (lifecycle/role/status)",
+        "vector_predicate": {
+          "vector_id": "NODE-V-056",
+          "title": null,
+          "initial_state": "E-8/revision 8 removes the Worker role.",
+          "input": "Replay E-8/revision 8 with semantic content assigning the Worker role instead.",
+          "expected_result": "Surface `state_conflict`; preserve the accepted removal as authoritative. Neither the later arrival nor altered content silently wins."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-056",
+            "requirement_id": "NODE-REQ-106"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Surface `state_conflict`; preserve the accepted removal as authoritative. Neither the later arrival nor altered content silently wins."
+        },
+        "must_observe": [
+          "authority-scoped event ID and revision/sequence",
+          "accepted state before and after replay",
+          "idempotent identical replay outcome",
+          "state_conflict response for changed semantic content",
+          "arrival-order permutation/convergence evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-106-xsp-v-001-03",
+        "requirement_ref": "NODE-REQ-106",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-001"
+        ],
+        "authority_owner": "Owning event-stream authority (lifecycle/role/status)",
+        "vector_predicate": {
+          "vector_id": "XSP-V-001",
+          "title": "Node revocation, stale role events, and Task retry",
+          "initial_state": "Worker NodeRef is Revoked at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.",
+          "input": "Deliver delayed lifecycle revision 11 (an earlier Active state) and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.",
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-001",
+            "requirement_id": "NODE-REQ-106"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "must_observe": [
+          "authority-scoped event ID and revision/sequence",
+          "accepted state before and after replay",
+          "idempotent identical replay outcome",
+          "state_conflict response for changed semantic content",
+          "arrival-order permutation/convergence evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-106-xsp-v-003-04",
+        "requirement_ref": "NODE-REQ-106",
+        "scenario_refs": [
+          "NODE-CONF-053",
+          "NODE-CONF-054",
+          "NODE-CONF-055",
+          "NODE-CONF-056",
+          "NODE-CONF-057",
+          "NODE-CONF-058"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-003"
+        ],
+        "authority_owner": "Owning event-stream authority (lifecycle/role/status)",
+        "vector_predicate": {
+          "vector_id": "XSP-V-003",
+          "title": "Independent event domains delivered in interleaved order",
+          "initial_state": "A single Node has independent lifecycle, role, and status streams; its Capability assertions have their own revision scope; a Task and one Attempt have separate authoritative event sequences.",
+          "input": "Deliver later and earlier events interleaved across all streams. Include missing predecessors for streams whose owning contract requires buffering, and delayed older revisions for streams that require stale-update protection. Permute transport arrival order while preserving each stream's event identities and sequence values.",
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-003",
+            "requirement_id": "NODE-REQ-106"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Each stream applies only its own ordering rules. No sequence or revision from one domain is compared with another. Stale events cannot roll back accepted state; gaps remain unresolved where the owning contract requires buffering. Implementations converge on the same state once all required predecessors are supplied, independent of cross-stream arrival order."
+        },
+        "must_observe": [
+          "authority-scoped event ID and revision/sequence",
+          "accepted state before and after replay",
+          "idempotent identical replay outcome",
+          "state_conflict response for changed semantic content",
+          "arrival-order permutation/convergence evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      }
+    ]
+  }
+}
