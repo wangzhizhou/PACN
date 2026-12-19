@@ -55,21 +55,21 @@ The draft review package now exists at `fixtures/node-l2-review/` with five fixt
 
 Total: **154 candidate cases**, all 102 Node Mandatory Requirement IDs referenced, and all case IDs unique. `requirement-acceptance-criteria.json` now contains non-empty `required_observables` for all 102 Node entries and marks them `reviewed_candidate_not_approved`.
 
-A static JSON/traceability check found 102/102 requirement coverage, 154/154 unique case IDs, non-empty expected results, vector predicates, actions and `must_observe` declarations. The harness package validator is being added to the branch CI workflow; its run is pending. These fixtures are authored candidates, not executed protocol tests.
+A static JSON/traceability check found 102/102 requirement coverage, 154/154 unique case IDs, non-empty expected results, vector predicates, actions and `must_observe` declarations. The branch CI now validates this Node package; GitHub Actions run 50435164034 passed, including the Node package validator. These fixtures are authored candidates, not executed protocol tests.
 
 ## 5. Remaining work
 
-1. Obtain successful harness package validation for `fixtures/node-l2-review/` and correct any schema/traceability issues.
-2. Cross-check all requirement observables against the accepted Security, Capability, Task, Execution, Communication and Common Error Model clauses.
-3. Resolve the three findings through Owner/profile acceptance and the dedicated fixtures; do not mark them closed merely because candidate cases exist.
-4. Execute only after an implementation exposes the accepted normative protocol surface. The current fake adapter and harness self-test cannot establish Node protocol conformance.
-5. Do not claim protocol conformance or L2 until required fixtures execute against an implementation and Owner-approved criteria are available.
+1. Review and explicitly approve/reject the 102 candidate acceptance criteria; preserve `approved_by_owner=false` until that decision is recorded.
+2. Build or bind a real Node implementation adapter exposing the accepted normative protocol surface; the harness fake adapter is not sufficient.
+3. Execute the 154 candidate cases against that implementation, collect authority-owned external evidence, and resolve any failures.
+4. Promote the review fixture profile only through an explicit profile acceptance/versioning decision.
+5. Reassess Node L2 only after Owner approval, full mandatory fixture execution, and evidence review.
 
 ## 5. Evidence boundary
 
 - Candidate requirement-level criteria: **102/102**
 - Owner-approved criteria: **0/102**
-- Machine-readable Node requirement fixtures authored: **5 files / 144 candidate cases**
+- Machine-readable Node requirement fixtures authored: **5 files / 154 candidate cases**
 - Node protocol fixtures executed: **0**
 - Findings closed at acceptance/fixture-readiness level: **3/3**
 - Node L2 award: **None**
