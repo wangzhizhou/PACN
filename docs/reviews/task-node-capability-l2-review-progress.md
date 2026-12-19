@@ -156,3 +156,36 @@ Review artifact: `docs/reviews/node-l2-scenario-vector-audit-02.md`.
 - Runtime protocol tests executed by this semantic review: **0**. No Node L2 award or implementation-conformance claim.
 
 Node Scenario/Vector semantic review is complete. The next Node work is requirement-level observable acceptance predicates for 102 Mandatory Requirements and corresponding executable fixtures; do not begin Capability review until this Node requirement workstream is addressed or explicitly reprioritized. PR #20 remains Open/Draft and unmerged.
+
+
+## 9. Node Mandatory Requirement acceptance audit — candidate criteria complete (2026-12-19)
+
+Index: `docs/reviews/node-l2-requirement-acceptance-index.md`.
+
+Four review batches now define requirement-level candidate acceptance predicates for all **102/102 Node Mandatory Requirements**:
+
+- Batch 01: NODE-REQ-001–025 (25 requirements).
+- Batch 02: NODE-REQ-026–032, 034–044, 046–052 (25 requirements).
+- Batch 03: NODE-REQ-053–075 excluding optional REQ-061 (22 requirements).
+- Batch 04: NODE-REQ-076–077, 079–106 (30 requirements).
+
+The audit reconciled the 106 numbered Node requirements with the 102 mandatory inventory. NODE-REQ-033, 045, 061 and 078 are optional and excluded. NODE-REQ-055 remains in the mandatory inventory because its second sentence is a MUST; its SHOULD recommendation is not upgraded. NODE-REQ-069 is mandatory for invalidation only; rotation remains SHOULD.
+
+Each candidate criterion names the owning authority, externally observable evidence, expected result, negative/boundary behavior and applicable error/ordering semantics. Composite vectors V-041, V-042, V-043, V-045, V-046, V-050, V-051 and XSP-V-003 are decomposed into independently reportable assertions. Cross-spec ownership is explicit across Node, Security, Capability, Task, Execution, Communication/Profile and Common Error Model.
+
+Three findings have candidate closure predicates but remain formally Open:
+- `NODE-L2-MAJOR-001`: propose profile binding age `<= max_age` as fresh and `> max_age` as stale; fixed-clock 29,999 / 30,000 / 30,001 ms triad still needs machine fixture and Owner/profile acceptance.
+- `NODE-L2-MAJOR-002`: authoritative control-plane admission result/event with exact NodeRef, enrollment method/action category and authority-assigned time; inventory/discovery/self-report negative cases still need machine fixture and Owner approval.
+- `NODE-L2-MINOR-001`: separate authoritative state non-mutation from Security-required denied-operation audit event, using SEC-REQ-022/023/024 and declared retention; cross-spec fixture and Owner approval remain outstanding.
+
+Current Node requirement status:
+| Measure | Result |
+|---|---:|
+| Candidate acceptance criteria | 102/102 |
+| Owner-approved criteria | 0/102 |
+| Machine-readable Node requirement fixtures authored | 0 |
+| Node protocol fixtures executed | 0 |
+| Findings formally closed | 0/3 |
+| Node L2 award | None |
+
+Next: materialize the 102 criteria as machine-readable Node fixtures; create targeted fixtures for all three findings; validate deterministic context, evidence authority, traceability and independent case outcomes; populate Node `required_observables` in the consolidated acceptance JSON; then complete cross-spec consistency review. The Accepted Node Specification v0.1.13 remains unchanged. PR #20 remains Draft and unmerged.
