@@ -117,11 +117,11 @@ Formal Task protocol execution was assessed separately in `docs/reviews/task-pro
 | Specification | Mandatory requirements | Scenarios | Vectors | Current disposition |
 |---|---:|---:|---:|---|
 | Task | 165 | 117 | 84 | Individual semantic review and candidate fixture mapping complete; approval/execution outstanding |
-| Node | 102 | 58 | 62 | Individual L2 review and concrete requirement observables outstanding |
+| Node | 102 | 58 | 62 | Scenario/Vector semantic review complete; requirement-level observables outstanding |
 | Capability | 97 | 55 | 51 | Individual L2 review and concrete requirement observables outstanding |
 | **Total** | **364** | **230** | **197** | **No L2 award** |
 
-The next standards-only workstream is Node, followed by Capability: complete individual Scenario/Vector semantic dispositions; populate externally observable, authority-owned acceptance predicates for their 199 Mandatory Requirements; add positive/negative boundary fixtures; and run cross-spec consistency checks. Preserve accepted normative baselines unless a demonstrated Blocker/Major requires a separately reviewed candidate amendment.
+The next standards-only workstream is Node requirement acceptance: populate externally observable, authority-owned acceptance predicates for its 102 Mandatory Requirements; add positive/negative boundary fixtures; then continue with Capability's 55 Scenarios, 51 Vectors and 97 Mandatory Requirements, followed by cross-spec consistency checks. Preserve accepted normative baselines unless a demonstrated Blocker/Major requires a separately reviewed candidate amendment.
 
 `TASK-L2-MAJOR-001` and F-005 remain Open pending owner acceptance, profile/schema binding, and execution against a conforming implementation. PR #20 remains Draft and unmerged. No Runtime implementation, production service, privileged execution, deployment, or infrastructure change is authorized by this update.
 
@@ -141,3 +141,18 @@ Review artifact: `docs/reviews/node-l2-scenario-vector-audit-01.md`.
 - Runtime protocol tests executed: **0**. No conformance claim or L2 award.
 
 This batch is the first portion of the Node review only. Remaining: 48 scenarios and 22 vectors, followed by requirement-level observable predicates for 102 Mandatory Requirements and a cross-specification consistency pass.
+
+
+## 8. Node L2 review — Batch 02 complete (2026-12-19)
+
+Review artifact: `docs/reviews/node-l2-scenario-vector-audit-02.md`.
+
+- Individually reviewed `NODE-CONF-011` through `NODE-CONF-058`: **48/48**.
+- Individually reviewed `NODE-V-041` through `NODE-V-062`: **22/22**.
+- Cumulative Node semantic review is now **58/58 Scenarios and 62/62 Vectors**.
+- The accepted Node Specification v0.1.13 remains unchanged. The Draft Core Semantic Conformance Vectors v1.33.0 remains Draft.
+- No additional normative defect was established in Batch 02. Composite-vector decomposition, concrete compatibility/error oracles, audit retention predicates and preservation of SHOULD strength are recorded as fixture-readiness follow-ups.
+- The three Batch 01 findings remain Open: `NODE-L2-MAJOR-001` (heartbeat freshness equality), `NODE-L2-MAJOR-002` (authority-bound enrollment provenance), and `NODE-L2-MINOR-001` (separation of state mutation and denied-operation audit semantics).
+- Runtime protocol tests executed by this semantic review: **0**. No Node L2 award or implementation-conformance claim.
+
+Node Scenario/Vector semantic review is complete. The next Node work is requirement-level observable acceptance predicates for 102 Mandatory Requirements and corresponding executable fixtures; do not begin Capability review until this Node requirement workstream is addressed or explicitly reprioritized. PR #20 remains Open/Draft and unmerged.
