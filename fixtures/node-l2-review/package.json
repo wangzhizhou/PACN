@@ -240,6 +240,7 @@
         "NODE-REQ-075"
       ],
       "scenario_refs": [
+        "MVP-CONF-012",
         "NODE-CONF-003",
         "NODE-CONF-015",
         "NODE-CONF-016",
