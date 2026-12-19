@@ -116,7 +116,7 @@
 |---|---:|
 | Scenarios individually reviewed | 10/58 |
 | Vectors individually reviewed | 40/62 |
-| Pass / pass with dependency or follow-up | 38 |
+| Pass / pass with dependency or follow-up | 39 |
 | Needs explicit boundary companion | 1 |
 | Open Major findings | 2 |
 | Open Minor findings | 1 |
