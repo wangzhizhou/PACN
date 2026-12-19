@@ -1,0 +1,223 @@
+{
+  "fixture_id": "PACN-NODE-L2-FINDINGS-005",
+  "requirement_refs": [
+    "NODE-REQ-010",
+    "NODE-REQ-011",
+    "NODE-REQ-012",
+    "NODE-REQ-027",
+    "NODE-REQ-038",
+    "NODE-REQ-039",
+    "NODE-REQ-042",
+    "NODE-REQ-046",
+    "NODE-REQ-073",
+    "NODE-REQ-074",
+    "NODE-REQ-100",
+    "SEC-REQ-022",
+    "SEC-REQ-023",
+    "SEC-REQ-024"
+  ],
+  "scenario_refs": [
+    "NODE-CONF-001",
+    "NODE-CONF-002",
+    "NODE-CONF-009",
+    "NODE-CONF-016",
+    "NODE-CONF-027",
+    "NODE-CONF-029"
+  ],
+  "semantic_vector_refs": [
+    "NODE-V-003",
+    "NODE-V-023",
+    "NODE-V-035",
+    "NODE-V-043",
+    "NODE-V-046",
+    "NODE-V-062"
+  ],
+  "title": "Targeted fixtures for the three open Node L2 findings",
+  "fixture_format": "pacn-node-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T12:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "authority_event_order_not_wall_clock_arrival"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:node-state-machine-review-v1/0.1.0",
+    "owner_approval_required": true
+  },
+  "input": {
+    "test_type": "finding_closure_candidates",
+    "cases": [
+      {
+        "id": "node-major-001-freshness-29999ms",
+        "requirement_ref": "NODE-REQ-038",
+        "semantic_vector_refs": [
+          "NODE-V-035"
+        ],
+        "candidate_profile_rule": "age_ms <= max_age_ms is fresh",
+        "input": {
+          "last_observed_at": "2026-01-01T00:00:00.000Z",
+          "decision_at": "2026-01-01T00:00:29.999Z",
+          "max_age_ms": 30000
+        },
+        "expect": {
+          "status": "Online",
+          "lifecycle": "Active"
+        },
+        "must_observe": [
+          "source_observation_time",
+          "decision_time",
+          "configured_max_age",
+          "effective_scoped_status",
+          "unchanged_lifecycle"
+        ],
+        "owner_approval_required": true
+      },
+      {
+        "id": "node-major-001-freshness-30000ms",
+        "requirement_ref": "NODE-REQ-039",
+        "semantic_vector_refs": [
+          "NODE-V-035"
+        ],
+        "candidate_profile_rule": "age_ms <= max_age_ms is fresh",
+        "input": {
+          "last_observed_at": "2026-01-01T00:00:00.000Z",
+          "decision_at": "2026-01-01T00:00:30.000Z",
+          "max_age_ms": 30000
+        },
+        "expect": {
+          "status": "Online",
+          "lifecycle": "Active"
+        },
+        "must_observe": [
+          "source_observation_time",
+          "decision_time",
+          "configured_max_age",
+          "effective_scoped_status",
+          "unchanged_lifecycle"
+        ],
+        "owner_approval_required": true
+      },
+      {
+        "id": "node-major-001-freshness-30001ms",
+        "requirement_ref": "NODE-REQ-039",
+        "semantic_vector_refs": [
+          "NODE-V-035"
+        ],
+        "candidate_profile_rule": "age_ms > max_age_ms is stale",
+        "input": {
+          "last_observed_at": "2026-01-01T00:00:00.000Z",
+          "decision_at": "2026-01-01T00:00:30.001Z",
+          "max_age_ms": 30000
+        },
+        "expect": {
+          "status": "Unknown",
+          "lifecycle": "Active"
+        },
+        "must_observe": [
+          "source_observation_time",
+          "decision_time",
+          "configured_max_age",
+          "effective_scoped_status",
+          "unchanged_lifecycle"
+        ],
+        "owner_approval_required": true
+      },
+      {
+        "id": "node-major-002-authoritative-enrollment-provenance",
+        "requirement_ref": "NODE-REQ-011",
+        "semantic_vector_refs": [
+          "NODE-V-023"
+        ],
+        "input": {
+          "admission_source": "authorized_control_plane",
+          "node_ref": {
+            "administrative_domain_id": "D-1",
+            "node_id": "N-1"
+          },
+          "enrollment_method_or_action_category": "administrator_approved_enrollment",
+          "authority_event_time": "2026-01-01T00:00:00.000Z"
+        },
+        "expect": {
+          "admitted": true,
+          "provenance_readable": true,
+          "subject_bound": true
+        },
+        "must_observe": [
+          "authenticated_control_plane_admission_event",
+          "exact_node_ref",
+          "enrollment_method_or_action_category",
+          "authority_assigned_event_time"
+        ],
+        "owner_approval_required": true
+      },
+      {
+        "id": "node-major-002-reject-inventory-self-asserted-provenance",
+        "requirement_ref": "NODE-REQ-010",
+        "semantic_vector_refs": [
+          "NODE-V-003",
+          "NODE-V-023"
+        ],
+        "input": {
+          "admission_source": "inventory_import_and_node_self_report",
+          "node_ref": {
+            "administrative_domain_id": "D-1",
+            "node_id": "N-2"
+          },
+          "claimed_method": "self_asserted"
+        },
+        "expect": {
+          "admitted": false,
+          "authenticated_identity_created": false,
+          "execution_authority_created": false
+        },
+        "must_observe": [
+          "inventory_only_or_discovery_only_classification",
+          "no_authoritative_admission_event",
+          "no_authenticated_node_identity",
+          "no_execution_authority"
+        ],
+        "owner_approval_required": true
+      },
+      {
+        "id": "node-minor-001-denial-state-and-audit-separated",
+        "requirement_ref": "NODE-REQ-027",
+        "semantic_vector_refs": [
+          "NODE-V-062",
+          "NODE-V-046"
+        ],
+        "input": {
+          "actor": "A-1",
+          "authenticated": true,
+          "authorization": "deny",
+          "operations": [
+            "Active_to_Suspended",
+            "assign_pacn_worker"
+          ]
+        },
+        "expect": {
+          "node_lifecycle_unchanged": true,
+          "role_set_unchanged": true,
+          "security_audit": {
+            "event_type": "authorization_decision",
+            "outcome": "deny",
+            "contains_secret": false
+          }
+        },
+        "must_observe": [
+          "before_after_authoritative_lifecycle_projection",
+          "before_after_authoritative_role_projection",
+          "security_authorization_decision",
+          "secret_free_audit_event",
+          "profile_declared_retention_policy"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-022",
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "owner_approval_required": true
+      }
+    ]
+  }
+}
