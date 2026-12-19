@@ -16,4 +16,4 @@ The runner pins exact profile/contract versions, checks fixture IDs and requirem
 
 The bundled MVP profile registry contains all 536 mandatory requirement IDs for pacn:mvp-protocol-v1/0.1.0 and its exact nine-contract version set. A partial fixture package cannot claim that full profile. The test-only package and fake adapter exercise the harness itself; they are not PACN conformance evidence.
 
-This first cut is deliberately a runner/package-contract bootstrap. It does not claim executed coverage of any PACN requirement and does not provide a PACN implementation adapter.
+The separate PACN-Reference-Runtime repository now contains the owner-authorized, loopback-only MVP-CONF-004 slice. Its current adapter exercises implementation-specific private test endpoints, not the normative public PACN protocol surface. Its passing result is therefore harness-level semantic evidence only; it is not implementation-conformance evidence under the Adapter Integration Contract. No other Runtime slice is authorized by this baseline.
