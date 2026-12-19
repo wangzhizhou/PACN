@@ -206,3 +206,30 @@ The five-file Node review package now contains **154 candidate cases** covering 
 Closure is deliberately limited to the three acceptance/fixture-readiness findings. It does not imply Owner approval of all 102 candidate criteria, PACN protocol execution, interoperability, or an L2 award. The generated acceptance inventory still records 0/102 Owner-approved criteria and 0 Node protocol fixtures executed.
 
 The Node cross-specification consistency audit is complete in `docs/reviews/node-l2-cross-spec-consistency-audit-01.md`. It found no cross-specification contradiction or new normative Blocker/Major. All accepted baselines remain unchanged. Remaining gates are Owner acceptance of candidate criteria, protocol execution against a real implementation, and subsequent L2 evidence review.
+
+
+## 11. Node cross-specification consistency audit complete (2026-12-19)
+
+Review artifact: `docs/reviews/node-l2-cross-spec-consistency-audit-01.md`.
+
+The audit checked all 102 Node Mandatory Requirements against the accepted Capability, Task, Security, Execution, Communication and Common Error Model contracts, plus MVP Profile v0.1.0. It reviewed typed identity references, enrollment/credential authority, role/capability/authorization separation, host/process isolation, lifecycle/Task/Execution boundaries, scoped status and freshness, independent ordering domains, compatibility/error phase mapping, and audit/privacy/retention.
+
+Result: **no cross-specification contradiction and no new normative Blocker/Major**. Accepted specifications remain unchanged. The audit explicitly distinguishes the MVP Profile's 45-second Worker status freshness threshold from its separate 30-second Capability resource-observation max age; the 45-second status equality rule follows Capability §10.3 as required by MVP-CONF-011.
+
+Current Node review baseline:
+| Measure | Result |
+|---|---:|
+| Scenario semantic review | 58/58 |
+| Vector semantic review | 62/62 |
+| Mandatory Requirement candidate criteria | 102/102 |
+| Non-empty Node `required_observables` | 102/102 |
+| Machine-readable fixture files | 5 |
+| Candidate fixture cases | 154 |
+| Mandatory Requirement fixture traceability | 102/102 |
+| Three original acceptance/fixture findings | Closed 3/3 at design/fixture-readiness level |
+| Cross-specification consistency | Complete; no new Blocker/Major |
+| Owner-approved criteria | 0/102 |
+| Node protocol fixtures executed against PACN implementation | 0 |
+| Node L2 award | None |
+
+The next gate is explicit Owner acceptance/rejection of the candidate criteria, followed by a real implementation adapter and execution of the required fixtures. The harness self-test and fake adapter validate the test tooling only. PR #20 remains Open/Draft and unmerged.
