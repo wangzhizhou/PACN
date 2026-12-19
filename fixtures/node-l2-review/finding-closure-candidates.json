@@ -61,8 +61,12 @@
           "max_age_ms": 30000
         },
         "expect": {
-          "status": "Online",
-          "lifecycle": "Active"
+          "requirement_satisfied": true,
+          "expected_result": "{\"status\":\"Online\",\"lifecycle\":\"Active\"}",
+          "expected_projection": {
+            "status": "Online",
+            "lifecycle": "Active"
+          }
         },
         "must_observe": [
           "source_observation_time",
@@ -71,7 +75,25 @@
           "effective_scoped_status",
           "unchanged_lifecycle"
         ],
-        "owner_approval_required": true
+        "owner_approval_required": true,
+        "vector_predicate": {
+          "vector_id": "NODE-V-035",
+          "title": "node-major-001-freshness-29999ms",
+          "initial_state": "Isolated deterministic review fixture state",
+          "input": {
+            "last_observed_at": "2026-01-01T00:00:00.000Z",
+            "decision_at": "2026-01-01T00:00:29.999Z",
+            "max_age_ms": 30000
+          },
+          "expected_result": "{\"status\":\"Online\",\"lifecycle\":\"Active\"}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-035",
+            "requirement_id": "NODE-REQ-038"
+          }
+        ]
       },
       {
         "id": "node-major-001-freshness-30000ms",
@@ -86,8 +108,12 @@
           "max_age_ms": 30000
         },
         "expect": {
-          "status": "Online",
-          "lifecycle": "Active"
+          "requirement_satisfied": true,
+          "expected_result": "{\"status\":\"Online\",\"lifecycle\":\"Active\"}",
+          "expected_projection": {
+            "status": "Online",
+            "lifecycle": "Active"
+          }
         },
         "must_observe": [
           "source_observation_time",
@@ -96,7 +122,25 @@
           "effective_scoped_status",
           "unchanged_lifecycle"
         ],
-        "owner_approval_required": true
+        "owner_approval_required": true,
+        "vector_predicate": {
+          "vector_id": "NODE-V-035",
+          "title": "node-major-001-freshness-30000ms",
+          "initial_state": "Isolated deterministic review fixture state",
+          "input": {
+            "last_observed_at": "2026-01-01T00:00:00.000Z",
+            "decision_at": "2026-01-01T00:00:30.000Z",
+            "max_age_ms": 30000
+          },
+          "expected_result": "{\"status\":\"Online\",\"lifecycle\":\"Active\"}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-035",
+            "requirement_id": "NODE-REQ-039"
+          }
+        ]
       },
       {
         "id": "node-major-001-freshness-30001ms",
@@ -111,8 +155,12 @@
           "max_age_ms": 30000
         },
         "expect": {
-          "status": "Unknown",
-          "lifecycle": "Active"
+          "requirement_satisfied": true,
+          "expected_result": "{\"status\":\"Unknown\",\"lifecycle\":\"Active\"}",
+          "expected_projection": {
+            "status": "Unknown",
+            "lifecycle": "Active"
+          }
         },
         "must_observe": [
           "source_observation_time",
@@ -121,7 +169,25 @@
           "effective_scoped_status",
           "unchanged_lifecycle"
         ],
-        "owner_approval_required": true
+        "owner_approval_required": true,
+        "vector_predicate": {
+          "vector_id": "NODE-V-035",
+          "title": "node-major-001-freshness-30001ms",
+          "initial_state": "Isolated deterministic review fixture state",
+          "input": {
+            "last_observed_at": "2026-01-01T00:00:00.000Z",
+            "decision_at": "2026-01-01T00:00:30.001Z",
+            "max_age_ms": 30000
+          },
+          "expected_result": "{\"status\":\"Unknown\",\"lifecycle\":\"Active\"}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-035",
+            "requirement_id": "NODE-REQ-039"
+          }
+        ]
       },
       {
         "id": "node-major-002-authoritative-enrollment-provenance",
@@ -139,9 +205,13 @@
           "authority_event_time": "2026-01-01T00:00:00.000Z"
         },
         "expect": {
-          "admitted": true,
-          "provenance_readable": true,
-          "subject_bound": true
+          "requirement_satisfied": true,
+          "expected_result": "{\"admitted\":true,\"provenance_readable\":true,\"subject_bound\":true}",
+          "expected_projection": {
+            "admitted": true,
+            "provenance_readable": true,
+            "subject_bound": true
+          }
         },
         "must_observe": [
           "authenticated_control_plane_admission_event",
@@ -149,7 +219,29 @@
           "enrollment_method_or_action_category",
           "authority_assigned_event_time"
         ],
-        "owner_approval_required": true
+        "owner_approval_required": true,
+        "vector_predicate": {
+          "vector_id": "NODE-V-023",
+          "title": "node-major-002-authoritative-enrollment-provenance",
+          "initial_state": "Isolated deterministic review fixture state",
+          "input": {
+            "admission_source": "authorized_control_plane",
+            "node_ref": {
+              "administrative_domain_id": "D-1",
+              "node_id": "N-1"
+            },
+            "enrollment_method_or_action_category": "administrator_approved_enrollment",
+            "authority_event_time": "2026-01-01T00:00:00.000Z"
+          },
+          "expected_result": "{\"admitted\":true,\"provenance_readable\":true,\"subject_bound\":true}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-023",
+            "requirement_id": "NODE-REQ-011"
+          }
+        ]
       },
       {
         "id": "node-major-002-reject-inventory-self-asserted-provenance",
@@ -167,9 +259,13 @@
           "claimed_method": "self_asserted"
         },
         "expect": {
-          "admitted": false,
-          "authenticated_identity_created": false,
-          "execution_authority_created": false
+          "requirement_satisfied": true,
+          "expected_result": "{\"admitted\":false,\"authenticated_identity_created\":false,\"execution_authority_created\":false}",
+          "expected_projection": {
+            "admitted": false,
+            "authenticated_identity_created": false,
+            "execution_authority_created": false
+          }
         },
         "must_observe": [
           "inventory_only_or_discovery_only_classification",
@@ -177,7 +273,28 @@
           "no_authenticated_node_identity",
           "no_execution_authority"
         ],
-        "owner_approval_required": true
+        "owner_approval_required": true,
+        "vector_predicate": {
+          "vector_id": "NODE-V-003",
+          "title": "node-major-002-reject-inventory-self-asserted-provenance",
+          "initial_state": "Isolated deterministic review fixture state",
+          "input": {
+            "admission_source": "inventory_import_and_node_self_report",
+            "node_ref": {
+              "administrative_domain_id": "D-1",
+              "node_id": "N-2"
+            },
+            "claimed_method": "self_asserted"
+          },
+          "expected_result": "{\"admitted\":false,\"authenticated_identity_created\":false,\"execution_authority_created\":false}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-003",
+            "requirement_id": "NODE-REQ-010"
+          }
+        ]
       },
       {
         "id": "node-minor-001-denial-state-and-audit-separated",
@@ -196,12 +313,16 @@
           ]
         },
         "expect": {
-          "node_lifecycle_unchanged": true,
-          "role_set_unchanged": true,
-          "security_audit": {
-            "event_type": "authorization_decision",
-            "outcome": "deny",
-            "contains_secret": false
+          "requirement_satisfied": true,
+          "expected_result": "{\"node_lifecycle_unchanged\":true,\"role_set_unchanged\":true,\"security_audit\":{\"event_type\":\"authorization_decision\",\"outcome\":\"deny\",\"contains_secret\":false}}",
+          "expected_projection": {
+            "node_lifecycle_unchanged": true,
+            "role_set_unchanged": true,
+            "security_audit": {
+              "event_type": "authorization_decision",
+              "outcome": "deny",
+              "contains_secret": false
+            }
           }
         },
         "must_observe": [
@@ -216,7 +337,29 @@
           "SEC-REQ-023",
           "SEC-REQ-024"
         ],
-        "owner_approval_required": true
+        "owner_approval_required": true,
+        "vector_predicate": {
+          "vector_id": "NODE-V-062",
+          "title": "node-minor-001-denial-state-and-audit-separated",
+          "initial_state": "Isolated deterministic review fixture state",
+          "input": {
+            "actor": "A-1",
+            "authenticated": true,
+            "authorization": "deny",
+            "operations": [
+              "Active_to_Suspended",
+              "assign_pacn_worker"
+            ]
+          },
+          "expected_result": "{\"node_lifecycle_unchanged\":true,\"role_set_unchanged\":true,\"security_audit\":{\"event_type\":\"authorization_decision\",\"outcome\":\"deny\",\"contains_secret\":false}}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-062",
+            "requirement_id": "NODE-REQ-027"
+          }
+        ]
       }
     ]
   }
