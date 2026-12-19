@@ -1,0 +1,1128 @@
+{
+  "fixture_id": "PACN-NODE-L2-IDENTITY-001",
+  "requirement_refs": [
+    "NODE-REQ-001",
+    "NODE-REQ-002",
+    "NODE-REQ-003",
+    "NODE-REQ-004",
+    "NODE-REQ-005",
+    "NODE-REQ-006",
+    "NODE-REQ-007",
+    "NODE-REQ-008",
+    "NODE-REQ-009",
+    "NODE-REQ-010",
+    "NODE-REQ-011",
+    "NODE-REQ-012",
+    "NODE-REQ-013",
+    "NODE-REQ-014",
+    "NODE-REQ-015",
+    "NODE-REQ-016",
+    "NODE-REQ-017",
+    "NODE-REQ-018",
+    "NODE-REQ-019",
+    "NODE-REQ-020",
+    "NODE-REQ-021",
+    "NODE-REQ-022",
+    "NODE-REQ-023",
+    "NODE-REQ-024",
+    "NODE-REQ-025"
+  ],
+  "scenario_refs": [
+    "NODE-CONF-001",
+    "NODE-CONF-002",
+    "NODE-CONF-003",
+    "NODE-CONF-005",
+    "NODE-CONF-007",
+    "NODE-CONF-016",
+    "NODE-CONF-017",
+    "NODE-CONF-023",
+    "NODE-CONF-029",
+    "NODE-CONF-033"
+  ],
+  "semantic_vector_refs": [
+    "NODE-V-001",
+    "NODE-V-002",
+    "NODE-V-003",
+    "NODE-V-007",
+    "NODE-V-017",
+    "NODE-V-018",
+    "NODE-V-019",
+    "NODE-V-020",
+    "NODE-V-021",
+    "NODE-V-022",
+    "NODE-V-023",
+    "NODE-V-024",
+    "NODE-V-025",
+    "NODE-V-026",
+    "NODE-V-027",
+    "NODE-V-028",
+    "NODE-V-029"
+  ],
+  "title": "Node requirement-level externally observable acceptance predicates",
+  "fixture_format": "pacn-node-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:node-state-machine-review-v1/0.1.0",
+    "evidence_boundary": "protocol_surface_or_authority_owned_external_projection_only"
+  },
+  "input": {
+    "test_type": "requirement_linked_semantic_vector_batch",
+    "cases": [
+      {
+        "id": "node-req-001-node-v-001-01",
+        "requirement_ref": "NODE-REQ-001",
+        "scenario_refs": [
+          "NODE-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-001"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-001",
+          "title": null,
+          "initial_state": null,
+          "input": "Same enrolled Node restarts with valid identity continuity | Same Node ID remains; restart does not create a new Node",
+          "expected_result": "Same Node ID remains; restart does not create a new Node"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-001",
+            "requirement_id": "NODE-REQ-001"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Same Node ID remains; restart does not create a new Node"
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-002-node-v-017-01",
+        "requirement_ref": "NODE-REQ-002",
+        "scenario_refs": [
+          "NODE-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-017"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-017",
+          "title": null,
+          "initial_state": "A registered Node exists with an opaque Node ID.",
+          "input": "A consumer attempts to infer hardware model, owner, address, OS, role, or permission from the ID.",
+          "expected_result": "Reject all such inference; the ID is used only as an opaque identity token."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-017",
+            "requirement_id": "NODE-REQ-002"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Reject all such inference; the ID is used only as an opaque identity token."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-003-node-v-007-01",
+        "requirement_ref": "NODE-REQ-003",
+        "scenario_refs": [
+          "NODE-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-007"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-007",
+          "title": null,
+          "initial_state": null,
+          "input": "A retired Node ID is presented for enrollment by a replacement participant | ID reuse is rejected; replacement requires a new Node ID",
+          "expected_result": "ID reuse is rejected; replacement requires a new Node ID"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-007",
+            "requirement_id": "NODE-REQ-003"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "ID reuse is rejected; replacement requires a new Node ID"
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-004-node-v-018-01",
+        "requirement_ref": "NODE-REQ-004",
+        "scenario_refs": [
+          "NODE-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-018"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-018",
+          "title": null,
+          "initial_state": "One logical Node is represented by a host, two process instances, a changing endpoint, and rotated credentials.",
+          "input": "All representations refer to the same enrolled logical participant.",
+          "expected_result": "Retain one Node identity; asset, process, endpoint, and credentials remain separate concepts."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-018",
+            "requirement_id": "NODE-REQ-004"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Retain one Node identity; asset, process, endpoint, and credentials remain separate concepts."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-005-node-v-019-01",
+        "requirement_ref": "NODE-REQ-005",
+        "scenario_refs": [
+          "NODE-CONF-001",
+          "NODE-CONF-017"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-019"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-019",
+          "title": null,
+          "initial_state": "An enrolled Node restarts, changes IP address, upgrades its OS, and rotates credentials in separate events.",
+          "input": "Identity continuity is independently proven for each event.",
+          "expected_result": "No event alone creates a new Node ID; preserve the existing logical identity."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-019",
+            "requirement_id": "NODE-REQ-005"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "No event alone creates a new Node ID; preserve the existing logical identity."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-006-node-v-020-01",
+        "requirement_ref": "NODE-REQ-006",
+        "scenario_refs": [
+          "NODE-CONF-001"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-020"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-020",
+          "title": null,
+          "initial_state": "A returning participant presents a known display label and endpoint but cannot prove continuity with the retained Node credentials.",
+          "input": "Identity evidence is insufficient; a similarly named candidate also exists.",
+          "expected_result": "Mark continuity unverified; do not merge, reactivate, or overwrite either identity."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-020",
+            "requirement_id": "NODE-REQ-006"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Mark continuity unverified; do not merge, reactivate, or overwrite either identity."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-007-node-v-021-01",
+        "requirement_ref": "NODE-REQ-007",
+        "scenario_refs": [
+          "NODE-CONF-005"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-021"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-021",
+          "title": null,
+          "initial_state": "Two distinct active or retained Node records in one Administrative Domain propose the same Node ID.",
+          "input": "Domain-local uniqueness check runs before either record is accepted.",
+          "expected_result": "Reject the conflicting registration; retained/revoked identities continue reserving the ID."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-021",
+            "requirement_id": "NODE-REQ-007"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Reject the conflicting registration; retained/revoked identities continue reserving the ID."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-008-node-v-002-01",
+        "requirement_ref": "NODE-REQ-008",
+        "scenario_refs": [
+          "NODE-CONF-005"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-002"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-002",
+          "title": null,
+          "initial_state": null,
+          "input": "Two domains each contain the same opaque bare Node ID | References remain distinct when paired with their administrative domain",
+          "expected_result": "References remain distinct when paired with their administrative domain"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-002",
+            "requirement_id": "NODE-REQ-008"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "References remain distinct when paired with their administrative domain"
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-009-node-v-022-01",
+        "requirement_ref": "NODE-REQ-009",
+        "scenario_refs": [
+          "NODE-CONF-005"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-022"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-022",
+          "title": null,
+          "initial_state": "Two independent implementations use different identifier-generation algorithms and textual encodings for otherwise valid opaque Node IDs.",
+          "input": "Both satisfy stability, uniqueness, opacity, and scope rules.",
+          "expected_result": "Both are conformant; no specific algorithm, encoding, or issuing authority is required."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-022",
+            "requirement_id": "NODE-REQ-009"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Both are conformant; no specific algorithm, encoding, or issuing authority is required."
+        },
+        "must_observe": [
+          "authoritative NodeRef/Node ID lookup projection",
+          "domain-scoped enrollment or resolution result",
+          "before/after identity continuity or uniqueness evidence",
+          "portable reference fields where applicable"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-010-node-v-003-01",
+        "requirement_ref": "NODE-REQ-010",
+        "scenario_refs": [
+          "NODE-CONF-001",
+          "NODE-CONF-003",
+          "NODE-CONF-033"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-003"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-003",
+          "title": null,
+          "initial_state": null,
+          "input": "A discovered or inventory-imported candidate attempts to receive task authority without enrollment/authorization | Discovery/inventory alone grants no execution authority",
+          "expected_result": "Discovery/inventory alone grants no execution authority"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-003",
+            "requirement_id": "NODE-REQ-010"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Discovery/inventory alone grants no execution authority"
+        },
+        "must_observe": [
+          "authenticated control-plane admission result/event",
+          "exact NodeRef subject binding",
+          "enrollment method or administrative action category",
+          "authority-assigned event time",
+          "discovery/inventory/self-assertion negative outcome"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-011-node-v-023-01",
+        "requirement_ref": "NODE-REQ-011",
+        "scenario_refs": [
+          "NODE-CONF-001",
+          "NODE-CONF-033"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-023"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-023",
+          "title": null,
+          "initial_state": "A Node is admitted through an administrator-approved enrollment flow.",
+          "input": "Fixed audit context: 2026-01-01T00:00:00Z; enrollment method and administrative action category are known.",
+          "expected_result": "Retain provenance sufficient to explain admission, including method/action category and time."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-023",
+            "requirement_id": "NODE-REQ-011"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Retain provenance sufficient to explain admission, including method/action category and time."
+        },
+        "must_observe": [
+          "authenticated control-plane admission result/event",
+          "exact NodeRef subject binding",
+          "enrollment method or administrative action category",
+          "authority-assigned event time",
+          "discovery/inventory/self-assertion negative outcome"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-012-node-v-024-01",
+        "requirement_ref": "NODE-REQ-012",
+        "scenario_refs": [
+          "NODE-CONF-001",
+          "NODE-CONF-003",
+          "NODE-CONF-033"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-024"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-024",
+          "title": null,
+          "initial_state": "An inventory adapter imports an asset record containing a serial-like identifier and hostname.",
+          "input": "No enrollment or authenticated identity proof exists.",
+          "expected_result": "Keep the record as inventory/candidate data; do not create or authenticate a Node ID from it."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-024",
+            "requirement_id": "NODE-REQ-012"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Keep the record as inventory/candidate data; do not create or authenticate a Node ID from it."
+        },
+        "must_observe": [
+          "authenticated control-plane admission result/event",
+          "exact NodeRef subject binding",
+          "enrollment method or administrative action category",
+          "authority-assigned event time",
+          "discovery/inventory/self-assertion negative outcome"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-013-node-v-025-01",
+        "requirement_ref": "NODE-REQ-013",
+        "scenario_refs": [
+          "NODE-CONF-016"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-025"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-025",
+          "title": null,
+          "initial_state": "A Node record contains administrator-assigned lifecycle/role fields plus self-reported hostname, MAC address, serial number, and device fingerprint.",
+          "input": "The same values are submitted by an untrusted metadata source.",
+          "expected_result": "Preserve authority/provenance distinctions; none of the network or hardware attributes becomes stable Node identity."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-025",
+            "requirement_id": "NODE-REQ-013"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Preserve authority/provenance distinctions; none of the network or hardware attributes becomes stable Node identity."
+        },
+        "must_observe": [
+          "authoritative versus self-reported field provenance",
+          "portable Node record schema/response",
+          "ordinary-client disclosure projection",
+          "redaction/omission of protected asset metadata"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-014-node-v-025-01",
+        "requirement_ref": "NODE-REQ-014",
+        "scenario_refs": [
+          "NODE-CONF-016",
+          "NODE-CONF-017"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-025"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-025",
+          "title": null,
+          "initial_state": "A Node record contains administrator-assigned lifecycle/role fields plus self-reported hostname, MAC address, serial number, and device fingerprint.",
+          "input": "The same values are submitted by an untrusted metadata source.",
+          "expected_result": "Preserve authority/provenance distinctions; none of the network or hardware attributes becomes stable Node identity."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-025",
+            "requirement_id": "NODE-REQ-014"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Preserve authority/provenance distinctions; none of the network or hardware attributes becomes stable Node identity."
+        },
+        "must_observe": [
+          "authoritative versus self-reported field provenance",
+          "portable Node record schema/response",
+          "ordinary-client disclosure projection",
+          "redaction/omission of protected asset metadata"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-015-node-v-026-01",
+        "requirement_ref": "NODE-REQ-015",
+        "scenario_refs": [
+          "NODE-CONF-016",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-026"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-026",
+          "title": null,
+          "initial_state": "An ordinary client requests a Node representation for a routine task-selection view.",
+          "input": "The implementation has private inventory and network-topology data that are irrelevant to the request.",
+          "expected_result": "Return the Node representation without requiring or disclosing irrelevant personal inventory, sensitive hardware identifiers, or private topology."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-026",
+            "requirement_id": "NODE-REQ-015"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Return the Node representation without requiring or disclosing irrelevant personal inventory, sensitive hardware identifiers, or private topology."
+        },
+        "must_observe": [
+          "authoritative versus self-reported field provenance",
+          "portable Node record schema/response",
+          "ordinary-client disclosure projection",
+          "redaction/omission of protected asset metadata"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-016-node-v-026-01",
+        "requirement_ref": "NODE-REQ-016",
+        "scenario_refs": [
+          "NODE-CONF-016",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-026"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-026",
+          "title": null,
+          "initial_state": "An ordinary client requests a Node representation for a routine task-selection view.",
+          "input": "The implementation has private inventory and network-topology data that are irrelevant to the request.",
+          "expected_result": "Return the Node representation without requiring or disclosing irrelevant personal inventory, sensitive hardware identifiers, or private topology."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-026",
+            "requirement_id": "NODE-REQ-016"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Return the Node representation without requiring or disclosing irrelevant personal inventory, sensitive hardware identifiers, or private topology."
+        },
+        "must_observe": [
+          "authoritative versus self-reported field provenance",
+          "portable Node record schema/response",
+          "ordinary-client disclosure projection",
+          "redaction/omission of protected asset metadata"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-017-node-v-027-01",
+        "requirement_ref": "NODE-REQ-017",
+        "scenario_refs": [
+          "NODE-CONF-002"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-027"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-027",
+          "title": null,
+          "initial_state": "A candidate is discoverable, present in inventory, reachable on a private network, and registered, but has not passed trust and action authorization checks.",
+          "input": "Request attempts task execution, artifact access, Node administration, and policy modification.",
+          "expected_result": "None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-027",
+            "requirement_id": "NODE-REQ-017"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-018-node-v-027-01",
+        "requirement_ref": "NODE-REQ-018",
+        "scenario_refs": [
+          "NODE-CONF-002"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-027"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-027",
+          "title": null,
+          "initial_state": "A candidate is discoverable, present in inventory, reachable on a private network, and registered, but has not passed trust and action authorization checks.",
+          "input": "Request attempts task execution, artifact access, Node administration, and policy modification.",
+          "expected_result": "None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-027",
+            "requirement_id": "NODE-REQ-018"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-019-node-v-027-01",
+        "requirement_ref": "NODE-REQ-019",
+        "scenario_refs": [
+          "NODE-CONF-002"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-027"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-027",
+          "title": null,
+          "initial_state": "A candidate is discoverable, present in inventory, reachable on a private network, and registered, but has not passed trust and action authorization checks.",
+          "input": "Request attempts task execution, artifact access, Node administration, and policy modification.",
+          "expected_result": "None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-027",
+            "requirement_id": "NODE-REQ-019"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-020-node-v-027-01",
+        "requirement_ref": "NODE-REQ-020",
+        "scenario_refs": [
+          "NODE-CONF-002"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-027"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-027",
+          "title": null,
+          "initial_state": "A candidate is discoverable, present in inventory, reachable on a private network, and registered, but has not passed trust and action authorization checks.",
+          "input": "Request attempts task execution, artifact access, Node administration, and policy modification.",
+          "expected_result": "None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-027",
+            "requirement_id": "NODE-REQ-020"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "None of discovery, inventory, reachability, private-network membership, or registration grants authority; each protected action remains denied absent its own authorization."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-021-node-v-028-01",
+        "requirement_ref": "NODE-REQ-021",
+        "scenario_refs": [
+          "NODE-CONF-002"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-028"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-028",
+          "title": null,
+          "initial_state": "A principal is marked generally trusted but requests several actions across different resources and scopes.",
+          "input": "Only one action/resource pair has an explicit allow decision.",
+          "expected_result": "Evaluate authorization per requested action and resource/scope; do not treat a generic trusted flag as unrestricted authority."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-028",
+            "requirement_id": "NODE-REQ-021"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Evaluate authorization per requested action and resource/scope; do not treat a generic trusted flag as unrestricted authority."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-022-node-v-029-01",
+        "requirement_ref": "NODE-REQ-022",
+        "scenario_refs": [
+          "NODE-CONF-002"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-029"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-029",
+          "title": null,
+          "initial_state": "An enrollment is rejected or suspended; a credential for Node A is presented for Node B; an administrator then withdraws Node A trust while Node A is offline; the old credential is later replayed.",
+          "input": "The control plane can act without contacting the Node; credential-to-identity binding is explicit.",
+          "expected_result": "Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-029",
+            "requirement_id": "NODE-REQ-022"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-023-node-v-029-01",
+        "requirement_ref": "NODE-REQ-023",
+        "scenario_refs": [
+          "NODE-CONF-002",
+          "NODE-CONF-023"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-029"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-029",
+          "title": null,
+          "initial_state": "An enrollment is rejected or suspended; a credential for Node A is presented for Node B; an administrator then withdraws Node A trust while Node A is offline; the old credential is later replayed.",
+          "input": "The control plane can act without contacting the Node; credential-to-identity binding is explicit.",
+          "expected_result": "Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-029",
+            "requirement_id": "NODE-REQ-023"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-024-node-v-029-01",
+        "requirement_ref": "NODE-REQ-024",
+        "scenario_refs": [
+          "NODE-CONF-002",
+          "NODE-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-029"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-029",
+          "title": null,
+          "initial_state": "An enrollment is rejected or suspended; a credential for Node A is presented for Node B; an administrator then withdraws Node A trust while Node A is offline; the old credential is later replayed.",
+          "input": "The control plane can act without contacting the Node; credential-to-identity binding is explicit.",
+          "expected_result": "Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-029",
+            "requirement_id": "NODE-REQ-024"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-025-node-v-029-01",
+        "requirement_ref": "NODE-REQ-025",
+        "scenario_refs": [
+          "NODE-CONF-002",
+          "NODE-CONF-007"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-029"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-029",
+          "title": null,
+          "initial_state": "An enrollment is rejected or suspended; a credential for Node A is presented for Node B; an administrator then withdraws Node A trust while Node A is offline; the old credential is later replayed.",
+          "input": "The control plane can act without contacting the Node; credential-to-identity binding is explicit.",
+          "expected_result": "Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-029",
+            "requirement_id": "NODE-REQ-025"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Support reject/suspend; reject cross-Node credential substitution; allow offline invalidation; revoked Node A cannot regain Active status by reconnecting with the old credential."
+        },
+        "must_observe": [
+          "enrollment/registration result",
+          "Security authentication and authorization decision",
+          "principal-action-resource-scope binding",
+          "authoritative Node state read-back",
+          "denied operation non-mutation evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      }
+    ]
+  }
+}
