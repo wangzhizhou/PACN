@@ -15,6 +15,7 @@
   ],
   "scenario_refs": [
     "MVP-CONF-011",
+    "MVP-CONF-012",
     "NODE-CONF-001",
     "NODE-CONF-002",
     "NODE-CONF-009",
@@ -308,7 +309,12 @@
           "operations": [
             "Active_to_Suspended",
             "assign_pacn_worker"
-          ]
+          ],
+          "audit_event_required_by": [
+            "SEC-REQ-022",
+            "SEC-REQ-023"
+          ],
+          "audit_retention_policy": "MVP profile minimum 30 days"
         },
         "expect": {
           "requirement_satisfied": true,
@@ -328,7 +334,10 @@
           "before_after_authoritative_role_projection",
           "security_authorization_decision",
           "secret_free_audit_event",
-          "profile_declared_retention_policy"
+          "profile_declared_retention_policy",
+          "security_authorization_decision_ref",
+          "audit_event_actor_target_outcome_time",
+          "authorized_audit_read_result"
         ],
         "external_requirement_refs": [
           "SEC-REQ-022",
@@ -502,6 +511,59 @@
             "requirement_id": "NODE-REQ-039"
           }
         ]
+      },
+      {
+        "id": "node-minor-001-audit-access-and-30-day-retention",
+        "requirement_ref": "NODE-REQ-074",
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "input": {
+          "event_time": "2026-01-01T00:00:00.000Z",
+          "authorized_audit_query_time": "2026-01-31T00:00:00.000Z",
+          "retention_min_days": 30,
+          "ordinary_principal_query": true
+        },
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Authorized audit principal can read the event at 30 days; ordinary principal cannot; no secret values are present.",
+          "expected_projection": {
+            "authorized_audit_read_succeeds": true,
+            "event_retained_at_30_days": true,
+            "ordinary_principal_read_denied": true,
+            "secret_material_present": false
+          }
+        },
+        "must_observe": [
+          "profile_declared_retention_policy",
+          "event_retention_at_or_after_30_day_boundary",
+          "authorized_audit_read_result",
+          "ordinary_principal_denial",
+          "secret_free_audit_payload"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "owner_approval_required": false,
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Audit access and retention boundary",
+          "initial_state": "A secret-free Node administrative audit event exists under MVP profile retention policy",
+          "input": {
+            "event_time": "2026-01-01T00:00:00.000Z",
+            "authorized_audit_query_time": "2026-01-31T00:00:00.000Z",
+            "retention_min_days": 30
+          },
+          "expected_result": "Authorized audit principal can read the event at 30 days; ordinary principal cannot; no secret values are present."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-074"
+          }
+        ]
       }
     ]
   },
@@ -514,7 +576,7 @@
     "status": "pass",
     "actual": {
       "candidate_fixture": true,
-      "case_count": 9,
+      "case_count": 10,
       "case_ids": [
         "node-major-001-freshness-29999ms",
         "node-major-001-freshness-30000ms",
@@ -524,7 +586,8 @@
         "node-minor-001-denial-state-and-audit-separated",
         "node-major-001-mvp-status-44999ms",
         "node-major-001-mvp-status-45000ms",
-        "node-major-001-mvp-status-45001ms"
+        "node-major-001-mvp-status-45001ms",
+        "node-minor-001-audit-access-and-30-day-retention"
       ]
     },
     "state_changes": []
@@ -533,5 +596,11 @@
     "docs/specifications/capability-specification.md §10.3: equality with max_age_ms remains fresh",
     "docs/specifications/mvp-protocol-profile.md §MVP-CONF-011: Node status boundary equality follows the Capability freshness rule",
     "docs/specifications/mvp-protocol-profile.md §Worker status freshness: stale after 45 seconds"
+  ],
+  "external_spec_refs": [
+    "docs/specifications/capability-specification.md#10.3",
+    "docs/specifications/mvp-protocol-profile.md#MVP-CONF-011",
+    "docs/specifications/mvp-protocol-profile.md#MVP-CONF-012",
+    "docs/specifications/security-specification.md#8"
   ]
 }
