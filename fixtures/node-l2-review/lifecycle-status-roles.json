@@ -1613,5 +1613,51 @@
         ]
       }
     ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "candidate_fixture": true,
+      "case_count": 36,
+      "case_ids": [
+        "node-req-026-node-v-030-01",
+        "node-req-026-node-v-061-02",
+        "node-req-027-node-v-030-01",
+        "node-req-027-node-v-062-02",
+        "node-req-028-node-v-006-01",
+        "node-req-028-node-v-031-02",
+        "node-req-028-xsp-v-001-03",
+        "node-req-028-xsp-v-005-04",
+        "node-req-029-node-v-031-01",
+        "node-req-029-xsp-v-001-02",
+        "node-req-029-xsp-v-005-03",
+        "node-req-030-node-v-032-01",
+        "node-req-031-node-v-032-01",
+        "node-req-032-node-v-032-01",
+        "node-req-032-node-v-061-02",
+        "node-req-034-node-v-033-01",
+        "node-req-035-node-v-033-01",
+        "node-req-036-node-v-034-01",
+        "node-req-037-node-v-034-01",
+        "node-req-038-node-v-035-01",
+        "node-req-039-node-v-035-01",
+        "node-req-040-node-v-004-01",
+        "node-req-041-node-v-005-01",
+        "node-req-042-node-v-036-01",
+        "node-req-043-node-v-037-01",
+        "node-req-044-node-v-037-01",
+        "node-req-046-node-v-038-01",
+        "node-req-046-node-v-062-02",
+        "node-req-047-node-v-038-01",
+        "node-req-048-node-v-039-01",
+        "node-req-049-node-v-039-01",
+        "node-req-050-node-v-040-01",
+        "node-req-051-node-v-040-01",
+        "node-req-051-node-v-060-02",
+        "node-req-052-node-v-040-01",
+        "node-req-052-node-v-060-02"
+      ]
+    },
+    "state_changes": []
   }
 }
