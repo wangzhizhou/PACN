@@ -29,6 +29,11 @@ jobs:
         run: |
           python -m pacn_conformance.runner validate ../../fixtures/mvp-v1
           python -c "import json; p=json.load(open('../../fixtures/mvp-v1/package.json')); assert len(p['fixtures']) == 4; assert p['profile'] == {'id':'pacn:mvp-protocol-v1','version':'0.1.0'}"
+      - name: Validate Node L2 review fixture package
+        working-directory: tools/conformance
+        run: |
+          python -m pacn_conformance.runner validate ../../fixtures/node-l2-review
+          python -c "import json; p=json.load(open('../../fixtures/node-l2-review/package.json')); assert len(p['required_requirement_ids']) == 102; assert len(p['fixtures']) == 5"
       - name: Validate and execute self-test package
         working-directory: tools/conformance
         run: |
