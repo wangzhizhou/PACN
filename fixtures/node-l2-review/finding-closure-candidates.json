@@ -14,6 +14,7 @@
     "NODE-REQ-100"
   ],
   "scenario_refs": [
+    "MVP-CONF-011",
     "NODE-CONF-001",
     "NODE-CONF-002",
     "NODE-CONF-009",
@@ -357,6 +358,150 @@
             "requirement_id": "NODE-REQ-027"
           }
         ]
+      },
+      {
+        "id": "node-major-001-mvp-status-44999ms",
+        "requirement_ref": "NODE-REQ-039",
+        "semantic_vector_refs": [
+          "NODE-V-035"
+        ],
+        "candidate_profile_rule": "MVP profile Worker status: age_ms <= 45000 is fresh; age_ms > 45000 is stale, following Capability §10.3 equality semantics",
+        "profile_id": "pacn:mvp-protocol-v1/0.1.0",
+        "input": {
+          "last_observed_at": "2026-01-01T00:00:00.000Z",
+          "decision_at": "2026-01-01T00:00:44.999Z",
+          "max_age_ms": 45000
+        },
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "{\"status\":\"Online\",\"lifecycle\":\"Active\"}",
+          "expected_projection": {
+            "status": "Online",
+            "lifecycle": "Active"
+          }
+        },
+        "must_observe": [
+          "source_observation_time",
+          "decision_time",
+          "configured_max_age",
+          "effective_scoped_status",
+          "unchanged_lifecycle"
+        ],
+        "owner_approval_required": false,
+        "vector_predicate": {
+          "vector_id": "NODE-V-035",
+          "title": "node-major-001-mvp-status-44999ms",
+          "initial_state": "Node Active with last valid scoped Online observation at fixed time",
+          "input": {
+            "last_observed_at": "2026-01-01T00:00:00.000Z",
+            "decision_at": "2026-01-01T00:00:44.999Z",
+            "max_age_ms": 45000
+          },
+          "expected_result": "{\"status\":\"Online\",\"lifecycle\":\"Active\"}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-035",
+            "requirement_id": "NODE-REQ-039"
+          }
+        ]
+      },
+      {
+        "id": "node-major-001-mvp-status-45000ms",
+        "requirement_ref": "NODE-REQ-039",
+        "semantic_vector_refs": [
+          "NODE-V-035"
+        ],
+        "candidate_profile_rule": "MVP profile Worker status: equality at 45000 ms remains fresh under Capability §10.3",
+        "profile_id": "pacn:mvp-protocol-v1/0.1.0",
+        "input": {
+          "last_observed_at": "2026-01-01T00:00:00.000Z",
+          "decision_at": "2026-01-01T00:00:45.000Z",
+          "max_age_ms": 45000
+        },
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "{\"status\":\"Online\",\"lifecycle\":\"Active\"}",
+          "expected_projection": {
+            "status": "Online",
+            "lifecycle": "Active"
+          }
+        },
+        "must_observe": [
+          "source_observation_time",
+          "decision_time",
+          "configured_max_age",
+          "effective_scoped_status",
+          "unchanged_lifecycle"
+        ],
+        "owner_approval_required": false,
+        "vector_predicate": {
+          "vector_id": "NODE-V-035",
+          "title": "node-major-001-mvp-status-45000ms",
+          "initial_state": "Node Active with last valid scoped Online observation at fixed time",
+          "input": {
+            "last_observed_at": "2026-01-01T00:00:00.000Z",
+            "decision_at": "2026-01-01T00:00:45.000Z",
+            "max_age_ms": 45000
+          },
+          "expected_result": "{\"status\":\"Online\",\"lifecycle\":\"Active\"}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-035",
+            "requirement_id": "NODE-REQ-039"
+          }
+        ]
+      },
+      {
+        "id": "node-major-001-mvp-status-45001ms",
+        "requirement_ref": "NODE-REQ-039",
+        "semantic_vector_refs": [
+          "NODE-V-035"
+        ],
+        "candidate_profile_rule": "MVP profile Worker status: age_ms > 45000 is stale",
+        "profile_id": "pacn:mvp-protocol-v1/0.1.0",
+        "input": {
+          "last_observed_at": "2026-01-01T00:00:00.000Z",
+          "decision_at": "2026-01-01T00:00:45.001Z",
+          "max_age_ms": 45000
+        },
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "{\"status\":\"Unknown\",\"lifecycle\":\"Active\"}",
+          "expected_projection": {
+            "status": "Unknown",
+            "lifecycle": "Active"
+          }
+        },
+        "must_observe": [
+          "source_observation_time",
+          "decision_time",
+          "configured_max_age",
+          "effective_scoped_status",
+          "unchanged_lifecycle"
+        ],
+        "owner_approval_required": false,
+        "vector_predicate": {
+          "vector_id": "NODE-V-035",
+          "title": "node-major-001-mvp-status-45001ms",
+          "initial_state": "Node Active with last valid scoped Online observation at fixed time",
+          "input": {
+            "last_observed_at": "2026-01-01T00:00:00.000Z",
+            "decision_at": "2026-01-01T00:00:45.001Z",
+            "max_age_ms": 45000
+          },
+          "expected_result": "{\"status\":\"Unknown\",\"lifecycle\":\"Active\"}"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-035",
+            "requirement_id": "NODE-REQ-039"
+          }
+        ]
       }
     ]
   },
@@ -369,16 +514,24 @@
     "status": "pass",
     "actual": {
       "candidate_fixture": true,
-      "case_count": 6,
+      "case_count": 9,
       "case_ids": [
         "node-major-001-freshness-29999ms",
         "node-major-001-freshness-30000ms",
         "node-major-001-freshness-30001ms",
         "node-major-002-authoritative-enrollment-provenance",
         "node-major-002-reject-inventory-self-asserted-provenance",
-        "node-minor-001-denial-state-and-audit-separated"
+        "node-minor-001-denial-state-and-audit-separated",
+        "node-major-001-mvp-status-44999ms",
+        "node-major-001-mvp-status-45000ms",
+        "node-major-001-mvp-status-45001ms"
       ]
     },
     "state_changes": []
-  }
+  },
+  "profile_binding_source": [
+    "docs/specifications/capability-specification.md §10.3: equality with max_age_ms remains fresh",
+    "docs/specifications/mvp-protocol-profile.md §MVP-CONF-011: Node status boundary equality follows the Capability freshness rule",
+    "docs/specifications/mvp-protocol-profile.md §Worker status freshness: stale after 45 seconds"
+  ]
 }
