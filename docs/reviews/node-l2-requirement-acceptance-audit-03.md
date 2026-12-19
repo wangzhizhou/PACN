@@ -3,8 +3,8 @@
 - Audit ID: PACN-NODE-L2-REQ-03
 - Date: 2026-12-19
 - Normative baseline: Node Specification v0.1.13 (Accepted)
-- Scope: NODE-REQ-053, 054, 056, 057, 058, 059, 060, 062–075 (21 Mandatory Requirements)
-- Excluded: NODE-REQ-055 is SHOULD, not a mandatory conformance gate. NODE-REQ-061 is MAY. NODE-REQ-069 contains a SHOULD rotation recommendation and a MUST invalidation requirement; only invalidation is mandatory.
+- Scope: NODE-REQ-053–075 excluding optional NODE-REQ-061 (22 Mandatory Requirements)
+- NODE-REQ-055 contains a SHOULD recommendation plus a MUST security-isolation caveat. The MUST clause is mandatory; the SHOULD clause must not be upgraded. NODE-REQ-061 is MAY. NODE-REQ-069 contains a SHOULD rotation recommendation and a MUST invalidation requirement; only invalidation is mandatory.
 - Status: Candidate acceptance criteria; not Owner-approved; not executed against a PACN implementation.
 
 ## 1. Requirement-level candidate acceptance criteria
@@ -13,6 +13,7 @@
 |---|---|---|---|---|
 | NODE-REQ-053 | CONF-019 / V-041 | NodeRef registry projection and administrative identity boundaries. | Model multiple logical Nodes on one physical host and multiple processes under one Node; identity cardinality follows independently administered Node identities, not host/process count. | Do not assume one physical device equals one Node or one process equals one Node. Shared host or process topology alone cannot merge/split Node identity. |
 | NODE-REQ-054 | CONF-019 / V-041 | Portable NodeRef/Node record response at protocol boundary. | Portable identity remains usable with Administrative Domain ID + Node ID and no physical asset identifier. | Omit asset ID, serial, MAC, fingerprint, or host path from the portable request/response. Core identity resolution must still work; no such field may become a mandatory identity prerequisite. |
+| NODE-REQ-055 | CONF-019/020/025 / V-041 | Security authorization decisions and independently administered Node identity/policy projections for co-resident Nodes. | Candidate SHOULD predicate: where multiple logical Nodes share one host, implementation supports policy boundaries preventing one Node's authority from being silently inherited by another. | Mandatory MUST predicate: process separation alone is never accepted as proof of independent security isolation; a host-level compromise may affect multiple co-resident Nodes. Do not require a specific sandbox/isolation mechanism or make the SHOULD capability universal. |
 | NODE-REQ-056 | CONF-019/003 / V-041 | Inventory adapter output and authoritative enrollment/identity projection, with provenance source distinguished. | Optional inventory mapping may associate an inventory record with an already established NodeRef without changing the Node's authenticated identity. | Inventory import alone cannot create an authenticated Node, prove continuity, or authorize an action. Removing/disabling the inventory provider must not convert imported facts into identity proof. |
 | NODE-REQ-057 | CONF-019/032 / V-041 | Core enrollment, Node lookup, lifecycle and role operations with inventory provider disconnected/absent. | Complete core Node operations with no external inventory service configured or reachable. | Disable the inventory adapter and verify no mandatory Node operation fails solely due to inventory absence. Inventory-specific optional enrichment may be unavailable. |
 | NODE-REQ-058 | CONF-015/034 / V-042 | Enrollment/protocol negotiation response containing declared Node Specification version or compatible range. | Each implementation declares its supported contract version/range during enrollment or negotiation; peer can observe the declaration. | Missing or malformed declaration cannot be silently assumed compatible. Software product/build version is not an acceptable substitute for contract version. |
@@ -80,14 +81,14 @@ No single generic "request denied" assertion is sufficient.
 - **NODE-L2-MAJOR-002 — provenance authority binding:** closure criteria defined in Batch 01; fixture and owner approval remain outstanding. Open.
 - **NODE-L2-MINOR-001 — denial/audit separation:** this batch defines distinct assertions for successful administrative event audit (REQ-073/074) and denied-operation audit policy. Security/Audit contract binding and fixtures remain outstanding. Open.
 - **NODE-L2-MAJOR-001 — heartbeat freshness equality:** unchanged; open pending profile boundary decision and triad fixture.
-- **V-041 SHOULD guard:** NODE-REQ-055 is not a mandatory gate. Its SHOULD recommendation and mandatory caveat must be represented separately.
+- **V-041 SHOULD guard:** NODE-REQ-055's SHOULD recommendation is not itself a mandatory gate, but its MUST caveat is mandatory and must be tested independently.
 
 ## 7. Batch result
 
 | Measure | Result |
 |---|---:|
-| Mandatory requirements reviewed in this batch | 21 |
-| Candidate observable predicates defined | 21 |
+| Mandatory requirements reviewed in this batch | 22 |
+| Candidate observable predicates defined | 22 |
 | Composite vectors decomposed into independent assertions | 4 |
 | Requirement-level machine fixtures authored in this batch | 0 |
 | Owner-approved criteria | 0 |
