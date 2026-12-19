@@ -53,9 +53,9 @@ The draft review package now exists at `fixtures/node-l2-review/` with five fixt
 - `cross-spec-identity-ordering.json` — 30 requirements / 55 candidate cases.
 - `finding-closure-candidates.json` — six targeted cases for the three findings.
 
-Total: **144 candidate cases**, all 102 Node Mandatory Requirement IDs referenced, and all case IDs unique. `requirement-acceptance-criteria.json` now contains non-empty `required_observables` for all 102 Node entries and marks them `reviewed_candidate_not_approved`.
+Total: **154 candidate cases**, all 102 Node Mandatory Requirement IDs referenced, and all case IDs unique. `requirement-acceptance-criteria.json` now contains non-empty `required_observables` for all 102 Node entries and marks them `reviewed_candidate_not_approved`.
 
-A static JSON/traceability check found 102/102 requirement coverage, 144/144 unique case IDs, non-empty expected results, vector predicates, actions and `must_observe` declarations. The harness package validator is being added to the branch CI workflow; its run is pending. These fixtures are authored candidates, not executed protocol tests.
+A static JSON/traceability check found 102/102 requirement coverage, 154/154 unique case IDs, non-empty expected results, vector predicates, actions and `must_observe` declarations. The harness package validator is being added to the branch CI workflow; its run is pending. These fixtures are authored candidates, not executed protocol tests.
 
 ## 5. Remaining work
 
