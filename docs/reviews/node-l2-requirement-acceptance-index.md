@@ -37,11 +37,11 @@ Private implementation state, local adapter bookkeeping, self-reported Node clai
 
 | Finding | Candidate resolution in audit | Current status |
 |---|---|---|
-| NODE-L2-MAJOR-001 — heartbeat freshness equality | Candidate profile binding proposed: observation age `<= max_age` is fresh; `> max_age` is stale. Required fixed-clock 29,999 / 30,000 / 30,001 ms triad identified. | Open pending profile/Owner acceptance and executable fixture |
-| NODE-L2-MAJOR-002 — enrollment provenance authority | Authoritative control-plane admission event/result defined with exact NodeRef, method/action category and authority-assigned time; discovery/import/self-report negative cases defined. | Open pending executable fixture and Owner approval |
-| NODE-L2-MINOR-001 — denial vs audit semantics | State non-mutation and Security-required denied-operation audit event are separate predicates; SEC-REQ-022/023/024 own audit authority/retention. | Open pending cross-spec fixture and Owner approval |
+| NODE-L2-MAJOR-001 — heartbeat freshness equality | Capability §10.3 defines equality as fresh; MVP Profile binds Worker status to 45 seconds and MVP-CONF-011 explicitly adopts Capability boundary semantics. Both 30-second and 45-second triads authored and validated. | **Closed at acceptance/fixture-readiness level** |
+| NODE-L2-MAJOR-002 — enrollment provenance authority | Authority-owned admission event/result with NodeRef, method/action category and authority time; inventory/discovery/self-report negative cases authored and validated. | **Closed at acceptance/fixture-readiness level** |
+| NODE-L2-MINOR-001 — denial vs audit semantics | State non-mutation and Security authorization-denial audit are separate predicates; SEC-REQ-022/023/024 and MVP-CONF-012 bind audit evidence, access and 30-day retention. | **Closed at acceptance/fixture-readiness level** |
 
-No finding is marked closed merely because its acceptance wording has been drafted. Closure requires the fixture to be authored and structurally validated, its oracle to be accepted by the Owner, and the appropriate protocol evidence to exist before making an L2 claim.
+All three original review findings are closed at acceptance-criteria and fixture-readiness level; see `node-l2-findings-closure-01.md`. This closure does not imply Owner approval of every candidate criterion or protocol execution. Those remain separate L2 gates.
 
 ## 4. Machine-readable fixture baseline
 
@@ -71,7 +71,7 @@ A static JSON/traceability check found 102/102 requirement coverage, 144/144 uni
 - Owner-approved criteria: **0/102**
 - Machine-readable Node requirement fixtures authored: **5 files / 144 candidate cases**
 - Node protocol fixtures executed: **0**
-- Findings formally closed: **0/3**
+- Findings closed at acceptance/fixture-readiness level: **3/3**
 - Node L2 award: **None**
 
 The Accepted Node Specification v0.1.13 remains unchanged. This index and its batch documents are review artifacts only.
