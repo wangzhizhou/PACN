@@ -88,3 +88,39 @@ The review must still verify the exact composition truth table, typed numeric bo
 - Re-run cross-specification consistency after any normative candidate changes.
 
 No L2, full-conformance, or interoperability claim is made by this progress report.
+
+
+## 6. Superseding progress update — PR #20 conformance batch
+
+- Updated: 2026-12-19
+- Reviewed branch: `conformance/phase4-executable-baseline-v4`
+- Current PR #20 head at update time: `29f8e26cb9a5c7357c61cba735548e008f3d7add`
+- Status: **Task requirement mapping and fixture structure complete; protocol execution blocked; Node/Capability review remains next.**
+
+The earlier statement in §3 that all 364 Task/Node/Capability `required_observables` arrays were empty is historical and is superseded for Task by the following completed batch:
+
+| Task acceptance artifact | Current result |
+|---|---:|
+| Task Mandatory Requirements with candidate observables and fixture refs | 165/165 |
+| Task fixture files / cases | 12 / 164 |
+| Task Scenario and Vector individual review dispositions | 117/117 and 84/84 |
+| Task fixture structural validation | Pass |
+| Owner-approved Task criteria | 0 |
+| Task protocol execution evidence | 0 |
+
+The 165/165 result is candidate coverage only. It does not imply owner approval, normative closure of `TASK-L2-MAJOR-001` or F-005, or implementation conformance. The dedicated review package is a review profile, not the accepted MVP Profile 0.1.0.
+
+Formal Task protocol execution was assessed separately in `docs/reviews/task-protocol-execution-readiness-01.md` and is **blocked before execution**. The current Reference Runtime lacks the accepted public discovery and protected-message bindings, TLS 1.3/mTLS, and Task/Security/Artifact operations. No protocol fixture was sent. Do not adapt the local compatibility routes or fake Adapter into claimed protocol evidence.
+
+### Remaining Task/Node/Capability acceptance work
+
+| Specification | Mandatory requirements | Scenarios | Vectors | Current disposition |
+|---|---:|---:|---:|---|
+| Task | 165 | 117 | 84 | Individual semantic review and candidate fixture mapping complete; approval/execution outstanding |
+| Node | 102 | 58 | 62 | Individual L2 review and concrete requirement observables outstanding |
+| Capability | 97 | 55 | 51 | Individual L2 review and concrete requirement observables outstanding |
+| **Total** | **364** | **230** | **197** | **No L2 award** |
+
+The next standards-only workstream is Node, followed by Capability: complete individual Scenario/Vector semantic dispositions; populate externally observable, authority-owned acceptance predicates for their 199 Mandatory Requirements; add positive/negative boundary fixtures; and run cross-spec consistency checks. Preserve accepted normative baselines unless a demonstrated Blocker/Major requires a separately reviewed candidate amendment.
+
+`TASK-L2-MAJOR-001` and F-005 remain Open pending owner acceptance, profile/schema binding, and execution against a conforming implementation. PR #20 remains Draft and unmerged. No Runtime implementation, production service, privileged execution, deployment, or infrastructure change is authorized by this update.
