@@ -1,0 +1,187 @@
+{
+  "fixture_id": "PACN-MVP-MVP-CONF-005",
+  "requirement_refs": [
+    "COMM-REQ-009",
+    "COMM-REQ-010",
+    "COMM-REQ-011",
+    "TASK-REQ-056",
+    "TASK-REQ-105",
+    "ART-REQ-025",
+    "TASK-REQ-152",
+    "TASK-REQ-153"
+  ],
+  "scenario_refs": [
+    "MVP-CONF-005"
+  ],
+  "title": "Duplicate request and Operation Key",
+  "fixture_format": "pacn-profile-black-box-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-18T00:00:00Z"
+  },
+  "input": {
+    "test_type": "stateful_black_box_protocol_sequence",
+    "operation": "task.submit",
+    "sequence": [
+      {
+        "case_id": "initial-submit",
+        "action": "send",
+        "message_id": "018f0000-0000-7000-8000-000000000001",
+        "correlation_id": "018f0000-0000-7000-8000-000000000002",
+        "operation_key": "018f0000-0000-7000-8000-000000000003",
+        "semantic_payload": {
+          "task_class": "pacn:task.self-test",
+          "parameters": {},
+          "inputs": [],
+          "idempotency_key": "018f0000-0000-7000-8000-000000000003"
+        },
+        "expected": "accepted"
+      },
+      {
+        "case_id": "same-message-redelivery",
+        "action": "redeliver_exact_request",
+        "reference": "initial-submit",
+        "expected": "same_recorded_outcome"
+      },
+      {
+        "case_id": "new-message-same-operation-key-same-content",
+        "action": "retry_same_operation",
+        "message_id": "018f0000-0000-7000-8000-000000000004",
+        "correlation_id": "018f0000-0000-7000-8000-000000000002",
+        "operation_key": "018f0000-0000-7000-8000-000000000003",
+        "semantic_payload": {
+          "task_class": "pacn:task.self-test",
+          "parameters": {},
+          "inputs": [],
+          "idempotency_key": "018f0000-0000-7000-8000-000000000003"
+        },
+        "expected": "same_recorded_outcome"
+      },
+      {
+        "case_id": "same-operation-key-different-content",
+        "action": "retry_same_operation",
+        "message_id": "018f0000-0000-7000-8000-000000000005",
+        "correlation_id": "018f0000-0000-7000-8000-000000000002",
+        "operation_key": "018f0000-0000-7000-8000-000000000003",
+        "semantic_payload": {
+          "task_class": "pacn:task.identity-transform",
+          "parameters": {},
+          "inputs": [
+            "different-artifact"
+          ],
+          "idempotency_key": "018f0000-0000-7000-8000-000000000003"
+        },
+        "expected": "rejected",
+        "error_category": "state_conflict"
+      },
+      {
+        "case_id": "same-message-id-different-operation-key",
+        "action": "reuse_message_id_with_changed_key",
+        "reference": "initial-submit",
+        "operation_key": "018f0000-0000-7000-8000-000000000006",
+        "expected": "rejected"
+      },
+      {
+        "case_id": "concurrent-identical-submissions",
+        "action": "submit_concurrently",
+        "requests": [
+          {
+            "operation_key": "018f0000-0000-7000-8000-000000000007",
+            "semantic_payload": {
+              "task_class": "pacn:task.self-test",
+              "parameters": {},
+              "inputs": [],
+              "idempotency_key": "018f0000-0000-7000-8000-000000000007"
+            }
+          },
+          {
+            "operation_key": "018f0000-0000-7000-8000-000000000007",
+            "semantic_payload": {
+              "task_class": "pacn:task.self-test",
+              "parameters": {},
+              "inputs": [],
+              "idempotency_key": "018f0000-0000-7000-8000-000000000007"
+            }
+          }
+        ],
+        "expected": "one_task_ref_reused"
+      },
+      {
+        "case_id": "concurrent-conflicting-submissions",
+        "action": "submit_concurrently",
+        "requests": [
+          {
+            "operation_key": "018f0000-0000-7000-8000-000000000008",
+            "semantic_payload": {
+              "task_class": "pacn:task.self-test",
+              "parameters": {},
+              "inputs": [],
+              "idempotency_key": "018f0000-0000-7000-8000-000000000008"
+            }
+          },
+          {
+            "operation_key": "018f0000-0000-7000-8000-000000000008",
+            "semantic_payload": {
+              "task_class": "pacn:task.identity-transform",
+              "parameters": {},
+              "inputs": [
+                "different-artifact"
+              ],
+              "idempotency_key": "018f0000-0000-7000-8000-000000000008"
+            }
+          }
+        ],
+        "expected": "one_task_ref_and_one_idempotency_conflict"
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "initial-submit",
+          "outcome": "accepted"
+        },
+        {
+          "case_id": "same-message-redelivery",
+          "outcome": "same_recorded_outcome"
+        },
+        {
+          "case_id": "new-message-same-operation-key-same-content",
+          "outcome": "same_recorded_outcome"
+        },
+        {
+          "case_id": "same-operation-key-different-content",
+          "outcome": "rejected"
+        },
+        {
+          "case_id": "same-message-id-different-operation-key",
+          "outcome": "rejected"
+        },
+        {
+          "case_id": "concurrent-identical-submissions",
+          "outcome": "one_task_ref_reused",
+          "task_count": 1
+        },
+        {
+          "case_id": "concurrent-conflicting-submissions",
+          "outcome": "one_task_ref_and_one_idempotency_conflict",
+          "task_count": 1,
+          "conflict_count": 1
+        }
+      ]
+    },
+    "state_changes": [
+      {
+        "entity": "task",
+        "operation": "task.submit",
+        "count": 1
+      },
+      {
+        "entity": "task",
+        "operation": "concurrent_task.submit",
+        "count": 1
+      }
+    ]
+  }
+}

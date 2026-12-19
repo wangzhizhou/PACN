@@ -653,7 +653,7 @@ The owner-confirmed review points are **resolved and accepted as design decision
 - Role extensions use namespaced identifiers defined by profiles or extension specifications; unknown roles confer no authority.
 - The five core role identifiers are stable, case-sensitive protocol values; `pacn:gateway` and `pacn:relay` are distinct roles and may be assigned together only with separate authorization.
 
-Acceptance of these five decisions does **not** mean the full Node Specification has been accepted. Its normative requirements remain Draft pending full specification review.
+These five decisions are part of the owner-accepted Node v0.1.13 baseline recorded in the MVP Protocol Design Readiness Assessment. This acceptance does not award L2/L3 or prove implementation conformance.
 
 ## 17. Acceptance checklist
 
@@ -674,4 +674,4 @@ Acceptance of these five decisions does **not** mean the full Node Specification
 
 ## 18. Change control
 
-This draft MUST remain Draft until explicitly accepted by the project owner. Changes to normative behavior after acceptance require a reviewed specification revision and corresponding conformance updates. Implementation-specific choices belong in deployment profiles or implementation ADRs and MUST NOT silently alter this contract.
+This specification is owner-accepted at v0.1.13 as part of the PACN MVP v1 design baseline. Any normative change requires a reviewed versioned revision and corresponding conformance updates. Implementation-specific choices belong in deployment profiles or implementation ADRs and MUST NOT silently alter this contract. Acceptance does not award L2/L3 or establish implementation conformance.

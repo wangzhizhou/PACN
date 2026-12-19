@@ -184,7 +184,7 @@ The following are profile choices, not reasons to expand the portable core:
 
 A profile MUST publish these choices and their observable behavior. It MUST NOT redefine Task lease semantics, Node lifecycle, Capability matching, Security authorization, or Execution launch semantics.
 
-This specification MUST remain Draft until reviewed for independent implementation, cross-specification consistency, scenario quality, and explicit project-owner acceptance. Creating this document does not authorize runtime implementation or infrastructure changes.
+The project owner accepted Scheduling v0.1.0 as part of the PACN MVP v1 design baseline. Independent-implementation readiness and scenario quality remain subject to the L2 audit; acceptance does not authorize runtime implementation or infrastructure changes.
 
 ## 14. Change control
 

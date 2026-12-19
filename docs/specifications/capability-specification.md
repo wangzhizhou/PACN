@@ -577,7 +577,7 @@ The following remain explicit review items, not implicit permissions to invent i
 - Extension namespace registration and delegation governance.
 - Conformance harness bindings and cross-language test vectors.
 
-Acceptance requires review of identifier governance, value semantics, state distinctions, freshness, matching, privacy, requirement traceability, and cross-specification consistency. This document remains Draft until the project owner explicitly accepts it.
+The project owner accepted Capability v0.1.8 as part of the PACN MVP v1 design baseline. The open decisions above remain deferred and do not authorize implementations to invent incompatible behavior. Acceptance does not award L2/L3 or establish implementation conformance.
 
 ## 17. Change control
 

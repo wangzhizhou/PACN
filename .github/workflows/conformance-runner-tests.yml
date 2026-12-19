@@ -1,0 +1,50 @@
+name: Conformance Runner Self-Test
+
+on:
+  pull_request:
+    paths:
+      - "tools/conformance/**"
+      - ".github/workflows/conformance-runner-tests.yml"
+  push:
+    branches:
+      - "conformance/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run runner unit tests
+        working-directory: tools/conformance
+        run: python -m unittest discover -s tests -v
+      - name: Validate first PACN MVP profile fixture batch
+        working-directory: tools/conformance
+        run: |
+          python -m pacn_conformance.runner validate ../../fixtures/mvp-v1
+          python -c "import json; p=json.load(open('../../fixtures/mvp-v1/package.json')); assert len(p['fixtures']) == 4; assert p['profile'] == {'id':'pacn:mvp-protocol-v1','version':'0.1.0'}"
+      - name: Validate Node L2 review fixture package
+        working-directory: tools/conformance
+        run: |
+          python -m pacn_conformance.runner validate ../../fixtures/node-l2-review
+          python -c "import json; p=json.load(open('../../fixtures/node-l2-review/package.json')); assert len(p['required_requirement_ids']) == 102; assert len(p['fixtures']) == 5"
+      - name: Validate and execute self-test package
+        working-directory: tools/conformance
+        run: |
+          python -m pacn_conformance.runner validate self-test-package
+          python -m pacn_conformance.runner run self-test-package --adapter python tests/fake_adapter.py --output /tmp/pacn-conformance-report.json
+          python -c "import json; r=json.load(open('/tmp/pacn-conformance-report.json')); assert r['overall_result']=='conformant'; assert r['executed_fixture_count']==1"
+
+# Updated after the self-test package was committed.
+
+# Run the expanded negative-result precedence self-test.
+
+# Re-run CI after correcting profile package-relative fixture paths.
+
+# Validate the revised idempotency fixture traceability and concurrency cases.

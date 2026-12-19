@@ -1,0 +1,231 @@
+{
+  "fixture_id": "PACN-TASK-L2-ARTIFACT-AUTHORITY-005",
+  "requirement_refs": [
+    "TASK-REQ-074",
+    "TASK-REQ-076",
+    "TASK-REQ-077",
+    "TASK-REQ-078",
+    "TASK-REQ-079",
+    "TASK-REQ-104",
+    "TASK-REQ-108",
+    "TASK-REQ-117",
+    "TASK-REQ-118",
+    "TASK-REQ-121"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-030",
+    "TASK-CONF-031",
+    "TASK-CONF-045",
+    "TASK-CONF-057",
+    "TASK-CONF-059",
+    "TASK-CONF-092",
+    "TASK-CONF-110"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-039",
+    "TASK-V-078",
+    "ART-V-027",
+    "ART-V-028",
+    "ART-V-029"
+  ],
+  "title": "Artifact publication versus authoritative Task result acceptance",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false
+  },
+  "input": {
+    "test_type": "ordered_state_machine_sequence",
+    "cases": [
+      {
+        "id": "artifact-published-but-task-result-not-accepted",
+        "initial": {
+          "attempt": "A1",
+          "claim_generation": 2,
+          "artifact_state": "published",
+          "task_result_state": "not_accepted"
+        },
+        "actions": [
+          {
+            "op": "publish_artifact"
+          },
+          {
+            "op": "submit_task_result",
+            "attempt": "A1",
+            "claim_generation": 2
+          },
+          {
+            "op": "query_task"
+          }
+        ],
+        "expect": {
+          "artifact": "published",
+          "task": "not_succeeded",
+          "authority_acceptance": "required"
+        }
+      },
+      {
+        "id": "stale-attempt-artifact-cannot-be-authoritative-output",
+        "initial": {
+          "current_attempt": "A2",
+          "artifact_from_attempt": "A1",
+          "claim_generation": 1,
+          "artifact_state": "published"
+        },
+        "actions": [
+          {
+            "op": "submit_task_result",
+            "attempt": "A1",
+            "claim_generation": 1
+          }
+        ],
+        "expect": {
+          "artifact_may_remain_published": true,
+          "task_output_reference_accepted": false,
+          "task_state_unchanged": true,
+          "publication_disposition_allowed": [
+            "rejected",
+            "quarantined"
+          ]
+        }
+      },
+      {
+        "id": "required-output-publication-gates-success",
+        "initial": {
+          "task_class_required_outputs": [
+            "report"
+          ],
+          "attempt": "A1"
+        },
+        "actions": [
+          {
+            "op": "submit_result",
+            "output_cases": [
+              "absent",
+              "empty_valid",
+              "withheld_access",
+              "publication_rejected",
+              "publication_unknown",
+              "published_and_accepted"
+            ]
+          }
+        ],
+        "expect": {
+          "task_success": {
+            "absent": false,
+            "empty_valid": true,
+            "withheld_access": true,
+            "publication_rejected": false,
+            "publication_unknown": false,
+            "published_and_accepted": true
+          }
+        }
+      },
+      {
+        "id": "attempt-output-reference-binding",
+        "initial": {
+          "task": "T1",
+          "attempt": "A1",
+          "worker": "N1",
+          "claim_generation": 4
+        },
+        "actions": [
+          {
+            "op": "submit_artifact_reference_with_mutation",
+            "fields": [
+              "task",
+              "attempt",
+              "worker",
+              "claim_generation"
+            ]
+          }
+        ],
+        "expect": {
+          "matching_binding": "eligible_for_task_authority_acceptance",
+          "every_mismatch": "rejected_or_not_accepted"
+        }
+      },
+      {
+        "id": "artifact_object_lifecycle_does_not_imply_task_completion",
+        "initial": {
+          "artifact_state": "complete",
+          "task_result_state": "pending"
+        },
+        "actions": [
+          {
+            "op": "artifact_authority_publish"
+          },
+          {
+            "op": "inspect_task_authority"
+          }
+        ],
+        "expect": {
+          "artifact_state": "complete",
+          "task_state_not_succeeded": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "artifact-published-but-task-result-not-accepted",
+          "artifact": "published",
+          "task": "not_succeeded",
+          "authority_acceptance": "required"
+        },
+        {
+          "case_id": "stale-attempt-artifact-cannot-be-authoritative-output",
+          "artifact_may_remain_published": true,
+          "task_output_reference_accepted": false,
+          "task_state_unchanged": true,
+          "error_category": "claim_conflict_or_state_conflict_per_pinned_profile"
+        },
+        {
+          "case_id": "required-output-publication-gates-success",
+          "task_success": {
+            "absent": false,
+            "empty_valid": true,
+            "withheld_access": true,
+            "publication_rejected": false,
+            "publication_unknown": false,
+            "published_and_accepted": true
+          }
+        },
+        {
+          "case_id": "attempt-output-reference-binding",
+          "matching_binding": "eligible_for_task_authority_acceptance",
+          "every_mismatch": "rejected_or_not_accepted"
+        },
+        {
+          "case_id": "artifact_object_lifecycle_does_not_imply_task_completion",
+          "artifact_state": "complete",
+          "task_state_not_succeeded": true
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "authoritative_task_projection",
+      "attempt_projection",
+      "accepted_event_or_record_sequence",
+      "executor_initiation_evidence_where_applicable"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}

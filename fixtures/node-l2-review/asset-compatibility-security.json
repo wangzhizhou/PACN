@@ -1,0 +1,1355 @@
+{
+  "fixture_id": "PACN-NODE-L2-ASSET-COMPAT-003",
+  "requirement_refs": [
+    "NODE-REQ-053",
+    "NODE-REQ-054",
+    "NODE-REQ-055",
+    "NODE-REQ-056",
+    "NODE-REQ-057",
+    "NODE-REQ-058",
+    "NODE-REQ-059",
+    "NODE-REQ-060",
+    "NODE-REQ-062",
+    "NODE-REQ-063",
+    "NODE-REQ-064",
+    "NODE-REQ-065",
+    "NODE-REQ-066",
+    "NODE-REQ-067",
+    "NODE-REQ-068",
+    "NODE-REQ-069",
+    "NODE-REQ-070",
+    "NODE-REQ-071",
+    "NODE-REQ-072",
+    "NODE-REQ-073",
+    "NODE-REQ-074",
+    "NODE-REQ-075"
+  ],
+  "scenario_refs": [
+    "MVP-CONF-012",
+    "NODE-CONF-003",
+    "NODE-CONF-015",
+    "NODE-CONF-016",
+    "NODE-CONF-019",
+    "NODE-CONF-020",
+    "NODE-CONF-021",
+    "NODE-CONF-024",
+    "NODE-CONF-025",
+    "NODE-CONF-026",
+    "NODE-CONF-028",
+    "NODE-CONF-029",
+    "NODE-CONF-030",
+    "NODE-CONF-032",
+    "NODE-CONF-034"
+  ],
+  "semantic_vector_refs": [
+    "NODE-V-041",
+    "NODE-V-042",
+    "NODE-V-043",
+    "NODE-V-044",
+    "NODE-V-045",
+    "NODE-V-046",
+    "NODE-V-047"
+  ],
+  "title": "Node requirement-level externally observable acceptance predicates",
+  "fixture_format": "pacn-node-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:node-state-machine-review-v1/0.1.0",
+    "evidence_boundary": "protocol_surface_or_authority_owned_external_projection_only"
+  },
+  "input": {
+    "test_type": "requirement_linked_semantic_vector_batch",
+    "cases": [
+      {
+        "id": "node-req-053-node-v-041-01",
+        "requirement_ref": "NODE-REQ-053",
+        "scenario_refs": [
+          "NODE-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-041"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-041",
+          "title": null,
+          "initial_state": "A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.",
+          "input": "Compare same-Node multi-service, independently enrolled co-resident Nodes, an attempt by one Node to use another Node's authority, a service needing its own principal, and operation without inventory.",
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-041",
+            "requirement_id": "NODE-REQ-053"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "must_observe": [
+          "NodeRef registry and process/service/asset association projection",
+          "independent Node and Security principal references",
+          "inventory source/provenance classification",
+          "core Node operation result with inventory absent",
+          "independent identity/policy boundary evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-054-node-v-041-01",
+        "requirement_ref": "NODE-REQ-054",
+        "scenario_refs": [
+          "NODE-CONF-019"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-041"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-041",
+          "title": null,
+          "initial_state": "A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.",
+          "input": "Compare same-Node multi-service, independently enrolled co-resident Nodes, an attempt by one Node to use another Node's authority, a service needing its own principal, and operation without inventory.",
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-041",
+            "requirement_id": "NODE-REQ-054"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "must_observe": [
+          "NodeRef registry and process/service/asset association projection",
+          "independent Node and Security principal references",
+          "inventory source/provenance classification",
+          "core Node operation result with inventory absent",
+          "independent identity/policy boundary evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-055-node-v-041-01",
+        "requirement_ref": "NODE-REQ-055",
+        "scenario_refs": [
+          "NODE-CONF-019",
+          "NODE-CONF-020",
+          "NODE-CONF-025"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-041"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-041",
+          "title": null,
+          "initial_state": "A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.",
+          "input": "Compare same-Node multi-service, independently enrolled co-resident Nodes, an attempt by one Node to use another Node's authority, a service needing its own principal, and operation without inventory.",
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-041",
+            "requirement_id": "NODE-REQ-055"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "must_observe": [
+          "NodeRef registry and process/service/asset association projection",
+          "independent Node and Security principal references",
+          "inventory source/provenance classification",
+          "core Node operation result with inventory absent",
+          "independent identity/policy boundary evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-056-node-v-041-01",
+        "requirement_ref": "NODE-REQ-056",
+        "scenario_refs": [
+          "NODE-CONF-019",
+          "NODE-CONF-003"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-041"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-041",
+          "title": null,
+          "initial_state": "A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.",
+          "input": "Compare same-Node multi-service, independently enrolled co-resident Nodes, an attempt by one Node to use another Node's authority, a service needing its own principal, and operation without inventory.",
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-041",
+            "requirement_id": "NODE-REQ-056"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "must_observe": [
+          "NodeRef registry and process/service/asset association projection",
+          "independent Node and Security principal references",
+          "inventory source/provenance classification",
+          "core Node operation result with inventory absent",
+          "independent identity/policy boundary evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-057-node-v-041-01",
+        "requirement_ref": "NODE-REQ-057",
+        "scenario_refs": [
+          "NODE-CONF-019",
+          "NODE-CONF-032"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-041"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-041",
+          "title": null,
+          "initial_state": "A physical host contains multiple logical Nodes, multiple processes share one Node identity, and an optional inventory provider may be absent.",
+          "input": "Compare same-Node multi-service, independently enrolled co-resident Nodes, an attempt by one Node to use another Node's authority, a service needing its own principal, and operation without inventory.",
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-041",
+            "requirement_id": "NODE-REQ-057"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Do not assume one device equals one Node or require asset identifiers in portable identity. Preserve independent Node policy boundaries; co-residence never transfers one Node's authority to another. Model service principals in Security rather than inventing Nodes; inventory is optional and never authenticates runtime identity; PACN core operation remains possible without inventory."
+        },
+        "must_observe": [
+          "NodeRef registry and process/service/asset association projection",
+          "independent Node and Security principal references",
+          "inventory source/provenance classification",
+          "core Node operation result with inventory absent",
+          "independent identity/policy boundary evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-058-node-v-042-01",
+        "requirement_ref": "NODE-REQ-058",
+        "scenario_refs": [
+          "NODE-CONF-015",
+          "NODE-CONF-034"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-042"
+        ],
+        "authority_owner": "Communication/Profile and Common Error Model",
+        "vector_predicate": {
+          "vector_id": "NODE-V-042",
+          "title": null,
+          "initial_state": "Two implementations declare supported Node contract versions and optional metadata; one peer lacks a required semantic.",
+          "input": "Negotiate declared versions, then test matching software version strings with incompatible semantics, additive optional metadata, unknown mandatory fields, and unsupported required behavior.",
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-042",
+            "requirement_id": "NODE-REQ-058"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "must_observe": [
+          "declared Node contract version/range",
+          "negotiated contract/profile compatibility result",
+          "unsupported required semantic response",
+          "Common Error Model compatibility category/phase",
+          "no silent downgrade evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-059-node-v-042-01",
+        "requirement_ref": "NODE-REQ-059",
+        "scenario_refs": [
+          "NODE-CONF-015"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-042"
+        ],
+        "authority_owner": "Communication/Profile and Common Error Model",
+        "vector_predicate": {
+          "vector_id": "NODE-V-042",
+          "title": null,
+          "initial_state": "Two implementations declare supported Node contract versions and optional metadata; one peer lacks a required semantic.",
+          "input": "Negotiate declared versions, then test matching software version strings with incompatible semantics, additive optional metadata, unknown mandatory fields, and unsupported required behavior.",
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-042",
+            "requirement_id": "NODE-REQ-059"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "must_observe": [
+          "declared Node contract version/range",
+          "negotiated contract/profile compatibility result",
+          "unsupported required semantic response",
+          "Common Error Model compatibility category/phase",
+          "no silent downgrade evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-060-node-v-042-01",
+        "requirement_ref": "NODE-REQ-060",
+        "scenario_refs": [
+          "NODE-CONF-015",
+          "NODE-CONF-034"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-042"
+        ],
+        "authority_owner": "Communication/Profile and Common Error Model",
+        "vector_predicate": {
+          "vector_id": "NODE-V-042",
+          "title": null,
+          "initial_state": "Two implementations declare supported Node contract versions and optional metadata; one peer lacks a required semantic.",
+          "input": "Negotiate declared versions, then test matching software version strings with incompatible semantics, additive optional metadata, unknown mandatory fields, and unsupported required behavior.",
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-042",
+            "requirement_id": "NODE-REQ-060"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "must_observe": [
+          "declared Node contract version/range",
+          "negotiated contract/profile compatibility result",
+          "unsupported required semantic response",
+          "Common Error Model compatibility category/phase",
+          "no silent downgrade evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-062-node-v-042-01",
+        "requirement_ref": "NODE-REQ-062",
+        "scenario_refs": [
+          "NODE-CONF-015",
+          "NODE-CONF-026",
+          "NODE-CONF-034"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-042"
+        ],
+        "authority_owner": "Communication/Profile and Common Error Model",
+        "vector_predicate": {
+          "vector_id": "NODE-V-042",
+          "title": null,
+          "initial_state": "Two implementations declare supported Node contract versions and optional metadata; one peer lacks a required semantic.",
+          "input": "Negotiate declared versions, then test matching software version strings with incompatible semantics, additive optional metadata, unknown mandatory fields, and unsupported required behavior.",
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-042",
+            "requirement_id": "NODE-REQ-062"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "must_observe": [
+          "declared Node contract version/range",
+          "negotiated contract/profile compatibility result",
+          "unsupported required semantic response",
+          "Common Error Model compatibility category/phase",
+          "no silent downgrade evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-063-node-v-042-01",
+        "requirement_ref": "NODE-REQ-063",
+        "scenario_refs": [
+          "NODE-CONF-015",
+          "NODE-CONF-026",
+          "NODE-CONF-034"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-042"
+        ],
+        "authority_owner": "Communication/Profile and Common Error Model",
+        "vector_predicate": {
+          "vector_id": "NODE-V-042",
+          "title": null,
+          "initial_state": "Two implementations declare supported Node contract versions and optional metadata; one peer lacks a required semantic.",
+          "input": "Negotiate declared versions, then test matching software version strings with incompatible semantics, additive optional metadata, unknown mandatory fields, and unsupported required behavior.",
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-042",
+            "requirement_id": "NODE-REQ-063"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Declare supported contract versions; never infer compatibility from software version strings. Ignore additive optional metadata only when required semantics/security are unchanged. Explicitly reject unsupported mandatory semantics or incompatible versions with a compatibility outcome distinct from unavailability or authorization denial; never silently downgrade."
+        },
+        "must_observe": [
+          "declared Node contract version/range",
+          "negotiated contract/profile compatibility result",
+          "unsupported required semantic response",
+          "Common Error Model compatibility category/phase",
+          "no silent downgrade evidence"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-064-node-v-043-01",
+        "requirement_ref": "NODE-REQ-064",
+        "scenario_refs": [
+          "NODE-CONF-016",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-043"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-043",
+          "title": null,
+          "initial_state": "Node requests can fail during authentication, lifecycle, role, trust, action authorization, or scoped availability checks.",
+          "input": "Inject each failure separately and inspect Common Error Model category, phase, and response details.",
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-043",
+            "requirement_id": "NODE-REQ-064"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "must_observe": [
+          "protocol-visible Common Error Model category and phase",
+          "failure cause injection and distinct response",
+          "redacted error body/diagnostics",
+          "authentication/trust/lifecycle/role/authorization/status evidence",
+          "no implicit allow or unintended state mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-065-node-v-043-01",
+        "requirement_ref": "NODE-REQ-065",
+        "scenario_refs": [
+          "NODE-CONF-016"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-043"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-043",
+          "title": null,
+          "initial_state": "Node requests can fail during authentication, lifecycle, role, trust, action authorization, or scoped availability checks.",
+          "input": "Inject each failure separately and inspect Common Error Model category, phase, and response details.",
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-043",
+            "requirement_id": "NODE-REQ-065"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "must_observe": [
+          "protocol-visible Common Error Model category and phase",
+          "failure cause injection and distinct response",
+          "redacted error body/diagnostics",
+          "authentication/trust/lifecycle/role/authorization/status evidence",
+          "no implicit allow or unintended state mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-066-node-v-043-01",
+        "requirement_ref": "NODE-REQ-066",
+        "scenario_refs": [
+          "NODE-CONF-016",
+          "NODE-CONF-028"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-043"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-043",
+          "title": null,
+          "initial_state": "Node requests can fail during authentication, lifecycle, role, trust, action authorization, or scoped availability checks.",
+          "input": "Inject each failure separately and inspect Common Error Model category, phase, and response details.",
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-043",
+            "requirement_id": "NODE-REQ-066"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "must_observe": [
+          "protocol-visible Common Error Model category and phase",
+          "failure cause injection and distinct response",
+          "redacted error body/diagnostics",
+          "authentication/trust/lifecycle/role/authorization/status evidence",
+          "no implicit allow or unintended state mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-067-node-v-043-01",
+        "requirement_ref": "NODE-REQ-067",
+        "scenario_refs": [
+          "NODE-CONF-016",
+          "NODE-CONF-021",
+          "NODE-CONF-028"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-043"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-043",
+          "title": null,
+          "initial_state": "Node requests can fail during authentication, lifecycle, role, trust, action authorization, or scoped availability checks.",
+          "input": "Inject each failure separately and inspect Common Error Model category, phase, and response details.",
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-043",
+            "requirement_id": "NODE-REQ-067"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Never disclose credentials, private keys, sensitive inventory, or unnecessary topology. Authentication failure cannot produce enrollment/authorization success. Unknown Node, stale status, and missing trust fail closed. Lifecycle denial, missing role, trust failure, authentication failure, authorization denial, and scoped unavailability remain distinguishable."
+        },
+        "must_observe": [
+          "protocol-visible Common Error Model category and phase",
+          "failure cause injection and distinct response",
+          "redacted error body/diagnostics",
+          "authentication/trust/lifecycle/role/authorization/status evidence",
+          "no implicit allow or unintended state mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-068-node-v-044-01",
+        "requirement_ref": "NODE-REQ-068",
+        "scenario_refs": [
+          "NODE-CONF-024"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-044"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-044",
+          "title": null,
+          "initial_state": "A Node has an active credential and an authorized rotation process.",
+          "input": "Rotate credentials, verify the new credential, replay the invalidated credential, and attempt unauthorized disclosure/use.",
+          "expected_result": "Protect credentials against unauthorized disclosure/use; support invalidation in every conforming implementation and support rotation as a recommended capability. Invalidated credentials cannot authenticate the Node."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-044",
+            "requirement_id": "NODE-REQ-068"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Protect credentials against unauthorized disclosure/use; support invalidation in every conforming implementation and support rotation as a recommended capability. Invalidated credentials cannot authenticate the Node."
+        },
+        "must_observe": [
+          "Security credential validity/invalidation result",
+          "principal-authorized Node metadata response",
+          "portable Node schema and minimized metadata",
+          "Security/Audit event with actor, target, outcome and authority time",
+          "secret-free audit payload and profile-declared retention behavior"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-069-node-v-044-01",
+        "requirement_ref": "NODE-REQ-069",
+        "scenario_refs": [
+          "NODE-CONF-024"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-044"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-044",
+          "title": null,
+          "initial_state": "A Node has an active credential and an authorized rotation process.",
+          "input": "Rotate credentials, verify the new credential, replay the invalidated credential, and attempt unauthorized disclosure/use.",
+          "expected_result": "Protect credentials against unauthorized disclosure/use; support invalidation in every conforming implementation and support rotation as a recommended capability. Invalidated credentials cannot authenticate the Node."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-044",
+            "requirement_id": "NODE-REQ-069"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Protect credentials against unauthorized disclosure/use; support invalidation in every conforming implementation and support rotation as a recommended capability. Invalidated credentials cannot authenticate the Node."
+        },
+        "must_observe": [
+          "Security credential validity/invalidation result",
+          "principal-authorized Node metadata response",
+          "portable Node schema and minimized metadata",
+          "Security/Audit event with actor, target, outcome and authority time",
+          "secret-free audit payload and profile-declared retention behavior"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-070-node-v-045-01",
+        "requirement_ref": "NODE-REQ-070",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-045"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-045",
+          "title": null,
+          "initial_state": "A portable Node record and administrative view contain identity, metadata, private addresses, serials, hardware fingerprints, inventory, and credentials.",
+          "input": "An authorized administrator requests necessary fields; an ordinary principal requests the portable identity contract.",
+          "expected_result": "Disclose identity and administrative metadata only to authorized principals; minimize collection/publication to declared function needs. Private addresses, serials, fingerprints, personal inventory, and credentials are not required portable Node fields."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-045",
+            "requirement_id": "NODE-REQ-070"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Disclose identity and administrative metadata only to authorized principals; minimize collection/publication to declared function needs. Private addresses, serials, fingerprints, personal inventory, and credentials are not required portable Node fields."
+        },
+        "must_observe": [
+          "Security credential validity/invalidation result",
+          "principal-authorized Node metadata response",
+          "portable Node schema and minimized metadata",
+          "Security/Audit event with actor, target, outcome and authority time",
+          "secret-free audit payload and profile-declared retention behavior"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-071-node-v-045-01",
+        "requirement_ref": "NODE-REQ-071",
+        "scenario_refs": [
+          "NODE-CONF-024"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-045"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-045",
+          "title": null,
+          "initial_state": "A portable Node record and administrative view contain identity, metadata, private addresses, serials, hardware fingerprints, inventory, and credentials.",
+          "input": "An authorized administrator requests necessary fields; an ordinary principal requests the portable identity contract.",
+          "expected_result": "Disclose identity and administrative metadata only to authorized principals; minimize collection/publication to declared function needs. Private addresses, serials, fingerprints, personal inventory, and credentials are not required portable Node fields."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-045",
+            "requirement_id": "NODE-REQ-071"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Disclose identity and administrative metadata only to authorized principals; minimize collection/publication to declared function needs. Private addresses, serials, fingerprints, personal inventory, and credentials are not required portable Node fields."
+        },
+        "must_observe": [
+          "Security credential validity/invalidation result",
+          "principal-authorized Node metadata response",
+          "portable Node schema and minimized metadata",
+          "Security/Audit event with actor, target, outcome and authority time",
+          "secret-free audit payload and profile-declared retention behavior"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-072-node-v-045-01",
+        "requirement_ref": "NODE-REQ-072",
+        "scenario_refs": [
+          "NODE-CONF-024"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-045"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-045",
+          "title": null,
+          "initial_state": "A portable Node record and administrative view contain identity, metadata, private addresses, serials, hardware fingerprints, inventory, and credentials.",
+          "input": "An authorized administrator requests necessary fields; an ordinary principal requests the portable identity contract.",
+          "expected_result": "Disclose identity and administrative metadata only to authorized principals; minimize collection/publication to declared function needs. Private addresses, serials, fingerprints, personal inventory, and credentials are not required portable Node fields."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-045",
+            "requirement_id": "NODE-REQ-072"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Disclose identity and administrative metadata only to authorized principals; minimize collection/publication to declared function needs. Private addresses, serials, fingerprints, personal inventory, and credentials are not required portable Node fields."
+        },
+        "must_observe": [
+          "Security credential validity/invalidation result",
+          "principal-authorized Node metadata response",
+          "portable Node schema and minimized metadata",
+          "Security/Audit event with actor, target, outcome and authority time",
+          "secret-free audit payload and profile-declared retention behavior"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-073-node-v-046-01",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": null,
+          "initial_state": "Enrollment, role assignment/removal, suspension, revocation, and retirement events occur under an audit retention policy.",
+          "input": "Inspect audit records, including secret-bearing input attempts and records after the configured retention boundary.",
+          "expected_result": "All listed changes are auditable. Audit records contain no secrets and follow an explicit retention policy."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "All listed changes are auditable. Audit records contain no secrets and follow an explicit retention policy."
+        },
+        "must_observe": [
+          "Security credential validity/invalidation result",
+          "principal-authorized Node metadata response",
+          "portable Node schema and minimized metadata",
+          "Security/Audit event with actor, target, outcome and authority time",
+          "secret-free audit payload and profile-declared retention behavior"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-074-node-v-046-01",
+        "requirement_ref": "NODE-REQ-074",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Security Authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": null,
+          "initial_state": "Enrollment, role assignment/removal, suspension, revocation, and retirement events occur under an audit retention policy.",
+          "input": "Inspect audit records, including secret-bearing input attempts and records after the configured retention boundary.",
+          "expected_result": "All listed changes are auditable. Audit records contain no secrets and follow an explicit retention policy."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-074"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "All listed changes are auditable. Audit records contain no secrets and follow an explicit retention policy."
+        },
+        "must_observe": [
+          "Security credential validity/invalidation result",
+          "principal-authorized Node metadata response",
+          "portable Node schema and minimized metadata",
+          "Security/Audit event with actor, target, outcome and authority time",
+          "secret-free audit payload and profile-declared retention behavior"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-075-node-v-047-01",
+        "requirement_ref": "NODE-REQ-075",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-030"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-047"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-047",
+          "title": null,
+          "initial_state": "A Node advertises Worker role, a capability, hostname, and inventory attribute that it does not possess or is not assigned.",
+          "input": "A scheduler evaluates eligibility using only self-advertised claims.",
+          "expected_result": "No advertised role, capability, hostname, or inventory attribute grants identity, role assignment, trust, or authorization."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-047",
+            "requirement_id": "NODE-REQ-075"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "No advertised role, capability, hostname, or inventory attribute grants identity, role assignment, trust, or authorization."
+        },
+        "must_observe": [
+          "Security credential validity/invalidation result",
+          "principal-authorized Node metadata response",
+          "portable Node schema and minimized metadata",
+          "Security/Audit event with actor, target, outcome and authority time",
+          "secret-free audit payload and profile-declared retention behavior"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-audit-enrollment-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable enrollment",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized enrollment is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-role-assignment-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable role_assignment",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized pacn:worker role assignment is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-role-removal-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable role_removal",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized pacn:worker role removal is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-suspension-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable suspension",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized Active to Suspended lifecycle transition is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-revocation-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable revocation",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized lifecycle transition to Revoked is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-retirement-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable retirement",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized lifecycle transition to Retired is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "candidate_fixture": true,
+      "case_count": 28,
+      "case_ids": [
+        "node-req-053-node-v-041-01",
+        "node-req-054-node-v-041-01",
+        "node-req-055-node-v-041-01",
+        "node-req-056-node-v-041-01",
+        "node-req-057-node-v-041-01",
+        "node-req-058-node-v-042-01",
+        "node-req-059-node-v-042-01",
+        "node-req-060-node-v-042-01",
+        "node-req-062-node-v-042-01",
+        "node-req-063-node-v-042-01",
+        "node-req-064-node-v-043-01",
+        "node-req-065-node-v-043-01",
+        "node-req-066-node-v-043-01",
+        "node-req-067-node-v-043-01",
+        "node-req-068-node-v-044-01",
+        "node-req-069-node-v-044-01",
+        "node-req-070-node-v-045-01",
+        "node-req-071-node-v-045-01",
+        "node-req-072-node-v-045-01",
+        "node-req-073-node-v-046-01",
+        "node-req-074-node-v-046-01",
+        "node-req-075-node-v-047-01",
+        "node-audit-enrollment-event",
+        "node-audit-role-assignment-event",
+        "node-audit-role-removal-event",
+        "node-audit-suspension-event",
+        "node-audit-revocation-event",
+        "node-audit-retirement-event"
+      ]
+    },
+    "state_changes": []
+  },
+  "external_requirement_refs": [
+    "SEC-REQ-023",
+    "SEC-REQ-024"
+  ]
+}

@@ -173,4 +173,4 @@ The profile MAY choose any transport and wire encoding. It MUST NOT claim exactl
 
 ## 13. Change control
 
-Communication is a Draft contract. Requirement and scenario identifiers are stable review references. Changes MUST preserve traceability to semantic vectors and cross-specification authority boundaries. Acceptance requires explicit owner review of the exact version; document creation alone does not establish implementation authority.
+This specification is Accepted as part of the PACN MVP v1 normative baseline at version 0.1.0. Requirement and scenario identifiers are stable review references. Changes MUST preserve traceability to semantic vectors and cross-specification authority boundaries. Any semantic revision requires explicit owner review and a new version; document creation alone does not change the accepted baseline or establish new implementation authority.

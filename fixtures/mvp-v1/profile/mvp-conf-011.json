@@ -1,0 +1,128 @@
+{
+  "fixture_id": "PACN-MVP-MVP-CONF-011",
+  "requirement_refs": [
+    "CAP-REQ-024",
+    "CAP-REQ-025",
+    "CAP-REQ-026",
+    "CAP-REQ-049",
+    "NODE-REQ-042",
+    "NODE-REQ-103",
+    "CAP-REQ-045",
+    "CAP-REQ-047",
+    "CAP-REQ-048",
+    "CAP-REQ-052",
+    "TASK-REQ-114"
+  ],
+  "scenario_refs": [
+    "MVP-CONF-011"
+  ],
+  "title": "Capability and status freshness boundaries",
+  "fixture_format": "pacn-profile-black-box-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-18T00:00:00Z"
+  },
+  "input": {
+    "test_type": "deterministic_authority_state_matrix",
+    "task_budgets": [
+      {
+        "task_class": "pacn:task.self-test",
+        "cpu_millicores": 250,
+        "memory_bytes": 67108864
+      },
+      {
+        "task_class": "pacn:task.identity-transform",
+        "cpu_millicores": 1000,
+        "memory_bytes": 536870912
+      }
+    ],
+    "capability_age_ms": [
+      29999,
+      30000,
+      30001
+    ],
+    "node_status_age_ms": [
+      44999,
+      45000,
+      45001
+    ],
+    "expected_rules": {
+      "capability_max_age_ms": 30000,
+      "capability_equal_boundary": "fresh",
+      "node_status_stale_after_ms": 45000,
+      "node_status_equal_boundary": "stale",
+      "eligibility_requires_cpu_and_memory_at_least_budget": true
+    }
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "capability_age_results": [
+        {
+          "age_ms": 29999,
+          "fresh": true
+        },
+        {
+          "age_ms": 30000,
+          "fresh": true
+        },
+        {
+          "age_ms": 30001,
+          "fresh": false
+        }
+      ],
+      "node_status_age_results": [
+        {
+          "age_ms": 44999,
+          "eligible_for_freshness": true
+        },
+        {
+          "age_ms": 45000,
+          "eligible_for_freshness": false
+        },
+        {
+          "age_ms": 45001,
+          "eligible_for_freshness": false
+        }
+      ],
+      "budget_results": [
+        {
+          "task_class": "pacn:task.self-test",
+          "cpu": "below",
+          "memory": "equal",
+          "eligible": false
+        },
+        {
+          "task_class": "pacn:task.self-test",
+          "cpu": "equal",
+          "memory": "equal",
+          "eligible": true
+        },
+        {
+          "task_class": "pacn:task.self-test",
+          "cpu": "above",
+          "memory": "above",
+          "eligible": true
+        },
+        {
+          "task_class": "pacn:task.identity-transform",
+          "cpu": "below",
+          "memory": "equal",
+          "eligible": false
+        },
+        {
+          "task_class": "pacn:task.identity-transform",
+          "cpu": "equal",
+          "memory": "equal",
+          "eligible": true
+        },
+        {
+          "task_class": "pacn:task.identity-transform",
+          "cpu": "above",
+          "memory": "above",
+          "eligible": true
+        }
+      ]
+    },
+    "state_changes": []
+  }
+}

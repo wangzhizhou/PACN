@@ -256,7 +256,7 @@ Core categories are reserved and MUST NOT be redefined. An extension MAY add a n
 - Whether additional core categories are required after the Security and Execution specifications are complete.
 - The precise privacy/authorization profile for exposing secondary causes.
 
-This document remains Draft until explicitly accepted by the project owner. Acceptance of this error taxonomy does not accept any of the Node, Capability, Task, Security, or Execution Specifications.
+The project owner accepted Common Error Model v0.1.4 as part of the complete PACN MVP v1 contract set. Acceptance of this taxonomy alone would not accept the other contracts; their exact versions are separately recorded in the same owner-acceptance package. Acceptance does not award L2/L3 or establish implementation conformance.
 
 ## 13. Change control
 

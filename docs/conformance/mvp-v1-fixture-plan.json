@@ -32,7 +32,8 @@
     "requirements_without_fixture": [],
     "scenarios_without_requirement_mapping": [],
     "unknown_profile_requirement_refs": [],
-    "specification_scenarios_with_requirement_mapping": 303
+    "specification_scenarios_with_requirement_mapping": 303,
+    "authored_fixtures": 4
   },
   "requirements": [
     {
@@ -9032,8 +9033,7 @@
       ],
       "fixture_refs": [
         "PACN-MVP-TASK-CONF-004",
-        "PACN-MVP-TASK-CONF-033",
-        "PACN-MVP-MVP-CONF-004"
+        "PACN-MVP-TASK-CONF-033"
       ]
     },
     {
@@ -17816,8 +17816,9 @@
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-004.json",
       "classification": "required",
-      "status": "planned",
-      "executable": false
+      "status": "authored-awaiting-adapter",
+      "executable": false,
+      "audit_notes": "Authored; awaits real black-box Adapter execution. Sequence includes discovery then protected operation."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-005",
@@ -17830,7 +17831,9 @@
         "COMM-REQ-011",
         "TASK-REQ-056",
         "TASK-REQ-105",
-        "ART-REQ-025"
+        "ART-REQ-025",
+        "TASK-REQ-152",
+        "TASK-REQ-153"
       ],
       "semantic_vector_refs": [
         "ART-V-025",
@@ -17842,8 +17845,9 @@
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-005.json",
       "classification": "required",
-      "status": "planned",
-      "executable": false
+      "status": "authored-awaiting-adapter",
+      "executable": false,
+      "audit_notes": "Authored; includes Task typed semantic comparison (TASK-REQ-152) and atomic concurrent idempotency binding (TASK-REQ-153); awaits real Adapter execution."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-006",
@@ -17999,8 +18003,9 @@
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-011.json",
       "classification": "required",
-      "status": "planned",
-      "executable": false
+      "status": "authored-awaiting-adapter",
+      "executable": false,
+      "audit_notes": "Authored; awaits real black-box Adapter execution. Pins 30s Capability freshness and 45s Node status staleness boundaries."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-012",
@@ -18109,8 +18114,9 @@
       ],
       "fixture_path": "fixtures/mvp-v1/profile/mvp-conf-015.json",
       "classification": "required",
-      "status": "planned",
-      "executable": false
+      "status": "authored-awaiting-adapter",
+      "executable": false,
+      "audit_notes": "Authored; awaits real black-box Adapter execution. Expiry equality is tested at the renewed lease expiry (80s from initial claim)."
     },
     {
       "fixture_id": "PACN-MVP-MVP-CONF-016",

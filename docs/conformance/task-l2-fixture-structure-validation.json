@@ -1,0 +1,94 @@
+{
+  "document_id": "PACN-TASK-L2-FIXTURE-STRUCTURE-VALIDATION-01",
+  "date": "2026-12-19",
+  "status": "structurally_validated_not_executed",
+  "package": "fixtures/task-l2-review/package.json",
+  "package_revision": "0.2.0",
+  "profile": {
+    "id": "pacn:task-state-machine-review-v1",
+    "version": "0.1.0"
+  },
+  "contract_baseline": {
+    "Task": "0.1.22",
+    "Node": "0.1.13",
+    "Capability": "0.1.8",
+    "Common Error Model": "0.1.4",
+    "Security": "0.1.0",
+    "Scheduling": "0.1.0",
+    "Execution": "0.1.0",
+    "Communication": "0.1.0",
+    "Artifact": "0.1.0"
+  },
+  "counts": {
+    "fixture_files": 12,
+    "cases": 164,
+    "task_mandatory_requirements": 165,
+    "task_mandatory_requirements_with_fixture_refs": 165,
+    "task_scenarios_reviewed": 117,
+    "task_vectors_reviewed": 84
+  },
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "result": "pass",
+      "detail": "All 12 fixture JSON files and package manifest parse successfully."
+    },
+    {
+      "id": "FIXTURE_FORMAT",
+      "result": "pass",
+      "detail": "All fixtures declare pacn-task-semantic-fixture/1.0 and required deterministic context, preconditions, input, expected, and execution_contract sections."
+    },
+    {
+      "id": "CASE_PARITY",
+      "result": "pass",
+      "detail": "Each fixture input.cases count equals expected.actual.case_results count."
+    },
+    {
+      "id": "CASE_SHAPE",
+      "result": "pass",
+      "detail": "Every case has a stable id, actions array, and expect object."
+    },
+    {
+      "id": "REQUIREMENT_REFERENCES",
+      "result": "pass",
+      "detail": "All fixture requirement references resolve to acceptance-criteria records; all 165 Task Mandatory Requirement IDs are represented."
+    },
+    {
+      "id": "TRACEABILITY_LINKS",
+      "result": "pass",
+      "detail": "All 165 Task Mandatory Requirement IDs have authored_fixture_refs in requirement-execution-traceability.json."
+    },
+    {
+      "id": "SCENARIO_REFERENCES",
+      "result": "pass",
+      "detail": "All Task-CONF references resolve to Task Specification v0.1.22."
+    },
+    {
+      "id": "VECTOR_REFERENCES",
+      "result": "pass",
+      "detail": "All linked Task, Artifact, Identifier, and cross-spec vector references resolve to the Core Semantic Test Vectors inventory."
+    },
+    {
+      "id": "DUPLICATE_REQUIREMENT_REFS",
+      "result": "pass",
+      "detail": "No fixture contains duplicate requirement_refs."
+    },
+    {
+      "id": "PROTOCOL_EXECUTION",
+      "result": "not_run",
+      "detail": "No conforming protocol-surface adapter was run; authored fixture expectations are not observed implementation evidence."
+    }
+  ],
+  "limitations": [
+    "The dedicated review profile is not the accepted MVP protocol profile.",
+    "The generic run_vector adapter binding is a fixture execution contract, not proof that a compatible adapter currently exists.",
+    "TASK-L2-MAJOR-001 and F-005 cases encode draft candidate semantics pending owner acceptance.",
+    "No Runtime source was changed."
+  ],
+  "findings": {
+    "TASK-L2-MAJOR-001": "open",
+    "F-005": "open",
+    "task_l2": "not_achieved",
+    "normative_protocol_surface_evidence": 0
+  }
+}

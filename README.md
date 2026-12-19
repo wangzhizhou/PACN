@@ -2,7 +2,7 @@
 
 PACN (Personal AI Compute Network) is a general-purpose, private, extensible heterogeneous compute network. It connects independently operated nodes and exposes their capabilities through stable, implementation-independent contracts, so authorized clients—including AI Agent systems—can request work without knowing which machine executes it.
 
-**Current status:** PACN MVP v1 protocol design baseline accepted on 2026-12-18. The nine-contract set and `pacn:mvp-protocol-v1/0.1.0` are frozen for Phase 4 executable-conformance validation. Test-only fixtures and Runner/Adapter tooling are authorized; PACN runtime implementation, deployment and infrastructure changes are not.
+**Current status:** PACN MVP v1 protocol design baseline accepted on 2026-12-18. The nine-contract set and `pacn:mvp-protocol-v1/0.1.0` are frozen for Phase 4 executable-conformance validation. Test-only fixtures and Runner/Adapter tooling are authorized. A separate owner authorization permits exactly one isolated Reference Runtime slice for `MVP-CONF-004` in [PACN-Reference-Runtime](https://github.com/wangzhizhou/PACN-Reference-Runtime); it is loopback-only and disposable. This does not authorize broader Runtime behavior, production services, deployment, privileged execution, real credentials, home-device, network or infrastructure changes. The current slice uses private test endpoints and is not yet protocol-conformance evidence under the Adapter Integration Contract.
 
 ## Goals
 

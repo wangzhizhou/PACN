@@ -1,0 +1,618 @@
+{
+  "fixture_id": "PACN-TASK-L2-DEADLINE-LEASE-003",
+  "requirement_refs": [
+    "TASK-REQ-052",
+    "TASK-REQ-054",
+    "TASK-REQ-070",
+    "TASK-REQ-071",
+    "TASK-REQ-072",
+    "TASK-REQ-141",
+    "TASK-REQ-142",
+    "TASK-REQ-143",
+    "TASK-REQ-144",
+    "TASK-REQ-145",
+    "TASK-REQ-146",
+    "TASK-REQ-154",
+    "TASK-REQ-155",
+    "TASK-REQ-158",
+    "TASK-REQ-159",
+    "TASK-REQ-160",
+    "TASK-REQ-161",
+    "TASK-REQ-162"
+  ],
+  "scenario_refs": [
+    "TASK-CONF-017",
+    "TASK-CONF-018",
+    "TASK-CONF-026",
+    "TASK-CONF-028",
+    "TASK-CONF-083",
+    "TASK-CONF-084",
+    "TASK-CONF-085",
+    "TASK-CONF-086",
+    "TASK-CONF-087",
+    "TASK-CONF-088",
+    "TASK-CONF-100",
+    "TASK-CONF-101",
+    "TASK-CONF-104",
+    "TASK-CONF-105",
+    "TASK-CONF-106",
+    "TASK-CONF-107",
+    "TASK-CONF-108"
+  ],
+  "semantic_vector_refs": [
+    "TASK-V-044",
+    "TASK-V-068",
+    "TASK-V-069",
+    "TASK-V-072",
+    "TASK-V-073",
+    "TASK-V-074",
+    "TASK-V-075",
+    "TASK-V-076"
+  ],
+  "title": "Deadline, lease validity and renewal ordering boundaries",
+  "fixture_format": "pacn-task-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false
+  },
+  "input": {
+    "test_type": "ordered_state_machine_sequence",
+    "cases": [
+      {
+        "id": "claim-half-open-expiry",
+        "initial": {
+          "claim": {
+            "start": "12:00:00.000Z",
+            "expiry": "12:01:00.000Z",
+            "generation": 1
+          }
+        },
+        "actions": [
+          {
+            "op": "check_claim_at",
+            "instants": [
+              "11:59:59.999Z",
+              "12:00:00.000Z",
+              "12:00:59.999Z",
+              "12:01:00.000Z"
+            ]
+          }
+        ],
+        "expect": {
+          "valid": [
+            false,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "id": "renewal-linearization-not-arrival",
+        "initial": {
+          "claim": {
+            "generation": 1,
+            "expiry": "12:01:00.000Z"
+          }
+        },
+        "actions": [
+          {
+            "op": "renew",
+            "authority_acceptance": "12:00:59.999Z",
+            "intermediary_arrival": "12:01:00.001Z",
+            "new_expiry": "12:02:00.000Z"
+          }
+        ],
+        "expect": {
+          "renewal": "accepted",
+          "generation": 1,
+          "expiry": "12:02:00.000Z"
+        }
+      },
+      {
+        "id": "renewal-at-expiry-is-rejected",
+        "initial": {
+          "claim": {
+            "generation": 1,
+            "expiry": "12:01:00.000Z"
+          }
+        },
+        "actions": [
+          {
+            "op": "renew",
+            "authority_acceptance": "12:01:00.000Z",
+            "new_expiry": "12:02:00.000Z"
+          }
+        ],
+        "expect": {
+          "renewal": "rejected",
+          "claim_unchanged": true
+        }
+      },
+      {
+        "id": "revocation-order-controls-renewal",
+        "initial": {
+          "claim": {
+            "generation": 1,
+            "expiry": "12:01:00.000Z"
+          }
+        },
+        "actions": [
+          {
+            "op": "race_renewal_revocation",
+            "orders": [
+              [
+                "renew",
+                "revoke"
+              ],
+              [
+                "revoke",
+                "renew"
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "results": [
+            {
+              "renewal": "accepted_then_invalidated",
+              "valid_after": false
+            },
+            {
+              "renewal": "rejected",
+              "valid_after": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "grace-does-not-extend-validity",
+        "initial": {
+          "claim": {
+            "expiry": "12:01:00.000Z"
+          },
+          "profile_grace_ms": 5000
+        },
+        "actions": [
+          {
+            "op": "check_launch_and_renew_at",
+            "instants": [
+              "12:01:00.000Z",
+              "12:01:04.999Z"
+            ]
+          }
+        ],
+        "expect": {
+          "launch": [
+            false,
+            false
+          ],
+          "renewal": [
+            false,
+            false
+          ],
+          "grace_use": "recovery_only"
+        }
+      },
+      {
+        "id": "duration-deadline-uses-authoritative-reference-event",
+        "initial": {
+          "reference_event_time": "11:59:00.000Z",
+          "duration_ms": 60000
+        },
+        "actions": [
+          {
+            "op": "evaluate_deadline",
+            "event_time": "12:00:00.000Z",
+            "message_receipt_times": [
+              "11:58:00.000Z",
+              "12:00:30.000Z"
+            ]
+          }
+        ],
+        "expect": {
+          "resolved_deadline": "12:00:00.000Z",
+          "deadline_status": "missed",
+          "receipt_time_irrelevant": true
+        }
+      },
+      {
+        "id": "strict-deadline-boundary-and-uncertainty",
+        "initial": {
+          "deadline": "12:00:00.000Z"
+        },
+        "actions": [
+          {
+            "op": "evaluate_deadline_at",
+            "instants": [
+              "11:59:59.999Z",
+              "12:00:00.000Z",
+              "12:00:00.001Z",
+              "uncertainty_interval_overlaps_deadline"
+            ]
+          }
+        ],
+        "expect": {
+          "statuses": [
+            "met",
+            "missed",
+            "missed",
+            "unknown"
+          ]
+        }
+      },
+      {
+        "id": "start-deadline-requires-no-start-and-no-capable-attempt",
+        "initial": {
+          "deadline_kind": "start",
+          "deadline": "12:00:00.000Z"
+        },
+        "actions": [
+          {
+            "op": "evaluate_start_expiry",
+            "cases": [
+              "authoritative_no_start_all_attempts_fenced",
+              "claimed_worker_may_still_start",
+              "possible_start_evidence_missing"
+            ]
+          }
+        ],
+        "expect": {
+          "statuses": [
+            "expired",
+            "unknown",
+            "unknown"
+          ]
+        }
+      },
+      {
+        "id": "late-success-is-not-timeout",
+        "initial": {
+          "deadline_kind": "completion",
+          "deadline": "12:00:00.000Z"
+        },
+        "actions": [
+          {
+            "op": "complete_task",
+            "completion_time": "12:00:00.001Z",
+            "execution_timeout_enforced": false
+          }
+        ],
+        "expect": {
+          "task": "succeeded",
+          "deadline_status": "missed"
+        }
+      },
+      {
+        "id": "queued-cancel-assignment-atomic-race",
+        "initial": {
+          "task": "queued",
+          "attempts": []
+        },
+        "actions": [
+          {
+            "op": "race_cancel_assignment",
+            "orders": [
+              [
+                "cancel",
+                "assign"
+              ],
+              [
+                "assign",
+                "cancel"
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "results": [
+            {
+              "task": "cancelled",
+              "attempts": []
+            },
+            {
+              "task": "cancel_requested",
+              "worker_stop_path_required": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "start-deadline-uses-observed-executor-start-not-launch-decision",
+        "initial": {
+          "deadline_kind": "start",
+          "deadline": "12:00:00.000Z",
+          "launch_gate_decision_time": "11:59:59.999Z"
+        },
+        "actions": [
+          {
+            "op": "observe_executor_start",
+            "process_start_time": "12:00:00.000Z"
+          }
+        ],
+        "expect": {
+          "deadline_status": "missed",
+          "executor_started": true,
+          "task_not_expired": true
+        }
+      },
+      {
+        "id": "claim-issuance-requires-start-before-expiry",
+        "initial": {
+          "current_claim": null
+        },
+        "actions": [
+          {
+            "op": "issue_claim",
+            "intervals": [
+              [
+                "12:00:00Z",
+                "12:00:00Z"
+              ],
+              [
+                "12:00:01Z",
+                "12:00:00Z"
+              ],
+              [
+                "11:59:59Z",
+                "12:00:00Z"
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "results": [
+            "rejected",
+            "rejected",
+            "may_issue"
+          ]
+        }
+      },
+      {
+        "id": "renewal-must-preserve-start-and-strictly-extend-expiry",
+        "initial": {
+          "claim": {
+            "start": "11:59:00Z",
+            "expiry": "12:00:00Z",
+            "generation": 1
+          }
+        },
+        "actions": [
+          {
+            "op": "renew",
+            "variants": [
+              {
+                "expiry": "12:00:00Z"
+              },
+              {
+                "expiry": "11:59:30Z"
+              },
+              {
+                "start": "11:59:01Z",
+                "expiry": "12:01:00Z"
+              },
+              {
+                "start": "11:59:00Z",
+                "expiry": "12:01:00Z"
+              }
+            ]
+          }
+        ],
+        "expect": {
+          "results": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "accepted"
+          ],
+          "rejected_cases_leave_claim_unchanged": true
+        }
+      },
+      {
+        "id": "equal-wall-clock-timestamp-uses-authority-order",
+        "initial": {
+          "claim": {
+            "expiry": "12:00:00Z"
+          }
+        },
+        "actions": [
+          {
+            "op": "race_with_equal_timestamps",
+            "operations": [
+              "renew",
+              "revoke"
+            ],
+            "authority_orders": [
+              [
+                "renew",
+                "revoke"
+              ],
+              [
+                "revoke",
+                "renew"
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "results": [
+            "renewed_then_revoked",
+            "renewal_rejected"
+          ],
+          "timestamp_not_tiebreaker": true
+        }
+      },
+      {
+        "id": "claim-validity-uncertainty-fails-closed-at-launch",
+        "initial": {
+          "claim_expiry": "12:00:00Z",
+          "profile_time_uncertainty_ms": 50
+        },
+        "actions": [
+          {
+            "op": "launch_gate",
+            "worker_time_interval": [
+              "11:59:59.980Z",
+              "12:00:00.020Z"
+            ]
+          }
+        ],
+        "expect": {
+          "executor_initiated": false,
+          "decision": "fail_closed"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "case_results": [
+        {
+          "case_id": "claim-half-open-expiry",
+          "valid": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "case_id": "renewal-linearization-not-arrival",
+          "renewal": "accepted",
+          "generation": 1,
+          "expiry": "12:02:00.000Z"
+        },
+        {
+          "case_id": "renewal-at-expiry-is-rejected",
+          "renewal": "rejected",
+          "claim_unchanged": true
+        },
+        {
+          "case_id": "revocation-order-controls-renewal",
+          "results": [
+            {
+              "renewal": "accepted_then_invalidated",
+              "valid_after": false
+            },
+            {
+              "renewal": "rejected",
+              "valid_after": false
+            }
+          ]
+        },
+        {
+          "case_id": "grace-does-not-extend-validity",
+          "launch": [
+            false,
+            false
+          ],
+          "renewal": [
+            false,
+            false
+          ],
+          "grace_use": "recovery_only"
+        },
+        {
+          "case_id": "duration-deadline-uses-authoritative-reference-event",
+          "resolved_deadline": "12:00:00.000Z",
+          "deadline_status": "missed",
+          "receipt_time_irrelevant": true
+        },
+        {
+          "case_id": "strict-deadline-boundary-and-uncertainty",
+          "statuses": [
+            "met",
+            "missed",
+            "missed",
+            "unknown"
+          ]
+        },
+        {
+          "case_id": "start-deadline-requires-no-start-and-no-capable-attempt",
+          "statuses": [
+            "expired",
+            "unknown",
+            "unknown"
+          ]
+        },
+        {
+          "case_id": "late-success-is-not-timeout",
+          "task": "succeeded",
+          "deadline_status": "missed"
+        },
+        {
+          "case_id": "queued-cancel-assignment-atomic-race",
+          "results": [
+            {
+              "task": "cancelled",
+              "attempts": []
+            },
+            {
+              "task": "cancel_requested",
+              "worker_stop_path_required": true
+            }
+          ]
+        },
+        {
+          "case_id": "start-deadline-uses-observed-executor-start-not-launch-decision",
+          "deadline_status": "missed",
+          "executor_started": true,
+          "task_not_expired": true
+        },
+        {
+          "case_id": "claim-issuance-requires-start-before-expiry",
+          "results": [
+            "rejected",
+            "rejected",
+            "may_issue"
+          ]
+        },
+        {
+          "case_id": "renewal-must-preserve-start-and-strictly-extend-expiry",
+          "results": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "accepted"
+          ],
+          "rejected_cases_leave_claim_unchanged": true
+        },
+        {
+          "case_id": "equal-wall-clock-timestamp-uses-authority-order",
+          "results": [
+            "renewed_then_revoked",
+            "renewal_rejected"
+          ],
+          "timestamp_not_tiebreaker": true
+        },
+        {
+          "case_id": "claim-validity-uncertainty-fails-closed-at-launch",
+          "executor_initiated": false,
+          "decision": "fail_closed"
+        }
+      ]
+    },
+    "state_changes": []
+  },
+  "execution_contract": {
+    "adapter_operation": "run_vector",
+    "assertion_mode": "exact_semantic_projection",
+    "must_observe": [
+      "authoritative_task_projection",
+      "attempt_projection",
+      "accepted_event_or_record_sequence",
+      "executor_initiation_evidence_where_applicable"
+    ],
+    "must_not_use": [
+      "private_database_state_as_protocol_evidence",
+      "unverified_adapter_self_report",
+      "wall_clock_arrival_order"
+    ]
+  }
+}

@@ -891,7 +891,7 @@ The following require explicit review and must not be inferred from a reference 
 - Minimum result and audit retention requirements.
 - Formal schema and transport bindings, which belong to later Communication/Conformance work.
 
-Acceptance requires review of the state machines, race semantics, idempotency, lease behavior, retry safety, side-effect certainty, error taxonomy, security boundaries, and complete requirement traceability. This document remains Draft until explicitly accepted by the project owner.
+The project owner accepted Task v0.1.22 as part of the PACN MVP v1 design baseline. The open decisions above remain deferred or profile-bound as stated; they do not authorize implementations to guess missing semantics. Acceptance does not award L2/L3 or establish implementation conformance.
 
 ## 17. Change control
 
