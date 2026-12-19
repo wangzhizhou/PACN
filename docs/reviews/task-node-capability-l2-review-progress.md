@@ -183,9 +183,9 @@ Current Node requirement status:
 |---|---:|
 | Candidate acceptance criteria | 102/102 |
 | Owner-approved criteria | 0/102 |
-| Machine-readable Node requirement fixtures authored | 0 |
+| Machine-readable Node requirement fixtures authored | 5 files / 144 candidate cases |
 | Node protocol fixtures executed | 0 |
 | Findings formally closed | 0/3 |
 | Node L2 award | None |
 
-Next: materialize the 102 criteria as machine-readable Node fixtures; create targeted fixtures for all three findings; validate deterministic context, evidence authority, traceability and independent case outcomes; populate Node `required_observables` in the consolidated acceptance JSON; then complete cross-spec consistency review. The Accepted Node Specification v0.1.13 remains unchanged. PR #20 remains Draft and unmerged.
+The 102 criteria are now materialized as five machine-readable fixture files containing 144 candidate cases. Static JSON and traceability checks report 102/102 Node requirement coverage, 144 unique case IDs, and complete required fields. The consolidated acceptance JSON now has non-empty `required_observables` for all 102 Node requirements. A CI step has been added to run the harness package validator against this Node package; the latest run is pending. Next: resolve any CI validation failures, complete the cross-spec consistency review, and obtain Owner/profile acceptance before closing findings. Runtime protocol execution remains blocked by the absence of an implementation adapter exposing the accepted normative protocol surface. The Accepted Node Specification v0.1.13 remains unchanged. PR #20 remains Draft and unmerged.
