@@ -25,6 +25,7 @@
     "NODE-REQ-075"
   ],
   "scenario_refs": [
+    "MVP-CONF-012",
     "NODE-CONF-003",
     "NODE-CONF-015",
     "NODE-CONF-016",
@@ -1006,6 +1007,306 @@
           "self_reported_claim_used_as_authority",
           "transport_acknowledgement_only"
         ]
+      },
+      {
+        "id": "node-audit-enrollment-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable enrollment",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized enrollment is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-role-assignment-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable role_assignment",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized pacn:worker role assignment is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-role-removal-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable role_removal",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized pacn:worker role removal is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-suspension-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable suspension",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized Active to Suspended lifecycle transition is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-revocation-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable revocation",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized lifecycle transition to Revoked is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
+      },
+      {
+        "id": "node-audit-retirement-event",
+        "requirement_ref": "NODE-REQ-073",
+        "scenario_refs": [
+          "NODE-CONF-024",
+          "NODE-CONF-029"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-046"
+        ],
+        "authority_owner": "Node administrative authority with Security/Audit event contract",
+        "vector_predicate": {
+          "vector_id": "NODE-V-046",
+          "title": "Auditable retirement",
+          "initial_state": "Isolated domain with configured audit access and retention policy",
+          "input": "An authorized lifecycle transition to Retired is accepted for NodeRef D-1/N-1.",
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-046",
+            "requirement_id": "NODE-REQ-073"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "An attributable audit event for this administrative event class is externally retrievable by an authorized auditor and contains no credential or secret value."
+        },
+        "must_observe": [
+          "event_class_identification",
+          "target_node_ref",
+          "actor_principal_or_documented_policy_authority",
+          "operation_outcome",
+          "policy_reference_and_version_when_applicable",
+          "authority_ordering_identity",
+          "event_time",
+          "secret_free_event_payload",
+          "authorized_audit_read_result"
+        ],
+        "external_requirement_refs": [
+          "SEC-REQ-023",
+          "SEC-REQ-024"
+        ],
+        "forbidden_evidence": [
+          "private_audit_database_inspection_only",
+          "adapter_local_bookkeeping",
+          "secret_bearing_audit_payload"
+        ]
       }
     ]
   },
@@ -1013,7 +1314,7 @@
     "status": "pass",
     "actual": {
       "candidate_fixture": true,
-      "case_count": 22,
+      "case_count": 28,
       "case_ids": [
         "node-req-053-node-v-041-01",
         "node-req-054-node-v-041-01",
@@ -1036,9 +1337,19 @@
         "node-req-072-node-v-045-01",
         "node-req-073-node-v-046-01",
         "node-req-074-node-v-046-01",
-        "node-req-075-node-v-047-01"
+        "node-req-075-node-v-047-01",
+        "node-audit-enrollment-event",
+        "node-audit-role-assignment-event",
+        "node-audit-role-removal-event",
+        "node-audit-suspension-event",
+        "node-audit-revocation-event",
+        "node-audit-retirement-event"
       ]
     },
     "state_changes": []
-  }
+  },
+  "external_requirement_refs": [
+    "SEC-REQ-023",
+    "SEC-REQ-024"
+  ]
 }
