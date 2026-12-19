@@ -346,6 +346,7 @@
         "NODE-REQ-100"
       ],
       "scenario_refs": [
+        "MVP-CONF-011",
         "NODE-CONF-001",
         "NODE-CONF-002",
         "NODE-CONF-009",
@@ -353,7 +354,15 @@
         "NODE-CONF-027",
         "NODE-CONF-029"
       ],
-      "classification": "required"
+      "classification": "required",
+      "semantic_vector_refs": [
+        "NODE-V-035",
+        "NODE-V-003",
+        "NODE-V-023",
+        "NODE-V-043",
+        "NODE-V-046",
+        "NODE-V-062"
+      ]
     }
   ],
   "status": {
