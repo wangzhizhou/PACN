@@ -4,7 +4,9 @@ This file is mandatory for every AI agent, coding agent, research agent and huma
 
 ## 1. Project phase and authority
 
-PACN Design Foundation v1.0 is accepted. The current phase is **core specification design**; runtime implementation remains unauthorized.
+PACN MVP v1 protocol design baseline is accepted. The current phase is **Phase 4 — executable-conformance validation**. Test-only fixtures and Runner/Adapter tooling are authorized. A separate owner authorization recorded in PACN Issue #11 on 2026-12-18 permits exactly one isolated Reference Runtime slice: `MVP-CONF-004` in the separate [PACN-Reference-Runtime](https://github.com/wangzhizhou/PACN-Reference-Runtime) repository.
+
+That Runtime authorization is narrowly limited to a disposable loopback-only test process for the exact CONF-004 version-negotiation behavior. It does not authorize broader Runtime implementation, additional fixture behavior, production services, deployment, privileged execution, real credentials, host/device/network changes or infrastructure changes. Any next Runtime slice requires its own explicit owner authorization after review of the current Draft PR.
 
 - Do not write runtime code, install services, change network settings, provision infrastructure or execute remote commands unless a GitHub Issue explicitly authorizes that exact activity.
 - Do not treat a proposed ADR as accepted.
@@ -22,7 +24,7 @@ For every issue:
 2. Confirm the issue is actionable and identify dependencies. If scope or permissions are ambiguous, ask before acting.
 3. Work only within the issue's scope. Do not bundle unrelated cleanup or implementation.
 4. Prefer evidence: actual device output, reproducible tests, official documentation and measured results.
-5. Record assumptions, environment, commands, results, limitations and unresolved risks.
+5. Record assumptions, environment, evidence sources, commands, results, limitations and unresolved risks.
 6. For design work, define observable requirements, edge cases, failure behavior, compatibility impact and conformance scenarios before implementation.
 7. Keep normative Specifications separate from informative examples and implementation notes; give each normative requirement a stable identifier and trace it to tests.
 8. Update Specifications and conformance tests together when externally observable behavior changes; update ADRs to record rationale without silently changing the contract.
