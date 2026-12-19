@@ -73,11 +73,11 @@ A denied request must never be represented as a successful mutation. Conversely,
 
 - Package: `fixtures/node-l2-review/package.json`
 - Fixture files: 5
-- Candidate cases: 148
+- Candidate cases: 154
 - Node Mandatory Requirement coverage: 102/102
 - Case IDs: 148 unique
 - Static JSON/traceability validation: pass
-- GitHub Actions run: [50435008232](https://github.com/wangzhizhou/PACN/actions/runs/50435008232) — success
+- GitHub Actions run: [50435164034](https://github.com/wangzhizhou/PACN/actions/runs/50435164034) — success; Node package validation step passed
 - The successful run executed runner unit tests, validated the existing MVP package, validated the Node L2 review package, and executed the harness self-test package.
 
 The Node fixture package is a semantic review package. Its actions are not protocol execution evidence; no PACN implementation adapter was invoked.
