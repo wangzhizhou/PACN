@@ -43,20 +43,33 @@ Private implementation state, local adapter bookkeeping, self-reported Node clai
 
 No finding is marked closed merely because its acceptance wording has been drafted. Closure requires the fixture to be authored and structurally validated, its oracle to be accepted by the Owner, and the appropriate protocol evidence to exist before making an L2 claim.
 
-## 4. Remaining work
+## 4. Machine-readable fixture baseline
 
-1. Materialize the candidate predicates as machine-readable Node fixtures, including positive, negative, boundary, replay/concurrency and error-category cases.
-2. Create dedicated fixtures for the three findings, including the fixed-clock freshness boundary triad, authority-owned enrollment provenance, and separate state/audit assertions.
-3. Validate package structure, requirement/scenario/vector traceability, unique fixture/case IDs, deterministic time, and observable-evidence declarations.
-4. Update the consolidated requirement-acceptance JSON so Node `required_observables` are populated rather than empty; preserve Owner approval as false until explicit acceptance.
-5. Run cross-spec consistency checks against Security, Capability, Task, Execution, Communication and Common Error Model.
-6. Do not claim protocol conformance or L2 until fixtures execute against an implementation exposing the accepted normative protocol surface.
+The draft review package now exists at `fixtures/node-l2-review/` with five fixtures:
+
+- `identity-admission-record.json` — 25 requirements / 25 candidate cases.
+- `lifecycle-status-roles.json` — 25 requirements / 36 candidate cases.
+- `asset-compatibility-security.json` — 22 requirements / 22 candidate cases.
+- `cross-spec-identity-ordering.json` — 30 requirements / 55 candidate cases.
+- `finding-closure-candidates.json` — six targeted cases for the three findings.
+
+Total: **144 candidate cases**, all 102 Node Mandatory Requirement IDs referenced, and all case IDs unique. `requirement-acceptance-criteria.json` now contains non-empty `required_observables` for all 102 Node entries and marks them `reviewed_candidate_not_approved`.
+
+A static JSON/traceability check found 102/102 requirement coverage, 144/144 unique case IDs, non-empty expected results, vector predicates, actions and `must_observe` declarations. The harness package validator is being added to the branch CI workflow; its run is pending. These fixtures are authored candidates, not executed protocol tests.
+
+## 5. Remaining work
+
+1. Obtain successful harness package validation for `fixtures/node-l2-review/` and correct any schema/traceability issues.
+2. Cross-check all requirement observables against the accepted Security, Capability, Task, Execution, Communication and Common Error Model clauses.
+3. Resolve the three findings through Owner/profile acceptance and the dedicated fixtures; do not mark them closed merely because candidate cases exist.
+4. Execute only after an implementation exposes the accepted normative protocol surface. The current fake adapter and harness self-test cannot establish Node protocol conformance.
+5. Do not claim protocol conformance or L2 until required fixtures execute against an implementation and Owner-approved criteria are available.
 
 ## 5. Evidence boundary
 
 - Candidate requirement-level criteria: **102/102**
 - Owner-approved criteria: **0/102**
-- Machine-readable Node requirement fixtures authored: **0**
+- Machine-readable Node requirement fixtures authored: **5 files / 144 candidate cases**
 - Node protocol fixtures executed: **0**
 - Findings formally closed: **0/3**
 - Node L2 award: **None**
