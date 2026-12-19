@@ -1124,5 +1124,40 @@
         ]
       }
     ]
+  },
+  "expected": {
+    "status": "pass",
+    "actual": {
+      "candidate_fixture": true,
+      "case_count": 25,
+      "case_ids": [
+        "node-req-001-node-v-001-01",
+        "node-req-002-node-v-017-01",
+        "node-req-003-node-v-007-01",
+        "node-req-004-node-v-018-01",
+        "node-req-005-node-v-019-01",
+        "node-req-006-node-v-020-01",
+        "node-req-007-node-v-021-01",
+        "node-req-008-node-v-002-01",
+        "node-req-009-node-v-022-01",
+        "node-req-010-node-v-003-01",
+        "node-req-011-node-v-023-01",
+        "node-req-012-node-v-024-01",
+        "node-req-013-node-v-025-01",
+        "node-req-014-node-v-025-01",
+        "node-req-015-node-v-026-01",
+        "node-req-016-node-v-026-01",
+        "node-req-017-node-v-027-01",
+        "node-req-018-node-v-027-01",
+        "node-req-019-node-v-027-01",
+        "node-req-020-node-v-027-01",
+        "node-req-021-node-v-028-01",
+        "node-req-022-node-v-029-01",
+        "node-req-023-node-v-029-01",
+        "node-req-024-node-v-029-01",
+        "node-req-025-node-v-029-01"
+      ]
+    },
+    "state_changes": []
   }
 }
