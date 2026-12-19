@@ -10,7 +10,7 @@ This directory contains the normative protocol contracts for independent PACN im
 |---|---:|---|---|
 | [Node](node-specification.md) | 0.1.13 | Draft | Domain-scoped identity, enrollment, roles, lifecycle, operational status and participation boundary |
 | [Capability](capability-specification.md) | 0.1.8 | Draft | Namespaced capability vocabulary, typed values, provenance, freshness, state and matching semantics |
-| [Task](task-specification.md) | 0.1.16 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
+| [Task](task-specification.md) | 0.1.21 | Draft | Task submission, requirements, attempts, claims/leases, lifecycle, retry, cancellation, errors and results |
 | [Common Error Model](common-error-model.md) | 0.1.2 | Draft | Shared error categories, validation phases, and primary/secondary cause semantics |
 
 ## Required MVP system specifications
@@ -30,9 +30,9 @@ Observability requirements remain deliberately minimal and are embedded in the r
 | Specification | Version | Status | Responsibility |
 |---|---:|---|---|
 | [Conformance Harness](../conformance/conformance-harness-specification.md) | 0.1.0 | Draft | Fixture packaging, test adapter, runner behavior, coverage and reporting |
-| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.27 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
+| [Requirement Coverage Matrix](../conformance/requirement-coverage-matrix.md) | 0.1.32 | Draft | Requirement-to-scenario/vector coverage and implementation test gaps |
 
-[Core semantic conformance vectors v1.8.0](../conformance/core-semantic-test-vectors.md) currently contains 189 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
+[Core semantic conformance vectors v1.25.0](../conformance/core-semantic-test-vectors.md) currently contains 212 human-readable cases. These are not machine-executable fixtures and do not establish implementation conformance.
 
 ## Dependency and authority
 

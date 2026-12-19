@@ -1,10 +1,10 @@
 # PACN Task Specification
 
 - Specification ID: PACN-TASK
-- Version: 0.1.20
+- Version: 0.1.21
 - Status: **Draft — not accepted**
 - Document class: Normative draft
-- Date: 2026-12-16
+- Date: 2026-12-17
 - Depends on: Design Foundation v1.0; Node Specification v0.1.13; Capability Specification v0.1.8
 - Related specifications: Security, Scheduling, Execution, Communication, Artifact, Observability
 
@@ -526,7 +526,7 @@ The Task contract assumes that task content and all externally supplied inputs a
 
 **TASK-REQ-085** A Task MUST NOT grant its submitter, Worker, or executor additional privileges merely by declaring a task class, capability requirement, role, resource budget, or side effect.
 
-**TASK-REQ-086** A Worker MUST enforce task-class and executor allowlists defined by accepted Security and Execution policies.
+**TASK-REQ-086** A Worker MUST enforce the task-class authorization policy defined by Security and the executor support/allowlist defined by Execution. Neither a task-class declaration nor executor availability alone authorizes execution.
 
 **TASK-REQ-087** A Task MUST declare the resource, workspace, network, and external side-effect scopes required by its task class; unsupported required controls MUST result in rejection or an explicit reviewed profile exception.
 
@@ -537,6 +537,20 @@ The Task contract assumes that task content and all externally supplied inputs a
 **TASK-REQ-090** A Worker MUST report a policy or enforcement failure before execution rather than claim that an unenforced restriction was applied.
 
 **TASK-REQ-091** Task cancellation, Node revocation, or claim expiry MUST NOT be reported as proof that already-started processes or external side effects have stopped.
+
+The following requirements define the Task-side contract for authorization at execution launch. They do not define principal taxonomy, authentication, credential formats, policy evaluation algorithms, or executor isolation mechanisms; those remain owned by Security and Execution.
+
+**TASK-REQ-163** Any authorization decision used to permit an execution launch MUST be bound to the acting Security-defined PrincipalRef, the originating submitter PrincipalRef where applicable, the exact TaskRef and Attempt ID, the assigned Worker NodeRef, the pinned task-class and executor definition versions, and the effective resource, workspace, network, artifact, secret, and side-effect scopes applicable to that launch. A decision for a different identity, task, attempt, worker, definition version, or scope MUST NOT authorize the launch.
+
+**TASK-REQ-164** The Security Specification MUST define the authority, policy identity/version, validity, audience, scope, and revocation semantics of authorization decisions used for execution launch. A Worker MUST NOT treat an absent, expired, superseded, out-of-scope, or unverifiable decision, or a decision invalidated by a revocation ordered before its launch authorization decision, as authorization. Task admission, assignment, or a prior launch decision MUST NOT be reused as authorization for a different Attempt or a later launch.
+
+**TASK-REQ-165** The Security contract MUST define an authoritative ordering between authorization revocation and the launch authorization decision. The launch authorization decision's linearization point MUST be the launch gate at which the specific launch is authorized, not an earlier admission, assignment, or preparatory check. If revocation is ordered before the launch authorization decision, the launch MUST be denied. If the launch authorization decision is ordered first, that specific launch is authorized and MAY proceed only within the decision's declared validity and scope; the revocation MUST prevent subsequent launch authorizations as defined by Security, but MUST NOT retroactively invalidate the already-authorized launch. Neither ordering establishes whether the Executor was physically created or whether an already-started process or side effect has stopped.
+
+**TASK-REQ-166** An execution-launch authorization decision MUST be single-use, bound to no more than the exact launch identified by its binding, and MUST NOT be replayed for another Attempt, Worker, executor, or launch. The applicable Security/Execution contract MUST define the maximum validity interval and the observable launch gate. The Worker MUST obtain and consume the decision at that gate; if its validity expires before consumption, the Worker MUST obtain a new decision or fail closed.
+
+**TASK-REQ-167** At the launch gate defined by the applicable Security and Execution contracts, the Worker MUST establish that the current claim generation, Worker Node lifecycle, executor policy/version, required capability/resource evidence, isolation level, and enforceable execution scopes satisfy the Task contract, and MUST obtain and consume the bound launch authorization decision. The Security authority's decision MUST be based on the effective authorization policy and the authoritative Node lifecycle state/revision supplied by the Node authority at its decision point; it MUST NOT independently redefine Node lifecycle or infer current eligibility from stale observations. The Worker MUST NOT rely on a prior admission, assignment, or preparation check as a substitute. A superseded or expired claim, ineligible Node, disabled or incompatible executor, unsatisfied required resource, or unenforceable required control MUST prevent launch.
+
+**TASK-REQ-168** A failure to establish any required launch condition MUST be observable as a pre-execution failure, and the Worker MUST provide evidence sufficient to distinguish that no Executor launch was initiated from an execution that started and later failed. Implementations MUST use the Common Error Model and MUST NOT report an execution failure, enforced restriction, or stopped process when the corresponding event did not occur or cannot be established.
 
 ## 13. Compatibility and extensibility
 
@@ -670,9 +684,9 @@ The claim lease uses a strict, authority-ordered validity interval. A lease expi
 | Node identity, Administrative Domain ID, NodeRef, roles, lifecycle, scoped operational status | Node | Worker references MUST use NodeRef; do not redefine Node identity |
 | Capability identifiers, values, freshness, matching outcomes | Capability | Express requirements and preserve indeterminate/no-match distinctions |
 | Task identity, submission, attempts, state and results | Task | Normative authority |
-| Principal taxonomy, PrincipalRef, authentication, authorization, credentials | Security | Preserve Security-defined submitter PrincipalRef; do not invent principal classes |
+| Principal taxonomy, PrincipalRef, authentication, authorization, credentials, policy versioning and revocation | Security | Preserve Security-defined PrincipalRef semantics; define launch-decision binding, validity, revocation ordering, and separately authorized secret injection; Task consumes decisions and does not define policy |
 | Candidate selection, ranking, fairness, queue policy, and Claim Authority designation | Scheduling | Designate one per-Attempt Claim Authority and its decision-time/ordering profile; enforce claim operations using Task's normative lease semantics |
-| Executor catalogue, sandbox, resource enforcement and process lifecycle | Execution | Declare requirements and report enforcement outcomes |
+| Executor catalogue, sandbox, resource enforcement, launch boundary and process lifecycle | Execution | Declare effective execution scopes, define the observable launch boundary and enforce controls; report whether launch actually occurred and what was enforced |
 | Message exchange, replay protection and version negotiation | Communication | Require stable IDs and explicit duplicate/failure semantics |
 | Input/output object lifecycle and integrity | Artifact | Reference typed artifacts without assuming shared filesystems |
 | Logs, metrics, audit and event retention | Observability | Expose task/attempt events without leaking secrets |
@@ -802,6 +816,13 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-CONF-108 | Cancellation of a queued Task races atomically with assignment or first-Attempt creation | The Task-authority linearization winner determines whether no Attempt can be created or cancellation must follow the Worker stop path |
 | TASK-CONF-109 | Classify side-effect certainty with positive, negative, missing, and conflicting evidence | `none_known` requires authoritative no-effect evidence; `may_have_occurred` covers unresolved/missing/conflicting evidence; `occurred` requires evidence of at least one effect; `not_applicable` requires a pinned no-side-effect task-class contract |
 | TASK-CONF-110 | Executor reports success while one or more required task-class outputs are absent, empty, withheld, unpublished, or of uncertain publication status | Task is not reported as `succeeded` unless all required outputs satisfy the pinned result contract and Artifact publication is accepted; optional/no-output tasks may succeed without output |
+| TASK-CONF-111 | Present a launch authorization decision bound to a different PrincipalRef, TaskRef, Attempt, Worker NodeRef, task-class/executor version, or execution scope | Launch is denied before an Executor is initiated; the mismatched decision is not accepted or replayed |
+| TASK-CONF-112 | Authorization is revoked and ordered before the launch authorization decision | Launch is denied; no Executor is initiated |
+| TASK-CONF-113 | Launch authorization is ordered before a subsequent revocation | Only the specifically bound launch may proceed within its declared validity; subsequent launch authorizations are denied, and revocation is not reported as proof of process termination |
+| TASK-CONF-114 | Deliver the same authorization/revocation race with different message delays but identical authoritative ordering identities | Implementations produce the same allow/deny outcome; message arrival order and wall-clock timestamps alone do not select the winner |
+| TASK-CONF-115 | At the launch boundary, claim expires/is superseded, Node becomes ineligible, executor policy changes, required resource disappears, or required isolation cannot be enforced | Worker fails closed and does not initiate the Executor; the applicable failure cause remains distinguishable |
+| TASK-CONF-116 | Authorization decision expires before the defined launch boundary or is replayed for a second launch | The launch is denied unless a new valid decision is obtained; one decision cannot authorize multiple launches |
+| TASK-CONF-117 | A required launch check fails before Executor initiation versus an Executor starts and then fails | The two outcomes are observably distinct and mapped to the appropriate Common Error Model phase/category |
 
 
 ### 15.1 Requirement traceability
@@ -847,6 +868,11 @@ A conforming implementation MUST demonstrate externally observable positive, neg
 | TASK-REQ-160 | TASK-CONF-026, TASK-CONF-106 |
 | TASK-REQ-161 | TASK-CONF-027, TASK-CONF-064, TASK-CONF-107 |
 | TASK-REQ-162 | TASK-CONF-023, TASK-CONF-108 |
+| TASK-REQ-163 | TASK-CONF-111 |
+| TASK-REQ-164–165 | TASK-CONF-112–114 |
+| TASK-REQ-166 | TASK-CONF-116 |
+| TASK-REQ-167 | TASK-CONF-115 |
+| TASK-REQ-168 | TASK-CONF-117 |
 
 ## 16. Open decisions and acceptance checklist
 
@@ -856,6 +882,7 @@ The following require explicit review and must not be inferred from a reference 
 - Whether task-class definitions are maintained in the core specification repository or separate extension packages.
 - Canonical resource budget dimensions and the distinction between requested, reserved, and enforced values.
 - Cross-specification interaction between in-flight Task attempts, deadline enforcement, Node revocation, and execution shutdown; Security and Execution specifications MUST define the enforcement/authority boundary without changing the Task event semantics.
+- Security and Execution MUST define the launch authorization decision binding, validity interval, revocation ordering, single-launch use, and observable Executor launch boundary required by TASK-REQ-163–168. Until those dependent contracts exist and are accepted, implementations MUST NOT claim complete conformance to the Task launch-security requirements.
 - The concrete Claim Authority and time/ordering mechanism are Scheduling-profile decisions; the portable per-Attempt serialization, non-empty half-open validity interval, strictly extending renewal, renewal/revocation precedence, launch validation, and grace-period constraints are fixed by TASK-REQ-141–146 and TASK-REQ-154–155.
 - The implementation/profile mechanism used to preserve Worker Attempt event sequence continuity across restart; the portable continuity requirement is fixed by TASK-REQ-130.
 - Idempotency retention requirements and key length/character constraints.
