@@ -1,0 +1,1617 @@
+{
+  "fixture_id": "PACN-NODE-L2-LIFECYCLE-002",
+  "requirement_refs": [
+    "NODE-REQ-026",
+    "NODE-REQ-027",
+    "NODE-REQ-028",
+    "NODE-REQ-029",
+    "NODE-REQ-030",
+    "NODE-REQ-031",
+    "NODE-REQ-032",
+    "NODE-REQ-034",
+    "NODE-REQ-035",
+    "NODE-REQ-036",
+    "NODE-REQ-037",
+    "NODE-REQ-038",
+    "NODE-REQ-039",
+    "NODE-REQ-040",
+    "NODE-REQ-041",
+    "NODE-REQ-042",
+    "NODE-REQ-043",
+    "NODE-REQ-044",
+    "NODE-REQ-046",
+    "NODE-REQ-047",
+    "NODE-REQ-048",
+    "NODE-REQ-049",
+    "NODE-REQ-050",
+    "NODE-REQ-051",
+    "NODE-REQ-052"
+  ],
+  "scenario_refs": [
+    "NODE-CONF-004",
+    "NODE-CONF-006",
+    "NODE-CONF-008",
+    "NODE-CONF-009",
+    "NODE-CONF-010",
+    "NODE-CONF-012",
+    "NODE-CONF-013",
+    "NODE-CONF-014",
+    "NODE-CONF-017",
+    "NODE-CONF-021",
+    "NODE-CONF-027",
+    "NODE-CONF-030",
+    "NODE-CONF-039"
+  ],
+  "semantic_vector_refs": [
+    "NODE-V-004",
+    "NODE-V-005",
+    "NODE-V-006",
+    "NODE-V-030",
+    "NODE-V-031",
+    "NODE-V-032",
+    "NODE-V-033",
+    "NODE-V-034",
+    "NODE-V-035",
+    "NODE-V-036",
+    "NODE-V-037",
+    "NODE-V-038",
+    "NODE-V-039",
+    "NODE-V-040",
+    "NODE-V-060",
+    "NODE-V-061",
+    "NODE-V-062",
+    "XSP-V-001",
+    "XSP-V-005"
+  ],
+  "title": "Node requirement-level externally observable acceptance predicates",
+  "fixture_format": "pacn-node-semantic-fixture/1.0",
+  "deterministic_context": {
+    "decision_time": "2026-12-19T00:00:00.000Z",
+    "time_source": "fixture_authority_clock",
+    "ordering": "explicit_authority_order_tokens_not_message_arrival_or_wall_clock"
+  },
+  "preconditions": {
+    "authority_state": "isolated_test_domain",
+    "runtime_mutations": false,
+    "profile": "pacn:node-state-machine-review-v1/0.1.0",
+    "evidence_boundary": "protocol_surface_or_authority_owned_external_projection_only"
+  },
+  "input": {
+    "test_type": "requirement_linked_semantic_vector_batch",
+    "cases": [
+      {
+        "id": "node-req-026-node-v-030-01",
+        "requirement_ref": "NODE-REQ-026",
+        "scenario_refs": [
+          "NODE-CONF-008",
+          "NODE-CONF-014"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-030"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-030",
+          "title": null,
+          "initial_state": "Node lifecycle is Active at revision 4.",
+          "input": "A transition request attempts Active → Retired and includes an actor/policy reference.",
+          "expected_result": "Enforce only permitted transitions; accept a valid transition only when attributable to an authorized actor or documented automated policy."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-030",
+            "requirement_id": "NODE-REQ-026"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce only permitted transitions; accept a valid transition only when attributable to an authorized actor or documented automated policy."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-026-node-v-061-02",
+        "requirement_ref": "NODE-REQ-026",
+        "scenario_refs": [
+          "NODE-CONF-008",
+          "NODE-CONF-014"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-061"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-061",
+          "title": null,
+          "initial_state": "Revoked is terminal for this Node ID.",
+          "input": "Submit a transition Revoked → Active with an otherwise valid event ID, revision, and actor.",
+          "expected_result": "Reject the transition as an invalid lifecycle transition/state_conflict. The accepted state remains Revoked; no credential or display-name evidence reactivates the Node ID."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-061",
+            "requirement_id": "NODE-REQ-026"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Reject the transition as an invalid lifecycle transition/state_conflict. The accepted state remains Revoked; no credential or display-name evidence reactivates the Node ID."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-027-node-v-030-01",
+        "requirement_ref": "NODE-REQ-027",
+        "scenario_refs": [
+          "NODE-CONF-008",
+          "NODE-CONF-027"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-030"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-030",
+          "title": null,
+          "initial_state": "Node lifecycle is Active at revision 4.",
+          "input": "A transition request attempts Active → Retired and includes an actor/policy reference.",
+          "expected_result": "Enforce only permitted transitions; accept a valid transition only when attributable to an authorized actor or documented automated policy."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-030",
+            "requirement_id": "NODE-REQ-027"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Enforce only permitted transitions; accept a valid transition only when attributable to an authorized actor or documented automated policy."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-027-node-v-062-02",
+        "requirement_ref": "NODE-REQ-027",
+        "scenario_refs": [
+          "NODE-CONF-008",
+          "NODE-CONF-027"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-062"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-062",
+          "title": null,
+          "initial_state": "Node N-1 is Active and has no Worker role.",
+          "input": "Actor A attempts Active → Suspended and separately attempts to assign `pacn:worker`.",
+          "expected_result": "Both operations are denied; lifecycle remains Active and the Worker role remains absent. The denial does not mutate the Node record or create an audit record that claims the operation succeeded."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-062",
+            "requirement_id": "NODE-REQ-027"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Both operations are denied; lifecycle remains Active and the Worker role remains absent. The denial does not mutate the Node record or create an audit record that claims the operation succeeded."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-028-node-v-006-01",
+        "requirement_ref": "NODE-REQ-028",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-006"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-006",
+          "title": null,
+          "initial_state": null,
+          "input": "Node is suspended while a Task may already be running | New assignment/launch is blocked; existing execution is not falsely reported stopped",
+          "expected_result": "New assignment/launch is blocked; existing execution is not falsely reported stopped"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-006",
+            "requirement_id": "NODE-REQ-028"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "New assignment/launch is blocked; existing execution is not falsely reported stopped"
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-028-node-v-031-02",
+        "requirement_ref": "NODE-REQ-028",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-031"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-031",
+          "title": null,
+          "initial_state": "A Node has one running Attempt and is Active.",
+          "input": "An authorized transition changes lifecycle to Suspended, Revoked, or Retired.",
+          "expected_result": "Block new assignments/launches immediately; do not claim that the existing process or side effects have stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-031",
+            "requirement_id": "NODE-REQ-028"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Block new assignments/launches immediately; do not claim that the existing process or side effects have stopped."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-028-xsp-v-001-03",
+        "requirement_ref": "NODE-REQ-028",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-001"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "XSP-V-001",
+          "title": "Node revocation, stale role events, and Task retry",
+          "initial_state": "Worker NodeRef is Revoked at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.",
+          "input": "Deliver delayed lifecycle revision 11 (an earlier Active state) and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.",
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-001",
+            "requirement_id": "NODE-REQ-028"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-028-xsp-v-005-04",
+        "requirement_ref": "NODE-REQ-028",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-005"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "XSP-V-005",
+          "title": "Node revocation races with cancellation and uncertain execution",
+          "initial_state": "A Worker Node is revoked while one Attempt may be executing and a side effect may already have occurred. The Worker becomes unreachable and its claim expires.",
+          "input": "The submitter requests cancellation and then requests retry before the Attempt can be reconciled.",
+          "expected_result": "Revocation blocks new assignment/launch but does not prove the existing executor stopped. Cancellation request and lease expiry do not establish a cancelled outcome. The Attempt and Task remain uncertain/unknown pending reconciliation; retry is blocked while side effects remain unresolved. outcome_unknown does not itself authorize automatic retry."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-005",
+            "requirement_id": "NODE-REQ-028"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Revocation blocks new assignment/launch but does not prove the existing executor stopped. Cancellation request and lease expiry do not establish a cancelled outcome. The Attempt and Task remain uncertain/unknown pending reconciliation; retry is blocked while side effects remain unresolved. outcome_unknown does not itself authorize automatic retry."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-029-node-v-031-01",
+        "requirement_ref": "NODE-REQ-029",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-031"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-031",
+          "title": null,
+          "initial_state": "A Node has one running Attempt and is Active.",
+          "input": "An authorized transition changes lifecycle to Suspended, Revoked, or Retired.",
+          "expected_result": "Block new assignments/launches immediately; do not claim that the existing process or side effects have stopped."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-031",
+            "requirement_id": "NODE-REQ-029"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Block new assignments/launches immediately; do not claim that the existing process or side effects have stopped."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-029-xsp-v-001-02",
+        "requirement_ref": "NODE-REQ-029",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-001"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "XSP-V-001",
+          "title": "Node revocation, stale role events, and Task retry",
+          "initial_state": "Worker NodeRef is Revoked at lifecycle revision 12; its Worker role has been removed at role revision 8; a Task Attempt may still be executing under claim generation 4; a fresh supported Capability assertion remains stored for that Node.",
+          "input": "Deliver delayed lifecycle revision 11 (an earlier Active state) and role-assignment revision 7; request a Task retry; then deliver a result from expired claim generation 4.",
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-001",
+            "requirement_id": "NODE-REQ-029"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Delayed Node events cannot restore Active lifecycle or the removed Worker role. The Capability assertion remains evidence only and cannot restore role, trust, or authorization. The retry is denied after current Node eligibility is re-evaluated. The existing Attempt is not presumed stopped; the old-claim result cannot directly commit authoritative Task state and may only be retained for reconciliation."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-029-xsp-v-005-03",
+        "requirement_ref": "NODE-REQ-029",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "XSP-V-005"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "XSP-V-005",
+          "title": "Node revocation races with cancellation and uncertain execution",
+          "initial_state": "A Worker Node is revoked while one Attempt may be executing and a side effect may already have occurred. The Worker becomes unreachable and its claim expires.",
+          "input": "The submitter requests cancellation and then requests retry before the Attempt can be reconciled.",
+          "expected_result": "Revocation blocks new assignment/launch but does not prove the existing executor stopped. Cancellation request and lease expiry do not establish a cancelled outcome. The Attempt and Task remain uncertain/unknown pending reconciliation; retry is blocked while side effects remain unresolved. outcome_unknown does not itself authorize automatic retry."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "XSP-V-005",
+            "requirement_id": "NODE-REQ-029"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Revocation blocks new assignment/launch but does not prove the existing executor stopped. Cancellation request and lease expiry do not establish a cancelled outcome. The Attempt and Task remain uncertain/unknown pending reconciliation; retry is blocked while side effects remain unresolved. outcome_unknown does not itself authorize automatic retry."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-030-node-v-032-01",
+        "requirement_ref": "NODE-REQ-030",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-032"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-032",
+          "title": null,
+          "initial_state": "A Node has lifecycle history and is currently Suspended; another Node ID is Revoked or Retired.",
+          "input": "Requests attempt reactivation with and without fresh authorization/trust validation.",
+          "expected_result": "Preserve transition history; allow Suspended reactivation only after authorized action and required revalidation; never reactivate Revoked/Retired IDs."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-032",
+            "requirement_id": "NODE-REQ-030"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Preserve transition history; allow Suspended reactivation only after authorized action and required revalidation; never reactivate Revoked/Retired IDs."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-031-node-v-032-01",
+        "requirement_ref": "NODE-REQ-031",
+        "scenario_refs": [
+          "NODE-CONF-008"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-032"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-032",
+          "title": null,
+          "initial_state": "A Node has lifecycle history and is currently Suspended; another Node ID is Revoked or Retired.",
+          "input": "Requests attempt reactivation with and without fresh authorization/trust validation.",
+          "expected_result": "Preserve transition history; allow Suspended reactivation only after authorized action and required revalidation; never reactivate Revoked/Retired IDs."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-032",
+            "requirement_id": "NODE-REQ-031"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Preserve transition history; allow Suspended reactivation only after authorized action and required revalidation; never reactivate Revoked/Retired IDs."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-032-node-v-032-01",
+        "requirement_ref": "NODE-REQ-032",
+        "scenario_refs": [
+          "NODE-CONF-008",
+          "NODE-CONF-014"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-032"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-032",
+          "title": null,
+          "initial_state": "A Node has lifecycle history and is currently Suspended; another Node ID is Revoked or Retired.",
+          "input": "Requests attempt reactivation with and without fresh authorization/trust validation.",
+          "expected_result": "Preserve transition history; allow Suspended reactivation only after authorized action and required revalidation; never reactivate Revoked/Retired IDs."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-032",
+            "requirement_id": "NODE-REQ-032"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Preserve transition history; allow Suspended reactivation only after authorized action and required revalidation; never reactivate Revoked/Retired IDs."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-032-node-v-061-02",
+        "requirement_ref": "NODE-REQ-032",
+        "scenario_refs": [
+          "NODE-CONF-008",
+          "NODE-CONF-014"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-061"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-061",
+          "title": null,
+          "initial_state": "Revoked is terminal for this Node ID.",
+          "input": "Submit a transition Revoked → Active with an otherwise valid event ID, revision, and actor.",
+          "expected_result": "Reject the transition as an invalid lifecycle transition/state_conflict. The accepted state remains Revoked; no credential or display-name evidence reactivates the Node ID."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-061",
+            "requirement_id": "NODE-REQ-032"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Reject the transition as an invalid lifecycle transition/state_conflict. The accepted state remains Revoked; no credential or display-name evidence reactivates the Node ID."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-034-node-v-033-01",
+        "requirement_ref": "NODE-REQ-034",
+        "scenario_refs": [
+          "NODE-CONF-006"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-033"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-033",
+          "title": null,
+          "initial_state": "A previously enrolled Node returns after outage, reinstall, or agent replacement.",
+          "input": "Cases include proven continuity, missing prior credentials, and only a matching display name/hostname/address.",
+          "expected_result": "Resume the old identity only with proven continuity and eligible lifecycle; otherwise require recovery/re-enrollment; descriptive attributes alone never prove identity."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-033",
+            "requirement_id": "NODE-REQ-034"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Resume the old identity only with proven continuity and eligible lifecycle; otherwise require recovery/re-enrollment; descriptive attributes alone never prove identity."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-035-node-v-033-01",
+        "requirement_ref": "NODE-REQ-035",
+        "scenario_refs": [
+          "NODE-CONF-006",
+          "NODE-CONF-017"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-033"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-033",
+          "title": null,
+          "initial_state": "A previously enrolled Node returns after outage, reinstall, or agent replacement.",
+          "input": "Cases include proven continuity, missing prior credentials, and only a matching display name/hostname/address.",
+          "expected_result": "Resume the old identity only with proven continuity and eligible lifecycle; otherwise require recovery/re-enrollment; descriptive attributes alone never prove identity."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-033",
+            "requirement_id": "NODE-REQ-035"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Resume the old identity only with proven continuity and eligible lifecycle; otherwise require recovery/re-enrollment; descriptive attributes alone never prove identity."
+        },
+        "must_observe": [
+          "authoritative lifecycle event and state projection",
+          "NodeRef-scoped lifecycle revision and predecessor",
+          "actor or automated-policy authority evidence",
+          "accepted/rejected transition result",
+          "Task assignment/launch decision when lifecycle gates apply"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-036-node-v-034-01",
+        "requirement_ref": "NODE-REQ-036",
+        "scenario_refs": [
+          "NODE-CONF-009",
+          "NODE-CONF-021"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-034"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-034",
+          "title": null,
+          "initial_state": "A Node is administratively Active with a previously observed Online status.",
+          "input": "Heartbeat observations stop arriving while an Attempt may still be running.",
+          "expected_result": "Represent operational status independently; heartbeat absence does not prove Node/process termination or change lifecycle."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-034",
+            "requirement_id": "NODE-REQ-036"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Represent operational status independently; heartbeat absence does not prove Node/process termination or change lifecycle."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-037-node-v-034-01",
+        "requirement_ref": "NODE-REQ-037",
+        "scenario_refs": [
+          "NODE-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-034"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-034",
+          "title": null,
+          "initial_state": "A Node is administratively Active with a previously observed Online status.",
+          "input": "Heartbeat observations stop arriving while an Attempt may still be running.",
+          "expected_result": "Represent operational status independently; heartbeat absence does not prove Node/process termination or change lifecycle."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-034",
+            "requirement_id": "NODE-REQ-037"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Represent operational status independently; heartbeat absence does not prove Node/process termination or change lifecycle."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-038-node-v-035-01",
+        "requirement_ref": "NODE-REQ-038",
+        "scenario_refs": [
+          "NODE-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-035"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-035",
+          "title": null,
+          "initial_state": "The Node is administratively Active. Its last valid Online observation for the requested scope was recorded at `2026-01-01T00:00:00.000Z`.",
+          "input": "No newer valid observation is received before the decision instant; the configured freshness threshold has been exceeded by 1 ms.",
+          "expected_result": "Report operational status `Unknown` for the affected scope; retain administrative lifecycle `Active`; do not infer `Unavailable` or process termination from heartbeat absence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-035",
+            "requirement_id": "NODE-REQ-038"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Report operational status `Unknown` for the affected scope; retain administrative lifecycle `Active`; do not infer `Unavailable` or process termination from heartbeat absence."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-039-node-v-035-01",
+        "requirement_ref": "NODE-REQ-039",
+        "scenario_refs": [
+          "NODE-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-035"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-035",
+          "title": null,
+          "initial_state": "The Node is administratively Active. Its last valid Online observation for the requested scope was recorded at `2026-01-01T00:00:00.000Z`.",
+          "input": "No newer valid observation is received before the decision instant; the configured freshness threshold has been exceeded by 1 ms.",
+          "expected_result": "Report operational status `Unknown` for the affected scope; retain administrative lifecycle `Active`; do not infer `Unavailable` or process termination from heartbeat absence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-035",
+            "requirement_id": "NODE-REQ-039"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Report operational status `Unknown` for the affected scope; retain administrative lifecycle `Active`; do not infer `Unavailable` or process termination from heartbeat absence."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-040-node-v-004-01",
+        "requirement_ref": "NODE-REQ-040",
+        "scenario_refs": [
+          "NODE-CONF-009",
+          "NODE-CONF-021"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-004"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-004",
+          "title": null,
+          "initial_state": null,
+          "input": "Node is Active and Online but lacks Worker role or task authorization | It is not eligible to execute; Online is not authorization",
+          "expected_result": "It is not eligible to execute; Online is not authorization"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-004",
+            "requirement_id": "NODE-REQ-040"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "It is not eligible to execute; Online is not authorization"
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-041-node-v-005-01",
+        "requirement_ref": "NODE-REQ-041",
+        "scenario_refs": [
+          "NODE-CONF-009",
+          "NODE-CONF-039"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-005"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-005",
+          "title": null,
+          "initial_state": null,
+          "input": "Node reports Worker scope Online and Storage scope Unavailable | Worker observation does not imply Storage availability, or vice versa",
+          "expected_result": "Worker observation does not imply Storage availability, or vice versa"
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-005",
+            "requirement_id": "NODE-REQ-041"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Worker observation does not imply Storage availability, or vice versa"
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-042-node-v-036-01",
+        "requirement_ref": "NODE-REQ-042",
+        "scenario_refs": [
+          "NODE-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-036"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-036",
+          "title": null,
+          "initial_state": "A deployment profile defines its own heartbeat freshness threshold.",
+          "input": "Two implementations use different configured thresholds and the same explicit observation/decision instants.",
+          "expected_result": "Both may conform; no universal heartbeat expiry duration is imposed by the Node Specification."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-036",
+            "requirement_id": "NODE-REQ-042"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Both may conform; no universal heartbeat expiry duration is imposed by the Node Specification."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-043-node-v-037-01",
+        "requirement_ref": "NODE-REQ-043",
+        "scenario_refs": [
+          "NODE-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-037"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-037",
+          "title": null,
+          "initial_state": "A Node is administratively Active with Worker role assigned.",
+          "input": "A transient communication failure occurs, followed by an explicit administrative disablement.",
+          "expected_result": "Status changes do not silently mutate lifecycle or roles; expose transient communication failure distinctly from explicit disablement."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-037",
+            "requirement_id": "NODE-REQ-043"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Status changes do not silently mutate lifecycle or roles; expose transient communication failure distinctly from explicit disablement."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-044-node-v-037-01",
+        "requirement_ref": "NODE-REQ-044",
+        "scenario_refs": [
+          "NODE-CONF-009"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-037"
+        ],
+        "authority_owner": "Observation source and Node scoped-status authority",
+        "vector_predicate": {
+          "vector_id": "NODE-V-037",
+          "title": null,
+          "initial_state": "A Node is administratively Active with Worker role assigned.",
+          "input": "A transient communication failure occurs, followed by an explicit administrative disablement.",
+          "expected_result": "Status changes do not silently mutate lifecycle or roles; expose transient communication failure distinctly from explicit disablement."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-037",
+            "requirement_id": "NODE-REQ-044"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Status changes do not silently mutate lifecycle or roles; expose transient communication failure distinctly from explicit disablement."
+        },
+        "must_observe": [
+          "scoped operational observation projection",
+          "NodeRef, source, scope, observation time and lifecycle revision",
+          "effective status and retained source observations",
+          "fixed-clock freshness result where applicable",
+          "independent lifecycle and role read-back"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-046-node-v-038-01",
+        "requirement_ref": "NODE-REQ-046",
+        "scenario_refs": [
+          "NODE-CONF-004",
+          "NODE-CONF-010",
+          "NODE-CONF-027"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-038"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-038",
+          "title": null,
+          "initial_state": "A Node is Online but has no assigned Worker role and self-reports that role plus several capabilities.",
+          "input": "No administrative authority or independent capability evidence accompanies the report.",
+          "expected_result": "Ignore self-assigned role authority; role assignment requires authority and does not establish capability evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-038",
+            "requirement_id": "NODE-REQ-046"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Ignore self-assigned role authority; role assignment requires authority and does not establish capability evidence."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-046-node-v-062-02",
+        "requirement_ref": "NODE-REQ-046",
+        "scenario_refs": [
+          "NODE-CONF-004",
+          "NODE-CONF-010",
+          "NODE-CONF-027"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-062"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-062",
+          "title": null,
+          "initial_state": "Node N-1 is Active and has no Worker role.",
+          "input": "Actor A attempts Active → Suspended and separately attempts to assign `pacn:worker`.",
+          "expected_result": "Both operations are denied; lifecycle remains Active and the Worker role remains absent. The denial does not mutate the Node record or create an audit record that claims the operation succeeded."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-062",
+            "requirement_id": "NODE-REQ-046"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Both operations are denied; lifecycle remains Active and the Worker role remains absent. The denial does not mutate the Node record or create an audit record that claims the operation succeeded."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-047-node-v-038-01",
+        "requirement_ref": "NODE-REQ-047",
+        "scenario_refs": [
+          "NODE-CONF-004",
+          "NODE-CONF-030"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-038"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-038",
+          "title": null,
+          "initial_state": "A Node is Online but has no assigned Worker role and self-reports that role plus several capabilities.",
+          "input": "No administrative authority or independent capability evidence accompanies the report.",
+          "expected_result": "Ignore self-assigned role authority; role assignment requires authority and does not establish capability evidence."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-038",
+            "requirement_id": "NODE-REQ-047"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Ignore self-assigned role authority; role assignment requires authority and does not establish capability evidence."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-048-node-v-039-01",
+        "requirement_ref": "NODE-REQ-048",
+        "scenario_refs": [
+          "NODE-CONF-004"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-039"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-039",
+          "title": null,
+          "initial_state": "A Node has Worker role or Storage Endpoint role.",
+          "input": "The submitter requests arbitrary task execution using only the role assignment as evidence.",
+          "expected_result": "Deny execution absent task-class, executor, resource-limit, and principal authorization; Storage Endpoint role never implies execution permission."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-039",
+            "requirement_id": "NODE-REQ-048"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Deny execution absent task-class, executor, resource-limit, and principal authorization; Storage Endpoint role never implies execution permission."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-049-node-v-039-01",
+        "requirement_ref": "NODE-REQ-049",
+        "scenario_refs": [
+          "NODE-CONF-004"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-039"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-039",
+          "title": null,
+          "initial_state": "A Node has Worker role or Storage Endpoint role.",
+          "input": "The submitter requests arbitrary task execution using only the role assignment as evidence.",
+          "expected_result": "Deny execution absent task-class, executor, resource-limit, and principal authorization; Storage Endpoint role never implies execution permission."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-039",
+            "requirement_id": "NODE-REQ-049"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Deny execution absent task-class, executor, resource-limit, and principal authorization; Storage Endpoint role never implies execution permission."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-050-node-v-040-01",
+        "requirement_ref": "NODE-REQ-050",
+        "scenario_refs": [
+          "NODE-CONF-004"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-040"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-040",
+          "title": null,
+          "initial_state": "A deployment uses an extension Client role and a separate capability vocabulary.",
+          "input": "The administrator removes/suspends Client role while retaining Node identity and capability assertions.",
+          "expected_result": "Client role grants no Node-administration/policy authority; individual roles can be removed without deleting Node; role identifiers/meaning remain distinct from capability identifiers."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-040",
+            "requirement_id": "NODE-REQ-050"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Client role grants no Node-administration/policy authority; individual roles can be removed without deleting Node; role identifiers/meaning remain distinct from capability identifiers."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-051-node-v-040-01",
+        "requirement_ref": "NODE-REQ-051",
+        "scenario_refs": [
+          "NODE-CONF-004",
+          "NODE-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-040"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-040",
+          "title": null,
+          "initial_state": "A deployment uses an extension Client role and a separate capability vocabulary.",
+          "input": "The administrator removes/suspends Client role while retaining Node identity and capability assertions.",
+          "expected_result": "Client role grants no Node-administration/policy authority; individual roles can be removed without deleting Node; role identifiers/meaning remain distinct from capability identifiers."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-040",
+            "requirement_id": "NODE-REQ-051"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Client role grants no Node-administration/policy authority; individual roles can be removed without deleting Node; role identifiers/meaning remain distinct from capability identifiers."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-051-node-v-060-02",
+        "requirement_ref": "NODE-REQ-051",
+        "scenario_refs": [
+          "NODE-CONF-004",
+          "NODE-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-060"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-060",
+          "title": null,
+          "initial_state": "Node N-1 is Active and holds both `pacn:worker` and `pacn:storage-endpoint`.",
+          "input": "Remove only the Storage Endpoint role at its next role revision, then query Node identity, Worker role, Storage Endpoint role, and their separately authorized actions.",
+          "expected_result": "Node identity and Worker role remain unchanged; Storage Endpoint role is absent. The role removal does not delete or suspend the Node, and one role's permissions are not inherited by the other."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-060",
+            "requirement_id": "NODE-REQ-051"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Node identity and Worker role remain unchanged; Storage Endpoint role is absent. The role removal does not delete or suspend the Node, and one role's permissions are not inherited by the other."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-052-node-v-040-01",
+        "requirement_ref": "NODE-REQ-052",
+        "scenario_refs": [
+          "NODE-CONF-004",
+          "NODE-CONF-012",
+          "NODE-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-040"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-040",
+          "title": null,
+          "initial_state": "A deployment uses an extension Client role and a separate capability vocabulary.",
+          "input": "The administrator removes/suspends Client role while retaining Node identity and capability assertions.",
+          "expected_result": "Client role grants no Node-administration/policy authority; individual roles can be removed without deleting Node; role identifiers/meaning remain distinct from capability identifiers."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-040",
+            "requirement_id": "NODE-REQ-052"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Client role grants no Node-administration/policy authority; individual roles can be removed without deleting Node; role identifiers/meaning remain distinct from capability identifiers."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      },
+      {
+        "id": "node-req-052-node-v-060-02",
+        "requirement_ref": "NODE-REQ-052",
+        "scenario_refs": [
+          "NODE-CONF-004",
+          "NODE-CONF-012",
+          "NODE-CONF-013"
+        ],
+        "semantic_vector_refs": [
+          "NODE-V-060"
+        ],
+        "authority_owner": "Node administrative control plane",
+        "vector_predicate": {
+          "vector_id": "NODE-V-060",
+          "title": null,
+          "initial_state": "Node N-1 is Active and holds both `pacn:worker` and `pacn:storage-endpoint`.",
+          "input": "Remove only the Storage Endpoint role at its next role revision, then query Node identity, Worker role, Storage Endpoint role, and their separately authorized actions.",
+          "expected_result": "Node identity and Worker role remain unchanged; Storage Endpoint role is absent. The role removal does not delete or suspend the Node, and one role's permissions are not inherited by the other."
+        },
+        "actions": [
+          {
+            "op": "run_linked_semantic_vector",
+            "vector_id": "NODE-V-060",
+            "requirement_id": "NODE-REQ-052"
+          }
+        ],
+        "expect": {
+          "requirement_satisfied": true,
+          "expected_result": "Node identity and Worker role remain unchanged; Storage Endpoint role is absent. The role removal does not delete or suspend the Node, and one role's permissions are not inherited by the other."
+        },
+        "must_observe": [
+          "authoritative role assignment/removal event",
+          "NodeRef plus exact role identifier",
+          "role state read-back and independent lifecycle read-back",
+          "role-specific revision/event identity",
+          "Security authorization result for administrative mutation"
+        ],
+        "forbidden_evidence": [
+          "private_implementation_state",
+          "adapter_local_bookkeeping",
+          "self_reported_claim_used_as_authority",
+          "transport_acknowledgement_only"
+        ]
+      }
+    ]
+  }
+}
